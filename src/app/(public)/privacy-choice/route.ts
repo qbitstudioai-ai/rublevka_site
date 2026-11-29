@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { BRAND_ICONS } from "../../../../events-original/lib/brand";
 import { privacyLinks } from "../../../../events-original/lib/shared/privacy-links";
 import {
   isPrivacyPreference,
@@ -9,11 +10,18 @@ import {
 
 const headers = {
   "Cache-Control": "private, no-store",
-  "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+  "Content-Security-Policy": "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
   "Referrer-Policy": "no-referrer",
   "X-DNS-Prefetch-Control": "off",
   "X-Robots-Tag": "noindex",
 };
+
+const iconLinks = [
+  ...BRAND_ICONS.icon.map((icon) => ({ ...icon, rel: "icon" })),
+  { ...BRAND_ICONS.apple, rel: "apple-touch-icon" },
+].map(({ rel, url, sizes, type }) =>
+  `<link rel="${rel}" href="${url}" sizes="${sizes}" type="${type}">`,
+).join("\n  ");
 
 function returnPath(request: NextRequest) {
   const next = request.nextUrl.searchParams.get("next");
@@ -40,6 +48,7 @@ export function GET(request: NextRequest) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Настройки конфиденциальности — Рублевка</title>
+  ${iconLinks}
   <style>
     :root {
       --ground: #301a13;
