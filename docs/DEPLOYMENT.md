@@ -1,6 +1,6 @@
 # Развёртывание Rublevka Staging
 
-Временная площадка работает по адресу `https://rublevka.allqbit.ru`. Приложения собираются из явно указанного коммита GitHub. Конфигурация развёртывания хранится в `deploy/staging/`. Рабочая площадка `rublevka34.com` и отдельная афиша `meropriyatiya.allqbit.ru` обслуживаются независимо.
+Основная тестовая площадка проекта работает по адресу `https://rublevka.allqbit.ru`. GitHub хранит версии исходного кода. Шаблоны развёртывания находятся в `deploy/staging/`. Рабочая площадка `rublevka34.com` и отдельная афиша `meropriyatiya.allqbit.ru` обслуживаются независимо.
 
 ## Устройство
 
@@ -35,7 +35,7 @@
 
 ## Обновление и откат
 
-Разработка, проверки и публикация идут локально. Руководитель утверждает полный SHA, после чего оператор запускает на сервере:
+Разрабатывайте и проверяйте изменения локально, затем публикуйте их в GitHub. Инфраструктурные изменения выполняйте непосредственно на сервере в пределах проекта. Для обновления приложений руководитель утверждает полный SHA из GitHub, после чего оператор запускает на сервере:
 
 ```bash
 /opt/rublevka-staging-config/release.sh СОГЛАСОВАННЫЙ_ПОЛНЫЙ_SHA
@@ -70,6 +70,33 @@ journalctl -u rublevka-staging-backup.service -n 30
 | `ASSISTANT_CHAT_ENABLED`, `ASSISTANT_KNOWLEDGE_KEY`, `ASSISTANT_EVENTS_KEY`, `ASSISTANT_N8N_WEBHOOK_URL`, `ASSISTANT_N8N_WEBHOOK_KEY`, `ASSISTANT_N8N_CALLBACK_KEY`, `ASSISTANT_OPERATOR_KEY`, `ASSISTANT_RETENTION_HOURS` | `site.env` |
 | Учётные данные миграций, bootstrap и роли workflow | Раздельные файлы `migration.env`, `postgres.env`, `n8n-db.env`. |
 
-Основной сайт имеет права на необходимые операции с таблицами CMS и ассистента. Миграции выполняет отдельный владелец БД. Роль `rublevka_n8n` имеет доступ к схеме workflow и не имеет доступа к прикладной схеме. Отдельный сервер n8n сначала подключите к API по HTTPS согласно [контракту ассистента](ASSISTANT_API.md). Для SQL предложен отдельный SSH-туннель с ограниченным пользователем без shell и пересылкой только на PostgreSQL staging либо приватный VPN. Для туннеля потребуется отдельно настроить стабильный loopback-прокси на изолированную БД. Внешний порт 5432 для этого не нужен. Интеграция остаётся выключенной до проверки руководителем. Подлинные уведомления и платежи в staging не используются.
+Миграции выполняет отдельный владелец БД. Роль `rublevka_n8n` может читать, добавлять, обновлять и удалять строки только в `rublevka_n8n.receipts` и `rublevka_n8n.routes`. Доступ к таблицам приложения и создание объектов запрещены. `03_setup.sql` применяется при первоначальной настройке схемы.
+
+### Credential для PostgreSQL
+
+В `https://n8n.n8n-qbit-group.ru` выберите credential **Postgres** для узла **Postgres** и заполните поля ниже после согласования доступа к n8n.
+
+| Поле | Значение |
+| --- | --- |
+| Host / Port | `127.0.0.1` / `15432` со стороны SSH-сервера |
+| Database / User | `rublevka` / `rublevka_n8n` |
+| Password | `RUBLEVKA_N8N_PASSWORD` из закрытого серверного `n8n-db.env` |
+| SSL / Ignore SSL Issues | `Disable` / выключено. Межсерверный трафик шифрует SSH. |
+| SSH Tunnel / SSH Authenticate with | включено / `Private Key` |
+| SSH Host / SSH Port / SSH User | `72.56.6.85` / `22` / `rublevka-n8n` |
+| Private Key / Passphrase | Выделенный ключ Ed25519. Если ключ создан без парольной фразы, оставьте Passphrase пустым. |
+
+Если в старой версии n8n отображается поле **SSH Postgres Port**, укажите свободный локальный порт на стороне n8n. При пробном SQL-запросе указывайте полные имена таблиц, например `SELECT count(*) FROM rublevka_n8n.receipts`. Версию n8n и соединение из его среды проверяет администратор n8n. [Реализация туннеля в n8n](https://github.com/n8n-io/n8n/blob/n8n%402.41.4/packages/nodes-base/nodes/Postgres/transport/index.ts#L135-L169)
+
+SSH разрешает выделенному пользователю вход по ключу и только локальную переадресацию на `127.0.0.1:15432`. Оболочка, команды и обратный проброс отключены. `rublevka-staging-pg.socket` запускается при загрузке узла. Одноимённый шаблон `rublevka-staging-pg@.service` для каждого соединения получает текущий адрес `rublevka-staging-db-1` в `rublevka-staging_private` и проксирует к его `5432`. PostgreSQL staging не публикует порт Docker. Существующий порт другого проекта на общем узле к этой схеме не относится.
+
+Скрипт `pg-tunnel-proxy.py` хранится в закрытом каталоге конфигурации staging. Для восстановления на другом узле сохраните также системные файлы `rublevka-staging-pg.socket`, `rublevka-staging-pg@.service`, SSH-правило `/etc/ssh/rublevka-staging-tunnel.conf` и публичный ключ пользователя. Подключите SSH-правило в конце `sshd_config`, выполните `sshd -t` перед перечитыванием конфигурации и включите сокет командой `systemctl enable --now rublevka-staging-pg.socket` после `systemctl daemon-reload`.
+
+### API сайта и передача секретов
+
+- Базовый URL `https://rublevka.allqbit.ru/api/assistant/v1`. Для API знаний n8n передаёт `ASSISTANT_KNOWLEDGE_KEY` как Bearer. На staging сайт доступен без общей HTTP Basic Auth. Панели требуют собственный вход.
+- n8n отправляет `POST /callback` и `POST /consultation/deliver` с подписью HMAC на `ASSISTANT_N8N_CALLBACK_KEY`. Для `POST /callback/staff`, `/operator`, `/dialog/state`, `/dialog/memory`, `/dialog/topic` и `/consultation/result` используется `ASSISTANT_OPERATOR_KEY`.
+- Исходящий webhook сайта получит точный HTTPS-адрес из `ASSISTANT_N8N_WEBHOOK_URL` после согласования и создания маршрута в n8n. Сайт передаст `ASSISTANT_N8N_WEBHOOK_KEY` как Bearer. Сейчас URL не задан, ассистент выключен.
+- Оператор staging передаёт пароль PostgreSQL и необходимые ключи из закрытых серверных файлов через менеджер секретов или иной согласованный защищённый канал. Администратор n8n импортирует выделенный приватный ключ напрямую в Credentials или передаёт оператору публичный ключ пары, созданной на стороне n8n. В Git попадают только имена настроек. Подлинные уведомления и платежи в staging не используются.
 
 См. [протокол проверки ассистента](ASSISTANT_API.md) и [документацию модуля афиши](../events-original/DEPLOYMENT.md).
