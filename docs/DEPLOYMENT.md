@@ -143,6 +143,19 @@ SSH разрешает выделенному пользователю вход 
 awk -v key="$key" 'index($0,key "=")==1 { print substr($0,length(key)+2); found=1; exit } END { if (!found) exit 1 }' "$file"
 ```
 
+В PowerShell можно передать значение по SSH сразу в локальный буфер обмена без вывода на экран. Перед этим отключите историю и синхронизацию буфера обмена. Ниже пример для `Rublevka_Knowledge`. Для остальных Credentials подставьте сервер, имя ключа и путь из соответствующей строки таблицы.
+
+```powershell
+$credentialValue = ssh -T root@72.56.6.85 "sed -n 's/^ASSISTANT_KNOWLEDGE_KEY=//p' /opt/rublevka-staging-config/site.env"
+if ($LASTEXITCODE -ne 0 -or @($credentialValue).Count -ne 1 -or -not $credentialValue) {
+    throw 'Не удалось получить одно значение Credential по SSH'
+}
+Set-Clipboard -Value ("Bearer " + $credentialValue)
+Remove-Variable credentialValue
+```
+
+Вставьте значение в поле Value нужного Credential. Сразу после вставки очистите буфер командой `Set-Clipboard -Value ""`.
+
 Header Auth использует заголовок `Authorization` и значение `Bearer <секрет>`. На диске ключи хранятся без Bearer. `transport.env` подключается только к транспорту. В нём сохранены действующие `ASSISTANT_OPERATOR_KEY` и `ASSISTANT_N8N_CALLBACK_KEY`, `RUBLEVKA_SITE_ORIGIN` и `RUBLEVKA_TELEGRAM_GROUP_ID`. При первичном запуске владелец передаёт `RUBLEVKA_TELEGRAM_BOT_TOKEN` через закрытый файл `/root/rublevka-telegram-bot-token` с правами `0600` на сервере n8n. Оператор переносит значение в `transport.env` без вывода в терминал. OpenAI использует существующий Credential n8n. Значения не передаются через Git, чат или JSON workflow.
 
 #### Проверка, восстановление и смена домена
