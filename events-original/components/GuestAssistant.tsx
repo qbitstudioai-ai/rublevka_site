@@ -7,6 +7,7 @@ import { useAssistantChat } from "./useAssistantChat";
 
 type Conversation = { open: boolean; size: number; draft: string };
 const initial: Conversation = { open: true, size: 1, draft: "" };
+const initialView: Conversation = { ...initial, open: false };
 const storageKey = "rublevka.guest-assistant.v2";
 
 function restore(): Conversation {
@@ -19,6 +20,7 @@ function restore(): Conversation {
 
 export function GuestAssistant({ connected = true }: { connected?: boolean }) {
   const [chat, setChat] = useState<Conversation | null>(null);
+  const view = chat ?? initialView;
   const transport = useAssistantChat(connected && (chat?.open ?? false));
   const messages = transport.dialog?.messages;
   const lastMessageId = messages?.at(-1)?.id;
@@ -31,8 +33,8 @@ export function GuestAssistant({ connected = true }: { connected?: boolean }) {
     photo.current?.showModal();
   }
   const portraitButton = (
-    <button type="button" className={chat?.open ? styles.portrait : styles.launcher}
-      aria-label="Открыть фотографию ассистента" aria-haspopup="dialog" onClick={openPhoto} />
+    <button type="button" className={view.open ? styles.portrait : styles.launcher}
+      aria-label="Открыть фотографию ассистента" aria-haspopup="dialog" disabled={!chat} onClick={openPhoto} />
   );
   useEffect(() => {
     current.current = restore();
@@ -54,17 +56,16 @@ export function GuestAssistant({ connected = true }: { connected?: boolean }) {
     const message = current.current.draft.trim();
     if (message && await transport.send(message) && current.current.draft.trim() === message) update({ draft: "" });
   }
-  if (!chat) return null;
   return (
-    <aside className={styles.widget} data-assistant="" data-size={chat.size} aria-label="Ассистент Рублевки">
-      {chat.open ? (
+    <aside className={styles.widget} data-assistant="" data-size={view.size} aria-label="Ассистент Рублевки">
+      {view.open ? (
         <section className={styles.panel}>
           <header className={styles.header}>
             {portraitButton}
             <strong>Ассистент «Рублевки»</strong>
             <div className={styles.controls}>
-              <button type="button" aria-label="Уменьшить окно" disabled={chat.size === 0} onClick={() => update({ size: chat.size - 1 })}>−</button>
-              <button type="button" aria-label="Увеличить окно" disabled={chat.size === 2} onClick={() => update({ size: chat.size + 1 })}>+</button>
+              <button type="button" aria-label="Уменьшить окно" disabled={view.size === 0} onClick={() => update({ size: view.size - 1 })}>−</button>
+              <button type="button" aria-label="Увеличить окно" disabled={view.size === 2} onClick={() => update({ size: view.size + 1 })}>+</button>
               <button type="button" aria-label="Свернуть диалог" onClick={() => update({ open: false })}>⌄</button>
             </div>
           </header>
@@ -98,8 +99,8 @@ export function GuestAssistant({ connected = true }: { connected?: boolean }) {
                 : transport.session?.unavailable || (connected ? "Подключаем чат…" : "Ассистент пока недоступен."))}
               {transport.session && !transport.session.available && <> <a href={transport.session.contact.url}>Связаться с администратором</a></>}
             </small>
-            <input aria-label="Ваше сообщение" placeholder="Ваше сообщение…" maxLength={2000} value={chat.draft} disabled={!transport.session?.available || transport.dialog?.closed} onChange={(event) => update({ draft: event.target.value })} />
-            <button type="submit" aria-label="Отправить сообщение" disabled={!chat.draft.trim() || transport.dialog?.closed || transport.pending || transport.busy || !transport.session?.available}>↑</button>
+            <input aria-label="Ваше сообщение" placeholder="Ваше сообщение…" maxLength={2000} value={view.draft} disabled={!transport.session?.available || transport.dialog?.closed} onChange={(event) => update({ draft: event.target.value })} />
+            <button type="submit" aria-label="Отправить сообщение" disabled={!view.draft.trim() || transport.dialog?.closed || transport.pending || transport.busy || !transport.session?.available}>↑</button>
             {transport.session?.available && <button type="button" className={styles.reset} disabled={transport.busy}
               onClick={() => { void transport.reset().then((reset) => { if (reset) update({ draft: "" }); }); }}>Новый диалог</button>}
           </form>
@@ -107,7 +108,7 @@ export function GuestAssistant({ connected = true }: { connected?: boolean }) {
       ) : (
         <div className={styles.collapsed}>
           {portraitButton}
-          <button type="button" className={styles.chatButton} aria-label="Открыть диалог с ассистентом" onClick={() => update({ open: true })}>Чат</button>
+          <button type="button" className={styles.chatButton} aria-label="Открыть диалог с ассистентом" disabled={!chat} onClick={() => update({ open: true })}>Чат</button>
         </div>
       )}
       <dialog ref={photo} className={styles.photoDialog} aria-label="Фотография ассистента">

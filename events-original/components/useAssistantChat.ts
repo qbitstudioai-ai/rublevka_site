@@ -29,6 +29,7 @@ async function request<T>(command: string, input?: object, signal?: AbortSignal)
 
 function context() {
   const path = location.pathname;
+  if (path.startsWith("/meropriyatiya/payment/")) return { path: "/meropriyatiya" };
   if (path === "/karta") {
     const mapObjectId = document.querySelector<HTMLElement>("[data-assistant-map-object]")?.dataset.assistantMapObject;
     return { path, mapObjectId };

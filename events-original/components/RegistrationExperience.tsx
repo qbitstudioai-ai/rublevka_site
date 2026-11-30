@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { FormEvent, InputHTMLAttributes, useMemo, useState, useTransition } from "react";
-import { registerParticipant } from "@/app/event/[slug]/actions";
+import { registerParticipant } from "@/app/(public)/event/[slug]/actions";
 import { activityPriceText } from "@/lib/activity-price";
 import { formatRub, paymentSubject } from "@/lib/money";
 import type { ActivityView, EventView, ImageAsset, RegistrationReceipt } from "@/lib/types";

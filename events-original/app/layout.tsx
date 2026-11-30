@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { GuestAssistant } from "../components/GuestAssistant";
 import { BRAND_ICONS } from "../lib/brand";
 import "@fontsource/montserrat/400.css";
 import "@fontsource/montserrat/500.css";
@@ -17,7 +16,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ru" data-scroll-behavior="smooth">
-      <body>{children}<GuestAssistant connected={process.env.EVENTS_ASSISTANT_MOUNTED === "true"} /></body>
+      <body>{children}</body>
     </html>
   );
 }

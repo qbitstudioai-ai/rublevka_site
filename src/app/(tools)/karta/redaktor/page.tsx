@@ -6,8 +6,8 @@ import { parseTerritoryLayout } from "@/content/territory-layout";
 import layoutSource from "@/content/territory-layout.json";
 import { territoryBoundary, territoryObjects } from "@/content/territory-map";
 
-import "../../[section]/guide.css";
-import "../territory.css";
+import "../../../(public)/[section]/guide.css";
+import "../../../(public)/karta/territory.css";
 import "./editor.css";
 
 export const metadata: Metadata = {

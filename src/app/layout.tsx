@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { GuestAssistant } from "../../events-original/components/GuestAssistant";
 import { BRAND_ICONS } from "../../events-original/lib/brand";
 
 import { getSiteUrl, isIndexingEnabled } from "@/server/site-url";
@@ -24,7 +23,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ru">
-      <body>{children}<GuestAssistant /></body>
+      <body>{children}</body>
     </html>
   );
 }

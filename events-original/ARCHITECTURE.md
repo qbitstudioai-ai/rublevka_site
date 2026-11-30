@@ -18,7 +18,7 @@
 | Слой | Где | Что делает |
 |---|---|---|
 | Маршруты и страницы | `app/` | Серверные компоненты читают данные, клиентские — отвечают за интерактив |
-| Server actions | `app/event/[slug]/actions.ts`, `app/admin/actions.ts` | Единственные точки изменения данных |
+| Server actions | `app/(public)/event/[slug]/actions.ts`, `app/admin/actions.ts` | Единственные точки изменения данных |
 | Валидация | `lib/server/validation.ts` (zod) | Все входные данные считаются недоверенными |
 | Репозитории | `lib/server/repo/*.ts` | SQL только через prepared statements; транзакции |
 | Модели публичных страниц | `lib/server/public-data.ts`, `lib/types.ts` | Преобразование строк БД в данные для UI |
