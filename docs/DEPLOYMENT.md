@@ -95,7 +95,7 @@ SSH разрешает выделенному пользователю вход 
 ### API сайта и передача секретов
 
 - Базовый URL `https://rublevka.allqbit.ru/api/assistant/v1`. Для API знаний n8n передаёт `ASSISTANT_KNOWLEDGE_KEY` как Bearer. На staging сайт доступен без общей HTTP Basic Auth. Панели требуют собственный вход.
-- n8n отправляет `POST /callback` и `POST /consultation/deliver` с подписью HMAC на `ASSISTANT_N8N_CALLBACK_KEY`. Для `POST /callback/staff`, `/operator`, `/dialog/state`, `/dialog/memory`, `/dialog/topic` и `/consultation/result` используется `ASSISTANT_OPERATOR_KEY`.
+- Транспорт по запросу n8n отправляет `POST /callback` и `POST /consultation/deliver` с подписью HMAC на `ASSISTANT_N8N_CALLBACK_KEY`. Для `POST /callback/staff`, `/operator`, `/dialog/state`, `/dialog/memory`, `/dialog/topic` и `/consultation/result` транспорт использует `ASSISTANT_OPERATOR_KEY`.
 - Исходящий webhook сайта получит точный HTTPS-адрес из `ASSISTANT_N8N_WEBHOOK_URL` после согласования и создания маршрута в n8n. Сайт передаст `ASSISTANT_N8N_WEBHOOK_KEY` как Bearer. Сейчас URL не задан, ассистент выключен.
 - Оператор staging передаёт пароль PostgreSQL и необходимые ключи из закрытых серверных файлов через менеджер секретов или иной согласованный защищённый канал. Администратор n8n импортирует выделенный приватный ключ напрямую в Credentials или передаёт оператору публичный ключ пары, созданной на стороне n8n. В Git попадают только имена настроек. Подлинные уведомления и платежи в staging не используются.
 
@@ -105,32 +105,49 @@ SSH разрешает выделенному пользователю вход 
 
 На 29 ноября 2026 года общий экземпляр `https://n8n.n8n-qbit-group.ru` работает на n8n 2.49.7. Docker Compose находится в `/opt/n8n_Hermes/docker-compose.yml`, отдельные env-файлы не обнаружены. Контейнер `n8n_Hermes` использует SQLite и каталог `/opt/n8n_Hermes/data`, смонтированный в `/home/node/.n8n`. HTTPS обслуживает Traefik. В экземпляре один личный проект, 42 workflow, из них 4 активных. Оба основных workflow «Рублевки» неактивны, в n8n их вебхуки не зарегистрированы.
 
-`N8N_RUNNERS_MODE` не задан, в этой версии по умолчанию используется внутренний runner. На общем экземпляре для `NODE_FUNCTION_ALLOW_BUILTIN` и `NODE_FUNCTION_ALLOW_EXTERNAL` уже стоит `*`. `N8N_BLOCK_ENV_ACCESS_IN_NODE` не задан, поэтому `$env` заблокирован. В этой версии значение `false` открывает окружение процесса для всего экземпляра, в том числе для выражений HTTP Request и Code Nodes. Внешний runner сам по себе не ограничивает доступ проектом. Настройку секретов для текущих JSON продолжать после согласования отдельного экземпляра. Использование Credentials на общем экземпляре потребует согласованных правок workflow и отдельного решения для HMAC. [Код n8n 2.49.7](https://github.com/n8n-io/n8n/blob/n8n%402.49.7/packages/workflow/src/workflow-data-proxy-env-provider.ts#L11-L22) · [Настройка task runners](https://docs.n8n.io/deploy/host-n8n/configure-n8n/set-up-task-runners)
+`N8N_RUNNERS_MODE` не задан, используется внутренний runner. На общем экземпляре для `NODE_FUNCTION_ALLOW_BUILTIN` и `NODE_FUNCTION_ALLOW_EXTERNAL` уже стоит `*`. `N8N_BLOCK_ENV_ACCESS_IN_NODE` не задан, поэтому `$env` заблокирован. Значение `false` открыло бы окружение всем workflow экземпляра. AI-03.3 утверждает общий n8n с закрытым транспортом и Credentials. Решение о втором экземпляре отменено. [Код n8n 2.49.7](https://github.com/n8n-io/n8n/blob/n8n%402.49.7/packages/workflow/src/workflow-data-proxy-env-provider.ts#L11-L22)
 
-| Переменные | Источник и назначение |
-| --- | --- |
-| `RUBLEVKA_SITE_ORIGIN`, `RUBLEVKA_TEST_MODE` | HTTPS origin staging и тестовый режим `true`. |
-| `RUBLEVKA_TELEGRAM_GROUP_ID`, `RUBLEVKA_STAFF_IDS`, `RUBLEVKA_TELEGRAM_BOT_ID` | Согласованные группа и список сотрудников. ID бота сверяется через Telegram `getMe`. |
-| `RUBLEVKA_SERVICE_WEBHOOK_URL`, `RUBLEVKA_CONSULTATION_WEBHOOK_URL` | Production URLs выбранного экземпляра с путями `/webhook/rublevka-ai02-mirror` и `/webhook/rublevka-ai02-consultation` по импортированным JSON. |
-| `RUBLEVKA_CLIENT_TO_SERVICE_KEY`, `RUBLEVKA_SERVICE_TO_CLIENT_KEY` | Первый ключ должен совпадать со значением Credential `Rublevka_Client_to_Service`. Второй создаётся независимо. Хранить оба без префикса `Bearer`. |
-| `ASSISTANT_KNOWLEDGE_KEY`, `ASSISTANT_N8N_CALLBACK_KEY`, `ASSISTANT_OPERATOR_KEY`, `ASSISTANT_N8N_WEBHOOK_KEY` | Действующие значения из закрытого `/opt/rublevka-staging-config/site.env` на сервере сайта. |
-| `RUBLEVKA_TELEGRAM_BOT_TOKEN`, `RUBLEVKA_OPENAI_API_KEY` | Значения от владельца через защищённый канал для прямых HTTP-запросов текущих workflow. |
-
-Клиентский JSON также обращается к `RUBLEVKA_OPENAI_MODEL`. Согласовать настройку модели с руководителем проекта при подключении.
-
-В копии n8n 2.49.7 без рабочих данных внутренний Code runner загрузил `crypto` и `url` при явном списке разрешённых модулей. HMAC SHA256 совпал с контрольным значением. Code и HTTP Request увидели синтетическую переменную только при `N8N_BLOCK_ENV_ACCESS_IN_NODE=false`. Внешний runner для проекта ещё предстоит проверить. Из общего контейнера n8n API знаний вернул `200` с действующим ключом и `401` без него.
+В копии n8n 2.49.7 без рабочих данных внутренний Code runner загрузил `crypto` и `url` при явном списке разрешённых модулей. HMAC SHA256 совпал с контрольным значением. Code и HTTP Request увидели синтетическую переменную только при `N8N_BLOCK_ENV_ACCESS_IN_NODE=false`. Из общего контейнера n8n API знаний вернул `200` с действующим ключом и `401` без него.
 
 По метаданным экземпляра подтверждено наличие `Rublevka_PostgreSQL`, `Rublevka_OpenAI`, `Rublevka_Telegram`, `Rublevka_Client_to_Service` и `Rublevka_Telegram_Webhook`. 29 ноября `Rublevka PostgreSQL TEST` повторно прошёл через настроенный SSH-туннель в изолированном CLI. Выполнен только запрос на чтение. Служебный workflow привязан к `Rublevka_PostgreSQL`. Три PostgreSQL-узла клиентского workflow привязаны к другому Credential. Руководитель проекта должен проверить и согласовать эти привязки до интеграционного тестирования.
-
-#### Порядок настройки после согласования
-
-1. Подготовить выделенный экземпляр с собственной БД, собственным ключом шифрования и внешним runner той же версии. Ограничить доступ редакторов доверенными операторами. Перед любой согласованной операцией на общем экземпляре сохранить его резервную копию. Окно возможного простоя согласовать отдельно.
-2. Подключить к основному сервису выделенного n8n защищённый файл окружения с правами `0600` и задать на этом сервисе `N8N_BLOCK_ENV_ACCESS_IN_NODE=false`. Передавать значения защищённым каналом. Секреты из хранилища Credentials не извлекать. В `env-overrides` launcher для JS runner задать `NODE_FUNCTION_ALLOW_BUILTIN=crypto,url` и пустую строку для `NODE_FUNCTION_ALLOW_EXTERNAL`. [Конфигурация launcher n8n 2.49.7](https://github.com/n8n-io/n8n/blob/n8n%402.49.7/docker/images/runners/n8n-task-runners.json#L29-L32)
-3. На отдельном диагностическом workflow проверить доступ к тестовой переменной в Code и HTTP Request, импорт `crypto` и `url` и совпадение HMAC SHA256 с контрольным значением на синтетических данных. Для рабочих ключей фиксировать только наличие и HTTP-статус. Сверить `getMe` и выполнить запрос только на чтение через PostgreSQL Credential и SSH-туннель. Убедиться, что оба основных workflow выключены и состояние общего экземпляра сохранено.
-4. Передать основные workflow руководителю проекта и пользователю для проверок и подключения. При настройке окружения оставить оба workflow и ассистента выключенными. Telegram webhook не регистрировать.
 
 #### Резервная копия и восстановление n8n
 
 На общем сервере обнаружены локальные копии от 27 ноября 2026 года. Автоматическое расписание резервирования n8n требует подтверждения. 29 ноября сохранена отдельная копия Compose, конфигурации с ключом шифрования и SQLite без остановки экземпляра. Проверены `PRAGMA integrity_check` и контрольные суммы, в снимке 42 workflow и 34 Credentials. Для полной резервной копии включить также остальные постоянные данные и подключённые env-файлы при их наличии. Для SQLite без остановки использовать SQLite Backup API. Хранить копию в закрытом каталоге с правами `0700`, файлы с секретами — `0600`.
 
 Для проверки восстановления создать отдельный Compose-проект с уникальными именами контейнеров и отдельной сетью. Направить все монтирования на копии постоянных данных, в том числе SQLite и `.n8n/config` с исходным ключом шифрования. Восстановить env-файлы и сохранить владельцев и режимы файлов. Запустить копию без рабочих маршрутов Traefik, публичных портов и доступа к внешним системам, чтобы активные в снимке workflow не отправляли запросы. После согласования окна переключения остановить исходный экземпляр перед заменой данных и сохранить его файлы для отката. Проверить HTTPS `/healthz`, метаданные Credentials, состав активных workflow и работу согласованных сценариев. [Резервное копирование n8n](https://docs.n8n.io/deploy/host-n8n/keep-n8n-running/backup-and-restore)
+
+### AI-03.3. Rublevka Transport
+
+Транспорт использует исходный `transport.mjs` из `rublevka_AI02_TEST_v0.2.zip`. Compose-проект `rublevka-transport` подготовлен в закрытом каталоге `/opt/rublevka-transport` с правами `0700`. У `compose.yml` и `transport.env` права `0600`. В Compose закреплён дайджест Node.js 22.23.5. Контейнер работает с UID/GID 1000, монтирует только исходник для чтения и имеет лимиты 0,5 CPU, 128 МиБ RAM и 64 PID. Корневая файловая система доступна только для чтения, все capabilities сняты. Docker socket и данные n8n не монтируются.
+
+Из `n8n_Hermes` используется `http://rublevka-transport:8080`. Выделенная bridge-сеть `rublevka_transport` подключает только общий n8n и транспорт, который обращается к сайту и Telegram по HTTPS. Порт хоста и маршруты Traefik отсутствуют. Транспорт ограничивает пути сайта и методы Telegram. Проверка группы для `answerCallbackQuery` остаётся в служебном workflow, поскольку метод принимает идентификатор callback. Доступ к отдельным Header Auth Credentials выдаётся доверенным редакторам.
+
+Работающий `n8n_Hermes` подключён командой `docker network connect --gw-priority=-1 rublevka_transport n8n_Hermes`. В `/opt/n8n_Hermes/docker-compose.yml` та же внешняя сеть добавлена с `gw_priority: -1` для будущего пересоздания. Текущие сети, шлюз, время запуска, глобальные настройки безопасности и число активных workflow сохранены. [Docker Compose](https://docs.docker.com/reference/compose-file/container-spec/#gw_priority)
+
+30 ноября 2026 года временный контейнер с тем же Compose прошёл сетевые проверки. Из n8n получен `200` на `/healthz`, включая проверку после перезапуска транспорта. Запрос из соседней bridge-сети заблокирован. Сайт принял HMAC обоих типов и ответил `503 chat_unavailable` при выключенном ассистенте. С неверной подписью сайт вернул `401`. Транспорт вернул `401` без Bearer и с Bearer другой роли, `404` для неизвестного маршрута. Ключи не обнаружены в ответах и логах теста. Из n8n проверено API знаний по HTTPS, из транспорта — доступность HTTPS сайта и Telegram. Активных workflow в общем n8n было 4 до и 4 после подключения. Рабочий запуск и `getMe` ожидают токен бота от владельца.
+
+#### Получение ключей
+
+| Ключ | Закрытый источник | Header Auth Credential |
+| --- | --- | --- |
+| `ASSISTANT_N8N_WEBHOOK_KEY` | Сервер сайта, `/opt/rublevka-staging-config/site.env` | `Rublevka_Site_Webhook` |
+| `ASSISTANT_KNOWLEDGE_KEY` | Сервер сайта, `/opt/rublevka-staging-config/site.env` | `Rublevka_Knowledge` |
+| `TRANSPORT_OPERATOR_TOKEN` | Сервер n8n, `/opt/rublevka-transport/transport.env` | `Rublevka_Transport_Operator` |
+| `TRANSPORT_CALLBACK_TOKEN` | Сервер n8n, `/opt/rublevka-transport/transport.env` | `Rublevka_Transport_Callback` |
+| `TRANSPORT_TELEGRAM_TOKEN` | Сервер n8n, `/opt/rublevka-transport/transport.env` | `Rublevka_Transport_Telegram` |
+
+Через доверенную SSH-сессию без записи терминала укажите имя `key` и путь `file` из одной строки таблицы. Получите одно значение и перенесите его напрямую в Credential или менеджер секретов.
+
+```bash
+awk -v key="$key" 'index($0,key "=")==1 { print substr($0,length(key)+2); found=1; exit } END { if (!found) exit 1 }' "$file"
+```
+
+Header Auth использует заголовок `Authorization` и значение `Bearer <секрет>`. На диске ключи хранятся без Bearer. `transport.env` подключается только к транспорту. В нём сохранены действующие `ASSISTANT_OPERATOR_KEY` и `ASSISTANT_N8N_CALLBACK_KEY`, `RUBLEVKA_SITE_ORIGIN` и `RUBLEVKA_TELEGRAM_GROUP_ID`. При первичном запуске владелец передаёт `RUBLEVKA_TELEGRAM_BOT_TOKEN` через закрытый файл `/root/rublevka-telegram-bot-token` с правами `0600` на сервере n8n. Оператор переносит значение в `transport.env` без вывода в терминал. OpenAI использует существующий Credential n8n. Значения не передаются через Git, чат или JSON workflow.
+
+#### Проверка, восстановление и смена домена
+
+1. Перед изменениями сохранить оба Compose и каталог транспорта, включая `transport.env`, в закрытой копии с правами `0700` для каталога и `0600` для файлов. Исходный Compose общего n8n сохранён в `/root/rublevka-transport-before-20261130T024621Z-zW3Z0oHx`. SQLite и ключ шифрования n8n резервируются по инструкции выше.
+2. При восстановлении создать внешнюю сеть командой `docker network create --driver bridge rublevka_transport`, если её нет, и подключить работающий n8n командой выше. Для пересоздания n8n действует сохранённый Compose. Восстановить каталог транспорта, права `0444` на `transport.mjs` для чтения из контейнера и `0600` на `transport.env`. Проверить `docker compose -f /opt/rublevka-transport/compose.yml config --quiet`. Поднять только транспорт через `docker compose -f /opt/rublevka-transport/compose.yml up -d --wait`.
+3. Из n8n проверить `GET /healthz` и `POST /v1/site/operator/dialog/state` с синтетическим UUID. Ожидаются `401` без токена или с токеном другой роли и `503 chat_unavailable` с корректной подписью при выключенном чате. Для неизвестного пути транспорт должен вернуть `404`. Для `getMe` прочитать токен из окружения выделенного контейнера внутри процесса Node.js. Зафиксировать только числовой ID. URL с токеном не передавать в аргументах команды и не журналировать. Для полного отката выполнить `docker compose -f /opt/rublevka-transport/compose.yml down`, отключить добавленный endpoint n8n, восстановить исходный Compose n8n и удалить пустую сеть.
+4. При смене домена сайта обновить в `transport.env` значение `RUBLEVKA_SITE_ORIGIN`. Пересоздать только транспорт через `docker compose -f /opt/rublevka-transport/compose.yml up -d --force-recreate --wait`. В рамках согласованной интеграции обновить `siteOrigin` в конфигурационных узлах обоих workflow и сверить API знаний и допустимые домены Credentials. Повторить проверки HTTPS и HMAC. При смене домена n8n сверить webhook URL для последующей настройки. Внутреннее DNS-имя транспорта сохраняется.
