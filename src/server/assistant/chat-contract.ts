@@ -88,13 +88,16 @@ export async function pageContext(input: z.infer<typeof guestMessage>["context"]
     }
   }
   const stay = type === "booking" && input.stay && (!input.stay.arrival || input.stay.arrival >= localDay()) ? input.stay : undefined;
+  const mapObjectId = type === "booking" && input.mapObjectId
+    ? input.mapObjectId : undefined;
+  if (mapObjectId && !validMapObject(mapObjectId, true)) throw new ApiError(400, "invalid_input");
   if (stay?.categoryId) {
     const item = accommodations(await publishedSite()).find((row) => row.id === stay.categoryId);
     if (!item) throw new ApiError(400, "invalid_category");
     id = item.id;
   }
   if (type === "other") route = "/";
-  return { route, type, id, stay: stay ?? null };
+  return { route, type, id, stay: stay ?? null, ...(mapObjectId ? { mapObjectId } : {}) };
 }
 
 export async function resolveCards(references: z.infer<typeof cardReference>[]): Promise<Card[]> {

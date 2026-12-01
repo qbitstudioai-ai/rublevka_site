@@ -9,7 +9,7 @@
     "dev": "node scripts/dev.mjs",
     "build": "next build",
     "start": "next start",
-    "test": "tsx --test src/content/*.test.ts src/components/book/*.test.tsx src/components/events/*.test.ts src/components/site-admin/*.test.tsx src/components/territory-map/*.test.tsx",
+    "test": "tsx --test src/content/*.test.ts src/components/book/*.test.tsx src/components/events/*.test.ts src/components/site-admin/*.test.tsx src/components/territory-map/*.test.tsx deploy/transport/transport.test.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "check": "npm run lint && npm run typecheck && npm test && npm run test:db && npm run build",

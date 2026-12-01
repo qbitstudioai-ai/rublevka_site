@@ -8,7 +8,9 @@ import { acceptGuest, acknowledge, answerConsultation, checkCallbackReplay, clea
 import { accommodations, envelope, knowledge, siteLink } from "./knowledge";
 import { publishedSite } from "../cms/public";
 import { ApiError, apiError, authorized, canonicalJson, json, jsonBody, rawJson } from "./security";
-import { publicSettings, readSettings } from "./settings";
+import { publicSettings, telegramConfiguration } from "./settings";
+import { telegramDelivery } from "./telegram-delivery";
+import { telegramGuest } from "./telegram-store";
 
 const sessionCookie = "rublevka_assistant_v1";
 const cookiePath = "/api/assistant/v1/chat";
@@ -124,13 +126,25 @@ export async function assistantRequest(request: Request, parts: string[]) {
   try {
     if (parts.length > 2) throw new ApiError(404, "not_found");
     if (resource === "chat") return await chat(request, id);
+    if (resource === "telegram") {
+      if (request.method !== "POST") throw new ApiError(405, "method_not_allowed");
+      if (!id || !["settings", "session", "state", "reset", "message", "typing", "claim", "start", "ack"].includes(id))
+        throw new ApiError(404, "not_found");
+      const config = telegramConfiguration();
+      const delivery = id === "claim" || id === "start" || id === "ack";
+      const key = delivery ? config?.delivery : config?.client;
+      const body = await signedInput(request, key);
+      if (!key || !process.env.DATABASE_URL) throw new ApiError(503, "channel_unavailable");
+      if (delivery) return json(await telegramDelivery(id, body));
+      return json(await telegramGuest(id, body, key), id === "message" ? 202 : 200);
+    }
     if (["callback", "operator", "dialog", "consultation"].includes(resource)) {
       if (request.method !== "POST") throw new ApiError(405, "method_not_allowed");
       const operatorKey = process.env.ASSISTANT_OPERATOR_KEY;
       const assistantKey = process.env.ASSISTANT_N8N_CALLBACK_KEY;
       const assistantOperation = (resource === "callback" && !id) || (resource === "consultation" && id === "deliver");
       const body = await signedInput(request, assistantOperation ? assistantKey : operatorKey);
-      if (process.env.ASSISTANT_CHAT_ENABLED !== "true" || !process.env.DATABASE_URL || !(await readSettings()).enabled)
+      if (!process.env.DATABASE_URL)
         throw new ApiError(503, "chat_unavailable");
       if (resource === "operator" && !id) return json(await operate(operator.parse(body)));
       if (resource === "dialog") {

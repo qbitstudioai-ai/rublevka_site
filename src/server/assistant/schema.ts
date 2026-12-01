@@ -1,8 +1,11 @@
-import { bigint, bigserial, boolean, index, integer, jsonb, pgTable, primaryKey, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { bigint, bigserial, boolean, check, index, integer, jsonb, pgTable, primaryKey, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
 
 export const assistantDialogs = pgTable("assistant_dialogs", {
   id: uuid().primaryKey().defaultRandom(),
   sessionHash: text("session_hash").notNull().unique(),
+  channel: text().$type<"web" | "telegram">().notNull().default("web"),
+  telegramChatId: text("telegram_chat_id"),
   owner: text().$type<"assistant" | "staff">().notNull().default("assistant"),
   version: integer().notNull().default(1),
   closed: boolean().notNull().default(false),
@@ -11,7 +14,13 @@ export const assistantDialogs = pgTable("assistant_dialogs", {
   need: jsonb().$type<Record<string, unknown>>(),
   summary: text(),
   expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
-}, (table) => [index("assistant_dialogs_expiry").on(table.expiresAt), uniqueIndex("assistant_dialogs_topic").on(table.telegramTopic)]);
+}, (table) => [
+  index("assistant_dialogs_expiry").on(table.expiresAt),
+  uniqueIndex("assistant_dialogs_topic").on(table.telegramTopic),
+  uniqueIndex("assistant_dialogs_telegram_chat").on(table.telegramChatId),
+  check("assistant_dialogs_channel", sql`(${table.channel} = 'web' AND ${table.telegramChatId} IS NULL)
+    OR (${table.channel} = 'telegram' AND (${table.telegramChatId} IS NOT NULL OR ${table.closed}))`),
+]);
 
 export type Card = { title: string; url: string; photo?: string };
 export const assistantMessages = pgTable("assistant_messages", {
@@ -29,7 +38,27 @@ export const assistantMessages = pgTable("assistant_messages", {
   webhook: jsonb().$type<Record<string, unknown>>(),
   dispatchLease: timestamp("dispatch_lease", { withTimezone: true }),
   dispatchAttempts: integer("dispatch_attempts").notNull().default(0),
-}, (table) => [index("assistant_messages_dialog_order").on(table.dialogId, table.sequence)]);
+  telegramPart: integer("telegram_part").notNull().default(0),
+  telegramAttempts: integer("telegram_attempts").notNull().default(0),
+  telegramLease: uuid("telegram_lease"),
+  telegramStarted: boolean("telegram_started").notNull().default(false),
+  telegramAck: uuid("telegram_ack"),
+  telegramAvailableAt: timestamp("telegram_available_at", { withTimezone: true }),
+  telegramFailed: boolean("telegram_failed").notNull().default(false),
+  telegramTextFallback: boolean("telegram_text_fallback").notNull().default(false),
+}, (table) => [
+  index("assistant_messages_dialog_order").on(table.dialogId, table.sequence),
+  index("assistant_messages_delivery").on(table.dialogId, table.sequence).where(sql`
+    ${table.source} <> 'guest' AND ${table.status} = 'complete' AND ${table.deliveredAt} IS NULL AND NOT ${table.telegramFailed}`),
+]);
+
+export const assistantTelegramUpdates = pgTable("assistant_telegram_updates", {
+  updateId: text("update_id").primaryKey(),
+  dialogId: uuid("dialog_id").references(() => assistantDialogs.id, { onDelete: "set null" }),
+  messageId: uuid("message_id").notNull(),
+  fingerprint: text().notNull(),
+  expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+}, (table) => [index("assistant_telegram_updates_expiry").on(table.expiresAt)]);
 
 export const assistantReceipts = pgTable("assistant_receipts", {
   dialogId: uuid("dialog_id").notNull().references(() => assistantDialogs.id, { onDelete: "cascade" }),
@@ -50,6 +79,9 @@ export const assistantSettings = pgTable("assistant_settings", {
   greeting: text(),
   unavailable: text().notNull(),
   phone: text(),
+  telegramEnabled: boolean("telegram_enabled").notNull().default(false),
+  telegramGreeting: text("telegram_greeting"),
+  telegramUnavailable: text("telegram_unavailable"),
 });
 export const assistantSettingsAudit = pgTable("assistant_settings_audit", {
   id: bigserial({ mode: "number" }).primaryKey(),

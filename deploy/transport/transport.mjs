@@ -1,0 +1,219 @@
+import http from 'node:http';
+import crypto from 'node:crypto';
+import { pathToFileURL } from 'node:url';
+
+// Closed transport. No arbitrary destinations, no signing oracle, no logs of payloads or secrets.
+const OP = new Set(['/dialog/state','/dialog/memory','/dialog/topic','/operator','/callback/staff','/consultation/result']);
+const CB = new Set(['/callback','/consultation/deliver']);
+const TG = new Set(['createForumTopic','sendMessage','answerCallbackQuery']);
+const GUEST = new Set(['settings', 'session', 'state', 'reset', 'message', 'typing', 'health']);
+const MAX_IN = 65536, MAX_OUT = 524288;
+const equal = (a,b) => {const x=Buffer.from(a||''),y=Buffer.from(b||'');return x.length===y.length && crypto.timingSafeEqual(x,y);};
+function respond(res,status,body){if(res.destroyed||res.headersSent)return;res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(typeof body==='string'?body:JSON.stringify(body));}
+function validTelegram(method,b,group){
+ if(!b||typeof b!=='object'||Array.isArray(b))return false;
+ const keys=Object.keys(b);const only=allowed=>keys.every(k=>allowed.includes(k));
+ if(method==='answerCallbackQuery')return only(['callback_query_id','text'])&&typeof b.callback_query_id==='string'&&b.callback_query_id.length>0&&b.callback_query_id.length<128&&(b.text===undefined||(typeof b.text==='string'&&b.text.length<=200));
+ if(String(b.chat_id)!==group)return false;
+ if(method==='createForumTopic')return only(['chat_id','name'])&&typeof b.name==='string'&&/^(?:Гость|WEB|TELEGRAM) • [0-9a-f]{8}$/i.test(b.name);
+ if(method!=='sendMessage'||!only(['chat_id','message_thread_id','text','link_preview_options','reply_markup']))return false;
+ if(!Number.isSafeInteger(b.message_thread_id)||b.message_thread_id<2||typeof b.text!=='string'||!b.text.trim()||b.text.length>4000)return false;
+ if(b.link_preview_options!==undefined&&(Object.keys(b.link_preview_options||{}).length!==1||b.link_preview_options.is_disabled!==true))return false;
+ if(b.reply_markup!==undefined){const k=b.reply_markup?.inline_keyboard;if(Object.keys(b.reply_markup||{}).length!==1||!Array.isArray(k)||k.length!==1||!Array.isArray(k[0])||k[0].length<1||k[0].length>2)return false;for(const x of k[0])if(!x||Object.keys(x).length!==2||typeof x.text!=='string'||x.text.length>100||!/^(takeover|release|close):[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(x.callback_data||''))return false;}
+ return true;
+}
+function config(env){
+ const required=k=>{const v=env[k];if(typeof v!=='string'||!v||v.trim()!==v)throw new Error('Missing/invalid setting '+k);return v;};
+ const origin=new URL(required('RUBLEVKA_SITE_ORIGIN'));
+ if(origin.protocol!=='https:'||origin.username||origin.password||origin.pathname!=='/'||origin.search||origin.hash)throw new Error('Invalid site origin');
+ const tokens={operator:required('TRANSPORT_OPERATOR_TOKEN'),callback:required('TRANSPORT_CALLBACK_TOKEN'),telegram:required('TRANSPORT_TELEGRAM_TOKEN')};
+ if(Object.values(tokens).some(v=>!/^[A-Za-z0-9_-]{43,128}$/.test(v))||new Set(Object.values(tokens)).size!==3)throw new Error('Transport tokens must be independent random values, minimum 43 characters');
+ const hmac={operator:required('ASSISTANT_OPERATOR_KEY'),callback:required('ASSISTANT_N8N_CALLBACK_KEY')};
+ if(Object.values(hmac).some(v=>v.length<32)||hmac.operator===hmac.callback||Object.values(hmac).some(v=>Object.values(tokens).includes(v)))throw new Error('HMAC keys must be independent');
+ const bot=required('RUBLEVKA_TELEGRAM_BOT_TOKEN'),group=required('RUBLEVKA_TELEGRAM_GROUP_ID');
+ if(!/^\d{5,20}:[A-Za-z0-9_-]{20,}$/.test(bot)||!/^-[1-9]\d{0,19}$/.test(group))throw new Error('Invalid Telegram configuration');
+ const guestToken = env.TRANSPORT_GUEST_TOKEN;
+ const guestClient = env.ASSISTANT_TELEGRAM_CLIENT_KEY;
+ const guestDelivery = env.ASSISTANT_TELEGRAM_DELIVERY_KEY;
+ const guestKeys = [guestToken, guestClient, guestDelivery];
+ const independent = [...Object.values(tokens), ...Object.values(hmac), bot, ...guestKeys];
+ const guest = /^[A-Za-z0-9_-]{43,128}$/.test(guestToken ?? '') &&
+   guestKeys.every(key => typeof key === 'string' && key.length >= 32 && key.trim() === key) &&
+   new Set(independent).size === independent.length
+   ? { token: guestToken, client: guestClient, delivery: guestDelivery, worker: env.TRANSPORT_GUEST_WORKER === 'true' } : null;
+ return {origin:origin.origin,tokens,hmac,bot,group,guest};
+}
+
+function signedHeaders(key, body) {
+ const timestamp = String(Math.floor(Date.now() / 1000));
+ return {
+  'Content-Type': 'application/json',
+  'X-Assistant-Timestamp': timestamp,
+  'X-Assistant-Signature': crypto.createHmac('sha256', key).update(timestamp + '.').update(body).digest('hex'),
+ };
+}
+
+async function postJson(upstreamFetch, url, body, headers, timeout) {
+ const response = await upstreamFetch(url, { method: 'POST', headers, body, redirect: 'error',
+  signal: AbortSignal.timeout(timeout) });
+ const reader = response.body?.getReader();
+ if (!reader) throw new Error('Empty upstream response');
+ const chunks = [];
+ let size = 0;
+ for (;;) {
+  const { done, value } = await reader.read();
+  if (done) break;
+  size += value.byteLength;
+  if (size > MAX_OUT) {
+   await reader.cancel();
+   throw new Error('Oversized upstream response');
+  }
+  chunks.push(value);
+ }
+ return { status: response.status, data: JSON.parse(Buffer.concat(chunks).toString('utf8')) };
+}
+
+function guestApi(c, upstreamFetch) {
+ const site = (operation, key, payload) => {
+  const body = JSON.stringify(payload);
+  return postJson(upstreamFetch, c.origin + '/api/assistant/v1/telegram/' + operation, body, signedHeaders(key, body), 6500);
+ };
+ const telegram = (method, payload) => postJson(upstreamFetch, 'https://api.telegram.org/bot' + c.bot + '/' + method,
+  JSON.stringify(payload), { 'Content-Type': 'application/json' }, 5000);
+ return { site, telegram };
+}
+
+const privateChat = chat => typeof chat === 'string' && /^[1-9]\d{0,15}$/.test(chat) && Number(chat) < 2 ** 52;
+function ownUrl(value, origin) {
+ if (typeof value !== 'string' || value.length > 2000) return null;
+ try {
+  const url = new URL(value, origin);
+  return url.origin === origin && !url.username && !url.password ? url.href : null;
+ } catch { return null; }
+}
+
+async function sendGuestPart(c, telegram, job) {
+ const part = job.part;
+ if (!privateChat(job.chatId) || typeof part?.text !== 'string' || !part.text.trim() || part.text.length > 3500)
+  return { result: 'failed' };
+ const photo = ownUrl(part.photo, c.origin);
+ const url = ownUrl(part.url, c.origin);
+ const phone = typeof part.url === 'string' && /^tel:\+?\d{7,15}$/.test(part.url) ? part.url.slice(4) : null;
+ const text = part.text + (phone ? '\n' + phone : '');
+ const button = url ? { reply_markup: { inline_keyboard: [[{ text: 'Открыть на сайте', url }]] } } : {};
+ const usePhoto = photo && text.length <= 1024;
+ try {
+  const { status, data } = usePhoto
+   ? await telegram('sendPhoto', { chat_id: Number(job.chatId), photo, caption: text, ...button })
+   : await telegram('sendMessage', { chat_id: Number(job.chatId), text, link_preview_options: { is_disabled: true }, ...button });
+  if (status === 200 && data?.ok === true && String(data.result?.chat?.id) === job.chatId) return { result: 'sent' };
+  if (status === 429 || data?.error_code === 429) {
+   const retry = data?.parameters?.retry_after;
+   return { result: 'retry', ...(Number.isInteger(retry) && retry > 0 ? { retryAfter: Math.min(retry, 86400) } : {}) };
+  }
+  if (status === 400 && usePhoto) return { result: 'photo_rejected' };
+  if (status === 200 || status >= 500) return { result: 'retry' };
+  return { result: 'failed' };
+ } catch {
+  return { result: 'retry' };
+ }
+}
+
+export async function deliverGuest(c, api) {
+ const claim = await api.site('claim', c.guest.delivery, {});
+ if (claim.status === 503 && claim.data?.error === 'channel_unavailable') return 'disabled';
+ if (claim.status !== 200) return 'site_error';
+ if (!claim.data.job) return 'idle';
+ const start = await api.site('start', c.guest.delivery, claim.data.job);
+ if (start.status === 404 || start.status === 409) return 'cancelled';
+ if (start.status === 503 && start.data?.error === 'channel_unavailable') return 'disabled';
+ if (start.status !== 200 || !start.data.job) return 'site_error';
+ const job = start.data.job;
+ const result = await sendGuestPart(c, api.telegram, job);
+ const details = { dialogId: job.dialogId, messageId: job.messageId, lease: job.lease, ...result };
+ for (let attempt = 0; attempt < 2; attempt++) {
+  try {
+   const ack = await api.site('ack', c.guest.delivery, details);
+   if (ack.status === 200) return result.result;
+   if (ack.status < 500) return 'site_error';
+  } catch { /* Retry only the acknowledgement with the same lease. */ }
+ }
+ return 'site_error';
+}
+
+export function createTransport(env=process.env,upstreamFetch=fetch){
+ const c=config(env);let inflight=0;
+ const guestApiClient = guestApi(c, upstreamFetch);
+ const health = { worker: Boolean(c.guest?.worker), lastPoll: null, counts: {} };
+ let running = false;
+ let timer;
+ const server = http.createServer({requestTimeout:12000,headersTimeout:5000,maxHeaderSize:8192},async(req,res)=>{
+  if(req.method==='GET'&&req.url==='/healthz')return respond(res,200,{ok:true});
+  const route=/^\/v1\/site\/(operator|callback)(\/[a-z/]+)$/.exec(req.url||'');
+  const tg=/^\/v1\/telegram\/([A-Za-z]+)$/.exec(req.url||'');
+  const guest=/^\/v1\/guest\/([a-z]+)$/.exec(req.url||'');
+  const scope=route?.[1]||(tg?'telegram':guest?'guest':null);
+  if(req.method!=='POST'||!scope||(route&&!(scope==='operator'?OP:CB).has(route[2]))||(tg&&!TG.has(tg[1]))||
+     (guest&&(!c.guest||!GUEST.has(guest[1]))))return respond(res,404,{error:'route_not_found'});
+  if(!equal(req.headers.authorization,'Bearer '+(guest?c.guest.token:c.tokens[scope])))return respond(res,401,{error:'unauthorized'});
+  if(!/^application\/json(?:\s*;|$)/i.test(req.headers['content-type']||''))return respond(res,415,{error:'invalid_content_type'});
+  if(inflight>=16)return respond(res,429,{error:'busy'});
+  inflight++;
+  try{
+   if(Number(req.headers['content-length']||0)>MAX_IN)return respond(res,413,{error:'too_large'});
+   let size=0;const chunks=[];
+   for await(const part of req){size+=part.length;if(size>MAX_IN){respond(res,413,{error:'too_large'});req.destroy();return;}chunks.push(part);}
+   const raw=Buffer.concat(chunks);let payload;
+   try{payload=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(raw));}catch{return respond(res,400,{error:'invalid_json'});}
+   if(!payload||typeof payload!=='object'||Array.isArray(payload))return respond(res,400,{error:'invalid_input'});
+   if(guest){
+    if(guest[1]==='health')return Object.keys(payload).length
+     ? respond(res,400,{error:'invalid_input'}) : respond(res,200,health);
+    const result=await guestApiClient.site(guest[1],c.guest.client,payload);
+    if(guest[1]==='typing'&&result.status===200&&result.data?.allowed===true){
+     if(!privateChat(payload.chatId))return respond(res,400,{error:'invalid_input'});
+     const action=await guestApiClient.telegram('sendChatAction',{chat_id:Number(payload.chatId),action:'typing'});
+     return action.status===200&&action.data?.ok===true
+      ? respond(res,200,{status:'accepted'}) : respond(res,502,{error:'telegram_unavailable'});
+    }
+    const serialized=JSON.stringify(result.data);
+    if([c.bot,c.guest.token,c.guest.client,c.guest.delivery,...Object.values(c.hmac),...Object.values(c.tokens)]
+      .some(secret=>serialized.includes(secret)))return respond(res,502,{error:'upstream_response_redacted'});
+    return respond(res,result.status,serialized);
+   }
+   let url;const headers={'Content-Type':'application/json','Accept':'application/json'};
+   if(route){url=c.origin+'/api/assistant/v1'+route[2];const ts=String(Math.floor(Date.now()/1000));headers['X-Assistant-Timestamp']=ts;headers['X-Assistant-Signature']=crypto.createHmac('sha256',c.hmac[scope]).update(ts+'.','utf8').update(raw).digest('hex');}
+   else{if(!validTelegram(tg[1],payload,c.group))return respond(res,400,{error:'telegram_payload_blocked'});url='https://api.telegram.org/bot'+c.bot+'/'+tg[1];}
+   const upstream=await upstreamFetch(url,{method:'POST',headers,body:raw,redirect:'manual',signal:AbortSignal.timeout(tg?5000:6500)});
+   if(upstream.status>=300&&upstream.status<400)return respond(res,502,{error:'redirect_blocked'});
+   if(!upstream.body)return respond(res,502,{error:'empty_upstream_response'});
+   const reader=upstream.body.getReader(),out=[];let total=0;
+   while(true){const {done,value}=await reader.read();if(done)break;total+=value.byteLength;if(total>MAX_OUT){await reader.cancel();return respond(res,502,{error:'upstream_response_too_large'});}out.push(Buffer.from(value));}
+   let body;try{body=JSON.parse(Buffer.concat(out).toString('utf8'));}catch{return respond(res,502,{error:'invalid_upstream_response'});}
+   // Defensive check: upstream error must not echo any secret in the response.
+   const serialized=JSON.stringify(body);if([...Object.values(c.tokens),...Object.values(c.hmac),c.bot].some(k=>serialized.includes(k)))return respond(res,502,{error:'upstream_response_redacted'});
+   return respond(res,upstream.status,serialized);
+  }catch{return respond(res,502,{error:'upstream_unavailable'});}finally{inflight--;}
+ });
+ if (c.guest?.worker) {
+  server.once('listening', () => {
+   timer = setInterval(async () => {
+    if (running) return;
+    running = true;
+    try {
+     const result = await deliverGuest(c, guestApiClient);
+     health.counts[result] = (health.counts[result] ?? 0) + 1;
+    } catch {
+     health.counts.site_error = (health.counts.site_error ?? 0) + 1;
+    } finally {
+     health.lastPoll = new Date().toISOString();
+     running = false;
+    }
+   }, 1100);
+   timer.unref();
+  });
+  server.once('close', () => clearInterval(timer));
+ }
+ return server;
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){const server=createTransport();server.listen(8080,'0.0.0.0');}

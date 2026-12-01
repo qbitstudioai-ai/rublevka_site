@@ -11,6 +11,9 @@ export async function updateAssistant(form: FormData) {
     greeting: String(form.get("greeting") ?? ""),
     unavailable: String(form.get("unavailable") ?? ""),
     phone: String(form.get("phone") ?? ""),
+    telegramEnabled: form.get("telegramEnabled") === "on",
+    telegramGreeting: String(form.get("telegramGreeting") ?? ""),
+    telegramUnavailable: String(form.get("telegramUnavailable") ?? ""),
   };
   if (!settingsInput.safeParse(input).success) redirect("/admin/site/assistant?invalid=1");
   await saveSettings(user.id, input);

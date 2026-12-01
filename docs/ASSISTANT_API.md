@@ -1,4 +1,4 @@
-# API ассистента AI‑01
+# API ассистента «Рублевки»
 
 Базовый путь основного сайта — `/api/assistant/v1`. Все ответы API имеют JSON и `Cache-Control: private, no-store`. Примеры контрактов ниже используют условные идентификаторы. Данные о бронировании и цены проживания появятся после подключения провайдера.
 
@@ -12,6 +12,8 @@
 | Служебное состояние, операторские команды, результат консультации и callback сотрудника | HMAC с `ASSISTANT_OPERATOR_KEY` |
 | Основной сайт → SQLite-адаптер афиши | Отдельный bearer `ASSISTANT_EVENTS_KEY` |
 | Браузер | Same-origin, заголовок `X-Assistant-Client: browser`, cookie сессии для сообщений |
+| Приём личных сообщений Telegram | HMAC с `ASSISTANT_TELEGRAM_CLIENT_KEY`. Для n8n транспорт подписывает запрос за клиента |
+| Внутренняя доставка в Telegram | HMAC с `ASSISTANT_TELEGRAM_DELIVERY_KEY` |
 
 Для HMAC передайте `X-Assistant-Timestamp` (Unix-время в секундах) и `X-Assistant-Signature` (64 строчные hex-цифры HMAC-SHA256 от строки `timestamp + "." + rawBody`, UTF‑8). Подписывайте ровно отправляемый JSON. Окно времени составляет ±300 секунд. При повторе за пределами окна подпишите заново с тем же ID. Идентификаторы сообщений и команд — UUID, уникальные в пределах диалога. Один ключ используйте только по его назначению.
 
@@ -143,7 +145,7 @@ Webhook и состояние диалога содержат обезличен
 
 ```text
 DialogState = {
-  dialogId: UUID, version: integer, owner: "assistant" | "staff", status: "active" | "closed",
+  dialogId: UUID, channel: "web" | "telegram", version: integer, owner: "assistant" | "staff", status: "active" | "closed",
   telegramTopic: string | null, consultation: "none" | "requested" | "completed",
   salesStage: string | null, summary: string | null, need: Need | null,
   history: { source: "guest" | "assistant", text: string }[],
@@ -227,6 +229,87 @@ JSON ошибок имеет вид `{error: string}`, кроме зафикси
 | 429 | `rate_limited` |
 | 503 | `chat_unavailable`, `events_unavailable`, `temporarily_unavailable`, либо статус `delivery_failed` |
 
+## Клиентский Telegram, AI‑05.1
+
+Все операции используют POST с JSON под `/api/assistant/v1/telegram`. n8n обращается к `http://rublevka-transport:8080/v1/guest/<операция>` с Header Auth `Rublevka_Transport_Guest` (`Authorization: Bearer <TRANSPORT_GUEST_TOKEN>`). Транспорт подписывает запросы сайта. Браузерные cookies для Telegram не используются. Ключ доставки есть только у сайта и транспорта.
+
+Доверенный вход n8n сначала проверяет подлинность Telegram update по согласованному с владельцем секрету webhook, тип `message.chat.type=private`, наличие `message.from` и `is_bot=false`. Передавайте идентификаторы десятичными строками без ведущих нулей. Для личного чата `userId` и `chatId` совпадают, оба целые от 1 до 2⁵²−1. `updateId` — неотрицательное целое в пределах точного диапазона JavaScript. Строгие схемы отклоняют лишние поля. Имя пользователя, имя, профиль, исходный объект Telegram Update и данные авторизации не передаются в нормализованное событие, служебное зеркало или запрос к модели. Свободный текст проходит существующее обезличивание, включая явное совпадение со своим ID Telegram.
+
+| Маршрут сайта | Запрос | Успех |
+| --- | --- | --- |
+| `/telegram/settings` | `{}` | `200 {available,greeting,unavailable,contact:{title,url}}`, в том числе при выключенном канале |
+| `/telegram/session` | `{userId,chatId,chatType:"private",greet?:boolean}` | `200 {dialogId,created,closed}`. При `greet:true` приветствие ставится в очередь только при создании сессии |
+| `/telegram/state` | `{userId,chatId,chatType:"private",dialogId}` | `200 {dialogId,channel,version,owner,status,salesStage,need,summary,history,expiresAt}`. Тема и подробности консультаций доступны служебному маршруту `/dialog/state` |
+| `/telegram/message` | `{userId,chatId,chatType:"private",dialogId,updateId,text,context?}` | `202 {status:"accepted"\|"duplicate",id,event}`. `event` имеет существующий формат webhook версии 1 с дополнительным `channel:"telegram"`. При завершённом или недоступном для повторной обработки событии `event:null` |
+| `/telegram/reset` | `{userId,chatId,chatType:"private",dialogId,updateId,greet?:boolean}` | `200 {status:"accepted"\|"duplicate",dialogId,created}`. Возвращает ID преемника, сохранённый для этого update |
+| `/telegram/typing` | Тот же JSON, что для `state` | Сайт возвращает `200 {allowed:true}`. Транспорт выполняет `sendChatAction` и возвращает `200 {status:"accepted"}` или `502 {error:"telegram_unavailable"}` |
+
+`context` по умолчанию имеет значение `{"path":"/"}` и тот же формат, что у виджета. Для `/bronirovanie` можно передать даты, состав гостей, `categoryId` и подтверждённый `mapObjectId` из существующей карты. `mapObjectId` остаётся отдельным идентификатором в нормализованном контексте. Проверка наличия жилья выполняется существующим API бронирования. `text` ограничен 2000 символами. Приветствие берётся из настройки Telegram, затем общей настройки и стандартного приветствия сайта. При закрытом диалоге `session` возвращает `closed:true`, и запрос `/new` в будущем workflow вызывает `reset`. Сброс отменяет неподтверждённую работу и сохраняет старую историю до истечения срока. Сессии ограничены тем же сроком хранения, что виджет. Telegram и браузер имеют самостоятельные сессии.
+
+Запрос `POST /v1/guest/session` может поставить приветствие в очередь для нового диалога.
+
+```json
+{"userId":"1053542526","chatId":"1053542526","chatType":"private","greet":true}
+```
+
+```json
+{"dialogId":"ab40f0ed-41e5-4ac1-a169-865dea499b83","created":true,"closed":false}
+```
+
+Для первого сообщения используйте полученный идентификатор в `POST /v1/guest/message`.
+
+```json
+{"userId":"1053542526","chatId":"1053542526","chatType":"private","dialogId":"ab40f0ed-41e5-4ac1-a169-865dea499b83","updateId":"123","text":"Нужен дом для двоих","context":{"path":"/bronirovanie","stay":{"adults":2,"categoryId":"cottage"}}}
+```
+
+```json
+{"status":"accepted","id":"68012265-400f-4edb-be2a-896de907f84d","event":{"protocol":"1","channel":"telegram","dialogId":"ab40f0ed-41e5-4ac1-a169-865dea499b83","id":"68012265-400f-4edb-be2a-896de907f84d","text":"Нужен дом для двоих","time":"2099-05-01T12:00:00.000Z","context":{"route":"/bronirovanie","type":"booking","id":"cottage","stay":{"adults":2,"categoryId":"cottage"}},"dialog":{"version":1,"owner":"assistant","consultation":"none","telegramTopic":null,"salesStage":null,"need":null,"summary":null,"history":[]}}}
+```
+
+Пример сброса через `POST /v1/guest/reset`.
+
+```json
+{"userId":"1053542526","chatId":"1053542526","chatType":"private","dialogId":"ab40f0ed-41e5-4ac1-a169-865dea499b83","updateId":"124","greet":true}
+```
+
+```json
+{"status":"accepted","dialogId":"a263082b-73c5-4576-9bec-f09d14f8e71e","created":true}
+```
+
+Транзакция сообщения и запись о приёме update атомарны. В пределах шести суток повторяйте тот же нормализованный JSON и исходный `dialogId`. Новое содержимое с тем же update даёт `409 id_conflict`. Повтор может вернуть прежнее событие в пределах двухминутного окна до обработки. Используйте `event.id` как ключ дедупликации в действующем клиентском сценарии и повторяйте callback с исходным ID. Если `event:null`, повторная обработка не требуется. `reply_pending` оставляет update незаписанным, его можно повторить с тем же JSON. Лимиты в минуту — по 120 запросов глобально для настроек и сессий, по 12 сообщений и 4 сброса на пользователя. Состояние и typing ограничены по 40 запросов на пользователя для каждой операции.
+
+Приём сразу возвращает нормализованное событие в вызывающий сценарий. Он не вызывает исходящий webhook веб-виджета. Обработка зеркала, срочного запроса менеджера и выбора модели остаётся в n8n. Используйте прежние служебные маршруты, привязку темы к `dialogId`, версию и состояние владельца. Транспорт принимает прежний формат названия темы `Гость • <8 hex>` и форматы `WEB • <8 hex>` и `TELEGRAM • <8 hex>` в действующей служебной группе. Подтверждённые `/callback`, `/callback/staff` и `/consultation/deliver` отправляются через транспорт для Telegram и через прежний опрос браузера для web. Закрытие, смена владельца, сброс и отключение канала отменяют неподтверждённые ответы прежней версии.
+
+Кроме общих ошибок API возможны `503 channel_unavailable` при недоступном Telegram-канале, `404 dialog_not_found` при чужом или истёкшем диалоге, `409 stale_delivery` для недействительной выдачи доставки. Для неизвестной операции транспорт возвращает `404 route_not_found`. Для неверного формата транспорта возможны `413 too_large`, `415 invalid_content_type`, `429 busy` и `502 upstream_unavailable` или `upstream_response_redacted`.
+
+### Очередь и служебная доставка
+
+Worker в существующем `rublevka-transport` использует три закрытых маршрута сайта.
+
+| Операция | Вход | Успех |
+| --- | --- | --- |
+| `POST /telegram/claim` | `{}` | `200 {job:null\|{dialogId,messageId,lease}}`. Одна резервация на 30 секунд |
+| `POST /telegram/start` | `{dialogId,messageId,lease}` из `claim` | `200 {job:{dialogId,messageId,lease,chatId,part:{text,url?,photo?}}}`. Проверяет актуальную версию и выдаёт новый lease для отправки и подтверждения |
+| `POST /telegram/ack` | `{dialogId,messageId,lease,result:"sent"\|"retry"\|"failed"\|"photo_rejected",retryAfter?:integer}` | `200 {status:"accepted"\|"duplicate"}`. `retryAfter` в секундах от 1 до 86400 только при `retry` |
+
+```json
+{"job":{"dialogId":"ab40f0ed-41e5-4ac1-a169-865dea499b83","messageId":"17a4ad50-4b4d-4c33-98aa-aefcd9af5135","lease":"7ebb51a6-c0ba-41f0-b22e-03b1f8a6c484","chatId":"1053542526","part":{"text":"Отдельный коттедж","url":"/prozhivanie","photo":"/art/house.webp"}}}
+```
+
+```json
+{"dialogId":"ab40f0ed-41e5-4ac1-a169-865dea499b83","messageId":"17a4ad50-4b4d-4c33-98aa-aefcd9af5135","lease":"7ebb51a6-c0ba-41f0-b22e-03b1f8a6c484","result":"retry","retryAfter":15}
+```
+
+Очередь принадлежит подтверждённым сообщениям PostgreSQL. Части идут по порядку внутри чата: текст, затем карточки. Каждая часть подтверждается отдельно. Карточка формирует текст или фото с inline-кнопкой на текущий публичный HTTPS-origin. Телефон выводится текстом. Если Telegram отклонил фото с HTTP 400, та же карточка повторяется как текст с кнопкой. При 429 учитывается `retry_after`, при тайм-аутах и 5xx действует экспоненциальная задержка. Лимит — пять попыток на часть, после чего ответ получает технический признак сбоя, и очередь продолжает обработку. При потере ответа Telegram или остановке транспорта между отправкой и подтверждением повтор может дать дубль. Если отключение, сброс или смена владельца завершились до `start`, часть отменяется. Часть после `start` может дойти до гостя. Формат части можно расширить при отдельном согласовании Rich Messages или виджетов.
+
+Для n8n доступен `POST /v1/guest/health` с телом `{}` и тем же bearer. Ответ `{worker:boolean,lastPoll:ISODateTime|null,counts:Record<string,integer>}` содержит агрегаты со старта процесса: `sent`, `retry`, `failed`, `photo_rejected`, `cancelled`, `disabled`, `idle`, `site_error`. `sent` считает части. `lastPoll` обновляется после каждой попытки проверки. Гостевой bearer не открывает маршруты `claim`, `start`, `ack` или произвольные методы Telegram Bot API. Действующие служебные пути и их раздельные bearer сохранены.
+
+### Будущий Mini App
+
+Маршрут `/miniapp` будет интерфейсом этого же Next.js-сайта. Используйте общую CMS, те же хранилища и модули сайта, включая существующую SQLite афиши, каталог, карту, бронирование, ассистента, компоненты, токены и фотографии. Допустима адаптация навигации. Новые факты, предложения, разделы и бизнес-операции согласуются отдельно.
+
+При реализации передавайте исходный `Telegram.WebApp.initData` на same-origin серверный маршрут. Проверка выполняется внутри серверного транспорта, где уже хранится токен бота: HMAC по официальному алгоритму, постоянное время сравнения, проверка `auth_date` с коротким TTL и защита обмена от replay. На сайт возвращается минимум данных проверенной личности. Связывание использует существующий Telegram `user.id` и активный диалог, установленный подтверждённым личным update. Для новой личности требуется сначала открыть чат с ботом. В память и модель попадают только данные существующего контракта, например даты, состав гостей и проверенные ID карты или каталога. Подписанный `start_param` разрешается по опубликованным ID объектов и мероприятий, а переход выполняется по внутреннему пути. [Проверка initData Telegram](https://core.telegram.org/bots/webapps#validating-data-received-via-the-mini-app)
+
 ## Переменные окружения и локальная проверка
 
 | Переменная | Назначение |
@@ -240,6 +323,8 @@ JSON ошибок имеет вид `{error: string}`, кроме зафикси
 | `ASSISTANT_N8N_WEBHOOK_URL` | Точный HTTPS URL webhook. HTTP для loopback допускается в разработке, редиректы запрещены. |
 | `ASSISTANT_N8N_WEBHOOK_KEY`, `ASSISTANT_N8N_CALLBACK_KEY`, `ASSISTANT_OPERATOR_KEY` | Независимые секреты исходящего webhook, callback ИИ и оператора. |
 | `ASSISTANT_RETENTION_HOURS` | От 1 до 168 часов, по умолчанию 24. |
+| `ASSISTANT_TELEGRAM_ENABLED` | Флаг доступности Telegram в окружении. По умолчанию `false`. Включается вместе с отдельной настройкой панели. |
+| `ASSISTANT_TELEGRAM_CLIENT_KEY`, `ASSISTANT_TELEGRAM_DELIVERY_KEY` | Независимые HMAC-ключи сайта и транспорта, минимум 32 символа. |
 
 1. Запустите изолированную PostgreSQL по инструкции README. Выполните `npm run db:migrate` и при включении CMS — `npm run site:seed`. Администратор меняет настройки и приветствие в действующей панели. Изменения настроек журналируются.
 2. Задайте локальный `SITE_URL`, отдельные тестовые ключи знаний и афиши и запустите `npm run dev -- --port 3270`. Проверьте ответы `GET /api/assistant/v1/events?from=2099-04-02&to=2099-04-02` и `GET /api/assistant/v1/accommodations` с bearer. Убедитесь, что браузер показывает недоступность чата при выключенной интеграции.

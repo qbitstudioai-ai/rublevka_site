@@ -1,0 +1,209 @@
+import assert from "node:assert/strict";
+import { createHmac, randomUUID } from "node:crypto";
+import { after, before, test } from "node:test";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { and, eq } from "drizzle-orm";
+import { drizzle } from "drizzle-orm/node-postgres";
+import { migrate } from "drizzle-orm/node-postgres/migrator";
+import { Pool } from "pg";
+import { db, pool } from "../events/db";
+import { assistantRequest } from "./http";
+import { cleanupExpired } from "./chat-store";
+import { assistantDialogs, assistantMessages, assistantTelegramUpdates } from "./schema";
+import { saveSettings } from "./settings";
+
+const clientKey = "test-telegram-client-key-with-32-characters";
+const deliveryKey = "test-telegram-delivery-key-with-32-characters";
+const callbackKey = "test-callback-key";
+const operatorKey = "test-operator-key";
+const identity = (id: string) => ({ userId: id, chatId: id, chatType: "private" });
+const first = identity("1053542526");
+const second = identity("2053542526");
+const actor = randomUUID();
+const settings = (telegramEnabled: boolean) => saveSettings(actor, {
+  enabled: true, greeting: "Общее приветствие", unavailable: "Недоступен", phone: "",
+  telegramEnabled, telegramGreeting: "", telegramUnavailable: "Telegram недоступен",
+});
+
+before(async () => {
+  const url = new URL(process.env.DATABASE_URL ?? "");
+  assert.equal(url.hostname, "127.0.0.1");
+  assert.equal(url.pathname, "/rublevka_events_test");
+  await migrate(db, { migrationsFolder: "drizzle" });
+  Object.assign(process.env, {
+    ASSISTANT_CHAT_ENABLED: "true", ASSISTANT_TELEGRAM_ENABLED: "true",
+    ASSISTANT_TELEGRAM_CLIENT_KEY: clientKey, ASSISTANT_TELEGRAM_DELIVERY_KEY: deliveryKey,
+    ASSISTANT_N8N_CALLBACK_KEY: callbackKey, ASSISTANT_OPERATOR_KEY: operatorKey,
+  });
+  await settings(true);
+});
+after(() => pool.end());
+
+async function post(path: string, value: object, key = clientKey) {
+  const body = JSON.stringify(value);
+  const timestamp = String(Math.floor(Date.now() / 1000));
+  const response = await assistantRequest(new Request("http://localhost/api/assistant/v1/" + path, {
+    method: "POST", body, headers: { "Content-Type": "application/json",
+      "X-Assistant-Timestamp": timestamp,
+      "X-Assistant-Signature": createHmac("sha256", key).update(timestamp + "." + body).digest("hex") },
+  }), path.split("/"));
+  return { status: response.status, data: await response.json() };
+}
+
+test("isolates channel identities, deduplicates updates and routes confirmed replies", async () => {
+  assert.equal((await post("telegram/session", first, operatorKey)).status, 401);
+  assert.equal((await post("telegram/session", { ...first, chatId: second.chatId })).status, 400);
+  const created = await post("telegram/session", first);
+  assert.equal(created.status, 200);
+  const dialogId = created.data.dialogId;
+  assert.equal((await post("telegram/session", first)).data.dialogId, dialogId);
+  assert.equal((await post("telegram/state", { ...second, dialogId })).status, 404);
+  const input = { ...first, dialogId, updateId: "123", text: "Два гостя", context: { path: "/" } };
+  const [message, retry] = await Promise.all([post("telegram/message", input), post("telegram/message", input)]);
+  assert.equal(message.status, 202);
+  assert.equal(retry.status, 202);
+  const event = message.data.event;
+  assert.deepEqual(event, retry.data.event);
+  assert.equal(event.channel, "telegram");
+  assert.ok(!JSON.stringify(event).includes(first.chatId));
+  assert.equal((await post("telegram/message", { ...input, text: "Другое" })).status, 409);
+
+  const replyId = randomUUID();
+  const reply = { dialogId, id: replyId, requestId: event.id, version: 1,
+    source: "assistant", status: "completed", text: "Ответ", memory: { need: { adults: 2 } } };
+  assert.equal((await post("callback", reply, callbackKey)).status, 200);
+  assert.equal((await post("telegram/state", { ...first, dialogId })).data.need.adults, 2);
+  assert.equal((await post("telegram/claim", {})).status, 401);
+  const { data: { job: reservation } } = await post("telegram/claim", {}, deliveryKey);
+  assert.equal(reservation.chatId, undefined);
+  assert.equal((await post("telegram/claim", {}, deliveryKey)).data.job, null);
+  const { data: { job } } = await post("telegram/start", reservation, deliveryKey);
+  assert.equal(job.chatId, first.chatId);
+  assert.equal(job.messageId, replyId);
+  assert.equal(job.part.text, "Ответ");
+  assert.equal((await post("telegram/start", reservation, deliveryKey)).status, 409);
+  const ack = { dialogId, messageId: replyId, lease: job.lease, result: "sent" };
+  assert.equal((await post("telegram/ack", ack, deliveryKey)).status, 200);
+  assert.equal((await post("telegram/ack", ack, deliveryKey)).data.status, "duplicate");
+  assert.equal((await post("telegram/message", input)).data.event, null);
+
+  const reset = { ...first, dialogId, updateId: "124" };
+  const next = await post("telegram/reset", reset);
+  assert.equal(next.status, 200);
+  assert.notEqual(next.data.dialogId, dialogId);
+  assert.equal((await post("telegram/reset", reset)).data.dialogId, next.data.dialogId);
+  assert.equal((await post("telegram/state", { ...first, dialogId })).status, 404);
+  assert.equal((await post("telegram/state", { ...first, dialogId: next.data.dialogId })).data.need, null);
+  assert.equal((await post("telegram/message", input)).data.status, "duplicate");
+  await settings(false);
+  assert.equal((await post("telegram/session", first)).status, 503);
+});
+
+test("consultation, takeover and close use the same credentials and invalidate prior queued parts", async () => {
+  await settings(true);
+  const { data: { dialogId } } = await post("telegram/session", second);
+  const bound = { ...second, dialogId };
+  const { data: { event } } = await post("telegram/message", { ...bound, updateId: "125", text: "Нужна консультация" });
+  const consultationId = randomUUID();
+  const version = 1;
+  const command = () => ({ dialogId, version, id: randomUUID() });
+  const replyId = randomUUID();
+  const card = { type: "accommodation", id: "cottage" };
+  const callback = await post("callback", { ...command(), id: replyId, requestId: event.id, source: "assistant",
+    status: "completed", text: "Уточню", cards: [card], consultation: { id: consultationId, question: "Во сколько заезд?" } }, callbackKey);
+  assert.equal(callback.status, 200);
+  assert.equal((await post("dialog/topic", { ...command(), telegramTopic: "1729" }, operatorKey)).status, 200);
+  assert.equal((await post("dialog/state", { dialogId }, operatorKey)).data.channel, "telegram");
+  assert.equal((await post("consultation/result", { ...command(), consultationId, result: "Информация получена" }, operatorKey)).status, 200);
+  assert.equal((await post("consultation/deliver", { ...command(), consultationId, text: "Ответ администратора" }, callbackKey)).status, 200);
+
+  const reserve = async () => (await post("telegram/claim", {}, deliveryKey)).data.job;
+  const claim = async () => {
+    const reservation = await reserve();
+    return reservation && (await post("telegram/start", reservation, deliveryKey)).data.job;
+  };
+  const ack = (job: { messageId: string; lease: string }, result: string, retryAfter?: number) =>
+    post("telegram/ack", { dialogId, messageId: job.messageId, lease: job.lease, result, retryAfter }, deliveryKey);
+  const text = await claim();
+  assert.equal(text.part.text, "Уточню");
+  assert.equal((await ack(text, "retry", 12)).status, 200);
+  assert.equal((await ack(text, "retry", 12)).data.status, "duplicate");
+  assert.equal(await claim(), null);
+  await db.update(assistantMessages).set({ telegramAvailableAt: new Date(0) }).where(and(
+    eq(assistantMessages.dialogId, dialogId), eq(assistantMessages.id, replyId)));
+  const retried = await claim();
+  assert.equal(retried.messageId, replyId);
+  assert.notEqual(retried.lease, text.lease);
+  assert.equal((await ack(retried, "sent")).status, 200);
+  const photo = await claim();
+  assert.match(photo.part.photo, /^\//);
+  assert.equal((await ack(photo, "photo_rejected")).status, 200);
+  const fallback = await claim();
+  assert.equal(fallback.part.photo, undefined);
+  assert.equal(fallback.part.url, "/prozhivanie");
+  assert.equal((await ack(fallback, "sent")).status, 200);
+  const reserved = await reserve();
+  assert.ok(reserved);
+  const takeover = await post("operator", { ...command(), action: "takeover" }, operatorKey);
+  assert.equal(takeover.data.version, 2);
+  assert.equal((await post("telegram/start", reserved, deliveryKey)).data.error, "stale_delivery");
+  assert.equal(await claim(), null);
+  assert.equal((await post("callback/staff", { ...command(), version: 2, requestId: null, source: "staff",
+    status: "completed", text: "Менеджер на связи" }, operatorKey)).status, 200);
+  const staff = await claim();
+  assert.equal(staff.chatId, second.chatId);
+  assert.equal(staff.part.text, "Менеджер на связи");
+  assert.equal((await ack(staff, "sent")).status, 200);
+  assert.equal((await post("operator", { ...command(), version: 2, action: "release" }, operatorKey)).data.owner, "assistant");
+  assert.equal((await post("operator", { ...command(), version: 3, action: "close" }, operatorKey)).data.closed, true);
+  assert.equal(await claim(), null);
+  const state = await post("telegram/state", bound);
+  assert.ok(!("consultations" in state.data));
+  assert.ok(!("telegramTopic" in state.data));
+  await db.update(assistantDialogs).set({ expiresAt: new Date(0) }).where(eq(assistantDialogs.id, dialogId));
+  await db.update(assistantTelegramUpdates).set({ expiresAt: new Date(0) }).where(eq(assistantTelegramUpdates.updateId, "125"));
+  await cleanupExpired();
+  assert.equal((await db.select().from(assistantDialogs).where(eq(assistantDialogs.id, dialogId))).length, 0);
+  assert.equal((await db.select().from(assistantTelegramUpdates).where(eq(assistantTelegramUpdates.updateId, "125"))).length, 0);
+});
+
+test("migration preserves existing browser dialogs, history, receipts and assistant settings", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "rublevka-assistant-migration-"));
+  const database = "rublevka_migration_" + randomUUID().replaceAll("-", "");
+  const url = new URL(process.env.DATABASE_URL!);
+  await pool.query(`CREATE DATABASE ${database}`);
+  url.pathname = "/" + database;
+  const legacy = new Pool({ connectionString: url.href });
+  try {
+    const journal = JSON.parse(await readFile("drizzle/meta/_journal.json", "utf8"));
+    journal.entries = journal.entries.filter(({ idx }: { idx: number }) => idx < 7);
+    await mkdir(join(directory, "meta"));
+    await writeFile(join(directory, "meta", "_journal.json"), JSON.stringify(journal));
+    for (const { tag } of journal.entries) await writeFile(join(directory, tag + ".sql"), await readFile(join("drizzle", tag + ".sql")));
+    const legacyDb = drizzle(legacy);
+    await migrate(legacyDb, { migrationsFolder: directory });
+    const dialogId = randomUUID();
+    const messageId = randomUUID();
+    await legacy.query("INSERT INTO assistant_dialogs (id, session_hash, summary, expires_at) VALUES ($1, 'old', 'Память', now() + interval '1 day')", [dialogId]);
+    await legacy.query("INSERT INTO assistant_messages (id, dialog_id, source, text, version, status) VALUES ($1, $2, 'guest', 'История', 1, 'complete')",
+      [messageId, dialogId]);
+    await legacy.query("INSERT INTO assistant_receipts (id, dialog_id, kind) VALUES ($1, $2, 'guest')", [messageId, dialogId]);
+    await legacy.query("INSERT INTO assistant_settings (id, enabled, unavailable) VALUES (1, true, 'Недоступен')");
+    await migrate(legacyDb, { migrationsFolder: "drizzle" });
+    const [dialog] = await legacyDb.select().from(assistantDialogs).where(eq(assistantDialogs.id, dialogId));
+    const [message] = await legacyDb.select().from(assistantMessages).where(eq(assistantMessages.id, messageId));
+    assert.equal(dialog.channel, "web");
+    assert.equal(dialog.telegramChatId, null);
+    assert.equal(dialog.summary, "Память");
+    assert.equal(message.text, "История");
+    assert.deepEqual((await legacy.query("SELECT enabled, telegram_enabled FROM assistant_settings")).rows,
+      [{ enabled: true, telegram_enabled: false }]);
+    assert.equal((await legacy.query("SELECT kind FROM assistant_receipts WHERE id = $1", [messageId])).rows[0].kind, "guest");
+  } finally {
+    await legacy.end();
+    await pool.query(`DROP DATABASE ${database}`);
+    await rm(directory, { recursive: true, force: true });
+  }
+});

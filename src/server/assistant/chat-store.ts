@@ -5,12 +5,14 @@ import { db } from "../events/db";
 import { ApiError, canonicalJson, redact } from "./security";
 import { bindTopic, callback, consultationDelivery, consultationResult, guestMessage, operator, pageContext, updateMemory } from "./chat-contract";
 import { assistantDialogs as dialogs, assistantMessages as messages, assistantRates as rates,
-  assistantReceipts as receipts, assistantConsultations as consultations, assistantSettings, type Card } from "./schema";
+  assistantReceipts as receipts, assistantConsultations as consultations, assistantSettings, assistantTelegramUpdates, type Card } from "./schema";
 
 import { mergeMemory, publicNeed } from "./memory";
+import { telegramAvailable } from "./settings";
+import { getSiteUrl } from "../site-url";
 
-type Dialog = typeof dialogs.$inferSelect;
-type Transaction = Parameters<Parameters<typeof db.transaction>[0]>[0];
+export type Dialog = typeof dialogs.$inferSelect;
+export type Transaction = Parameters<Parameters<typeof db.transaction>[0]>[0];
 const windowSize = 40;
 const maxEvents = 1000;
 const answerTimeout = 120_000;
@@ -25,6 +27,7 @@ export function digest(token: string) { return createHash("sha256").update(token
 
 export async function cleanupExpired() {
   await db.delete(dialogs).where(lte(dialogs.expiresAt, new Date()));
+  await db.delete(assistantTelegramUpdates).where(lte(assistantTelegramUpdates.expiresAt, new Date()));
   await db.delete(rates).where(lt(rates.bucket, Math.floor(Date.now() / 60000) - 1));
 }
 
@@ -52,20 +55,26 @@ export async function session(token: string | undefined, reset: boolean) {
   });
 }
 
-async function locked<T>(
-  match: ReturnType<typeof eq>, action: (tx: Transaction, dialog: Dialog) => Promise<T>, enabled = false,
+export async function withAssistantSettings<T>(
+  action: (tx: Transaction, settings: typeof assistantSettings.$inferSelect | undefined) => Promise<T>,
 ) {
   return db.transaction(async (tx) => {
-    if (enabled) {
-      const [settings] = await tx.select({ enabled: assistantSettings.enabled }).from(assistantSettings)
-        .where(eq(assistantSettings.id, 1)).for("share");
-      if (process.env.ASSISTANT_CHAT_ENABLED !== "true" || !settings?.enabled)
-        throw new ApiError(503, "chat_unavailable");
-    }
+    const [settings] = await tx.select().from(assistantSettings).where(eq(assistantSettings.id, 1)).for("share");
+    return action(tx, settings);
+  });
+}
+
+function locked<T>(
+  match: ReturnType<typeof eq>, action: (tx: Transaction, dialog: Dialog) => Promise<T>, enabled = false,
+) {
+  const run = async (tx: Transaction, settings?: typeof assistantSettings.$inferSelect) => {
     const [dialog] = await tx.select().from(dialogs).where(match).for("update");
+    if (enabled && !(dialog?.channel === "telegram" ? telegramAvailable(settings?.telegramEnabled ?? false)
+      : process.env.ASSISTANT_CHAT_ENABLED === "true" && settings?.enabled)) throw new ApiError(503, "chat_unavailable");
     if (!dialog || dialog.expiresAt.getTime() <= Date.now()) throw new ApiError(404, "dialog_not_found");
     return action(tx, dialog);
-  });
+  };
+  return enabled ? withAssistantSettings(run) : db.transaction(run);
 }
 
 async function byId(tx: Transaction, dialog: Dialog, id: string) {
@@ -90,18 +99,22 @@ async function receipt(tx: Transaction, dialog: Dialog, input: { id: string }, k
   return true;
 }
 
-async function expirePending(tx: Transaction, id: string) {
-  await tx.update(messages).set({ status: "failed", webhook: null, dispatchLease: null }).where(and(
+export async function expirePending(tx: Transaction, id: string) {
+  await tx.update(messages).set({
+    status: sql`case when ${messages.status} = 'complete' then 'complete' else 'failed' end`,
+    webhook: null, dispatchLease: null,
+  }).where(and(
     eq(messages.dialogId, id), or(eq(messages.status, "pending"), eq(messages.status, "sending"), sql`${messages.webhook} is not null`),
     lt(messages.createdAt, new Date(Date.now() - answerTimeout)),
   ));
 }
 
-async function prune(tx: Transaction, id: string) {
+export async function prune(tx: Transaction, id: string) {
   const [oldest] = await tx.select({ sequence: messages.sequence }).from(messages).where(eq(messages.dialogId, id))
     .orderBy(desc(messages.sequence)).offset(windowSize - 1).limit(1);
   if (oldest) await tx.delete(messages).where(and(eq(messages.dialogId, id), lt(messages.sequence, oldest.sequence),
-    or(eq(messages.source, "guest"), ne(messages.status, "complete"), sql`${messages.deliveredAt} is not null`)));
+    or(eq(messages.source, "guest"), ne(messages.status, "complete"), eq(messages.telegramFailed, true),
+      sql`${messages.deliveredAt} is not null`)));
 }
 
 export async function requireDialog(token: string) {
@@ -158,10 +171,10 @@ async function modelHistory(tx: Transaction, dialogId: string) {
   return rows.reverse().map((entry) => ({ ...entry, text: redact(entry.text) }));
 }
 
-async function dialogState(tx: Transaction, dialog: Dialog) {
+export async function dialogState(tx: Transaction, dialog: Dialog) {
   const rows = await consultationRows(tx, dialog.id);
   return {
-    dialogId: dialog.id, version: dialog.version, owner: dialog.owner, status: dialog.closed ? "closed" : "active",
+    dialogId: dialog.id, channel: dialog.channel, version: dialog.version, owner: dialog.owner, status: dialog.closed ? "closed" : "active",
     telegramTopic: dialog.telegramTopic, consultation: consultationState(rows),
     salesStage: dialog.salesStage === null ? null : redact(dialog.salesStage),
     need: publicNeed(dialog.need), summary: dialog.summary === null ? null : redact(dialog.summary),
@@ -177,10 +190,37 @@ export function readDialog(id: string) {
 
 type Context = Awaited<ReturnType<typeof pageContext>>;
 type WebhookEvent = {
-  protocol: "1"; dialogId: string; id: string; text: string; time: string; context: Context;
-  dialog: Omit<Awaited<ReturnType<typeof dialogState>>, "dialogId" | "status" | "expiresAt" | "consultations">;
+  protocol: "1"; channel?: "telegram"; dialogId: string; id: string; text: string; time: string; context: Context;
+  dialog: Omit<Awaited<ReturnType<typeof dialogState>>, "dialogId" | "channel" | "status" | "expiresAt" | "consultations">;
 };
 type Dispatch = WebhookEvent & { attempt: number };
+
+export async function recordGuest(
+  tx: Transaction, dialog: Dialog, input: z.infer<typeof guestMessage>, context: Context | (() => Promise<Context>),
+) {
+  if (dialog.closed) throw new ApiError(409, "dialog_closed");
+  const [pending] = await tx.select({ id: messages.id }).from(messages).where(and(eq(messages.dialogId, dialog.id),
+    inArray(messages.status, ["sending", "pending"]))).limit(1);
+  if (pending && dialog.owner === "assistant") throw new ApiError(409, "reply_pending");
+  const state = await dialogState(tx, dialog);
+  const time = new Date();
+  const raw = dialog.telegramChatId
+    ? input.text.replace(new RegExp(`(?<!\\d)${dialog.telegramChatId}(?!\\d)`, "g"), "[скрыто]") : input.text;
+  const text = redact(raw);
+  const event: WebhookEvent = {
+    protocol: "1", ...(dialog.channel === "telegram" ? { channel: "telegram" } : {}),
+    dialogId: dialog.id, id: input.id, text, time: time.toISOString(),
+    context: typeof context === "function" ? await context() : context,
+    dialog: { version: state.version, owner: state.owner, consultation: state.consultation, telegramTopic: state.telegramTopic,
+      salesStage: state.salesStage, need: state.need, summary: state.summary, history: state.history },
+  };
+  const dispatch = dialog.channel === "web";
+  await tx.insert(messages).values({ dialogId: dialog.id, id: input.id, source: "guest", text,
+    version: dialog.version, status: dispatch ? "sending" : dialog.owner === "assistant" ? "pending" : "complete",
+    webhook: event, dispatchAttempts: dispatch ? 1 : 0, dispatchLease: dispatch ? new Date(time.getTime() + leaseMs) : null });
+  await prune(tx, dialog.id);
+  return event;
+}
 
 export function acceptGuest(
   token: string, input: z.infer<typeof guestMessage>, context: Context | (() => Promise<Context>),
@@ -205,22 +245,7 @@ export function acceptGuest(
         .where(eq(messages.sequence, row.sequence));
       return { ...(row.webhook as WebhookEvent), attempt };
     }
-    if (dialog.closed) throw new ApiError(409, "dialog_closed");
-    const [pending] = await tx.select({ id: messages.id }).from(messages).where(and(eq(messages.dialogId, dialog.id),
-      or(eq(messages.status, "sending"), eq(messages.status, "pending")))).limit(1);
-    if (pending && dialog.owner === "assistant") throw new ApiError(409, "reply_pending");
-    const state = await dialogState(tx, dialog);
-    const resolvedContext = typeof context === "function" ? await context() : context;
-    const time = new Date();
-    const text = redact(input.text);
-    const event: WebhookEvent = {
-      protocol: "1", dialogId: dialog.id, id: input.id, text, time: time.toISOString(), context: resolvedContext,
-      dialog: { version: state.version, owner: state.owner, consultation: state.consultation, telegramTopic: state.telegramTopic,
-        salesStage: state.salesStage, need: state.need, summary: state.summary, history: state.history },
-    };
-    await tx.insert(messages).values({ dialogId: dialog.id, id: input.id, source: "guest", text,
-      version: dialog.version, status: "sending", webhook: event, dispatchAttempts: 1, dispatchLease: new Date(time.getTime() + leaseMs) });
-    await prune(tx, dialog.id);
+    const event = await recordGuest(tx, dialog, input, context);
     return { ...event, attempt: 1 };
   }, true);
 }
@@ -234,12 +259,12 @@ export async function finishDispatch(event: Dispatch, sent: boolean) {
 }
 
 export async function checkCallbackReplay(input: { id: string; dialogId: string }, kind: string) {
-  const [row] = await db.select({ kind: receipts.kind, fingerprint: receipts.fingerprint, secret: dialogs.sessionHash })
-    .from(receipts).innerJoin(dialogs, eq(receipts.dialogId, dialogs.id))
-    .where(and(eq(receipts.dialogId, input.dialogId), eq(receipts.id, input.id), gt(dialogs.expiresAt, new Date())));
-  if (!row) return false;
-  if (row.kind !== kind || row.fingerprint !== fingerprint(input, row.secret)) throw new ApiError(409, "id_conflict");
-  return true;
+  return locked(eq(dialogs.id, input.dialogId), async (tx, dialog) => {
+    const [row] = await tx.select().from(receipts).where(and(eq(receipts.dialogId, dialog.id), eq(receipts.id, input.id)));
+    if (!row) return false;
+    if (row.kind !== kind || row.fingerprint !== fingerprint(input, dialog.sessionHash)) throw new ApiError(409, "id_conflict");
+    return true;
+  }, true);
 }
 
 function requireVersion(dialog: Dialog, version: number, owner?: Dialog["owner"]) {
@@ -247,13 +272,21 @@ function requireVersion(dialog: Dialog, version: number, owner?: Dialog["owner"]
     throw new ApiError(409, "stale_state");
 }
 
-async function publish(tx: Transaction, dialog: Dialog, input: {
+export async function publish(tx: Transaction, dialog: Dialog, input: {
   id: string; source: "assistant" | "staff"; requestId: string | null; text: string;
 }, cards: Card[]) {
   const [{ total }] = await tx.select({ total: sql<number>`count(*)::int` }).from(messages)
     .where(and(eq(messages.dialogId, dialog.id), ne(messages.source, "guest"), isNull(messages.deliveredAt),
-      eq(messages.status, "complete")));
+      eq(messages.status, "complete"), eq(messages.telegramFailed, false)));
   if (total >= 20) throw new ApiError(409, "delivery_queue_full");
+  if (dialog.channel === "telegram" && cards.length) {
+    const origin = getSiteUrl().origin;
+    const relative = (value: string) => {
+      const url = new URL(value, origin);
+      return url.origin === origin ? url.pathname + url.search + url.hash : value;
+    };
+    cards = cards.map(({ url, photo, ...card }) => ({ ...card, url: relative(url), ...(photo ? { photo: relative(photo) } : {}) }));
+  }
   await tx.insert(messages).values({ dialogId: dialog.id, id: input.id, source: input.source,
     requestId: input.requestId, version: dialog.version, text: input.text, cards, status: "complete" });
   await prune(tx, dialog.id);
@@ -354,18 +387,22 @@ export function deliverConsultation(input: z.infer<typeof consultationDelivery>,
   });
 }
 
+export async function invalidateDialogWork(tx: Transaction, id: string) {
+  await tx.update(messages).set({ status: "cancelled" }).where(and(eq(messages.dialogId, id),
+    ne(messages.source, "guest"), isNull(messages.deliveredAt)));
+  await tx.update(messages).set({ status: "complete", webhook: null, dispatchLease: null }).where(and(eq(messages.dialogId, id),
+    eq(messages.source, "guest"), or(eq(messages.status, "pending"), eq(messages.status, "sending"), sql`${messages.webhook} is not null`)));
+  await tx.update(consultations).set({ status: "cancelled", result: null }).where(and(eq(consultations.dialogId, id),
+    or(eq(consultations.status, "requested"), eq(consultations.status, "answered"))));
+}
+
 export function operate(input: z.infer<typeof operator>) {
   return command(input, "operator", async (tx, dialog) => {
     if (input.action === "release" && dialog.owner !== "staff") throw new ApiError(409, "stale_state");
     const owner = input.action === "takeover" ? "staff" : input.action === "release" ? "assistant" : dialog.owner;
     const closed = input.action === "close";
     const version = dialog.version + 1;
-    await tx.update(messages).set({ status: "cancelled" }).where(and(eq(messages.dialogId, dialog.id),
-      ne(messages.source, "guest"), isNull(messages.deliveredAt)));
-    await tx.update(messages).set({ status: "complete", webhook: null, dispatchLease: null }).where(and(eq(messages.dialogId, dialog.id),
-      eq(messages.source, "guest"), or(eq(messages.status, "pending"), eq(messages.status, "sending"), sql`${messages.webhook} is not null`)));
-    await tx.update(consultations).set({ status: "cancelled", result: null }).where(and(eq(consultations.dialogId, dialog.id),
-      or(eq(consultations.status, "requested"), eq(consultations.status, "answered"))));
+    await invalidateDialogWork(tx, dialog.id);
     await tx.update(dialogs).set({ owner, closed, version }).where(eq(dialogs.id, dialog.id));
     return { owner, version, closed, consultation: consultationState(await consultationRows(tx, dialog.id)) };
   });

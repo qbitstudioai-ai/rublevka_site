@@ -45,6 +45,9 @@ ASSISTANT_N8N_WEBHOOK_KEY=$(secret)
 ASSISTANT_N8N_CALLBACK_KEY=$(secret)
 ASSISTANT_OPERATOR_KEY=$(secret)
 ASSISTANT_RETENTION_HOURS=24
+ASSISTANT_TELEGRAM_ENABLED=false
+ASSISTANT_TELEGRAM_CLIENT_KEY=$(secret)
+ASSISTANT_TELEGRAM_DELIVERY_KEY=$(secret)
 EOF
 
 printf 'DATABASE_URL=postgresql://rublevka_owner:%s@rublevka-staging-postgres:5432/rublevka\n' "$owner_password" > "$config/migration.env"

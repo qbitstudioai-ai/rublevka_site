@@ -1,0 +1,9 @@
+[Unit]
+Description=Remove expired Rublevka assistant dialogs and update receipts
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/flock -n -E 0 /run/lock/rublevka-staging.lock /bin/bash -ec 'export RUBLEVKA_RELEASE=$$(cat /opt/rublevka-staging/current-commit); exec docker compose -f /opt/rublevka-staging-config/compose.yml exec -T site npm run assistant:cleanup'
+UMask=0077

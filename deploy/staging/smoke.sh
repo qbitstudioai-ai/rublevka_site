@@ -3,8 +3,12 @@ set -euo pipefail
 
 config=/opt/rublevka-staging-config
 export RUBLEVKA_RELEASE=${RUBLEVKA_RELEASE:-$(cat /opt/rublevka-staging/current-commit)}
-docker compose -f "$config/compose.yml" exec -T site node --input-type=module - <<'JS'
+docker compose -f "$config/compose.yml" exec -T \
+  -e STAGING_EXPECT_CHAT_ENABLED="${STAGING_EXPECT_CHAT_ENABLED:-$(sed -n 's/^ASSISTANT_CHAT_ENABLED=//p' "$config/site.env")}" \
+  -e STAGING_EXPECT_CHAT_AVAILABLE="${STAGING_EXPECT_CHAT_AVAILABLE:-}" \
+  site node --input-type=module - <<'JS'
 import assert from "node:assert/strict";
+import { createHmac } from "node:crypto";
 
 const origin = "http://127.0.0.1:3000";
 const key = { Authorization: "Bearer " + process.env.ASSISTANT_KNOWLEDGE_KEY };
@@ -37,6 +41,35 @@ const denied = await fetch(origin + "/api/assistant/v1/complex");
 assert.equal(denied.status, 401);
 const internal = await fetch(origin + "/meropriyatiya/api/internal/assistant/events");
 assert.equal(internal.status, 404);
-assert.equal(process.env.ASSISTANT_CHAT_ENABLED, "false");
+const expectedChat = process.env.STAGING_EXPECT_CHAT_ENABLED;
+assert.ok(["true", "false"].includes(expectedChat));
+assert.equal(process.env.ASSISTANT_CHAT_ENABLED, expectedChat);
+const session = await fetch(origin + "/api/assistant/v1/chat/session", {
+  method: "POST",
+  headers: { "Content-Type": "application/json", "X-Assistant-Client": "browser" },
+  body: "{}",
+  signal: AbortSignal.timeout(12000),
+});
+assert.equal(session.status, 200);
+const { available } = await session.json();
+assert.equal(typeof available, "boolean");
+const expectedAvailable = process.env.STAGING_EXPECT_CHAT_AVAILABLE;
+if (expectedAvailable) {
+  assert.ok(["true", "false"].includes(expectedAvailable));
+  assert.equal(available, expectedAvailable === "true");
+} else if (expectedChat === "false") assert.equal(available, false);
+const settingsPath = origin + "/api/assistant/v1/telegram/settings";
+const clientKey = process.env.ASSISTANT_TELEGRAM_CLIENT_KEY;
+const headers = { "Content-Type": "application/json" };
+const unsigned = await fetch(settingsPath, { method: "POST", headers, body: "{}" });
+assert.equal(unsigned.status, 401);
+if (clientKey && process.env.ASSISTANT_TELEGRAM_DELIVERY_KEY) {
+  const timestamp = String(Math.floor(Date.now() / 1000));
+  headers["X-Assistant-Timestamp"] = timestamp;
+  headers["X-Assistant-Signature"] = createHmac("sha256", clientKey).update(timestamp + ".{}").digest("hex");
+  const telegram = await fetch(settingsPath, { method: "POST", headers, body: "{}" });
+  assert.equal(telegram.status, 200);
+  if (process.env.ASSISTANT_TELEGRAM_ENABLED !== "true") assert.equal((await telegram.json()).available, false);
+}
 console.log("Staging routes, CMS, event adapter, access boundaries and noindex verified");
 JS
