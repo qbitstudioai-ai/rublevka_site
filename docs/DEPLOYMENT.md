@@ -97,7 +97,7 @@ SSH разрешает выделенному пользователю вход 
 
 - Базовый URL `https://rublevka.allqbit.ru/api/assistant/v1`. Для API знаний n8n передаёт `ASSISTANT_KNOWLEDGE_KEY` как Bearer. На staging сайт доступен без общей HTTP Basic Auth. Панели требуют собственный вход.
 - Транспорт по запросу n8n отправляет `POST /callback` и `POST /consultation/deliver` с подписью HMAC на `ASSISTANT_N8N_CALLBACK_KEY`. Для `POST /callback/staff`, `/operator`, `/dialog/state`, `/dialog/memory`, `/dialog/topic` и `/consultation/result` транспорт использует `ASSISTANT_OPERATOR_KEY`.
-- Исходящий webhook сайта получит точный HTTPS-адрес из `ASSISTANT_N8N_WEBHOOK_URL` после согласования и создания маршрута в n8n. Сайт передаст `ASSISTANT_N8N_WEBHOOK_KEY` как Bearer. Сейчас URL не задан, ассистент выключен.
+- На этапе первичной настройки AI-03.1 исходящий webhook и чат были выключены. URL исходящего webhook задаётся через `ASSISTANT_N8N_WEBHOOK_URL`. Сайт передаёт `ASSISTANT_N8N_WEBHOOK_KEY` как Bearer.
 - Оператор staging передаёт пароль PostgreSQL и необходимые ключи из закрытых серверных файлов через менеджер секретов или иной согласованный защищённый канал. Администратор n8n импортирует выделенный приватный ключ напрямую в Credentials или передаёт оператору публичный ключ пары, созданной на стороне n8n. В Git попадают только имена настроек. Подлинные уведомления и платежи в staging не используются.
 
 См. [протокол проверки ассистента](ASSISTANT_API.md) и [документацию модуля афиши](../events-original/DEPLOYMENT.md).
@@ -197,6 +197,30 @@ Header Auth использует заголовок `Authorization` и знач�
 1. После установки руководитель и владелец подключают подтверждённый вход личных updates. Для проверки включить worker транспорта, `ASSISTANT_TELEGRAM_ENABLED` сайта и галочку Telegram в `/admin/site/assistant`. После изменения env пересоздать только соответствующие контейнеры.
 2. Проверить `available:true` и `lastPoll`. В тестовом чате проверить ответ и карточку, повтор одного update и сохранённый диалог. Проверить тему в действующей служебной группе, зеркало, консультацию, срочную передачу менеджеру, перехват, ответ сотрудника, возврат и закрытие. Сопоставлять по `dialogId`, версии и `event.id`.
 3. Для отключения снять галочку Telegram, затем при необходимости выключить флаги окружения и пересоздать соответствующий контейнер. Интерфейс сайта и служебная группа продолжают работать. Для отката исходников восстановить закрытую копию транспорта и пересоздать его. Перед возвратом сайта на предыдущий утверждённый SHA восстановить совместимый с ним `smoke.sh` из предрелизного снимка конфигурации, затем запустить `release.sh` и выполнить smoke. Аддитивную схему PostgreSQL можно оставить на месте. Восстановление предрелизного снимка применяется по общему регламенту при повреждении данных.
+
+### Получение Credential Rublevka_Transport_Guest
+
+Отключите историю и синхронизацию буфера обмена Windows. Выполните в локальном доверенном PowerShell с доступом по SSH к серверу транспорта.
+
+```powershell
+$guestCredentialValue = ssh -o StrictHostKeyChecking=yes -T root@n8n.n8n-qbit-group.ru "sed -n 's/^TRANSPORT_GUEST_TOKEN=//p' /opt/rublevka-transport/transport.env"
+if ($LASTEXITCODE -ne 0 -or @($guestCredentialValue).Count -ne 1 -or $guestCredentialValue -cnotmatch '^[A-Za-z0-9_-]{43,128}$') {
+    Remove-Variable guestCredentialValue -ErrorAction SilentlyContinue
+    throw 'Не удалось получить значение TRANSPORT_GUEST_TOKEN'
+}
+Set-Clipboard -Value ("Bearer " + $guestCredentialValue)
+Remove-Variable guestCredentialValue
+```
+
+Создайте в n8n Credential типа **Header Auth** с именем **Rublevka_Transport_Guest**. В поле **Name** укажите `Authorization`. В поле **Value** вставьте буфер, который уже содержит префикс `Bearer`. Сразу после сохранения очистите буфер командой `Set-Clipboard -Value ""`.
+
+### Развёртывание AI‑05.1 на staging
+
+1 декабря 2026 года на `rublevka.allqbit.ru` развёрнут согласованный SHA `5985a9bd37dd46d1ecdf66804631cee306341938` из `feat/assistant-ai-01`. PostgreSQL применил миграцию `0007_assistant_telegram`. Перед релизом проверены контрольные суммы копий сайта и транспорта и пробное восстановление данных staging. Транспорт обновлён из того же SHA. Часовой таймер очистки включён, ручной запуск завершился с кодом 0.
+
+Smoke подтвердил публичные страницы, афишу, API знаний и доступность виджета. Виджет проверен в браузере на ширинах 1440 и 390 пикселей. На синтетическом веб-диалоге проверены консультация, память, перехват, ответ сотрудника, возврат управления и закрытие. Отправка внешнего webhook в этом тесте не выполнялась.
+
+Гостевой Telegram выключен в панели, `ASSISTANT_TELEGRAM_ENABLED=false`, `TRANSPORT_GUEST_WORKER=false`. Подписанные настройки вернули `available:false`, гостевые операции вернули `channel_unavailable`, чужие роли получили отказ. Проверены health-check транспорта из существующего контейнера n8n и Bot API `getMe`. Следующий этап — подключение входящего сценария и проверка доставки в реальном личном чате.
 
 ## Смена публичного домена
 
