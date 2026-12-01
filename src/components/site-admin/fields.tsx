@@ -3,13 +3,14 @@ import { useId } from "react";
 import type { CmsMedia } from "@/server/cms/model";
 
 export function Field({
-  label, value, onChange, multiline, hint, type = "text",
+  label, value, onChange, multiline, hint, maxLength, type = "text",
 }: {
   label: string;
   value: string | number | undefined;
   onChange: (value: string) => void;
   multiline?: boolean;
   hint?: string;
+  maxLength?: number;
   type?: "text" | "email" | "number" | "url" | "tel";
 }) {
   const id = useId();
@@ -18,8 +19,8 @@ export function Field({
     <div className="sa-field">
       <label htmlFor={id}>{label}</label>
       {multiline
-        ? <textarea id={id} aria-describedby={advice} rows={3} value={value ?? ""} onChange={(e) => onChange(e.target.value)} />
-        : <input id={id} aria-describedby={advice} type={type} step={type === "number" ? "any" : undefined}
+        ? <textarea id={id} aria-describedby={advice} rows={3} maxLength={maxLength} value={value ?? ""} onChange={(e) => onChange(e.target.value)} />
+        : <input id={id} aria-describedby={advice} maxLength={maxLength} type={type} step={type === "number" ? "any" : undefined}
             value={value ?? ""} onChange={(e) => onChange(e.target.value)} />}
       {hint && <small id={advice}>{hint}</small>}
     </div>

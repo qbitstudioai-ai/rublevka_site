@@ -96,6 +96,7 @@ const parseEventForm = (formData: FormData) =>
     shortDescription: text(formData, "shortDescription"),
     extraInfo: text(formData, "extraInfo"),
     longDescription: text(formData, "longDescription"),
+    assistantKnowledge: formData.has("assistantKnowledge") ? text(formData, "assistantKnowledge") : undefined,
     locationText: text(formData, "locationText"),
     heroFit: text(formData, "heroFit") || "cover",
     price: text(formData, "price"),

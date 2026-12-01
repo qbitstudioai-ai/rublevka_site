@@ -385,6 +385,71 @@ test("publishing media separately clears linked page revisions", async () => {
   );
 });
 
+test("assistant knowledge stays private, follows publication and can be replaced or cleared", async () => {
+  const { assistantRequest } = await import("../assistant/http");
+  const { publishedSite } = await import("./public");
+  const original = { CMS_ENABLED: process.env.CMS_ENABLED, ASSISTANT_KNOWLEDGE_KEY: process.env.ASSISTANT_KNOWLEDGE_KEY };
+  process.env.CMS_ENABLED = "true";
+  process.env.ASSISTANT_KNOWLEDGE_KEY = "local-test-knowledge";
+  const first = "Справочная заметка для гостя.\n\nВторой абзац с кириллицей.";
+  const second = "Изменённая справочная заметка.";
+  async function get(path: string, key?: string) {
+    const response = await assistantRequest(new Request("http://localhost/api/assistant/v1/" + path, {
+      headers: key ? { Authorization: "Bearer " + key } : {},
+    }), path.split("/"));
+    return { status: response.status, ...await response.json() };
+  }
+  try {
+    const contacts = await readDocument("contacts");
+    const rooms = await readDocument("prozhivanie");
+    const services = await readDocument("uslugi");
+    const key = process.env.ASSISTANT_KNOWLEDGE_KEY;
+    const serviceItem = services.published.items.find((item) => item.visible);
+    for (const draft of [first, second, ""]) {
+      const currentContacts = await readDocument("contacts");
+      const currentRooms = await readDocument("prozhivanie");
+      const currentServices = await readDocument("uslugi");
+      const savedContacts = await saveDraft("contacts", { ...contacts.published, guestInformation: {
+        ...contacts.published.guestInformation, restaurant: "Ресторан из тестового каталога",
+        assistantKnowledge: draft, restaurantAssistantKnowledge: draft,
+      } }, currentContacts.revision, editor);
+      const savedRooms = await saveDraft("prozhivanie", { ...rooms.published, items: rooms.published.items.map((item, index) =>
+        index === 0 ? { ...item, assistantKnowledge: draft } : item) }, currentRooms.revision, editor);
+      const savedServices = await saveDraft("uslugi", { ...services.published, assistantKnowledge: draft,
+        items: services.published.items.map((item) => item.id === serviceItem?.id ? { ...item, assistantKnowledge: draft } : item),
+      }, currentServices.revision, editor);
+      if (draft === first)
+        assert.notEqual((await get("complex", key)).data.assistantKnowledge, first);
+      for (const [section, revision] of [
+        ["contacts", savedContacts.revision], ["prozhivanie", savedRooms.revision], ["uslugi", savedServices.revision],
+      ] as const) {
+        await submitDraft(section, revision, editor);
+        await publishDraft(section, (await readDocument(section)).revision, admin);
+      }
+      const routes = ["complex", "services/uslugi", "services/restaurant", "accommodations/" + rooms.published.items[0].id];
+      if (serviceItem) routes.push("services/uslugi-" + serviceItem.id);
+      assert.equal((await get("events/1")).status, 401);
+      for (const path of routes) {
+        assert.equal((await get(path)).status, 401);
+        assert.equal((await get(path, "wrong-key")).status, 401);
+        assert.equal((await get(path, key)).data.assistantKnowledge, draft || null, path);
+      }
+      for (const path of ["accommodations", "services"])
+        assert.doesNotMatch(JSON.stringify(await get(path, key)), /assistantKnowledge/);
+      assert.doesNotMatch(JSON.stringify(await publishedSite()), /assistantKnowledge|restaurantAssistantKnowledge/);
+    }
+    const current = await readDocument("contacts");
+    await assert.rejects(saveDraft("contacts", { ...current.draft, guestInformation: {
+      ...current.draft.guestInformation, assistantKnowledge: "я".repeat(20001),
+    } }, current.revision, editor), CmsError);
+  } finally {
+    for (const [key, value] of Object.entries(original)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  }
+});
+
 test("publishing checks CMS dimensions against the stored image", async () => {
   const media = await readDocument("media");
   const digest = "d".repeat(64);

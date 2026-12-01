@@ -4,14 +4,14 @@ import { mediaUrl } from "../media";
 import { formatRub, priceText } from "../money";
 import type { ActivityView, CommunityView, EventCardView, EventView, PaymentView, RegistrationReceipt } from "../types";
 import { listActivities, listGallery, parseDetails } from "./repo/activities";
-import type { EventRow } from "./repo/events";
+import type { PublicEventRow } from "./repo/events";
 import type { RegistrationWithActivities } from "./repo/registrations";
 import { getSettings } from "./repo/settings";
 import { usesPhone, usesQr } from "./validation";
 
 /** Преобразование записей БД в модели публичных страниц. */
 
-export function toEventView(event: EventRow): EventView {
+export function toEventView(event: PublicEventRow): EventView {
   const hero = mediaUrl(event.hero_image);
   const schedule = formatEventSchedule(event);
   const { day, month } = eventDateParts(event.event_date);
@@ -36,7 +36,7 @@ export function toEventView(event: EventRow): EventView {
 }
 
 /** Карточка для списка на главной; `today` — сегодняшняя дата по времени комплекса. */
-export function toEventCardView(event: EventRow, today: string): EventCardView {
+export function toEventCardView(event: PublicEventRow, today: string): EventCardView {
   const { weekday } = eventDateParts(event.event_date);
   const soonLabel = event.event_date === today ? "Сегодня" : event.event_date === nextIsoDate(today) ? "Завтра" : null;
   return { ...toEventView(event), isoDate: event.event_date, weekday, soonLabel };

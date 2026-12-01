@@ -136,6 +136,7 @@ export default async function AdminEventPage({ params, searchParams }: PageProps
               price: kopecksToInput(event.price_kopecks),
               extraInfo: event.extra_info,
               longDescription: event.long_description,
+              assistantKnowledge: event.assistant_knowledge,
               shortDescription: event.short_description,
               locationText: event.location_text ?? "",
               status: event.status,

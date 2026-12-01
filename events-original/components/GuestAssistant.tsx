@@ -83,8 +83,8 @@ export function GuestAssistant({ connected = true }: { connected?: boolean }) {
                 {message.status === "failed" && <small>Ответ не получен.</small>}
                 {message.cards.map((card, index) => (
                   <a className={styles.card} href={card.url} key={index}>
-                    {card.photo && <Image unoptimized src={card.photo} width={96} height={64} alt="" />}
-                    {card.title}
+                    {card.photo && <Image unoptimized src={card.photo} width={76} height={52} alt="" />}
+                    <span>{card.title}</span>
                   </a>
                 ))}
               </div>

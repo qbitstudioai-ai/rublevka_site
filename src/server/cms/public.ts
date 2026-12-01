@@ -1,7 +1,7 @@
 import type { MediaAsset } from "@/content/media";
 import { siteDefaults } from "./defaults";
 import type { SiteData, SiteKey } from "./model";
-import { readPublishedSite } from "./store";
+import { readPublished, readPublishedSite } from "./store";
 
 export const cmsEnabled = () => process.env.CMS_ENABLED === "true";
 
@@ -13,7 +13,7 @@ export async function publishedSite(): Promise<SiteData> {
 export async function publicContent<K extends SiteKey>(
   key: K,
 ): Promise<SiteData[K]> {
-  return (await publishedSite())[key];
+  return cmsEnabled() ? readPublished(key, true) : siteDefaults[key];
 }
 
 export type MediaCatalog = Readonly<Record<string, MediaAsset>>;

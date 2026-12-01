@@ -23,12 +23,18 @@ export type EventRow = {
   extra_info: string;
   /** Подробное описание — свиток «Подробнее» в шапке; '' — свитка нет. */
   long_description: string;
+  assistant_knowledge: string;
   status: EventStatus;
   created_at: string;
   updated_at: string;
 };
 
 export type EventListRow = EventRow & { registrations_count: number };
+export type PublicEventRow = Omit<EventRow, "assistant_knowledge">;
+
+export const publicEventColumns = `id, slug, title, event_date, start_time, end_date, end_time,
+  short_description, location_text, hero_image, hero_fit, price_kopecks, extra_info,
+  long_description, status, created_at, updated_at`;
 
 export class SlugTakenError extends Error {
   constructor() {
@@ -64,20 +70,20 @@ export function getPublishedEventBySlug(db: Database.Database, slug: string): Ev
  * Публичный список мероприятий: опубликованные, с датой не раньше сегодняшней, ближайшие первыми.
  * Черновики, архив и прошедшие мероприятия в список не попадают.
  */
-export function listUpcomingPublishedEvents(db: Database.Database, today: string): EventRow[] {
+export function listUpcomingPublishedEvents(db: Database.Database, today: string): PublicEventRow[] {
   return db
-    .prepare("SELECT * FROM events WHERE status = 'published' AND event_date >= ? ORDER BY event_date ASC, start_time ASC, id ASC")
-    .all(today) as EventRow[];
+    .prepare(`SELECT ${publicEventColumns} FROM events WHERE status = 'published' AND event_date >= ? ORDER BY event_date ASC, start_time ASC, id ASC`)
+    .all(today) as PublicEventRow[];
 }
 
 export function createEvent(db: Database.Database, input: EventInput, heroImage: string | null): number {
   try {
     const result = db
       .prepare(
-        `INSERT INTO events (slug, title, event_date, start_time, end_date, end_time, short_description, location_text, hero_image, hero_fit, price_kopecks, extra_info, long_description, status)
-         VALUES (@slug, @title, @eventDate, @startTime, @endDate, @endTime, @shortDescription, @locationText, @heroImage, @heroFit, @priceKopecks, @extraInfo, @longDescription, @status)`,
+        `INSERT INTO events (slug, title, event_date, start_time, end_date, end_time, short_description, location_text, hero_image, hero_fit, price_kopecks, extra_info, long_description, assistant_knowledge, status)
+         VALUES (@slug, @title, @eventDate, @startTime, @endDate, @endTime, @shortDescription, @locationText, @heroImage, @heroFit, @priceKopecks, @extraInfo, @longDescription, @assistantKnowledge, @status)`,
       )
-      .run({ ...input, heroImage });
+      .run({ ...input, heroImage, assistantKnowledge: input.assistantKnowledge ?? "" });
     return Number(result.lastInsertRowid);
   } catch (error) {
     if (isUniqueSlugViolation(error)) throw new SlugTakenError();
@@ -100,9 +106,10 @@ export function updateEvent(db: Database.Database, id: number, input: EventInput
       `UPDATE events SET slug = @slug, title = @title, event_date = @eventDate, start_time = @startTime,
          end_date = @endDate, end_time = @endTime,
          short_description = @shortDescription, location_text = @locationText, hero_image = @heroImage,
-         hero_fit = @heroFit, price_kopecks = @priceKopecks, extra_info = @extraInfo, long_description = @longDescription, status = @status, updated_at = ${NOW}
+         hero_fit = @heroFit, price_kopecks = @priceKopecks, extra_info = @extraInfo, long_description = @longDescription,
+         assistant_knowledge = @assistantKnowledge, status = @status, updated_at = ${NOW}
        WHERE id = @id`,
-    ).run({ ...input, heroImage: nextHero, id });
+    ).run({ ...input, heroImage: nextHero, assistantKnowledge: input.assistantKnowledge ?? current.assistant_knowledge, id });
   } catch (error) {
     if (isUniqueSlugViolation(error)) throw new SlugTakenError();
     throw error;

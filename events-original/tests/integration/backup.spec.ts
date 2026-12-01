@@ -56,6 +56,8 @@ test.describe("резервное копирование", () => {
     db.prepare(
       "INSERT INTO registrations (public_id, event_id, full_name, phone, messenger, fixed_total_kopecks) VALUES ('wal-only', 1, 'Иванов Иван', '+79000000000', NULL, 0)",
     ).run();
+    const note = "Справка из WAL.\n\nВторой абзац.";
+    db.prepare("UPDATE events SET assistant_knowledge = ? WHERE id = 1").run(note);
     expect(fs.statSync(`${databasePath}-wal`).size).toBeGreaterThan(0);
 
     const result = await createBackup({ databasePath, uploadsDir, backupDir, now: new Date("2026-10-16T17:59:03Z") });
@@ -75,7 +77,8 @@ test.describe("резервное копирование", () => {
     expect(copy.pragma("integrity_check", { simple: true })).toBe("ok");
     expect(copy.pragma("journal_mode", { simple: true })).toBe("delete");
     expect(copy.prepare("SELECT full_name FROM registrations WHERE public_id = 'wal-only'").get()).toEqual({ full_name: "Иванов Иван" });
-    expect(copy.prepare("SELECT COUNT(*) AS c FROM schema_migrations").get()).toEqual({ c: 9 });
+    expect(copy.prepare("SELECT assistant_knowledge FROM events WHERE id = 1").get()).toEqual({ assistant_knowledge: note });
+    expect(copy.prepare("SELECT COUNT(*) AS c FROM schema_migrations").get()).toEqual({ c: 10 });
     copy.close();
     db.close();
 

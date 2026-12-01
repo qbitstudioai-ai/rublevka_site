@@ -47,11 +47,25 @@ export async function seedSiteContent() {
   return rows.length;
 }
 
+// Keep assistant-only text out of public queries and their serialized page props.
+const publicDocument = sql<unknown>`
+  CASE
+    WHEN ${cmsSiteDocuments.key} = 'contacts' THEN
+      ${cmsSiteDocuments.published} #- '{guestInformation,assistantKnowledge}' #- '{guestInformation,restaurantAssistantKnowledge}'
+    WHEN ${cmsSiteDocuments.key} <> 'media' AND jsonb_typeof(${cmsSiteDocuments.published}->'items') = 'array' THEN
+      jsonb_set(${cmsSiteDocuments.published} - 'assistantKnowledge', '{items}',
+        COALESCE((SELECT jsonb_agg(item - 'assistantKnowledge' ORDER BY position)
+          FROM jsonb_array_elements(${cmsSiteDocuments.published}->'items') WITH ORDINALITY AS entry(item, position)), '[]'::jsonb))
+    ELSE ${cmsSiteDocuments.published}
+  END
+`;
+
 export async function readPublished<K extends SiteKey>(
   key: K,
+  publicOnly = false,
 ): Promise<SiteData[K]> {
   const [row] = await db
-    .select({ published: cmsSiteDocuments.published })
+    .select({ published: publicOnly ? publicDocument : cmsSiteDocuments.published })
     .from(cmsSiteDocuments)
     .where(eq(cmsSiteDocuments.key, key));
   if (!row) throw new CmsError("Опубликованный документ CMS отсутствует.");
@@ -78,11 +92,13 @@ export async function readDocument<K extends SiteKey>(key: K) {
   };
 }
 
-export async function readPublishedSite(): Promise<SiteData> {
+export async function readPublishedSite(knowledgeKey?: SiteKey): Promise<SiteData> {
   const rows = await db
     .select({
       key: cmsSiteDocuments.key,
-      published: cmsSiteDocuments.published,
+      published: knowledgeKey
+        ? sql<unknown>`CASE WHEN ${cmsSiteDocuments.key} = ${knowledgeKey} THEN ${cmsSiteDocuments.published} ELSE ${publicDocument} END`
+        : publicDocument,
     })
     .from(cmsSiteDocuments);
   const byKey = new Map(rows.map((row) => [row.key, row.published]));

@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { parseRublesToKopecks } from "../money";
 import { SLUG_PATTERN } from "../slug";
+import { ASSISTANT_KNOWLEDGE_LIMIT, normalizeAssistantKnowledge } from "../shared/assistant-knowledge";
 
 /** Все данные из браузера и админпанели считаются недоверенными и проходят эти схемы. */
 
@@ -120,6 +121,9 @@ export const eventSchema = z
     extraInfo: z.string().trim().max(2000, "Текст слишком длинный — до 2000 символов.").default(""),
     // Подробное описание для свитка «Подробнее»; длина намеренно не ограничена, пусто — свитка нет.
     longDescription: z.string().trim().default(""),
+    assistantKnowledge: z.string().transform(normalizeAssistantKnowledge)
+      .pipe(z.string().max(ASSISTANT_KNOWLEDGE_LIMIT, "Дополнительная информация — до 20 000 символов."))
+      .transform((value) => value.trim()).optional(),
     // Стоимость участия в рублях; пустое поле — участие бесплатное.
     price: z.string().trim().max(20, "Слишком длинная сумма.").default(""),
     status: eventStatusSchema,

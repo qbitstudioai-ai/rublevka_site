@@ -30,6 +30,7 @@ try {
     for (const event of original.prepare("SELECT * FROM events WHERE status = 'published'").all()) {
       if (local.prepare("SELECT 1 FROM events WHERE slug = ?").get(event.slug)) continue;
       const { id, ...content } = event;
+      delete content.assistant_knowledge;
       copyMedia(content.hero_image);
       importRow("events", content);
       const target = local.prepare("SELECT id FROM events WHERE slug = ?").get(event.slug).id;

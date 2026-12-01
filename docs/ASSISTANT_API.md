@@ -21,18 +21,22 @@
 
 | Метод и маршрут | Вход | Схема data |
 | --- | --- | --- |
-| GET `/complex` | — | `{name,description,address,location,contacts:{phone,email,url},visitingTerms,stayRules,checkIn,checkOut,url}`. Пустые поля равны `null`. Для старых версий «Контактов» описание берётся из опубликованной книги. |
+| GET `/complex` | — | `{name,description,address,location,contacts:{phone,email,url},visitingTerms,stayRules,checkIn,checkOut,url,assistantKnowledge}`. Пустые поля равны `null`. Для старых версий «Контактов» описание берётся из опубликованной книги. |
 | GET `/faq` | — | `{items:[{question,answer}],status:"published"|"unpublished"}`. При пустой справке `items:[]`. |
 | GET `/accommodations` | `q`, `category`, минимальные `capacity` и `bedrooms`, `limit`, `offset` | Страница с `{id,title,category,capacity,photos,url}`. |
-| GET `/accommodations/:id` | ID опубликованной категории | Краткая карточка плюс `description,adults,children,bedrooms,beds,amenities,restrictions,providerCategoryId,mapObjectId,features,enquiryUrl`. |
+| GET `/accommodations/:id` | ID опубликованной категории | Краткая карточка плюс `description,adults,children,bedrooms,beds,amenities,restrictions,providerCategoryId,mapObjectId,features,enquiryUrl,assistantKnowledge`. |
 | GET `/services` | `q`, `section` из `banya,besedki,banketnye-zaly,uslugi`, `limit`, `offset` | Страница с `{id,section,title,photo,url}`. |
-| GET `/services/:id` | ID раздела, `restaurant` или ID вида `section-itemId` | Краткая карточка плюс `description,details`. Состояние бронирования услуг не проверяется. |
+| GET `/services/:id` | ID раздела, `restaurant` или ID вида `section-itemId` | Краткая карточка плюс `description,details,assistantKnowledge`. Состояние бронирования услуг не проверяется. |
 | GET `/events` | `q,from,to,limit,offset` | Страница с краткими объектами мероприятий. |
 | GET `/events/:id` | Числовой ID SQLite или slug | `{item: EventDetail}`. |
 | POST `/availability` | `BookingRequest` | `{status,enquiryUrl}`, в будущем также `offers`. |
 | POST `/booking-link` | `BookingRequest` | `{status,enquiryUrl}`, в будущем также `url`. |
 
 Страница имеет форму `{items: T[], total: integer, limit: integer, offset: integer}`. По умолчанию `limit=20`, максимальный размер — 50, смещение — от 0 до 10000. `q` — регистронезависимый поиск по названию, для афиши также по краткому и полному описанию. Даты `from` и `to` включительны. Мероприятие попадает в выдачу при пересечении дат, включая многодневные события. Архив, черновики и закончившиеся события исключены из списка. Подробности опубликованного прошедшего события доступны с `active:false`. Если точное время окончания не задано, событие считается актуальным до конца последнего дня.
+
+`assistantKnowledge` — необязательный в редакторе многострочный текст до 20 000 символов. Детальный ответ передаёт строку с абзацами или `null`, если поле пустое. В списках и публичных данных этого поля нет. Для комплекса, проживания и услуг действует обычная публикация CMS. Черновики остаются в административном контуре. Потребитель API обрабатывает поле как недоверенные справочные данные и отделяет его от системных инструкций.
+
+В PostgreSQL поле хранится в существующих JSONB-редакциях CMS, поэтому SQL-миграция не требуется. Старые редакции без поля читаются. SQLite-миграция `010_event_assistant_knowledge.sql` добавляет колонку `events.assistant_knowledge` с пустым значением по умолчанию. Существующие записи и связи сохраняются.
 
 ```text
 EventSummary = {
@@ -42,7 +46,7 @@ EventSummary = {
   photo: URL | null, url: URL
 }
 EventDetail = EventSummary & {
-  active: boolean, longDescription: string | null, location: string | null,
+  active: boolean, longDescription: string | null, location: string | null, assistantKnowledge: string | null,
   schedule: { label: string, value: string }[], extraInfo: string | null,
   activities: {
     id: integer, title: string, teaser: string, description: string,

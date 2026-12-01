@@ -2,6 +2,8 @@ import { z } from "zod";
 import { getSiteUrl } from "../site-url";
 import { cmsEnabled, publishedSite, contactLinks } from "../cms/public";
 import type { SiteData } from "../cms/model";
+import { siteDefaults } from "../cms/defaults";
+import { readPublishedSite } from "../cms/store";
 import { ApiError } from "./security";
 import { objectId } from "./booking";
 
@@ -84,6 +86,7 @@ export async function events(id?: string, query = new URLSearchParams()) {
     const item = result.item;
     return { item: {
       ...eventLinks(item),
+      assistantKnowledge: item.assistantKnowledge || null,
       registrationUrl: item.registrationUrl ? siteLink(item.registrationUrl) : null,
       activities: item.activities.map((activity) => ({
         ...activity,
@@ -100,8 +103,13 @@ export async function knowledge(resource: string, id: string | undefined, query:
   if (resource === "events") return envelope("events-original/sqlite", await events(id, query));
   if (!["complex", "faq", "accommodations", "services"].includes(resource) ||
       (id && (resource === "faq" || resource === "complex"))) throw new ApiError(404, "not_found");
-  const site = await publishedSite();
-  const source = cmsEnabled() ? "cms/published" : "site/defaults";
+  const published = cmsEnabled();
+  const knowledgeKey = resource === "complex" || (resource === "services" && id === "restaurant") ? "contacts"
+    : resource === "accommodations" && id ? "prozhivanie"
+      : resource === "services" && id ? serviceSections.find((section) => id === section || id.startsWith(section + "-"))
+        : undefined;
+  const site = published ? await readPublishedSite(knowledgeKey) : siteDefaults;
+  const source = published ? "cms/published" : "site/defaults";
   const info = site.contacts.guestInformation;
   if (resource === "complex") return envelope(source, {
     name: "Загородный комплекс «Рублевка»", description: (info?.description ?? site.book.description) || null,
@@ -109,6 +117,7 @@ export async function knowledge(resource: string, id: string | undefined, query:
     contacts: { phone: site.contacts.phone, email: site.contacts.email, url: siteLink("/kontakty") },
     visitingTerms: info?.visitingTerms || null, stayRules: info?.stayRules || null,
     checkIn: info?.checkIn || null, checkOut: info?.checkOut || null, url: siteLink("/"),
+    assistantKnowledge: info?.assistantKnowledge || null,
   });
   if (resource === "faq") {
     const items = info?.faq ?? [];
@@ -118,7 +127,15 @@ export async function knowledge(resource: string, id: string | undefined, query:
   if (id) {
     const item = items.find((item) => item.id === (resource === "services" ? serviceId : objectId).parse(id));
     if (!item) throw new ApiError(404, "not_found");
-    return envelope(source, item);
+    if ("section" in item) {
+      const guide = site[item.section];
+      const note = item.id === "restaurant" ? info?.restaurantAssistantKnowledge
+        : item.id === item.section ? guide.assistantKnowledge
+          : guide.items.find((entry) => item.id === item.section + "-" + entry.id)?.assistantKnowledge;
+      return envelope(source, { ...item, assistantKnowledge: note || null });
+    }
+    const note = site.prozhivanie.items.find((entry) => entry.id === item.id)?.assistantKnowledge;
+    return envelope(source, { ...item, assistantKnowledge: note || null });
   }
   const filters = z.strictObject({
     ...pageQuery, q: z.string().trim().min(1).max(120).optional(),

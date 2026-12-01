@@ -3,6 +3,7 @@
 import { useActionState, useState } from "react";
 import type { ActionState } from "@/app/admin/actions";
 import { suggestSlug } from "@/lib/slug";
+import { ASSISTANT_KNOWLEDGE_HINT, ASSISTANT_KNOWLEDGE_LABEL, ASSISTANT_KNOWLEDGE_LIMIT } from "@/lib/shared/assistant-knowledge";
 import { FieldError, FormMessage, ImageInput, submitWithoutReset, SubmitButton } from "./FormParts";
 
 export type EventFormValues = {
@@ -17,6 +18,7 @@ export type EventFormValues = {
   extraInfo: string;
   /** Подробное описание — свиток «Подробнее» в шапке страницы регистрации. */
   longDescription: string;
+  assistantKnowledge: string;
   locationText: string;
   heroFit: "cover" | "contain";
   /** Стоимость участия в рублях; пусто — бесплатно. */
@@ -258,6 +260,17 @@ export function EventForm({ mode, initial, origin, action }: Props) {
           длину текста. Длина не ограничена, абзацы и переносы строк сохраняются. Пусто — свитка нет.
         </p>
         <FieldError id="longDescription-error" message={errors.longDescription} />
+      </div>
+
+      <div className="a-field">
+        <label className="a-label" htmlFor="assistantKnowledge">{ASSISTANT_KNOWLEDGE_LABEL}</label>
+        <textarea id="assistantKnowledge" name="assistantKnowledge" rows={5}
+          maxLength={ASSISTANT_KNOWLEDGE_LIMIT} value={values.assistantKnowledge}
+          aria-invalid={errors.assistantKnowledge ? true : undefined}
+          aria-describedby={errors.assistantKnowledge ? "assistantKnowledge-hint assistantKnowledge-error" : "assistantKnowledge-hint"}
+          onChange={(event) => set("assistantKnowledge", event.target.value)} />
+        <p className="a-hint" id="assistantKnowledge-hint">{ASSISTANT_KNOWLEDGE_HINT}</p>
+        <FieldError id="assistantKnowledge-error" message={errors.assistantKnowledge} />
       </div>
 
       <div className="a-field">

@@ -5,6 +5,14 @@
   --paper: #fff1d2;
   --wine: #752a25;
   --pad: .65rem;
+  --message-font: 14px;
+  --card-font: 13px;
+  --input-font: 16px;
+  --message-line-height: 1.4;
+  --message-pad: 9px;
+  --card-gap: 4px;
+  --card-media-width: 76px;
+  --card-media-height: 52px;
   --carving: url("/meropriyatiya/art/assistant-frame.webp");
   --portrait: url("/meropriyatiya/art/assistant.webp");
   --shadow: 0 .5rem 1.6rem #25150870;
@@ -44,14 +52,20 @@
 .widget button:disabled { opacity: .55; cursor: default; }
 .widget :focus-visible { outline: 3px solid var(--edge); outline-offset: -3px; }
 .history { overflow: auto; overscroll-behavior: contain; padding: var(--pad); background: #e7c997; }
-.message, .reply { background: var(--paper); padding: var(--pad); overflow-wrap: anywhere; }
+.message, .reply, .answer {
+  background: var(--paper);
+  padding: var(--message-pad);
+  overflow-wrap: anywhere;
+  font-size: var(--message-font);
+  line-height: var(--message-line-height);
+}
 .message { border-width: 8px 5px; }
 .message p { margin: 0; }
 .message p + p, .reply { margin: .55rem 0 0; }
 .reply { margin-left: 12%; border-radius: .5rem; color: var(--paper); background: var(--wine); white-space: pre-wrap; }
 .form { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .35rem; }
 .form small { grid-column: 1/-1; font-size: .75rem; }
-.form input { width: 100%; box-sizing: border-box; min-height: 2.4rem; padding-inline: var(--pad); color: var(--ink); background: var(--paper); border: 1px solid var(--edge); font: inherit; }
+.form input { width: 100%; box-sizing: border-box; min-height: 2.4rem; padding-inline: var(--pad); color: var(--ink); background: var(--paper); border: 1px solid var(--edge); font: inherit; font-size: var(--input-font); }
 .launcher { width: 4.6rem; height: 4.6rem; border-width: 7px; box-shadow: var(--shadow); }
 .collapsed { display: grid; }
 .chatButton, .closePhoto {
@@ -83,16 +97,29 @@
   line-height: 1;
 }
 
-.answer, .card {
-  padding: var(--pad);
+.answer { color: var(--ink); margin-block-start: var(--pad); white-space: pre-wrap; }
+.answer p, .reply p { margin: 0; }
+.card {
+  display: flex;
+  align-items: center;
+  gap: var(--message-pad);
+  padding: var(--card-gap);
   background: var(--paper);
   color: var(--ink);
+  border: 1px solid var(--edge);
+  font-size: var(--card-font);
   overflow-wrap: anywhere;
+  white-space: normal;
 }
-.answer { margin-block-start: var(--pad); white-space: pre-wrap; }
-.answer p, .reply p { margin: 0; }
-.card { display: flex; gap: var(--pad); align-items: center; border: 1px solid var(--edge); }
-.card + .card { margin-block-start: var(--pad); }
-.card img { object-fit: cover; max-width: 35%; }
+.answer p + .card, .card + .card { margin-block-start: var(--card-gap); }
+.card img {
+  flex: none;
+  width: auto;
+  height: auto;
+  max-width: min(var(--card-media-width), 35%);
+  max-height: var(--card-media-height);
+  object-fit: contain;
+}
+.card span { min-width: 0; }
 .form .reset { grid-column: 1 / -1; justify-self: start; padding-inline: var(--pad); }
 .form a { color: var(--wine); }

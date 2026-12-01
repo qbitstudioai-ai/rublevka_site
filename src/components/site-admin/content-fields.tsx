@@ -4,6 +4,7 @@ import { Fragment } from "react";
 import { sectionIds, sections, type SectionId } from "@/content/sections";
 import { Field, MoveButtons, moveAt } from "./fields";
 import { PhotosField } from "./photo-field";
+import { ASSISTANT_KNOWLEDGE_HINT, ASSISTANT_KNOWLEDGE_LABEL, ASSISTANT_KNOWLEDGE_LIMIT } from "../../../events-original/lib/shared/assistant-knowledge";
 
 type SpareMedia = {
   items: SiteData["media"]["items"];
@@ -15,6 +16,11 @@ type MetadataFields = { title: string; description: string; indexable: boolean }
 type Guide = SiteData[SectionId];
 type Book = SiteData["book"];
 type Contacts = SiteData["contacts"];
+
+function AssistantKnowledgeField({ value, onChange }: { value?: string; onChange: (value: string) => void }) {
+  return <Field label={ASSISTANT_KNOWLEDGE_LABEL} hint={ASSISTANT_KNOWLEDGE_HINT}
+    multiline maxLength={ASSISTANT_KNOWLEDGE_LIMIT} value={value} onChange={onChange} />;
+}
 
 export function SeoFields({
   value, change, canonical,
@@ -48,6 +54,8 @@ export function GuideFields({
           onChange={(intro) => change({ ...value, intro })} />
         <Field label="Основной текст" multiline value={value.body}
           onChange={(body) => change({ ...value, body })} />
+        {value.action === "enquire" && <AssistantKnowledgeField value={value.assistantKnowledge}
+          onChange={(assistantKnowledge) => change({ ...value, assistantKnowledge })} />}
         <PhotosField label="Главная фотография" items={items} draftMedia={draftMedia}
           value={value.photo} onChange={(photo) => change({ ...value, photo })} onUpload={uploadPhoto} />
         <Field label="Подпись к главной фотографии" value={value.caption}
@@ -72,6 +80,9 @@ export function GuideFields({
                     onChange={(detail) => update({ detail })} />
                   <Field label="Описание объекта" multiline value={item.description}
                     onChange={(description) => update({ description })} />
+                  {(value.action === "stay" || value.action === "enquire") &&
+                    <AssistantKnowledgeField value={item.assistantKnowledge}
+                      onChange={(assistantKnowledge) => update({ assistantKnowledge })} />}
                   {item.room && (
                     <div className="sa-fields">
                       {([
@@ -272,6 +283,7 @@ export function ContactFields({ value, change }: Change<Contacts>) {
       <section className="sa-panel">
         <h2>Справочная информация для гостей</h2>
         <Field label="Описание комплекса" value={info.description} multiline onChange={(description) => updateInfo({ description })} />
+        <AssistantKnowledgeField value={info.assistantKnowledge} onChange={(assistantKnowledge) => updateInfo({ assistantKnowledge })} />
         <Field label="Правила посещения" value={info.visitingTerms} multiline onChange={(visitingTerms) => updateInfo({ visitingTerms })} />
         <Field label="Правила проживания" value={info.stayRules} multiline onChange={(stayRules) => updateInfo({ stayRules })} />
         <div className="sa-fields">
@@ -283,6 +295,9 @@ export function ContactFields({ value, change }: Change<Contacts>) {
           </label>
         </div>
         <Field label="Информация о ресторане" value={info.restaurant} multiline onChange={(restaurant) => updateInfo({ restaurant })} />
+        {(info.restaurant?.trim() || info.restaurantAssistantKnowledge) &&
+          <AssistantKnowledgeField value={info.restaurantAssistantKnowledge}
+            onChange={(restaurantAssistantKnowledge) => updateInfo({ restaurantAssistantKnowledge })} />}
         <h3>Частые вопросы</h3>
         {info.faq?.map((entry, index, faq) => (
           <div className="sa-item sa-stack" key={index}>

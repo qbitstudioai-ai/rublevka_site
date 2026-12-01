@@ -31,6 +31,7 @@ export default async function NewEventPage() {
           price: "",
           extraInfo: "",
           longDescription: "",
+          assistantKnowledge: "",
           shortDescription: "Заполните данные участника и, если хотите, добавьте активности к своему дню.",
           locationText: "",
           status: "draft",

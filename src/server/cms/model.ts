@@ -10,6 +10,10 @@ import {
 import { mediaCatalog, type MediaAsset } from "@/content/media";
 import { sections, type SectionId } from "@/content/sections";
 import { roomLabels } from "@/content/stay-request";
+import { ASSISTANT_KNOWLEDGE_LIMIT, normalizeAssistantKnowledge } from "../../../events-original/lib/shared/assistant-knowledge";
+
+const assistantKnowledge = z.string().transform(normalizeAssistantKnowledge)
+  .pipe(z.string().max(ASSISTANT_KNOWLEDGE_LIMIT)).transform((value) => value.trim()).optional();
 
 export const lodgingSchema = z.strictObject({
   capacity: z.number().int().min(1).max(100).optional(),
@@ -25,6 +29,7 @@ export type CmsItem = Omit<GuideItem, "photo"> & {
   id: string;
   photo?: string;
   visible: boolean;
+  assistantKnowledge?: string;
   lodging?: z.infer<typeof lodgingSchema>;
 };
 export type CmsGuide = Omit<GuidePage, "items" | "photo" | "gallery"> & {
@@ -32,6 +37,7 @@ export type CmsGuide = Omit<GuidePage, "items" | "photo" | "gallery"> & {
   items: CmsItem[];
   gallery?: string[];
   body?: string;
+  assistantKnowledge?: string;
   indexable: boolean;
 };
 export type CmsRequiredPhotoChapter = Omit<PhotoChapter, "photo"> & {
@@ -51,6 +57,8 @@ export type CmsBook = {
   indexable: boolean;
 };
 const guestInformation = z.object({
+  assistantKnowledge,
+  restaurantAssistantKnowledge: assistantKnowledge,
   description: z.string().trim().max(3000).optional(),
   visitingTerms: z.string().trim().max(3000).optional(),
   stayRules: z.string().trim().max(3000).optional(),
@@ -124,6 +132,7 @@ const guideSchema = z.object({
   heading: text(100),
   intro: text(1000),
   body: optionalText(12000),
+  assistantKnowledge,
   photo: id,
   caption: text(300),
   action: z.enum(["stay", "enquire", "map", "photos"]),
@@ -138,6 +147,7 @@ const guideSchema = z.object({
         room: rooms.optional(),
         photo: id.optional(),
         visible: z.boolean(),
+        assistantKnowledge,
         lodging: lodgingSchema.optional(),
       }),
     )

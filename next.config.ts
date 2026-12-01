@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 const eventsOrigin = process.env.EVENTS_ORIGINAL_ORIGIN ?? "http://127.0.0.1:3271";
 
 const nextConfig: NextConfig = {
+  // The CMS saves whole sections, including up to 100 multi-line descriptions.
+  experimental: { serverActions: { bodySizeLimit: "16mb" } },
   distDir: process.env.EVENTS_MOUNT_LOCAL === "1" ? ".next/mounted" : ".next",
   async rewrites() {
     return {

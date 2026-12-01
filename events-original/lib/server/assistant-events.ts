@@ -2,7 +2,7 @@ import type Database from "better-sqlite3";
 import { z } from "zod";
 import { APP_TIME_ZONE, todayIso } from "../format";
 import { getPublicActivities, toEventView } from "./public-data";
-import { getEventById, getPublishedEventBySlug, type EventRow } from "./repo/events";
+import { getEventById, getPublishedEventBySlug, publicEventColumns, type PublicEventRow } from "./repo/events";
 
 export const assistantEventQuery = z.strictObject({
   id: z.string().regex(/^[a-z0-9][a-z0-9-]{0,79}$/).optional(),
@@ -13,7 +13,7 @@ export const assistantEventQuery = z.strictObject({
 }).refine(({ from, to }) => !from || !to || from <= to);
 
 function eventPath(slug: string) { return "/meropriyatiya/event/" + encodeURIComponent(slug); }
-function summary(row: EventRow) {
+function summary(row: PublicEventRow) {
   const view = toEventView(row);
   return {
     id: row.id, slug: row.slug, title: view.title, startsOn: row.event_date, startsAt: row.start_time,
@@ -23,7 +23,7 @@ function summary(row: EventRow) {
   };
 }
 
-function current(row: EventRow, today: string, time: string) {
+function current(row: PublicEventRow, today: string, time: string) {
   const end = row.end_date ?? row.event_date;
   return end > today || (end === today && (!row.end_time || row.end_time > time));
 }
@@ -39,17 +39,18 @@ export function assistantEvents(db: Database.Database, id: string | null, params
     return { total: 1, item: {
       ...summary(row), active: current(row, today, time), longDescription: view.longDescription || null, location: view.locationLabel || null,
       schedule: view.scheduleFacts, extraInfo: view.extraInfo || null,
+      assistantKnowledge: row.assistant_knowledge || null,
       activities: getPublicActivities(db, row.id),
       registrationUrl: current(row, today, time) && row.event_date >= today ? eventPath(row.slug) : null,
     } };
   }
   const rows = db.prepare(`
-    SELECT * FROM events
+    SELECT ${publicEventColumns} FROM events
     WHERE status = 'published'
       AND COALESCE(end_date, event_date) >= ?
       AND (? IS NULL OR event_date <= ?)
     ORDER BY event_date, start_time, id
-  `).all(filter.from && filter.from > today ? filter.from : today, filter.to ?? null, filter.to ?? null) as EventRow[];
+  `).all(filter.from && filter.from > today ? filter.from : today, filter.to ?? null, filter.to ?? null) as PublicEventRow[];
   const q = filter.q?.toLocaleLowerCase("ru");
   const items = rows.filter((row) => current(row, today, time) &&
     (!q || [row.title, row.short_description, row.long_description].some((value) => value.toLocaleLowerCase("ru").includes(q))));

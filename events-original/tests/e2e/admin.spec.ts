@@ -70,10 +70,11 @@ test.describe("доступ к админпанели", () => {
 });
 
 /** Создаёт мероприятие через форму и возвращает его id и slug. */
-async function createEvent(page: Page, title: string, eventDate?: string) {
+async function createEvent(page: Page, title: string, eventDate?: string, assistantKnowledge?: string) {
   await page.goto("/meropriyatiya/admin/events/new");
   await page.getByLabel("Название мероприятия").fill(title);
   if (eventDate) await page.getByLabel("Дата начала").fill(eventDate);
+  if (assistantKnowledge) await page.getByLabel("Дополнительная информация для ИИ-ассистента", { exact: true }).fill(assistantKnowledge);
   const slug = await page.getByLabel("Адрес страницы (slug)").inputValue();
   expect(slug).toMatch(/^[a-z0-9-]+$/);
   await page.getByLabel("Главная фотография").setInputFiles(await imageFixture("hero.jpg", "#5a8a5a", 2600, 1600));
@@ -82,6 +83,28 @@ async function createEvent(page: Page, title: string, eventDate?: string) {
   const id = Number(/events\/(\d+)/.exec(page.url())![1]);
   return { id, slug };
 }
+
+test("дополнительные знания мероприятия редактируются и остаются закрытыми", async ({ page }) => {
+  await login(page);
+  const first = "Закрытая синтетическая справка.\n\nВторой абзац.";
+  const { slug } = await createEvent(page, uniqueName("Справка ИИ"), undefined, first);
+  const field = page.getByLabel("Дополнительная информация для ИИ-ассистента", { exact: true });
+  await expect(field).toHaveValue(first);
+  await expect(field).toHaveAttribute("maxlength", "20000");
+  await page.getByRole("button", { name: "Опубликовать" }).click();
+  await expect(page.getByText("Опубликовано").first()).toBeVisible();
+  const publicResponse = await page.request.get(`/meropriyatiya/event/${slug}`);
+  expect(publicResponse.status()).toBe(200);
+  expect(await publicResponse.text()).not.toMatch(/Закрытая синтетическая справка|assistantKnowledge/);
+
+  for (const value of ["Обновлённая синтетическая справка.", ""]) {
+    await field.fill(value);
+    await page.getByRole("button", { name: "Сохранить изменения" }).click();
+    await expect(page.getByText("Изменения сохранены.")).toBeVisible();
+    await page.reload();
+    await expect(field).toHaveValue(value);
+  }
+});
 
 async function addActivity(page: Page, eventId: number, data: { title: string; type: "fixed" | "free" | "contact"; price?: string; photo?: string }) {
   await page.goto(`/meropriyatiya/admin/events/${eventId}/activities/new`);
