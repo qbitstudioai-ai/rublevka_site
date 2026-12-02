@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
 import { once } from "node:events";
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
 import { createTransport, deliverGuest } from "./transport.mjs";
 
@@ -124,4 +127,114 @@ test("does not deliver a reservation invalidated before sending", async () => {
     telegram: () => assert.fail("Cancelled deliveries cannot call Telegram"),
   });
   assert.equal(result, "cancelled");
+});
+
+test("admin delivery authorizes each recipient, signs topic lookup, and records Telegram outcomes across restart", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "rublevka-admin-notify-"));
+  const admin = "1053542526";
+  const observer = "2053542526";
+  const token = "n".repeat(64);
+  const env = { ...fake, TRANSPORT_ADMIN_TOKEN: token, TRANSPORT_ADMIN_RECIPIENTS: admin + ":manage," + observer + ":notify",
+    TRANSPORT_ADMIN_RECEIPTS_PATH: join(dir, "receipts.sqlite") };
+  const dialogId = "5985a9bd-37dd-46d1-acdf-66804631cee3";
+  const input = { notificationId: "39c33776-0144-5e18-ab24-26f0ea647eff", dialogId, type: "consultation",
+    version: 3, recipientIds: [admin, observer], text: "Уточнить время заезда", actions: ["takeover"] };
+  const sent = [];
+  let lookups = 0;
+  const upstream = async (url, options) => {
+    const body = JSON.parse(options.body);
+    if (url.endsWith("/sendMessage") && body.chat_id === fake.RUBLEVKA_TELEGRAM_GROUP_ID) {
+      assert.equal(body.reply_markup.inline_keyboard[0][0].callback_data, "takeover:" + dialogId);
+      return Response.json({ ok: true });
+    }
+    if (url === fake.RUBLEVKA_SITE_ORIGIN + "/api/assistant/v1/dialog/state") {
+      lookups++;
+      const signature = options.headers["X-Assistant-Signature"];
+      assert.equal(signature, createHmac("sha256", fake.ASSISTANT_OPERATOR_KEY)
+        .update(options.headers["X-Assistant-Timestamp"] + "." + options.body).digest("hex"));
+      assert.deepEqual(body, { dialogId });
+      return Response.json({ dialogId, version: 3, status: "active", telegramTopic: "1729" });
+    }
+    assert.ok(url.endsWith("/sendMessage"));
+    sent.push(body);
+    if (String(body.chat_id) === observer)
+      return Response.json({ ok: false, error_code: 429, parameters: { retry_after: 12 }, description: "private details" }, { status: 429 });
+    return Response.json({ ok: true, result: { chat: { id: body.chat_id }, message_id: 48 } });
+  };
+  async function serve(callback, config = env, fetcher = upstream) {
+    const server = createTransport(config, fetcher);
+    server.listen(0, "127.0.0.1");
+    await once(server, "listening");
+    async function dispatch(payload, key = token, path = "/v1/admin/notifications") {
+      const response = await fetch(`http://127.0.0.1:${server.address().port}` + path, {
+        method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + key },
+        body: JSON.stringify(payload),
+      });
+      return [response.status, await response.json()];
+    }
+    try { await callback(dispatch); }
+    finally { server.close(); await once(server, "close"); }
+  }
+  try {
+    await serve(async dispatch => {
+      assert.equal((await dispatch(input, fake.TRANSPORT_OPERATOR_TOKEN))[0], 401);
+      for (const path of ["/v1/site/operator/dialog/state", "/v1/guest/settings", "/v1/telegram/sendMessage"])
+        assert.equal((await dispatch({}, token, path))[0], 401);
+      assert.equal((await dispatch({ ...input, recipientIds: [admin, "3053542526"] }))[0], 403);
+      assert.equal((await dispatch({ ...input, topicUrl: "https://example.com" }))[0], 400);
+      const groupMessage = { chat_id: fake.RUBLEVKA_TELEGRAM_GROUP_ID, message_thread_id: 1729, text: "Служебное зеркало",
+        reply_markup: { inline_keyboard: [[{ text: "Перехватить", callback_data: "takeover:" + dialogId }]] } };
+      assert.equal((await dispatch(groupMessage, fake.TRANSPORT_TELEGRAM_TOKEN, "/v1/telegram/sendMessage"))[0], 200);
+      assert.equal((await dispatch({ ...groupMessage, chat_id: admin }, fake.TRANSPORT_TELEGRAM_TOKEN, "/v1/telegram/sendMessage"))[0], 400);
+      assert.equal(lookups, 0);
+      assert.equal((await dispatch({ ...input, version: 2 }))[0], 409);
+      const result = await dispatch(input);
+      assert.deepEqual(result, [200, { notificationId: input.notificationId, duplicate: false, results: [
+        { recipientId: admin, status: "sent", messageId: 48 },
+        { recipientId: observer, status: "failed", error: "telegram_rejected", telegramCode: 429, retryAfter: 12 },
+      ] }]);
+      assert.deepEqual(sent[0].reply_markup.inline_keyboard, [
+        [{ text: "Открыть тему", url: "https://t.me/c/5677115207/1729" }],
+        [{ text: "Перехватить", callback_data: "admin:takeover:" + dialogId + ":3" }],
+      ]);
+      assert.equal(sent[1].reply_markup.inline_keyboard.length, 1);
+      assert.equal((await dispatch({ ...input, text: "Недопустимая замена" }))[0], 409);
+    });
+    await serve(async dispatch => {
+      const [status, response] = await dispatch(input);
+      assert.equal(status, 200);
+      assert.equal(response.duplicate, true);
+      assert.equal(response.results[0].messageId, 48);
+      assert.equal(sent.length, 2);
+      assert.equal(lookups, 2);
+      const reply = { ...input, notificationId: "32122799-362f-4b65-b43d-9a4cbff43ed0",
+        type: "reply", actions: [], recipientIds: [admin], replyToMessageId: 48 };
+      assert.equal((await dispatch(reply))[0], 200);
+      assert.deepEqual(sent[2].reply_parameters, { message_id: 48, allow_sending_without_reply: false });
+    });
+    await serve(async dispatch => {
+      const [status, response] = await dispatch(input);
+      assert.equal(status, 200);
+      assert.equal(response.duplicate, true);
+      assert.equal(sent.length, 3);
+    }, { ...env, ASSISTANT_OPERATOR_KEY: "r".repeat(64) }, () => assert.fail("A receipt does not depend on the site key"));
+    await serve(async dispatch => {
+      assert.deepEqual(await dispatch(input), [404, { error: "route_not_found" }]);
+    }, { ...env, TRANSPORT_ADMIN_RECIPIENTS: "" });
+    let attempts = 0;
+    await serve(async dispatch => {
+      const notice = { ...input, notificationId: "cd67cf0a-62ef-4666-9789-844e117aeacd", recipientIds: [admin] };
+      const results = await Promise.all([dispatch(notice), dispatch(notice)]);
+      assert.equal(attempts, 1);
+      assert.equal(results.filter(([status]) => status === 200).length, 1);
+      assert.equal(results.filter(([status]) => status === 409).length, 1);
+      assert.equal(results.find(([status]) => status === 200)[1].results[0].status, "unknown");
+      assert.equal((await dispatch(notice))[1].results[0].status, "unknown");
+    }, env, async (url, options) => {
+      if (url.endsWith("/dialog/state")) return upstream(url, options);
+      attempts++;
+      await new Promise(resolve => setTimeout(resolve, 75));
+      throw new Error("Telegram response lost");
+    });
+  } finally { await rm(dir, { recursive: true, force: true }); }
 });

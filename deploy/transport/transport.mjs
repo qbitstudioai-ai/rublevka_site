@@ -1,6 +1,8 @@
 import http from 'node:http';
 import crypto from 'node:crypto';
 import { pathToFileURL } from 'node:url';
+import { createRequire } from 'node:module';
+import { isAbsolute } from 'node:path';
 
 // Closed transport. No arbitrary destinations, no signing oracle, no logs of payloads or secrets.
 const OP = new Set(['/dialog/state','/dialog/memory','/dialog/topic','/operator','/callback/staff','/consultation/result']);
@@ -8,6 +10,11 @@ const CB = new Set(['/callback','/consultation/deliver']);
 const TG = new Set(['createForumTopic','sendMessage','answerCallbackQuery']);
 const GUEST = new Set(['settings', 'session', 'state', 'reset', 'message', 'typing', 'health']);
 const MAX_IN = 65536, MAX_OUT = 524288;
+const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const adminTypes = new Set(['lead', 'consultation', 'handoff', 'confirmation', 'reply']);
+const adminActions = new Map([['takeover', 'Перехватить'], ['release', 'Вернуть ИИ'], ['close', 'Завершить']]);
+const adminReceiptLifetime = 7 * 86400_000;
+const require = createRequire(import.meta.url);
 const equal = (a,b) => {const x=Buffer.from(a||''),y=Buffer.from(b||'');return x.length===y.length && crypto.timingSafeEqual(x,y);};
 function respond(res,status,body){if(res.destroyed||res.headersSent)return;res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(typeof body==='string'?body:JSON.stringify(body));}
 function validTelegram(method,b,group){
@@ -41,7 +48,8 @@ function config(env){
    guestKeys.every(key => typeof key === 'string' && key.length >= 32 && key.trim() === key) &&
    new Set(independent).size === independent.length
    ? { token: guestToken, client: guestClient, delivery: guestDelivery, worker: env.TRANSPORT_GUEST_WORKER === 'true' } : null;
- return {origin:origin.origin,tokens,hmac,bot,group,guest};
+ const admin = adminConfig(env, group, independent);
+ return {origin:origin.origin,tokens,hmac,bot,group,guest,admin};
 }
 
 function signedHeaders(key, body) {
@@ -84,6 +92,137 @@ function guestApi(c, upstreamFetch) {
 }
 
 const privateChat = chat => typeof chat === 'string' && /^[1-9]\d{0,15}$/.test(chat) && Number(chat) < 2 ** 52;
+
+function adminConfig(env, group, existingSecrets) {
+ const token = env.TRANSPORT_ADMIN_TOKEN;
+ const path = env.TRANSPORT_ADMIN_RECEIPTS_PATH;
+ const entries = (env.TRANSPORT_ADMIN_RECIPIENTS ?? '').split(',').map(entry => entry.trim().split(':'));
+ if (!/^[A-Za-z0-9_-]{43,128}$/.test(token ?? '') || existingSecrets.includes(token) ||
+     !path || !isAbsolute(path) || !/^-100[1-9]\d{0,15}$/.test(group) || entries.length > 50 ||
+     entries.some(([id, role, ...extra]) => !privateChat(id) || extra.length || !['manage', 'notify'].includes(role))) return null;
+ const recipients = new Map(entries);
+ if (recipients.size !== entries.length) return null;
+ return { token, path, recipients };
+}
+
+function adminNotification(input) {
+ const { notificationId, dialogId, type, version, recipientIds, text, actions = [], replyToMessageId = null } = input;
+ const allowed = ['notificationId', 'dialogId', 'type', 'version', 'recipientIds', 'text', 'actions', 'replyToMessageId'];
+ if (Object.keys(input).some(key => !allowed.includes(key)) || typeof notificationId !== 'string' || !uuid.test(notificationId) ||
+     typeof dialogId !== 'string' || !uuid.test(dialogId) || !adminTypes.has(type) ||
+     !Number.isInteger(version) || version < 1 || version > 2147483647 ||
+     !Array.isArray(recipientIds) || recipientIds.length < 1 || recipientIds.length > 8 ||
+     !recipientIds.every(privateChat) || new Set(recipientIds).size !== recipientIds.length ||
+     typeof text !== 'string' || !text.trim() || text.length > 3500 || !Array.isArray(actions) ||
+     actions.length > 3 || !actions.every(action => adminActions.has(action)) || new Set(actions).size !== actions.length ||
+     (replyToMessageId !== null && (!Number.isSafeInteger(replyToMessageId) || replyToMessageId < 1 || recipientIds.length !== 1)) ||
+     (['confirmation', 'reply'].includes(type) && (recipientIds.length !== 1 || actions.length))) return null;
+ return { notificationId: notificationId.toLowerCase(), dialogId: dialogId.toLowerCase(), type, version,
+  recipientIds, text: text.trim(), actions, replyToMessageId };
+}
+
+function adminReceipts(path) {
+ const { DatabaseSync } = require('node:sqlite');
+ const db = new DatabaseSync(path);
+ try {
+  db.exec(`PRAGMA journal_mode = WAL;
+    PRAGMA synchronous = FULL;
+    CREATE TABLE IF NOT EXISTS notification_receipts (
+      id TEXT PRIMARY KEY, fingerprint TEXT NOT NULL, expires_at INTEGER NOT NULL, results TEXT NOT NULL
+    ) STRICT;
+    CREATE TABLE IF NOT EXISTS receipt_metadata (name TEXT PRIMARY KEY, value TEXT NOT NULL) STRICT;
+    CREATE INDEX IF NOT EXISTS notification_receipts_expiry ON notification_receipts(expires_at);`);
+  db.prepare("INSERT OR IGNORE INTO receipt_metadata VALUES ('fingerprint_key', ?)").run(crypto.randomBytes(32).toString('hex'));
+  const fingerprintKey = db.prepare("SELECT value FROM receipt_metadata WHERE name = 'fingerprint_key'").get().value;
+  if (!/^[a-f0-9]{64}$/.test(fingerprintKey)) throw new Error('Invalid receipt key');
+  const sweep = db.prepare('DELETE FROM notification_receipts WHERE expires_at <= ?');
+  sweep.run(Date.now());
+  return {
+   sweep, fingerprintKey, close: () => db.close(),
+   find: db.prepare('SELECT fingerprint, results FROM notification_receipts WHERE id = ?'),
+   count: db.prepare('SELECT count(*) AS total FROM notification_receipts'),
+   claim: db.prepare('INSERT OR IGNORE INTO notification_receipts VALUES (?, ?, ?, ?)'),
+   save: db.prepare('UPDATE notification_receipts SET results = ? WHERE id = ?'),
+  };
+ } catch (error) {
+  db.close();
+  throw error;
+ }
+}
+
+const uncertain = { status: 'unknown', error: 'delivery_uncertain' };
+async function sendAdmin(c, telegram, input, topic, recipientId) {
+ const inline_keyboard = [[{ text: 'Открыть тему', url: `https://t.me/c/${c.group.slice(4)}/${topic}` }]];
+ if (c.admin.recipients.get(recipientId) === 'manage' && input.actions.length)
+  inline_keyboard.push(input.actions.map(action => ({ text: adminActions.get(action),
+   callback_data: `admin:${action}:${input.dialogId}:${input.version}` })));
+ try {
+  const { status, data } = await telegram('sendMessage', {
+   chat_id: Number(recipientId), text: input.text, link_preview_options: { is_disabled: true }, reply_markup: { inline_keyboard },
+   ...(input.replyToMessageId ? { reply_parameters: { message_id: input.replyToMessageId, allow_sending_without_reply: false } } : {}),
+  });
+  const messageId = data?.result?.message_id;
+  if (status === 200 && data?.ok === true && String(data.result?.chat?.id) === recipientId &&
+      Number.isSafeInteger(messageId) && messageId > 0) return { status: 'sent', messageId };
+  const code = data?.error_code;
+  if (status < 500 && data?.ok === false && Number.isInteger(code) && code >= 400 && code <= 499) {
+   const retryAfter = data.parameters?.retry_after;
+   return { status: 'failed', error: 'telegram_rejected', telegramCode: code,
+    ...(code === 429 && Number.isSafeInteger(retryAfter) && retryAfter > 0 ? { retryAfter } : {}) };
+  }
+ } catch { /* An interrupted request may already have reached Telegram. */ }
+ return uncertain;
+}
+
+function adminRoute(c, upstreamFetch, telegram, receipts) {
+ const pending = new Set();
+ return async (res, payload) => {
+  const input = adminNotification(payload);
+  if (!input) return respond(res, 400, { error: 'invalid_input' });
+  if (!input.recipientIds.every(id => c.admin.recipients.has(id))) return respond(res, 403, { error: 'recipient_forbidden' });
+  if (!receipts) return respond(res, 503, { error: 'receipts_unavailable' });
+  const id = input.notificationId;
+  if (pending.has(id)) return respond(res, 409, { error: 'notification_in_progress' });
+  if (pending.size >= 4) return respond(res, 429, { error: 'busy' });
+  pending.add(id);
+  const fingerprint = crypto.createHmac('sha256', receipts.fingerprintKey).update(JSON.stringify(input)).digest('hex');
+  const finish = (results, duplicate) => respond(res, 200, { notificationId: id, duplicate,
+   results: input.recipientIds.map((recipientId, index) => ({ recipientId, ...results[index] })) });
+  try {
+   receipts.sweep.run(Date.now());
+   const receipt = receipts.find.get(id);
+   if (receipt) {
+    if (receipt.fingerprint !== fingerprint) return respond(res, 409, { error: 'id_conflict' });
+    return finish(JSON.parse(receipt.results), true);
+   }
+   if (receipts.count.get().total >= 10000) return respond(res, 429, { error: 'receipts_limit' });
+   const body = JSON.stringify({ dialogId: input.dialogId });
+   const state = await postJson(upstreamFetch, c.origin + '/api/assistant/v1/dialog/state',
+    body, signedHeaders(c.hmac.operator, body), 6500).catch(() => null);
+   if (!state) return respond(res, 502, { error: 'dialog_unavailable' });
+   const { status, data } = state;
+   if (status === 404) return respond(res, 404, { error: 'dialog_not_found' });
+   if (status !== 200 || data?.dialogId !== input.dialogId) return respond(res, 502, { error: 'dialog_unavailable' });
+   if (input.version !== data.version || (input.actions.length && data.status !== 'active'))
+    return respond(res, 409, { error: 'stale_state' });
+   const topic = data.telegramTopic;
+   if (typeof topic !== 'string' || !/^[1-9]\d{0,15}$/.test(topic) || !Number.isSafeInteger(Number(topic)) || Number(topic) < 2)
+    return respond(res, 409, { error: 'topic_required' });
+   const results = input.recipientIds.map(() => uncertain);
+   if (!receipts.claim.run(id, fingerprint, Date.now() + adminReceiptLifetime, JSON.stringify(results)).changes)
+    return respond(res, 409, { error: 'notification_in_progress' });
+   const saves = await Promise.allSettled(input.recipientIds.map(async (recipientId, index) => {
+    results[index] = await sendAdmin(c, telegram, input, topic, recipientId);
+    receipts.save.run(JSON.stringify(results), id);
+   }));
+   if (saves.some(save => save.status === 'rejected')) return respond(res, 503, { error: 'receipts_unavailable' });
+   return finish(results, false);
+  } catch {
+   return respond(res, 503, { error: 'receipts_unavailable' });
+  } finally { pending.delete(id); }
+ };
+}
+
 function ownUrl(value, origin) {
  if (typeof value !== 'string' || value.length > 2000) return null;
  try {
@@ -144,6 +283,12 @@ export async function deliverGuest(c, api) {
 export function createTransport(env=process.env,upstreamFetch=fetch){
  const c=config(env);let inflight=0;
  const guestApiClient = guestApi(c, upstreamFetch);
+ let receipts;
+ if (c.admin) {
+  try { receipts = adminReceipts(c.admin.path); }
+  catch { console.error('Admin notification receipts unavailable'); }
+ }
+ const notifyAdmin = adminRoute(c, upstreamFetch, guestApiClient.telegram, receipts);
  const health = { worker: Boolean(c.guest?.worker), lastPoll: null, counts: {} };
  let running = false;
  let timer;
@@ -152,10 +297,12 @@ export function createTransport(env=process.env,upstreamFetch=fetch){
   const route=/^\/v1\/site\/(operator|callback)(\/[a-z/]+)$/.exec(req.url||'');
   const tg=/^\/v1\/telegram\/([A-Za-z]+)$/.exec(req.url||'');
   const guest=/^\/v1\/guest\/([a-z]+)$/.exec(req.url||'');
-  const scope=route?.[1]||(tg?'telegram':guest?'guest':null);
+  const admin=req.url==='/v1/admin/notifications';
+  const scope=route?.[1]||(tg?'telegram':guest?'guest':admin&&c.admin?'admin':null);
   if(req.method!=='POST'||!scope||(route&&!(scope==='operator'?OP:CB).has(route[2]))||(tg&&!TG.has(tg[1]))||
      (guest&&(!c.guest||!GUEST.has(guest[1]))))return respond(res,404,{error:'route_not_found'});
-  if(!equal(req.headers.authorization,'Bearer '+(guest?c.guest.token:c.tokens[scope])))return respond(res,401,{error:'unauthorized'});
+  const token=admin?c.admin.token:guest?c.guest.token:c.tokens[scope];
+  if(!equal(req.headers.authorization,'Bearer '+token))return respond(res,401,{error:'unauthorized'});
   if(!/^application\/json(?:\s*;|$)/i.test(req.headers['content-type']||''))return respond(res,415,{error:'invalid_content_type'});
   if(inflight>=16)return respond(res,429,{error:'busy'});
   inflight++;
@@ -166,6 +313,7 @@ export function createTransport(env=process.env,upstreamFetch=fetch){
    const raw=Buffer.concat(chunks);let payload;
    try{payload=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(raw));}catch{return respond(res,400,{error:'invalid_json'});}
    if(!payload||typeof payload!=='object'||Array.isArray(payload))return respond(res,400,{error:'invalid_input'});
+   if(admin)return await notifyAdmin(res,payload);
    if(guest){
     if(guest[1]==='health')return Object.keys(payload).length
      ? respond(res,400,{error:'invalid_input'}) : respond(res,200,health);
@@ -177,8 +325,8 @@ export function createTransport(env=process.env,upstreamFetch=fetch){
       ? respond(res,200,{status:'accepted'}) : respond(res,502,{error:'telegram_unavailable'});
     }
     const serialized=JSON.stringify(result.data);
-    if([c.bot,c.guest.token,c.guest.client,c.guest.delivery,...Object.values(c.hmac),...Object.values(c.tokens)]
-      .some(secret=>serialized.includes(secret)))return respond(res,502,{error:'upstream_response_redacted'});
+    if([c.bot,c.guest.token,c.guest.client,c.guest.delivery,c.admin?.token,...Object.values(c.hmac),...Object.values(c.tokens)]
+      .some(secret=>secret&&serialized.includes(secret)))return respond(res,502,{error:'upstream_response_redacted'});
     return respond(res,result.status,serialized);
    }
    let url;const headers={'Content-Type':'application/json','Accept':'application/json'};
@@ -191,10 +339,11 @@ export function createTransport(env=process.env,upstreamFetch=fetch){
    while(true){const {done,value}=await reader.read();if(done)break;total+=value.byteLength;if(total>MAX_OUT){await reader.cancel();return respond(res,502,{error:'upstream_response_too_large'});}out.push(Buffer.from(value));}
    let body;try{body=JSON.parse(Buffer.concat(out).toString('utf8'));}catch{return respond(res,502,{error:'invalid_upstream_response'});}
    // Defensive check: upstream error must not echo any secret in the response.
-   const serialized=JSON.stringify(body);if([...Object.values(c.tokens),...Object.values(c.hmac),c.bot].some(k=>serialized.includes(k)))return respond(res,502,{error:'upstream_response_redacted'});
+   const serialized=JSON.stringify(body);if([...Object.values(c.tokens),...Object.values(c.hmac),c.bot,c.admin?.token].some(k=>k&&serialized.includes(k)))return respond(res,502,{error:'upstream_response_redacted'});
    return respond(res,upstream.status,serialized);
   }catch{return respond(res,502,{error:'upstream_unavailable'});}finally{inflight--;}
  });
+ server.once('close', () => receipts?.close());
  if (c.guest?.worker) {
   server.once('listening', () => {
    timer = setInterval(async () => {
