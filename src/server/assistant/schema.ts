@@ -60,6 +60,23 @@ export const assistantTelegramUpdates = pgTable("assistant_telegram_updates", {
   expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
 }, (table) => [index("assistant_telegram_updates_expiry").on(table.expiresAt)]);
 
+export const assistantLeadContacts = pgTable("assistant_lead_contacts", {
+  leadId: uuid("lead_id").primaryKey(),
+  dialogId: uuid("dialog_id").notNull().references(() => assistantDialogs.id, { onDelete: "cascade" }),
+  version: integer().notNull(),
+  noticeMessageId: uuid("notice_message_id").notNull(),
+  noticePublished: boolean("notice_published").notNull().default(false),
+  status: text().$type<"waiting" | "invalid" | "ready" | "approved" | "cancelled">().notNull().default("waiting"),
+  phoneCiphertext: text("phone_ciphertext"),
+  notificationId: uuid("notification_id"),
+  requestedAt: timestamp("requested_at", { withTimezone: true }).notNull(),
+  expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+}, (table) => [
+  index("assistant_lead_contacts_expiry").on(table.expiresAt),
+  index("assistant_lead_contacts_dialog").on(table.dialogId),
+  uniqueIndex("assistant_lead_contacts_current").on(table.dialogId).where(sql`${table.status} <> 'cancelled'`),
+]);
+
 export const assistantReceipts = pgTable("assistant_receipts", {
   dialogId: uuid("dialog_id").notNull().references(() => assistantDialogs.id, { onDelete: "cascade" }),
   id: uuid().notNull(),

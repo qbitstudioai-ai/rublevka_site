@@ -14,4 +14,6 @@ test("redaction covers phones, emails, personal names and addresses", () => {
     assert.doesNotMatch(redact(value), /927|Иванов|Лесная|example/i);
   }
   assert.equal(redact("ФИО: Иванов Иван Иванович, заезд 2027-01-02, 50 000 ₽"), "[скрыто], заезд 2027-01-02, 50 000 ₽");
+  assert.equal(redact("Мой номер 004420 7946 0958"), "Мой номер [скрыто]");
+  assert.equal(redact("Перезвоните по +44 20 7946 0958"), "Перезвоните по [скрыто]");
 });

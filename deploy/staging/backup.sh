@@ -16,7 +16,8 @@ pending=$(mktemp -d "$backups/.backup.XXXXXXXX")
 snapshot=staging-snapshot-$(basename "$pending").sqlite
 trap 'rm -rf -- "$pending"; rm -f -- "$data/events/backups/$snapshot"' EXIT
 
-compose exec -T db pg_dump -U rublevka_bootstrap -Fc rublevka < /dev/null > "$pending/postgres.dump"
+compose exec -T db pg_dump -U rublevka_bootstrap -Fc --exclude-table-data=public.assistant_lead_contacts rublevka \
+  < /dev/null > "$pending/postgres.dump"
 compose exec -T db pg_dumpall -U rublevka_bootstrap --globals-only < /dev/null > "$pending/postgres-roles.sql"
 compose exec -T events node -e '
   const Database = require("better-sqlite3");

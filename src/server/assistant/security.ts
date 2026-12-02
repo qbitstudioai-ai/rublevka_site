@@ -1,5 +1,6 @@
 import { timingSafeEqual } from "node:crypto";
 import { z } from "zod";
+import { redactPhoneNumbers } from "./phone";
 
 export class ApiError extends Error {
   constructor(public status: number, public code: string) { super(code); }
@@ -53,7 +54,7 @@ const namedPerson = /(?:фио|меня зовут|имя и фамилия|full
 const patronymic = new RegExp(String.raw`(?<![\p{L}])${personalName}[ \t]+${personalName}[ \t]+[А-ЯЁ][а-яё]+(?:ович|евич|овна|евна|инична|ична)(?![\p{L}])`, "gu");
 
 export function redact(value: string) {
-  return value.normalize("NFC")
+  return redactPhoneNumbers(value.normalize("NFC")
     .replace(namedPerson, "[скрыто]")
     .replace(patronymic, "[скрыто]")
     .replace(/(?:адрес|address)\s*:\s*[^\n;]+?(?=,\s*(?:заезд|выезд|даты|бюджет|цена|стоимость)(?=\s|:)|;|\n|$)/giu, "[скрыто]")
@@ -64,7 +65,7 @@ export function redact(value: string) {
     .replace(/@[\p{L}\p{N}_]+/gu, "[скрыто]")
     .replace(/(?<![\p{L}\d])(?:\+?[78](?:[ \t().-]*\d){10}|\+(?![78])(?:[ \t().-]*\d){10,15}|\(\d{3}\)(?:[ \t.-]*\d){7}|9\d{2}[ \t-]\d{3}[ \t-]\d{2}[ \t-]\d{2})(?!\d)/gu,
       (match, offset: number, input: string) => /^(?:[ \t]*)(?:₽|руб|RUB|[€$])/iu.test(input.slice(offset + match.length))
-        && /^\d{1,3}(?: \d{3})*$/.test(match) ? match : "[скрыто]");
+        && /^\d{1,3}(?: \d{3})*$/.test(match) ? match : "[скрыто]"));
 }
 
 export function canonicalJson(input: object) {

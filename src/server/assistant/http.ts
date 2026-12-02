@@ -4,13 +4,14 @@ import { z } from "zod";
 import { localDay } from "@/content/stay-request";
 import { bookingProvider, bookingRequest, validMapObject } from "./booking";
 import { bindTopic, callback, consultationDelivery, consultationResult, dialogLookup, guestMessage, operator, pageContext, resolveCards, updateMemory } from "./chat-contract";
-import { acceptGuest, acknowledge, answerConsultation, checkCallbackReplay, cleanupExpired, deliverConsultation, finishDispatch, limitRate, linkTelegramTopic, operate, patchDialogMemory, readDialog, readMessages, receive, requireDialog, retentionSeconds, session } from "./chat-store";
+import { acknowledge, answerConsultation, checkCallbackReplay, cleanupExpired, deliverConsultation, finishDispatch, limitRate, linkTelegramTopic, operate, operateLead, patchDialogMemory, readDialog, readMessages, receive, requireDialog, retentionSeconds, session, storeBrowserInput, type acceptGuest } from "./chat-store";
 import { accommodations, envelope, knowledge, siteLink } from "./knowledge";
 import { publishedSite } from "../cms/public";
 import { ApiError, apiError, authorized, canonicalJson, json, jsonBody, rawJson } from "./security";
 import { publicSettings, telegramConfiguration } from "./settings";
 import { telegramDelivery } from "./telegram-delivery";
 import { telegramGuest } from "./telegram-store";
+import { leadConfiguration, leadOperations, type LeadOperation } from "./lead-contact";
 
 const sessionCookie = "rublevka_assistant_v1";
 const cookiePath = "/api/assistant/v1/chat";
@@ -38,9 +39,10 @@ export function verifySignature(body: string, timestamp: string | null, signatur
   const expected = createHmac("sha256", key).update(timestamp + "." + body).digest();
   return timingSafeEqual(expected, Buffer.from(signature, "hex"));
 }
-async function signedInput(request: Request, key?: string) {
+async function signedInput(request: Request, key?: string, path?: string) {
   const body = await rawJson(request);
-  if (!verifySignature(body, request.headers.get("x-assistant-timestamp"), request.headers.get("x-assistant-signature"), key))
+  const signed = path ? path + "." + body : body;
+  if (!verifySignature(signed, request.headers.get("x-assistant-timestamp"), request.headers.get("x-assistant-signature"), key))
     throw new ApiError(401, "unauthorized");
   try { return JSON.parse(body) as unknown; }
   catch { throw new ApiError(400, "invalid_json"); }
@@ -114,8 +116,9 @@ async function chat(request: Request, operation: string | undefined) {
   }
   if (request.method === "GET") return json(await readMessages(token));
   const input = guestMessage.parse(await jsonBody(request, 10000));
-  const event = await acceptGuest(token, input, () => pageContext(input.context));
+  const event = await storeBrowserInput(token, input, () => pageContext(input.context));
   if (!event) return json({ status: "duplicate", id: input.id }, 202);
+  if ("contact" in event) return json({ status: "accepted", id: input.id, contact: event.contact }, 202);
   const sent = await deliverWebhook(config, event);
   await finishDispatch(event, sent);
   return json({ status: sent ? "accepted" : "delivery_failed", id: input.id }, sent ? 202 : 503);
@@ -126,6 +129,18 @@ export async function assistantRequest(request: Request, parts: string[]) {
   try {
     if (parts.length > 2) throw new ApiError(404, "not_found");
     if (resource === "chat") return await chat(request, id);
+    if (resource === "lead") {
+      if (request.method !== "POST") throw new ApiError(405, "method_not_allowed");
+      if (!id || !Object.hasOwn(leadOperations, id)) throw new ApiError(404, "not_found");
+      const operation = id as LeadOperation;
+      const config = leadConfiguration();
+      const body = await signedInput(request, operation === "contact" ? config?.deliveryKey : process.env.ASSISTANT_OPERATOR_KEY,
+        "/api/assistant/v1/lead/" + operation);
+      if (!config || !process.env.DATABASE_URL) throw new ApiError(503, "lead_unavailable");
+      const input = leadOperations[operation].parse(body);
+      await limitRate("lead:" + operation + ":" + input.dialogId, operation === "status" ? 60 : 20);
+      return json(await operateLead(operation, input, config));
+    }
     if (resource === "telegram") {
       if (request.method !== "POST") throw new ApiError(405, "method_not_allowed");
       if (!id || !["settings", "session", "state", "reset", "message", "typing", "claim", "start", "ack"].includes(id))

@@ -7,6 +7,7 @@ import { dialogState, expirePending, invalidateDialogWork, limitRate, publish, r
 import { assistantDialogs as dialogs, assistantMessages as messages, assistantTelegramUpdates as updates } from "./schema";
 import { ApiError, canonicalJson } from "./security";
 import { readSettings, telegramAvailable, telegramPresentation } from "./settings";
+import { captureLeadPhone } from "./lead-contact";
 
 const telegramId = z.string().regex(/^[1-9]\d{0,15}$/).refine((value) => Number(value) < 2 ** 52);
 const identity = { userId: telegramId, chatId: telegramId, chatType: z.literal("private") };
@@ -128,8 +129,9 @@ export async function telegramGuest(operation: string, body: unknown, key: strin
     }
     await expirePending(tx, dialog.id);
     const message = guestMessage.parse({ id: entry.messageId, text: command.input.text, context: command.input.context });
-    const event = await recordGuest(tx, dialog, message, () => pageContext(message.context));
+    const contact = await captureLeadPhone(tx, dialog, message.text);
+    const event = contact ? null : await recordGuest(tx, dialog, message, () => pageContext(message.context));
     await tx.update(updates).set({ dialogId: dialog.id }).where(eq(updates.updateId, mutation.updateId));
-    return { status: "accepted", id: entry.messageId, event };
+    return { status: "accepted", id: entry.messageId, event, ...(contact ? { contact } : {}) };
   });
 }

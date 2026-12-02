@@ -1,10 +1,10 @@
 [Unit]
-Description=Hourly Rublevka assistant retention cleanup
+Description=Periodic Rublevka assistant retention cleanup
 
 [Timer]
-OnCalendar=hourly
+OnCalendar=*-*-* *:00/5:00
 Persistent=true
-RandomizedDelaySec=120
+RandomizedDelaySec=30
 
 [Install]
 WantedBy=timers.target

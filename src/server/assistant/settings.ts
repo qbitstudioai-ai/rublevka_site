@@ -2,7 +2,7 @@ import { and, eq, gt, inArray, isNull, ne, or, sql } from "drizzle-orm";
 import { z } from "zod";
 import { db } from "../events/db";
 import { administrator } from "./knowledge";
-import { assistantConsultations, assistantDialogs, assistantMessages, assistantSettings, assistantSettingsAudit } from "./schema";
+import { assistantConsultations, assistantDialogs, assistantLeadContacts, assistantMessages, assistantSettings, assistantSettingsAudit } from "./schema";
 
 export const settingsInput = z.strictObject({
   enabled: z.boolean(),
@@ -50,6 +50,7 @@ export async function saveSettings(actorId: string, input: z.input<typeof settin
         gt(assistantDialogs.expiresAt, new Date()));
       const active = tx.select({ id: assistantDialogs.id }).from(assistantDialogs)
         .where(filter);
+      await tx.delete(assistantLeadContacts).where(inArray(assistantLeadContacts.dialogId, active));
       await tx.update(assistantDialogs).set({ version: sql`${assistantDialogs.version} + 1` })
         .where(filter);
       await tx.update(assistantConsultations).set({ status: "cancelled", result: null })

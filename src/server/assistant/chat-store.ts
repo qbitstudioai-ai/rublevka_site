@@ -5,11 +5,12 @@ import { db } from "../events/db";
 import { ApiError, canonicalJson, redact } from "./security";
 import { bindTopic, callback, consultationDelivery, consultationResult, guestMessage, operator, pageContext, updateMemory } from "./chat-contract";
 import { assistantDialogs as dialogs, assistantMessages as messages, assistantRates as rates,
-  assistantReceipts as receipts, assistantConsultations as consultations, assistantSettings, assistantTelegramUpdates, type Card } from "./schema";
+  assistantReceipts as receipts, assistantConsultations as consultations, assistantLeadContacts, assistantSettings, assistantTelegramUpdates, type Card } from "./schema";
 
 import { mergeMemory, publicNeed } from "./memory";
 import { telegramAvailable } from "./settings";
 import { getSiteUrl } from "../site-url";
+import { captureLeadPhone, changeLead, publishLeadNotice, type leadConfiguration, type LeadInput, type LeadOperation } from "./lead-contact";
 
 export type Dialog = typeof dialogs.$inferSelect;
 export type Transaction = Parameters<Parameters<typeof db.transaction>[0]>[0];
@@ -28,6 +29,7 @@ export function digest(token: string) { return createHash("sha256").update(token
 export async function cleanupExpired() {
   await db.delete(dialogs).where(lte(dialogs.expiresAt, new Date()));
   await db.delete(assistantTelegramUpdates).where(lte(assistantTelegramUpdates.expiresAt, new Date()));
+  await db.delete(assistantLeadContacts).where(lte(assistantLeadContacts.expiresAt, new Date()));
   await db.delete(rates).where(lt(rates.bucket, Math.floor(Date.now() / 60000) - 1));
 }
 
@@ -188,6 +190,16 @@ export function readDialog(id: string) {
   return locked(eq(dialogs.id, id), dialogState, true);
 }
 
+export function operateLead(operation: LeadOperation, input: LeadInput, config: NonNullable<ReturnType<typeof leadConfiguration>>) {
+  return locked(eq(dialogs.id, input.dialogId), async (tx, dialog) => {
+    if (!("expectedStatus" in input)) return changeLead(tx, dialog, operation, input, config);
+    if (!(await receipt(tx, dialog, input, "lead_feedback"))) return { status: "duplicate" };
+    await changeLead(tx, dialog, operation, input, config);
+    await publish(tx, dialog, { id: input.id, source: dialog.owner, requestId: null, text: redact(input.text) }, []);
+    return { status: "accepted" };
+  }, true);
+}
+
 type Context = Awaited<ReturnType<typeof pageContext>>;
 type WebhookEvent = {
   protocol: "1"; channel?: "telegram"; dialogId: string; id: string; text: string; time: string; context: Context;
@@ -222,9 +234,9 @@ export async function recordGuest(
   return event;
 }
 
-export function acceptGuest(
+export function storeBrowserInput(
   token: string, input: z.infer<typeof guestMessage>, context: Context | (() => Promise<Context>),
-): Promise<Dispatch | null> {
+): Promise<Dispatch | { contact: "ready" | "invalid" } | null> {
   return locked(eq(dialogs.sessionHash, digest(token)), async (tx, dialog) => {
     await expirePending(tx, dialog.id);
     const inserted = await receipt(tx, dialog, input, "guest");
@@ -245,9 +257,18 @@ export function acceptGuest(
         .where(eq(messages.sequence, row.sequence));
       return { ...(row.webhook as WebhookEvent), attempt };
     }
+    const contact = await captureLeadPhone(tx, dialog, input.text);
+    if (contact) return { contact };
     const event = await recordGuest(tx, dialog, input, context);
     return { ...event, attempt: 1 };
   }, true);
+}
+
+export async function acceptGuest(
+  token: string, input: z.infer<typeof guestMessage>, context: Context | (() => Promise<Context>),
+): Promise<Dispatch | null> {
+  const result = await storeBrowserInput(token, input, context);
+  return result && "attempt" in result ? result : null;
 }
 
 export async function finishDispatch(event: Dispatch, sent: boolean) {
@@ -311,6 +332,7 @@ export function receive(input: z.infer<typeof callback>, cards: Card[]) {
       status: input.status === "completed" ? "complete" : "failed", webhook: null, dispatchLease: null,
     }).where(eq(messages.sequence, guest.sequence));
     if (input.status === "completed") {
+      if (input.leadNoticeId) await publishLeadNotice(tx, dialog, input.leadNoticeId, input.id);
       if (input.memory) await tx.update(dialogs).set(mergeMemory(dialog, input.memory)).where(eq(dialogs.id, dialog.id));
       if (input.consultation && guest) {
         const [{ total }] = await tx.select({ total: sql<number>`count(*)::int` }).from(consultations)
@@ -388,6 +410,7 @@ export function deliverConsultation(input: z.infer<typeof consultationDelivery>,
 }
 
 export async function invalidateDialogWork(tx: Transaction, id: string) {
+  await tx.delete(assistantLeadContacts).where(eq(assistantLeadContacts.dialogId, id));
   await tx.update(messages).set({ status: "cancelled" }).where(and(eq(messages.dialogId, id),
     ne(messages.source, "guest"), isNull(messages.deliveredAt)));
   await tx.update(messages).set({ status: "complete", webhook: null, dispatchLease: null }).where(and(eq(messages.dialogId, id),

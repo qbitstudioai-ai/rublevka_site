@@ -59,6 +59,7 @@ try {
         "src/server/assistant/assistant.test.ts",
         "src/server/assistant/privacy.test.ts",
         "src/server/assistant/chat-store.test.ts",
+        "src/server/assistant/lead-contact.test.ts",
         "src/server/assistant/telegram.test.ts",
       ],
       {

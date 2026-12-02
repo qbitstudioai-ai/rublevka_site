@@ -5,7 +5,8 @@ import { createRequire } from 'node:module';
 import { isAbsolute } from 'node:path';
 
 // Closed transport. No arbitrary destinations, no signing oracle, no logs of payloads or secrets.
-const OP = new Set(['/dialog/state','/dialog/memory','/dialog/topic','/operator','/callback/staff','/consultation/result']);
+const OP = new Set(['/dialog/state','/dialog/memory','/dialog/topic','/operator','/callback/staff','/consultation/result',
+ '/lead/begin','/lead/status','/lead/cancel','/lead/approve','/lead/feedback']);
 const CB = new Set(['/callback','/consultation/deliver']);
 const TG = new Set(['createForumTopic','sendMessage','answerCallbackQuery']);
 const GUEST = new Set(['settings', 'session', 'state', 'reset', 'message', 'typing', 'health']);
@@ -49,15 +50,18 @@ function config(env){
    new Set(independent).size === independent.length
    ? { token: guestToken, client: guestClient, delivery: guestDelivery, worker: env.TRANSPORT_GUEST_WORKER === 'true' } : null;
  const admin = adminConfig(env, group, independent);
- return {origin:origin.origin,tokens,hmac,bot,group,guest,admin};
+ const lead = env.ASSISTANT_LEAD_DELIVERY_KEY;
+ const leadKey = /^[A-Za-z0-9_-]{43,128}$/.test(lead ?? '') &&
+   ![...independent, admin?.token].includes(lead) ? lead : null;
+ return {origin:origin.origin,tokens,hmac,bot,group,guest,admin,leadKey};
 }
 
-function signedHeaders(key, body) {
+function signedHeaders(key, body, path) {
  const timestamp = String(Math.floor(Date.now() / 1000));
  return {
   'Content-Type': 'application/json',
   'X-Assistant-Timestamp': timestamp,
-  'X-Assistant-Signature': crypto.createHmac('sha256', key).update(timestamp + '.').update(body).digest('hex'),
+  'X-Assistant-Signature': crypto.createHmac('sha256', key).update(timestamp + '.' + (path ? path + '.' : '')).update(body).digest('hex'),
  };
 }
 
@@ -106,10 +110,11 @@ function adminConfig(env, group, existingSecrets) {
 }
 
 function adminNotification(input) {
- const { notificationId, dialogId, type, version, recipientIds, text, actions = [], replyToMessageId = null } = input;
- const allowed = ['notificationId', 'dialogId', 'type', 'version', 'recipientIds', 'text', 'actions', 'replyToMessageId'];
+ const { notificationId, dialogId, type, version, recipientIds, text, actions = [], replyToMessageId = null, leadId } = input;
+ const allowed = ['notificationId', 'dialogId', 'type', 'version', 'recipientIds', 'text', 'actions', 'replyToMessageId', 'leadId'];
  if (Object.keys(input).some(key => !allowed.includes(key)) || typeof notificationId !== 'string' || !uuid.test(notificationId) ||
      typeof dialogId !== 'string' || !uuid.test(dialogId) || !adminTypes.has(type) ||
+     (type === 'lead' ? typeof leadId !== 'string' || !uuid.test(leadId) : Object.hasOwn(input, 'leadId')) ||
      !Number.isInteger(version) || version < 1 || version > 2147483647 ||
      !Array.isArray(recipientIds) || recipientIds.length < 1 || recipientIds.length > 8 ||
      !recipientIds.every(privateChat) || new Set(recipientIds).size !== recipientIds.length ||
@@ -118,7 +123,7 @@ function adminNotification(input) {
      (replyToMessageId !== null && (!Number.isSafeInteger(replyToMessageId) || replyToMessageId < 1 || recipientIds.length !== 1)) ||
      (['confirmation', 'reply'].includes(type) && (recipientIds.length !== 1 || actions.length))) return null;
  return { notificationId: notificationId.toLowerCase(), dialogId: dialogId.toLowerCase(), type, version,
-  recipientIds, text: text.trim(), actions, replyToMessageId };
+  recipientIds, text: text.trim(), actions, replyToMessageId, ...(leadId ? { leadId: leadId.toLowerCase() } : {}) };
 }
 
 function adminReceipts(path) {
@@ -208,11 +213,24 @@ function adminRoute(c, upstreamFetch, telegram, receipts) {
    const topic = data.telegramTopic;
    if (typeof topic !== 'string' || !/^[1-9]\d{0,15}$/.test(topic) || !Number.isSafeInteger(Number(topic)) || Number(topic) < 2)
     return respond(res, 409, { error: 'topic_required' });
+   let outbound = input;
+   if (input.type === 'lead') {
+    if (!c.leadKey) return respond(res, 503, { error: 'lead_contact_unavailable' });
+    const body = JSON.stringify({ dialogId: input.dialogId, version: input.version, leadId: input.leadId, notificationId: id,
+     text: input.text });
+    const path = '/api/assistant/v1/lead/contact';
+    const contact = await postJson(upstreamFetch, c.origin + path, body, signedHeaders(c.leadKey, body, path), 6500).catch(() => null);
+    if (contact?.status === 404 || contact?.status === 409) return respond(res, 409, { error: 'lead_contact_required' });
+    if (contact?.status !== 200 || typeof contact.data?.phone !== 'string' || !/^\+[1-9]\d{6,14}$/.test(contact.data.phone) ||
+        typeof contact.data?.text !== 'string' || !contact.data.text.trim() || contact.data.text.length > 3900)
+     return respond(res, 503, { error: 'lead_contact_unavailable' });
+    outbound = { ...input, text: contact.data.text + '\n\nКонтактный телефон: ' + contact.data.phone };
+   }
    const results = input.recipientIds.map(() => uncertain);
    if (!receipts.claim.run(id, fingerprint, Date.now() + adminReceiptLifetime, JSON.stringify(results)).changes)
     return respond(res, 409, { error: 'notification_in_progress' });
    const saves = await Promise.allSettled(input.recipientIds.map(async (recipientId, index) => {
-    results[index] = await sendAdmin(c, telegram, input, topic, recipientId);
+    results[index] = await sendAdmin(c, telegram, outbound, topic, recipientId);
     receipts.save.run(JSON.stringify(results), id);
    }));
    if (saves.some(save => save.status === 'rejected')) return respond(res, 503, { error: 'receipts_unavailable' });
@@ -325,12 +343,16 @@ export function createTransport(env=process.env,upstreamFetch=fetch){
       ? respond(res,200,{status:'accepted'}) : respond(res,502,{error:'telegram_unavailable'});
     }
     const serialized=JSON.stringify(result.data);
-    if([c.bot,c.guest.token,c.guest.client,c.guest.delivery,c.admin?.token,...Object.values(c.hmac),...Object.values(c.tokens)]
+    if([c.bot,c.guest.token,c.guest.client,c.guest.delivery,c.admin?.token,c.leadKey,...Object.values(c.hmac),...Object.values(c.tokens)]
       .some(secret=>secret&&serialized.includes(secret)))return respond(res,502,{error:'upstream_response_redacted'});
     return respond(res,result.status,serialized);
    }
    let url;const headers={'Content-Type':'application/json','Accept':'application/json'};
-   if(route){url=c.origin+'/api/assistant/v1'+route[2];const ts=String(Math.floor(Date.now()/1000));headers['X-Assistant-Timestamp']=ts;headers['X-Assistant-Signature']=crypto.createHmac('sha256',c.hmac[scope]).update(ts+'.','utf8').update(raw).digest('hex');}
+   if(route){
+    const path='/api/assistant/v1'+route[2];
+    url=c.origin+path;
+    Object.assign(headers,signedHeaders(c.hmac[scope],raw,route[2].startsWith('/lead/')?path:undefined));
+   }
    else{if(!validTelegram(tg[1],payload,c.group))return respond(res,400,{error:'telegram_payload_blocked'});url='https://api.telegram.org/bot'+c.bot+'/'+tg[1];}
    const upstream=await upstreamFetch(url,{method:'POST',headers,body:raw,redirect:'manual',signal:AbortSignal.timeout(tg?5000:6500)});
    if(upstream.status>=300&&upstream.status<400)return respond(res,502,{error:'redirect_blocked'});
@@ -339,7 +361,7 @@ export function createTransport(env=process.env,upstreamFetch=fetch){
    while(true){const {done,value}=await reader.read();if(done)break;total+=value.byteLength;if(total>MAX_OUT){await reader.cancel();return respond(res,502,{error:'upstream_response_too_large'});}out.push(Buffer.from(value));}
    let body;try{body=JSON.parse(Buffer.concat(out).toString('utf8'));}catch{return respond(res,502,{error:'invalid_upstream_response'});}
    // Defensive check: upstream error must not echo any secret in the response.
-   const serialized=JSON.stringify(body);if([...Object.values(c.tokens),...Object.values(c.hmac),c.bot,c.admin?.token].some(k=>k&&serialized.includes(k)))return respond(res,502,{error:'upstream_response_redacted'});
+   const serialized=JSON.stringify(body);if([...Object.values(c.tokens),...Object.values(c.hmac),c.bot,c.admin?.token,c.leadKey].some(k=>k&&serialized.includes(k)))return respond(res,502,{error:'upstream_response_redacted'});
    return respond(res,upstream.status,serialized);
   }catch{return respond(res,502,{error:'upstream_unavailable'});}finally{inflight--;}
  });

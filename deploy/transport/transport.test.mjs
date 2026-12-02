@@ -218,6 +218,40 @@ test("admin delivery authorizes each recipient, signs topic lookup, and records 
       assert.equal(response.duplicate, true);
       assert.equal(sent.length, 3);
     }, { ...env, ASSISTANT_OPERATOR_KEY: "r".repeat(64) }, () => assert.fail("A receipt does not depend on the site key"));
+    const leadKey = "l".repeat(64);
+    const lead = { ...input, type: "lead", recipientIds: [admin], leadId: "e18ab242-6f0e-447e-9fd6-1ecdf6680463",
+      notificationId: "a1ddc6d1-1f12-4362-b966-c1f83e157443" };
+    let approved = false;
+    await serve(async dispatch => {
+      assert.equal((await dispatch({ ...lead, leadId: undefined }))[0], 400);
+      assert.equal((await dispatch({ ...lead, phone: "+12025550100" }))[0], 400);
+      assert.equal((await dispatch({ ...lead, recipientIds: ["3053542526"] }))[0], 403);
+      assert.equal((await dispatch(lead))[1].error, "lead_contact_required");
+      assert.equal(sent.length, 3);
+      approved = true;
+      const [status, response] = await dispatch(lead);
+      assert.equal(status, 200);
+      assert.equal(response.results[0].status, "sent");
+      assert.ok(sent.at(-1).text.endsWith("Контактный телефон: +12025550100"));
+      assert.ok(!JSON.stringify(response).includes("12025550100"));
+      assert.equal((await dispatch(lead))[1].duplicate, true);
+      assert.equal(sent.length, 4);
+      assert.equal((await dispatch(lead, fake.TRANSPORT_OPERATOR_TOKEN, "/v1/site/operator/lead/contact"))[0], 404);
+      assert.equal((await dispatch({ leadId: lead.leadId, dialogId, version: 3 }, fake.TRANSPORT_OPERATOR_TOKEN,
+        "/v1/site/operator/lead/status"))[0], 200);
+    }, { ...env, ASSISTANT_LEAD_DELIVERY_KEY: leadKey }, async (url, options) => {
+      if (url.endsWith("/lead/status")) {
+        assert.equal(options.headers["X-Assistant-Signature"], createHmac("sha256", fake.ASSISTANT_OPERATOR_KEY)
+          .update(options.headers["X-Assistant-Timestamp"] + "./api/assistant/v1/lead/status.").update(options.body).digest("hex"));
+        return Response.json({ status: "approved" });
+      }
+      if (!url.endsWith("/lead/contact")) return upstream(url, options);
+      assert.equal(options.headers["X-Assistant-Signature"], createHmac("sha256", leadKey)
+        .update(options.headers["X-Assistant-Timestamp"] + "./api/assistant/v1/lead/contact.").update(options.body).digest("hex"));
+      assert.deepEqual(JSON.parse(options.body), { dialogId, leadId: lead.leadId, version: 3, notificationId: lead.notificationId, text: lead.text });
+      return approved ? Response.json({ phone: "+12025550100", text: lead.text })
+        : Response.json({ error: "lead_not_approved" }, { status: 409 });
+    });
     await serve(async dispatch => {
       assert.deepEqual(await dispatch(input), [404, { error: "route_not_found" }]);
     }, { ...env, TRANSPORT_ADMIN_RECIPIENTS: "" });

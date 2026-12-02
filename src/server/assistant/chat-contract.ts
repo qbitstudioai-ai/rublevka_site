@@ -39,8 +39,10 @@ export const callback = z.strictObject({
   ...command, ...answer, requestId: messageId.nullable(),
   source: z.enum(["assistant", "staff"]), status: z.enum(["completed", "failed"]),
   memory: memoryPatch.optional(),
+  leadNoticeId: messageId.optional(),
   consultation: z.strictObject({ id: messageId, question: z.string().trim().min(1).max(1200) }).optional(),
 }).refine((input) => {
+  if (input.leadNoticeId && (input.source !== "assistant" || input.status !== "completed" || !input.text)) return false;
   if (input.memory || input.consultation) {
     if (input.source !== "assistant" || input.status !== "completed") return false;
   }
