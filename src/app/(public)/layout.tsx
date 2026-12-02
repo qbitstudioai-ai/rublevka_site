@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { GuestAssistant } from "../../../events-original/components/GuestAssistant";
+import { PublicAssistant } from "@/components/guide/public-assistant";
 import { isPrivacyPreference, privacyPreferenceCookie } from "@/server/privacy-preference";
 
 export default async function PublicLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -8,7 +8,7 @@ export default async function PublicLayout({ children }: Readonly<{ children: Re
   return (
     <>
       {children}
-      {isPrivacyPreference(preference) && <GuestAssistant />}
+      {isPrivacyPreference(preference) && <PublicAssistant />}
     </>
   );
 }

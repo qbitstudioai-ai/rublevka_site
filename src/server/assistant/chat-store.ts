@@ -5,7 +5,7 @@ import { db } from "../events/db";
 import { ApiError, canonicalJson, redact } from "./security";
 import { bindTopic, callback, consultationDelivery, consultationResult, guestMessage, operator, pageContext, updateMemory } from "./chat-contract";
 import { assistantDialogs as dialogs, assistantMessages as messages, assistantRates as rates,
-  assistantReceipts as receipts, assistantConsultations as consultations, assistantLeadContacts, assistantSettings, assistantTelegramUpdates, type Card } from "./schema";
+  assistantReceipts as receipts, assistantConsultations as consultations, assistantLeadContacts, assistantMiniAppSessions, assistantSettings, assistantTelegramUpdates, type Card } from "./schema";
 
 import { mergeMemory, publicNeed } from "./memory";
 import { telegramAvailable } from "./settings";
@@ -29,6 +29,7 @@ export function digest(token: string) { return createHash("sha256").update(token
 export async function cleanupExpired() {
   await db.delete(dialogs).where(lte(dialogs.expiresAt, new Date()));
   await db.delete(assistantTelegramUpdates).where(lte(assistantTelegramUpdates.expiresAt, new Date()));
+  await db.delete(assistantMiniAppSessions).where(lte(assistantMiniAppSessions.expiresAt, new Date()));
   await db.delete(assistantLeadContacts).where(lte(assistantLeadContacts.expiresAt, new Date()));
   await db.delete(rates).where(lt(rates.bucket, Math.floor(Date.now() / 60000) - 1));
 }

@@ -8,6 +8,7 @@ import { acceptGuest, acknowledge, cleanupExpired, operate, readDialog, readMess
 import { assistantRequest } from "./http";
 import { assistantLeadContacts } from "./schema";
 import { saveSettings } from "./settings";
+import { miniAppTelegramHistory, miniAppTelegramMessage } from "./telegram-store";
 
 const operator = "a".repeat(64), delivery = "b".repeat(64), client = "c".repeat(64);
 const context = { route: "/", type: "home", id: null, stay: null };
@@ -114,4 +115,29 @@ test("Telegram captures a Russian number without emitting a model event and remo
   assert.equal((await post("lead/contact", outbound, delivery)).status, 409);
   assert.equal((await db.select().from(assistantLeadContacts).where(eq(assistantLeadContacts.leadId, leadId))).length, 0);
   await cleanupExpired();
+});
+
+test("Mini App follows the same delivered notice before capturing a phone outside the transcript", async () => {
+  const identity = { chatId: "900000022", userId: "900000022", chatType: "private" };
+  const { data: { dialogId } } = await post("telegram/session", identity, client);
+  const { dispatch } = await miniAppTelegramMessage(identity.userId, { ...input("Хочу оформить заявку"), dialogId }, client);
+  assert.ok(dispatch?.event);
+  const lead = { dialogId, leadId: randomUUID(), version: 1 };
+  const notice = randomUUID();
+  await post("lead/begin", { ...lead, noticeMessageId: notice });
+  await receive({ dialogId, id: notice, requestId: dispatch.id, version: 1, source: "assistant", status: "completed",
+    text: "Телефон можно оставить добровольно. Его получит администратор для связи по заявке.", leadNoticeId: lead.leadId, cards: [] }, []);
+  const number = { ...input("8 (800) 555-35-35"), dialogId };
+  await miniAppTelegramHistory(identity.userId, client);
+  await assert.rejects(() => miniAppTelegramMessage(identity.userId, number, client), { code: "contact_notice_pending" });
+  const { data: { job: reservation } } = await post("telegram/claim", {}, "d".repeat(64));
+  const { data: { job } } = await post("telegram/start", reservation, "d".repeat(64));
+  await post("telegram/ack", { ...reservation, lease: job.lease, result: "sent" }, "d".repeat(64));
+  const contact = await miniAppTelegramMessage(identity.userId, number, client);
+  assert.equal(contact.dispatch?.contact, "ready");
+  assert.equal(contact.dispatch?.event, null);
+  assert.equal((await miniAppTelegramMessage(identity.userId, number, client)).dispatch, null);
+  const serialized = JSON.stringify(await miniAppTelegramHistory(identity.userId, client));
+  assert.ok(!serialized.includes("555-35-35"));
+  assert.equal((await post("lead/status", lead)).data.status, "ready");
 });

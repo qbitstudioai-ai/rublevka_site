@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 
 import { categories, destinations, matchesFilter, type MapFilter, type TerritoryObject } from "@/content/territory-map-types";
+import { miniAppHref } from "@/content/miniapp";
 import { mapPinPosition, MapMarker } from "./map-marker";
 import { initialViewBox, useMapView } from "./use-map-view";
 
@@ -44,10 +45,12 @@ export function TerritoryMap({
   objects,
   children,
   intro,
+  mini = false,
 }: {
   objects: readonly TerritoryObject[];
   children: ReactNode;
   intro: ReactNode;
+  mini?: boolean;
 }) {
   const [filter, setFilter] = useState<MapFilter>("all");
   const [selected, setSelected] = useState<TerritoryObject | null>(null);
@@ -219,7 +222,7 @@ export function TerritoryMap({
               <p className="territory-card-copy">{selected.description}</p>
               {selected.capacity ? <p className="territory-capacity">До {selected.capacity} гостей</p> : null}
               {selected.destination ? (
-                <Link href={selected.destination} className="territory-cta" prefetch={false}>
+                <Link href={mini ? miniAppHref(selected.destination) : selected.destination} className="territory-cta" prefetch={false}>
                   {destinations[selected.destination]} <span aria-hidden="true">→</span>
                 </Link>
               ) : null}

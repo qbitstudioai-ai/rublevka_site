@@ -61,6 +61,7 @@ try {
         "src/server/assistant/chat-store.test.ts",
         "src/server/assistant/lead-contact.test.ts",
         "src/server/assistant/telegram.test.ts",
+        "src/server/assistant/miniapp-auth.test.ts",
       ],
       {
         stdio: "inherit",

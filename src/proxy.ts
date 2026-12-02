@@ -5,11 +5,24 @@ import {
   privacyChoicePath,
   privacyPreferenceCookie,
 } from "./server/privacy-preference";
+import { miniAppPath } from "./content/miniapp";
 
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   if (pathname.startsWith("/meropriyatiya/api/internal/"))
     return new NextResponse(null, { status: 404, headers: { "Cache-Control": "no-store" } });
+
+  if (pathname === miniAppPath || pathname.startsWith(miniAppPath + "/")) {
+    const response = NextResponse.next();
+    response.headers.set("Cache-Control", "private, no-store");
+    response.headers.set("Referrer-Policy", "no-referrer");
+    response.headers.set("X-Robots-Tag", "noindex, nofollow");
+    response.headers.set("Content-Security-Policy", [
+      `script-src 'self' 'unsafe-inline' https://telegram.org${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}`,
+      "object-src 'none'", "base-uri 'self'", "frame-ancestors 'self' https://web.telegram.org",
+    ].join("; "));
+    return response;
+  }
 
   if (isPrivacyPreference(request.cookies.get(privacyPreferenceCookie)?.value)) {
     const response = NextResponse.next();

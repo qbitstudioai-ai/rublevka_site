@@ -1,5 +1,5 @@
 import { createHmac, randomBytes, randomUUID } from "node:crypto";
-import { and, eq, gt, or, sql } from "drizzle-orm";
+import { and, desc, eq, gt, ne, or, sql } from "drizzle-orm";
 import { z } from "zod";
 import { guestMessage, pageContext } from "./chat-contract";
 import { dialogState, expirePending, invalidateDialogWork, limitRate, publish, recordGuest, retentionSeconds, withAssistantSettings,
@@ -53,7 +53,8 @@ async function claimUpdate(tx: Transaction, id: string, hash: string) {
   const [entry] = await tx.insert(updates).values({
     updateId: id, messageId: randomUUID(), fingerprint: hash, expiresAt: new Date(Date.now() + 6 * 86400_000),
   }).onConflictDoUpdate({ target: updates.updateId,
-    set: { messageId: randomUUID(), dialogId: null, fingerprint: hash, expiresAt: new Date(Date.now() + 6 * 86400_000) },
+    set: { messageId: randomUUID(), dialogId: null, fingerprint: hash, miniAppAccepted: null,
+      expiresAt: new Date(Date.now() + 6 * 86400_000) },
     setWhere: sql`${updates.expiresAt} <= now()` }).returning();
   if (entry) return { entry, duplicate: false };
   const [existing] = await tx.select().from(updates).where(eq(updates.updateId, id));
@@ -133,5 +134,47 @@ export async function telegramGuest(operation: string, body: unknown, key: strin
     const event = contact ? null : await recordGuest(tx, dialog, message, () => pageContext(message.context));
     await tx.update(updates).set({ dialogId: dialog.id }).where(eq(updates.updateId, mutation.updateId));
     return { status: "accepted", id: entry.messageId, event, ...(contact ? { contact } : {}) };
+  });
+}
+
+const normalizedUuid = z.uuid().transform((value) => value.toLowerCase());
+export const miniAppMessage = guestMessage.extend({ id: normalizedUuid, dialogId: normalizedUuid.nullable() });
+
+export async function miniAppTelegramHistory(userId: string, key: string) {
+  await limitRate("miniapp:history:" + fingerprint({ userId }, key), 40);
+  return withAssistantSettings(async (tx, settings) => {
+    if (!settings || !telegramAvailable(settings.telegramEnabled)) throw new ApiError(503, "channel_unavailable");
+    const dialog = await boundDialog(tx, userId);
+    if (!dialog || dialog.expiresAt.getTime() <= Date.now()) {
+      return { dialogId: null, closed: false, owner: "assistant", messages: [] };
+    }
+    await expirePending(tx, dialog.id);
+    const rows = await tx.select({
+      id: messages.id, source: messages.source, text: messages.text, cards: messages.cards, status: messages.status,
+    }).from(messages).where(and(eq(messages.dialogId, dialog.id), ne(messages.status, "cancelled")))
+      .orderBy(desc(messages.sequence)).limit(40);
+    return { dialogId: dialog.id, closed: dialog.closed, owner: dialog.owner, messages: rows.reverse() };
+  });
+}
+
+export async function miniAppTelegramMessage(userId: string, input: z.infer<typeof miniAppMessage>, key: string) {
+  await limitRate("telegram:message:" + fingerprint({ chatId: userId }, key), 12);
+  return withAssistantSettings(async (tx, settings) => {
+    if (!settings || !telegramAvailable(settings.telegramEnabled)) throw new ApiError(503, "channel_unavailable");
+    const current = await boundDialog(tx, userId);
+    const update = "miniapp:" + fingerprint({ userId }, key) + ":" + input.id;
+    const { entry, duplicate } = await claimUpdate(tx, update, fingerprint(input, key));
+    if (duplicate) return { dispatch: null, accepted: entry.miniAppAccepted === true };
+    const active = current && current.expiresAt.getTime() > Date.now() ? current : undefined;
+    if ((active?.id ?? null) !== input.dialogId) throw new ApiError(409, "dialog_changed");
+    const dialog = active ?? await createDialog(tx, userId, current);
+    await expirePending(tx, dialog.id);
+    const contact = await captureLeadPhone(tx, dialog, input.text);
+    const event = contact ? null : await recordGuest(tx, dialog, { ...input, id: entry.messageId }, () => pageContext(input.context));
+    await tx.update(updates).set({ dialogId: dialog.id }).where(eq(updates.updateId, update));
+    return { receipt: update, dispatch: {
+      protocol: "1", channel: "telegram", ingress: "miniapp", dialogId: dialog.id, id: entry.messageId,
+      version: dialog.version, event, ...(contact ? { contact } : {}),
+    } };
   });
 }

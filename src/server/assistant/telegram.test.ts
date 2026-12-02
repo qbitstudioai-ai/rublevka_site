@@ -13,6 +13,8 @@ import { assistantRequest } from "./http";
 import { cleanupExpired } from "./chat-store";
 import { assistantDialogs, assistantMessages, assistantTelegramUpdates } from "./schema";
 import { saveSettings } from "./settings";
+import { miniAppTelegramHistory, miniAppTelegramMessage } from "./telegram-store";
+import { miniAppIdentity, openMiniAppSession } from "./miniapp-session";
 
 const clientKey = "test-telegram-client-key-with-32-characters";
 const deliveryKey = "test-telegram-delivery-key-with-32-characters";
@@ -167,6 +169,66 @@ test("consultation, takeover and close use the same credentials and invalidate p
   await cleanupExpired();
   assert.equal((await db.select().from(assistantDialogs).where(eq(assistantDialogs.id, dialogId))).length, 0);
   assert.equal((await db.select().from(assistantTelegramUpdates).where(eq(assistantTelegramUpdates.updateId, "125"))).length, 0);
+});
+
+test("Mini App dispatch shares Telegram history and cannot be duplicated or rebound", async () => {
+  const guest = identity("3053542526");
+  const other = identity("4053542526");
+  const { data: { dialogId } } = await post("telegram/session", guest);
+  const input = { dialogId, id: randomUUID(), text: "Два гостя", context: { path: "/prozhivanie" } };
+  await assert.rejects(() => miniAppTelegramMessage(other.userId, input, clientKey), { code: "dialog_changed" });
+  assert.equal((await miniAppTelegramHistory(other.userId, clientKey)).dialogId, null);
+  const simultaneous = await Promise.all([
+    miniAppTelegramMessage(guest.userId, input, clientKey),
+    miniAppTelegramMessage(guest.userId, input, clientKey),
+  ]);
+  const dispatches = simultaneous.flatMap(({ dispatch }) => dispatch ? [dispatch] : []);
+  assert.equal(dispatches.length, 1);
+  const [dispatched] = dispatches;
+  assert.equal(dispatched.dialogId, dialogId);
+  assert.equal(dispatched.event?.context.type, "accommodations");
+  assert.equal((await post("telegram/state", { ...guest, dialogId })).data.history.length, 1);
+  const replyId = randomUUID();
+  assert.equal((await post("callback", { dialogId, id: replyId, requestId: dispatched.id, version: 1,
+    source: "assistant", status: "completed", text: "Ответ ИИ" }, callbackKey)).status, 200);
+  const snapshot = await miniAppTelegramHistory(guest.userId, clientKey);
+  assert.equal(snapshot.dialogId, dialogId);
+  assert.equal(snapshot.messages.find(({ id }) => id === replyId)?.text, "Ответ ИИ");
+  // Reading from Mini App must not acknowledge or duplicate Telegram delivery.
+  const { data: { job: reservation } } = await post("telegram/claim", {}, deliveryKey);
+  assert.equal(reservation.messageId, replyId);
+  const { data: { job } } = await post("telegram/start", reservation, deliveryKey);
+  assert.equal(job.chatId, guest.chatId);
+  assert.equal((await post("telegram/ack", { ...reservation, lease: job.lease, result: "sent" }, deliveryKey)).status, 200);
+  assert.equal((await post("telegram/claim", {}, deliveryKey)).data.job, null);
+  assert.equal((await post("operator", { dialogId, id: randomUUID(), version: 1, action: "takeover" }, operatorKey)).status, 200);
+  assert.equal((await post("callback/staff", { dialogId, id: randomUUID(), requestId: null, version: 2,
+    source: "staff", status: "completed", text: "Ответ сотрудника" }, operatorKey)).status, 200);
+  const staff = await miniAppTelegramHistory(guest.userId, clientKey);
+  assert.equal(staff.owner, "staff");
+  assert.equal(staff.messages.at(-1)?.text, "Ответ сотрудника");
+  const reset = await post("telegram/reset", { ...guest, dialogId, updateId: "126" });
+  assert.equal((await miniAppTelegramHistory(guest.userId, clientKey)).dialogId, reset.data.dialogId);
+  await assert.rejects(() => miniAppTelegramMessage(guest.userId, { ...input, id: randomUUID() }, clientKey), { code: "dialog_changed" });
+});
+
+test("Mini App sessions reject replay, wrong browser cookie and mismatched launch proof", async () => {
+  const now = Math.floor(Date.now() / 1000);
+  const launch = { userId: "5053542526", proof: "a".repeat(64), issued: now };
+  const opened = await Promise.allSettled([openMiniAppSession(launch, undefined, now), openMiniAppSession(launch, undefined, now)]);
+  const token = opened.find((entry) => entry.status === "fulfilled")?.value?.token;
+  assert.ok(token);
+  assert.equal(opened.filter((entry) => entry.status === "rejected").length, 1);
+  assert.equal(await openMiniAppSession(launch, token, now), null);
+  assert.equal(await miniAppIdentity(token, launch.proof), launch.userId);
+  await assert.rejects(() => miniAppIdentity(token, "b".repeat(64)), { code: "session_required" });
+  await assert.rejects(() => miniAppIdentity("z".repeat(43), launch.proof), { code: "session_required" });
+  const next = await openMiniAppSession({ ...launch, proof: "c".repeat(64) }, token, now);
+  assert.ok(next?.token);
+  await assert.rejects(() => miniAppIdentity(token, launch.proof), { code: "session_required" });
+  await assert.rejects(() => openMiniAppSession(launch, undefined, now), { code: "launch_used" });
+  await assert.rejects(() => openMiniAppSession({ ...launch, proof: "d".repeat(64), issued: now - 300 }, undefined, now),
+    { code: "launch_expired" });
 });
 
 test("migration preserves existing browser dialogs, history, receipts and assistant settings", async () => {

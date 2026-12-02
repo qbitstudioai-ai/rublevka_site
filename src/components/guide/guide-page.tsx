@@ -11,6 +11,7 @@ type GuideItem = Page["items"][number];
 type Contact = ReturnType<typeof contactLinks>;
 import { type SectionId } from "@/content/sections";
 import { mediaCatalog } from "@/content/media";
+import { miniAppHref } from "@/content/miniapp";
 import {
   bookingHref,
   publicNavigation,
@@ -73,9 +74,11 @@ export function GuideHeader({ id }: { id?: GuideLocation }) {
 function GuestAction({
   action,
   contact,
+  mini,
 }: {
   action: Page["action"];
   contact: Contact;
+  mini: boolean;
 }) {
   const choices = {
     stay: ["/bronirovanie", "Выбрать даты"],
@@ -84,6 +87,7 @@ function GuestAction({
     photos: ["#guide-details", "Смотреть фотографии"],
   } as const;
   const [href, label] = choices[action];
+  if (mini && action === "stay") return <Link className="guide-action" href={miniAppHref(href)}>{label} ↗</Link>;
   return (
     <a className="guide-action" href={href}>
       {label} <span aria-hidden="true">↗</span>
@@ -95,11 +99,13 @@ function PageHeading({
   contact,
   catalog,
   lodging,
+  mini,
 }: {
   page: Page;
   contact: Contact;
   catalog: MediaCatalog;
   lodging: boolean;
+  mini: boolean;
 }) {
   const photo = catalogAsset(catalog, page.photo);
   const defaultHouse = mediaCatalog["house-oaks"];
@@ -109,14 +115,14 @@ function PageHeading({
   return (
     <div className="guide-hero">
       <div className="guide-heading">
-        {!lodging && <BookReturn />}
+        {!lodging && !mini && <BookReturn />}
         <h1>{page.heading}</h1>
         <p>
           {page.action === "map" && page.intro === siteDefaults.kontakty.intro
             ? contact.address + "."
             : page.intro}
         </p>
-        {!lodging && <GuestAction action={page.action} contact={contact} />}
+        {!lodging && <GuestAction action={page.action} contact={contact} mini={mini} />}
       </div>
       <div className="guide-plate">
         <MediaFrame
@@ -138,11 +144,14 @@ function ObjectCard({
   item,
   catalog,
   lodging,
+  mini,
 }: {
   item: GuideItem;
   catalog: MediaCatalog;
   lodging: boolean;
+  mini: boolean;
 }) {
+  const booking = `/bronirovanie?room=${item.room}`;
   return (
     <article className="guide-object" data-photo={Boolean(item.photo)}>
       {item.photo && (
@@ -167,7 +176,7 @@ function ObjectCard({
         {item.room && (
           <Link
             className="guide-action"
-            href={`/bronirovanie?room=${item.room}`}
+            href={mini ? miniAppHref(booking) : booking}
             aria-label={`Выбрать даты: ${item.name}`}
           >
             Выбрать даты{!lodging && " →"}
@@ -177,7 +186,8 @@ function ObjectCard({
     </article>
   );
 }
-function ContactDetails({ contact }: { contact: Contact }) {
+function ContactDetails({ contact, mini }: { contact: Contact; mini: boolean }) {
+  const { visitingTerms, stayRules } = contact.guestInformation ?? {};
   return (
     <dl className="contacts-list">
       <dt>Телефон</dt>
@@ -190,7 +200,7 @@ function ContactDetails({ contact }: { contact: Contact }) {
       </dd>
       <dt>Проживание</dt>
       <dd>
-        <Link href="/bronirovanie">Выбрать даты поездки</Link>
+        <Link href={mini ? miniAppHref(bookingHref) : bookingHref}>Выбрать даты поездки</Link>
       </dd>
       {contact.socials.length > 0 && (
         <>
@@ -210,6 +220,8 @@ function ContactDetails({ contact }: { contact: Contact }) {
           {contact.latitude}, {contact.longitude}
         </a>
       </dd>
+      {mini && visitingTerms && <><dt>Условия посещения</dt><dd className="mini-rules">{visitingTerms}</dd></>}
+      {mini && stayRules && <><dt>Правила проживания</dt><dd className="mini-rules">{stayRules}</dd></>}
     </dl>
   );
 }
@@ -221,11 +233,13 @@ export function GuestGuide({
   page,
   contact,
   catalog,
+  mini = false,
 }: {
   id: SectionId;
   page: Page;
   contact: Contact;
   catalog: MediaCatalog;
+  mini?: boolean;
 }) {
   const lodging = id === "prozhivanie";
   const items = page.items.filter((item) => item.visible);
@@ -235,9 +249,9 @@ export function GuestGuide({
       <a className="guide-skip" href="#guest-content">
         К содержанию
       </a>
-      <GuideHeader id={id} />
+      {!mini && <GuideHeader id={id} />}
       <main className="guide-body" id="guest-content">
-        <PageHeading page={page} contact={contact} catalog={catalog} lodging={lodging} />
+        <PageHeading page={page} contact={contact} catalog={catalog} lodging={lodging} mini={mini} />
         {!lodging && page.body && <p className="guide-editorial">{page.body}</p>}
         <section
           className="guide-details"
@@ -250,11 +264,11 @@ export function GuestGuide({
               photos={page.gallery.map((id) => catalogAsset(catalog, id))}
             />
           ) : id === "kontakty" ? (
-            <ContactDetails contact={contact} />
+            <ContactDetails contact={contact} mini={mini} />
           ) : (
             <div className="guide-objects">
               {items.map((item) => (
-                <ObjectCard key={item.id} item={item} catalog={catalog} lodging={lodging} />
+                <ObjectCard key={item.id} item={item} catalog={catalog} lodging={lodging} mini={mini} />
               ))}
             </div>
           )}
@@ -274,7 +288,7 @@ export function GuestGuide({
         )}
         {lodging && page.body && <p className="guide-editorial">{page.body}</p>}
       </main>
-      <GuideFooter contact={contact} />
+      {!mini && <GuideFooter contact={contact} />}
     </div>
   );
 }

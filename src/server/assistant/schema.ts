@@ -57,8 +57,16 @@ export const assistantTelegramUpdates = pgTable("assistant_telegram_updates", {
   dialogId: uuid("dialog_id").references(() => assistantDialogs.id, { onDelete: "set null" }),
   messageId: uuid("message_id").notNull(),
   fingerprint: text().notNull(),
+  miniAppAccepted: boolean("miniapp_accepted"),
   expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
 }, (table) => [index("assistant_telegram_updates_expiry").on(table.expiresAt)]);
+
+export const assistantMiniAppSessions = pgTable("assistant_miniapp_sessions", {
+  proof: text().primaryKey(),
+  tokenHash: text("token_hash").unique(),
+  telegramUserId: text("telegram_user_id").notNull(),
+  expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+}, (table) => [index("assistant_miniapp_sessions_expiry").on(table.expiresAt)]);
 
 export const assistantLeadContacts = pgTable("assistant_lead_contacts", {
   leadId: uuid("lead_id").primaryKey(),

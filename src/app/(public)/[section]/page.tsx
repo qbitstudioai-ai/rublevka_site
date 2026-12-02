@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { GuestGuide } from "@/components/guide/guide-page";
+import { guideSection } from "@/components/guide/section-content";
 import {
   publicContent,
-  catalogFor,
   catalogAsset,
-  contactLinks,
 } from "@/server/cms/public";
 import { sectionIds, type SectionId } from "@/content/sections";
 
@@ -36,13 +35,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 }
 export default async function Page(props: Props) {
   const id = await sectionId(props),
-    [page, contacts, media] = await Promise.all([
-      publicContent(id),
-      publicContent("contacts"),
-      publicContent("media"),
-    ]),
-    reception = contactLinks(contacts),
-    catalog = catalogFor(media.items),
+    { page, contact: reception, catalog } = await guideSection(id),
     base = getSiteUrl(),
     url = new URL("/" + id, base).href;
   const business = {

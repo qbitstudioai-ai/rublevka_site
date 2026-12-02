@@ -13,7 +13,7 @@ export function legalMetadata({ href, label, description }: LegalDocument): Meta
   return { title: label, description, alternates: { canonical: href } };
 }
 
-export function LegalPage({ document, children }: { document: LegalDocument; children: ReactNode }) {
+export function LegalPage({ document, children, mini = false }: { document: LegalDocument; children: ReactNode; mini?: boolean }) {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -26,20 +26,20 @@ export function LegalPage({ document, children }: { document: LegalDocument; chi
   return (
     <div className="guest-guide">
       <a href="#legal-content" className="guide-skip">К содержанию</a>
-      <GuideHeader />
+      {!mini && <GuideHeader />}
       <main id="legal-content" className="legal-page">
         <article className="legal-document">
           <h1>{document.label}</h1>
           {children}
         </article>
       </main>
-      <GuideFooter />
-      <script
+      {!mini && <GuideFooter />}
+      {!mini && <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
         }}
-      />
+      />}
     </div>
   );
 }

@@ -1,0 +1,144 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { miniAppHref } from "@/content/miniapp";
+import type { miniAppTelegramHistory } from "@/server/assistant/telegram-store";
+import { ChatError, chatRequest, type MiniAppSession } from "./assistant-client";
+import { useMiniAppLaunch } from "./telegram-shell";
+
+type Dialog = Awaited<ReturnType<typeof miniAppTelegramHistory>>;
+type Send = { status: string; contact?: "ready" | "invalid" };
+type Message = { id: string; dialogId: string | null; text: string; context: { path: string } };
+const bot = "https://t.me/Rublevka_Assistent_bot";
+
+const errors: Record<string, string> = {
+  reply_pending: "Дождитесь ответа на предыдущее сообщение.",
+  contact_notice_pending: "Сначала дождитесь уведомления о добровольной передаче номера в личном чате с ботом.",
+  dialog_changed: "Диалог изменился. Проверьте обновлённую переписку и отправьте сообщение снова.",
+  dialog_closed: "Диалог завершён. Начать новый можно в личном чате с ботом.",
+  rate_limited: "Слишком много запросов. Попробуйте через минуту.",
+};
+
+function Conversation({ proof, session, contextPath }: { proof: string; session: MiniAppSession; contextPath: string }) {
+  const [dialog, setDialog] = useState<Dialog | null>(null);
+  const [blocked, setBlocked] = useState("");
+  const [readError, setReadError] = useState("");
+  const [feedback, setFeedback] = useState("");
+  const [draft, setDraft] = useState("");
+  const [sending, setSending] = useState(false);
+  const last = useRef<HTMLDivElement>(null);
+  const send = useRef<Message | null>(null);
+  const inFlight = useRef(false);
+  const latest = dialog?.messages.at(-1)?.id;
+
+  useEffect(() => {
+    const lifetime = new AbortController();
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    async function poll() {
+      try {
+        const snapshot = await chatRequest<Dialog>("messages", proof, undefined, lifetime.signal);
+        if (lifetime.signal.aborted) return;
+        setDialog(snapshot);
+        setReadError("");
+      } catch (error) {
+        if (lifetime.signal.aborted) return;
+        if (error instanceof ChatError && (error.status === 401 || error.status === 403 || error.code === "channel_unavailable")) {
+          setDialog(null);
+          setBlocked(error.status === 401 ? "Откройте Mini App заново из Telegram." : "Ассистент временно недоступен.");
+          return;
+        }
+        setReadError("Не удалось обновить переписку. Повторяем подключение.");
+      }
+      timer = setTimeout(poll, 4000);
+    }
+
+    void poll();
+    return () => { lifetime.abort(); clearTimeout(timer); };
+  }, [proof]);
+
+  useEffect(() => {
+    if (latest) last.current?.scrollIntoView({ block: "nearest" });
+  }, [latest]);
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!dialog || dialog.closed || blocked || !draft.trim() || inFlight.current) return;
+    if (!send.current) send.current = { id: crypto.randomUUID(), text: draft.trim(), dialogId: dialog.dialogId, context: { path: contextPath } };
+    inFlight.current = true;
+    setSending(true);
+    setFeedback("");
+    try {
+      const result = await chatRequest<Send>("messages", proof, send.current);
+      setDraft("");
+      send.current = null;
+      if (result.status === "delivery_unknown") setFeedback("Сообщение принято сайтом. Подтверждение обработки пока недоступно.");
+      else if (result.contact === "ready") setFeedback("Номер принят для этой заявки.");
+      else if (result.contact === "invalid") setFeedback("Проверьте формат номера или продолжите без телефона.");
+    } catch (error) {
+      if (error instanceof ChatError && (error.status === 401 || error.status === 403)) {
+        send.current = null;
+        setDraft("");
+        setDialog(null);
+        setBlocked("Откройте Mini App заново из Telegram.");
+      } else {
+        if (error instanceof ChatError && error.status < 500 && error.status !== 429) send.current = null;
+        setFeedback(error instanceof ChatError && errors[error.code] || "Не удалось подтвердить отправку. Попробуйте ещё раз.");
+      }
+    } finally { inFlight.current = false; setSending(false); }
+  }
+
+  return (
+    <>
+      {blocked && <p role="status">{blocked}</p>}
+      {!blocked && !dialog && <p role="status">{readError || "Загружаем переписку…"}</p>}
+      {dialog && (
+        <>
+          <div className="mini-transcript" role="log" aria-label="Переписка">
+            {!dialog.messages.length && <p>{session?.greeting}</p>}
+            {dialog.messages.map((message) => (
+              <article key={message.id} data-source={message.source}>
+                <strong>{message.source === "guest" ? "Вы" : message.source === "staff" ? "Администратор" : "Ассистент"}</strong>
+                <p>{message.text}</p>
+                {message.cards.map(({ title, url }) => {
+                  const target = new URL(url, location.origin);
+                  return target.origin === location.origin && miniAppHref(target.pathname + target.search + target.hash).startsWith("/miniapp")
+                    ? <Link key={url} href={miniAppHref(target.pathname + target.search + target.hash)}>{title}</Link>
+                    : <a key={url} href={url} target="_blank" rel="noopener noreferrer">{title}</a>;
+                })}
+                {message.source === "guest" && message.status === "failed" && <small>Ответ пока недоступен.</small>}
+              </article>
+            ))}
+            <div ref={last} />
+          </div>
+          {dialog.owner === "staff" && <p role="status">К переписке подключился администратор.</p>}
+          {dialog.closed ? <p role="status">{errors.dialog_closed}</p> : (
+            <form className="mini-compose" onSubmit={submit}>
+              <label htmlFor="mini-message">Сообщение</label>
+              <textarea id="mini-message" maxLength={2000} rows={2} value={draft} disabled={sending}
+                onChange={(event) => { setDraft(event.target.value); send.current = null; }} />
+              <button className="mini-primary" disabled={sending || !draft.trim()}>Отправить</button>
+            </form>
+          )}
+          {(feedback || readError) && <p role="status">{feedback || readError}</p>}
+        </>
+      )}
+      <a className="mini-bot-link" href={bot}>Открыть чат в Telegram</a>
+    </>
+  );
+}
+
+export function MiniAppAssistant() {
+  const { status, proof, session, contextPath } = useMiniAppLaunch();
+  return (
+    <main className="mini-content mini-assistant">
+      <h1>Ассистент</h1>
+      {session && proof ? <Conversation key={proof} proof={proof} session={session} contextPath={contextPath} /> : (
+        <>
+          <p role="status">{status}</p>
+          <a className="mini-bot-link" href={bot}>Открыть чат в Telegram</a>
+        </>
+      )}
+    </main>
+  );
+}
