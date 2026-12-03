@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
-import { createHmac, randomUUID } from "node:crypto";
+import { createHash, createHmac, randomUUID } from "node:crypto";
 import { after, before, test } from "node:test";
 import { and, eq } from "drizzle-orm";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 import { db, pool } from "../events/db";
-import { acceptGuest, acknowledge, answerConsultation, deliverConsultation, finishDispatch, linkTelegramTopic, operate, patchDialogMemory, readDialog, readMessages, receive, session } from "./chat-store";
+import { acceptGuest, acknowledge, answerConsultation, checkCallbackReplay, deliverConsultation, finishDispatch, linkTelegramTopic, operate, patchDialogMemory, readDialog, readMessages, receive, session } from "./chat-store";
 import { assistantRequest, deliverWebhook } from "./http";
-import { ApiError } from "./security";
-import { assistantConsultations, assistantDialogs, assistantMessages } from "./schema";
+import { ApiError, canonicalJson } from "./security";
+import { assistantConsultations, assistantDialogs, assistantMessages, assistantReceipts } from "./schema";
 import { saveSettings } from "./settings";
 
 const settingsActor = randomUUID();
@@ -129,6 +129,98 @@ function signedCall(parts: string[], input: object, key: string) {
       "X-Assistant-Signature": createHmac("sha256", key).update(timestamp + "." + body).digest("hex") },
   }), parts);
 }
+
+test("accepted messages and operator commands remain idempotent after webhook authorization rotation", async (t) => {
+  const firstKey = "fixture-webhook-authorization-old-00000000";
+  const nextKey = "fixture-webhook-authorization-new-00000000";
+  const originalWebhookKey = process.env.ASSISTANT_N8N_WEBHOOK_KEY;
+  t.after(() => {
+    if (originalWebhookKey === undefined) delete process.env.ASSISTANT_N8N_WEBHOOK_KEY;
+    else process.env.ASSISTANT_N8N_WEBHOOK_KEY = originalWebhookKey;
+  });
+  process.env.ASSISTANT_N8N_WEBHOOK_KEY = firstKey;
+  const { access, input, event } = await open();
+  await finishDispatch(event, true);
+  const reply = replyFor(event);
+  await receive(reply, []);
+  const takeover = action(event.dialogId, 1, "takeover");
+  assert.equal((await operate(takeover)).version, 2);
+
+  process.env.ASSISTANT_N8N_WEBHOOK_KEY = nextKey;
+  assert.deepEqual(await Promise.all([acceptGuest(access.token, input, context), acceptGuest(access.token, input, context)]), [null, null]);
+  assert.equal(await checkCallbackReplay(reply, "assistant"), true);
+  assert.equal((await receive(reply, [])).status, "duplicate");
+  assert.equal((await operate(takeover)).status, "duplicate");
+  assert.equal((await readDialog(event.dialogId)).version, 2);
+  await assert.rejects(acceptGuest(access.token, { ...input, text: "Другое сообщение" }, context), errorCode("id_conflict"));
+  const changedReply = { ...reply, text: "Другой ответ" };
+  await assert.rejects(checkCallbackReplay(changedReply, "assistant"), errorCode("id_conflict"));
+});
+
+test("legacy receipts upgrade only on an identical retry within the verification window", async (t) => {
+  const oldKey = "fixture-legacy-webhook-key-000000000000";
+  const env = process.env;
+  const originalWebhookKey = env.ASSISTANT_N8N_WEBHOOK_KEY;
+  const originalLegacyKey = env.ASSISTANT_RECEIPT_LEGACY_KEY;
+  const originalDeadline = env.ASSISTANT_RECEIPT_LEGACY_UNTIL;
+  t.after(() => {
+    if (originalWebhookKey === undefined) delete env.ASSISTANT_N8N_WEBHOOK_KEY;
+    else env.ASSISTANT_N8N_WEBHOOK_KEY = originalWebhookKey;
+    if (originalLegacyKey === undefined) delete env.ASSISTANT_RECEIPT_LEGACY_KEY;
+    else env.ASSISTANT_RECEIPT_LEGACY_KEY = originalLegacyKey;
+    if (originalDeadline === undefined) delete env.ASSISTANT_RECEIPT_LEGACY_UNTIL;
+    else env.ASSISTANT_RECEIPT_LEGACY_UNTIL = originalDeadline;
+  });
+  const { access, input, event } = await open();
+  await finishDispatch(event, true);
+  const reply = replyFor(event);
+  await receive(reply, []);
+  const commands = [input, reply];
+  for (const command of commands) {
+    await db.update(assistantReceipts).set({
+      fingerprint: createHmac("sha256", oldKey).update(canonicalJson(command)).digest("hex"),
+    }).where(and(eq(assistantReceipts.dialogId, event.dialogId), eq(assistantReceipts.id, command.id)));
+  }
+  delete env.ASSISTANT_RECEIPT_LEGACY_KEY;
+  delete env.ASSISTANT_RECEIPT_LEGACY_UNTIL;
+  env.ASSISTANT_N8N_WEBHOOK_KEY = oldKey;
+  await assert.rejects(checkCallbackReplay(reply, "assistant"), errorCode("id_conflict"));
+  env.ASSISTANT_N8N_WEBHOOK_KEY = "fixture-next-webhook-key-000000000000000";
+  env.ASSISTANT_RECEIPT_LEGACY_KEY = oldKey;
+  env.ASSISTANT_RECEIPT_LEGACY_UNTIL = new Date(Date.now() + 60_000).toISOString();
+  assert.equal((await signedCall(["callback"], reply, oldKey)).status, 401);
+  const changedReply = { ...reply, text: "Другой ответ" };
+  await assert.rejects(checkCallbackReplay(changedReply, "assistant"), errorCode("id_conflict"));
+  assert.equal(await checkCallbackReplay(reply, "assistant"), true);
+  env.ASSISTANT_RECEIPT_LEGACY_UNTIL = new Date(Date.now() - 60_000).toISOString();
+  await assert.rejects(acceptGuest(access.token, input, context), errorCode("id_conflict"));
+  delete env.ASSISTANT_RECEIPT_LEGACY_KEY;
+  assert.equal((await receive(reply, [])).status, "duplicate");
+  assert.equal((await readMessages(access.token)).messages.length, 2);
+});
+
+test("historical session-key receipts require an explicit transition window", async (t) => {
+  const { access, input, event } = await open();
+  await finishDispatch(event, true);
+  const where = and(eq(assistantReceipts.dialogId, event.dialogId), eq(assistantReceipts.id, input.id));
+  const sessionHash = createHash("sha256").update(access.token).digest("hex");
+  await db.update(assistantReceipts).set({
+    fingerprint: createHmac("sha256", sessionHash).update(canonicalJson(input)).digest("hex"),
+  }).where(where);
+  const env = process.env;
+  const originalDeadline = env.ASSISTANT_RECEIPT_LEGACY_UNTIL;
+  t.after(() => {
+    if (originalDeadline === undefined) delete env.ASSISTANT_RECEIPT_LEGACY_UNTIL;
+    else env.ASSISTANT_RECEIPT_LEGACY_UNTIL = originalDeadline;
+  });
+  delete env.ASSISTANT_RECEIPT_LEGACY_UNTIL;
+  await assert.rejects(acceptGuest(access.token, input, context), errorCode("id_conflict"));
+  env.ASSISTANT_RECEIPT_LEGACY_UNTIL = new Date(Date.now() + 60_000).toISOString();
+  assert.equal(await acceptGuest(access.token, input, context), null);
+  delete env.ASSISTANT_RECEIPT_LEGACY_UNTIL;
+  assert.equal(await acceptGuest(access.token, input, context), null);
+  assert.equal((await readMessages(access.token)).messages.length, 1);
+});
 
 test("consultation outlives the ordinary timeout and guest messages continue", async () => {
   const { access, event, consultationId } = await consult();

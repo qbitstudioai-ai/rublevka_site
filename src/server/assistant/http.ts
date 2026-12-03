@@ -12,6 +12,7 @@ import { publicSettings, telegramConfiguration } from "./settings";
 import { telegramDelivery } from "./telegram-delivery";
 import { telegramGuest } from "./telegram-store";
 import { leadConfiguration, leadOperations, type LeadOperation } from "./lead-contact";
+import { receiptKey } from "./receipt-fingerprint";
 
 const sessionCookie = "rublevka_assistant_v1";
 const cookiePath = "/api/assistant/v1/chat";
@@ -23,7 +24,7 @@ function requireKey(request: Request, key?: string) {
 function webhook() {
   const value = process.env.ASSISTANT_N8N_WEBHOOK_URL;
   const key = process.env.ASSISTANT_N8N_WEBHOOK_KEY;
-  if (!value || !key || !process.env.ASSISTANT_N8N_CALLBACK_KEY || !process.env.DATABASE_URL) return null;
+  if (!value || !key || !process.env.ASSISTANT_N8N_CALLBACK_KEY || !process.env.DATABASE_URL || !receiptKey()) return null;
   try {
     const url = new URL(value);
     if (url.username || url.password || url.hash) return null;

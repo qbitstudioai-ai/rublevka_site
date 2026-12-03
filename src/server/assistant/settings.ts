@@ -4,6 +4,7 @@ import { db } from "../events/db";
 import { administrator } from "./knowledge";
 import { assistantConsultations, assistantDialogs, assistantLeadContacts, assistantMessages, assistantSettings, assistantSettingsAudit, assistantTelegramUpdates } from "./schema";
 import { clearMiniAppDeliveries } from "./miniapp-receipts";
+import { receiptKey } from "./receipt-fingerprint";
 
 export const settingsInput = z.strictObject({
   enabled: z.boolean(),
@@ -28,7 +29,7 @@ export function telegramConfiguration() {
 
 export function telegramAvailable(enabled: boolean) {
   return enabled && process.env.ASSISTANT_TELEGRAM_ENABLED === "true" && Boolean(telegramConfiguration()) &&
-    Boolean(process.env.ASSISTANT_N8N_CALLBACK_KEY && process.env.ASSISTANT_OPERATOR_KEY);
+    Boolean(process.env.ASSISTANT_N8N_CALLBACK_KEY && process.env.ASSISTANT_OPERATOR_KEY && receiptKey());
 }
 
 export async function readSettings() {

@@ -1,8 +1,8 @@
-import { createHash, createHmac, randomBytes } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 import { and, asc, desc, eq, gt, inArray, lt, lte, isNull, ne, notInArray, or, sql } from "drizzle-orm";
 import { z } from "zod";
 import { db } from "../events/db";
-import { ApiError, canonicalJson, redact } from "./security";
+import { ApiError, redact } from "./security";
 import { bindTopic, callback, consultationDelivery, consultationResult, guestMessage, operator, pageContext, updateMemory } from "./chat-contract";
 import { assistantDialogs as dialogs, assistantMessages as messages, assistantRates as rates,
   assistantReceipts as receipts, assistantConsultations as consultations, assistantLeadContacts, assistantMiniAppSessions, assistantSettings, assistantTelegramUpdates, type Card } from "./schema";
@@ -12,6 +12,7 @@ import { telegramAvailable } from "./settings";
 import { getSiteUrl } from "../site-url";
 import { captureLeadPhone, changeLead, publishLeadNotice, type leadConfiguration, type LeadInput, type LeadOperation } from "./lead-contact";
 import { clearMiniAppDeliveries, confirmMiniAppCallback, expireMiniAppDeliveries } from "./miniapp-receipts";
+import { receiptFingerprint, verifyReceiptFingerprint } from "./receipt-fingerprint";
 
 export type Dialog = typeof dialogs.$inferSelect;
 export type Transaction = Parameters<Parameters<typeof db.transaction>[0]>[0];
@@ -86,21 +87,22 @@ async function byId(tx: Transaction, dialog: Dialog, id: string) {
   const [message] = await tx.select().from(messages).where(and(eq(messages.dialogId, dialog.id), eq(messages.id, id))).limit(1);
   return message;
 }
-function fingerprint(input: object, secret: string) {
-  return createHmac("sha256", process.env.ASSISTANT_N8N_WEBHOOK_KEY || secret).update(canonicalJson(input)).digest("hex");
+async function replayReceipt(tx: Transaction, dialog: Dialog, input: { id: string }, kind: string) {
+  const where = and(eq(receipts.dialogId, dialog.id), eq(receipts.id, input.id));
+  const [existing] = await tx.select().from(receipts).where(where);
+  if (!existing) return false;
+  if (existing.kind !== kind) throw new ApiError(409, "id_conflict");
+  const { upgrade } = verifyReceiptFingerprint(existing.fingerprint, dialog.id, dialog.sessionHash, kind, input);
+  if (upgrade) await tx.update(receipts).set({ fingerprint: upgrade }).where(where);
+  return true;
 }
 
 async function receipt(tx: Transaction, dialog: Dialog, input: { id: string }, kind: string) {
-  const hash = fingerprint(input, dialog.sessionHash);
-  const where = and(eq(receipts.dialogId, dialog.id), eq(receipts.id, input.id));
-  const [existing] = await tx.select().from(receipts).where(where);
-  if (existing) {
-    if (existing.kind !== kind || existing.fingerprint !== hash) throw new ApiError(409, "id_conflict");
-    return false;
-  }
+  if (await replayReceipt(tx, dialog, input, kind)) return false;
   const [{ total }] = await tx.select({ total: sql<number>`count(*)::int` }).from(receipts).where(eq(receipts.dialogId, dialog.id));
   if (total >= maxEvents) throw new ApiError(409, "dialog_limit");
-  await tx.insert(receipts).values({ dialogId: dialog.id, id: input.id, kind, fingerprint: hash });
+  const fingerprint = receiptFingerprint(dialog.id, kind, input);
+  await tx.insert(receipts).values({ dialogId: dialog.id, id: input.id, kind, fingerprint });
   return true;
 }
 
@@ -285,12 +287,7 @@ export async function finishDispatch(event: Dispatch, sent: boolean) {
 }
 
 export async function checkCallbackReplay(input: { id: string; dialogId: string }, kind: string) {
-  return locked(eq(dialogs.id, input.dialogId), async (tx, dialog) => {
-    const [row] = await tx.select().from(receipts).where(and(eq(receipts.dialogId, dialog.id), eq(receipts.id, input.id)));
-    if (!row) return false;
-    if (row.kind !== kind || row.fingerprint !== fingerprint(input, dialog.sessionHash)) throw new ApiError(409, "id_conflict");
-    return true;
-  }, true);
+  return locked(eq(dialogs.id, input.dialogId), (tx, dialog) => replayReceipt(tx, dialog, input, kind), true);
 }
 
 function requireVersion(dialog: Dialog, version: number, owner?: Dialog["owner"]) {

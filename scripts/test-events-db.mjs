@@ -65,7 +65,11 @@ try {
       ],
       {
         stdio: "inherit",
-        env: { ...process.env, DATABASE_URL: url },
+        env: {
+          ...process.env,
+          DATABASE_URL: url,
+          ASSISTANT_RECEIPT_KEY: randomBytes(32).toString("hex"),
+        },
       },
     );
     const code = await new Promise((resolve, reject) =>
