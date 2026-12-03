@@ -92,6 +92,24 @@ export const assistantLeadContacts = pgTable("assistant_lead_contacts", {
   uniqueIndex("assistant_lead_contacts_current").on(table.dialogId).where(sql`${table.status} <> 'cancelled'`),
 ]);
 
+export type ContactDeliveryStatus = "queued" | "sending" | "retrying" | "uncertain" |
+  "accepted" | "failed" | "unconfirmed" | "cancelled";
+
+export const assistantContactDeliveries = pgTable("assistant_contact_deliveries", {
+  sequence: bigserial({ mode: "number" }).primaryKey(),
+  id: uuid().notNull().unique(),
+  leadId: uuid("lead_id").notNull().references(() => assistantLeadContacts.leadId, { onDelete: "cascade" }),
+  contact: text().$type<"ready" | "invalid">().notNull(),
+  body: text(),
+  status: text().$type<ContactDeliveryStatus>().notNull().default("queued"),
+  attempts: integer().notNull().default(0),
+  uncertain: boolean().notNull().default(false),
+  dueAt: timestamp("due_at", { withTimezone: true }),
+}, (table) => [
+  index("assistant_contact_deliveries_lead_order").on(table.leadId, table.sequence),
+  index("assistant_contact_deliveries_due").on(table.dueAt).where(sql`${table.dueAt} is not null`),
+]);
+
 export const assistantReceipts = pgTable("assistant_receipts", {
   dialogId: uuid("dialog_id").notNull().references(() => assistantDialogs.id, { onDelete: "cascade" }),
   id: uuid().notNull(),

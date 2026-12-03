@@ -78,6 +78,13 @@
       "when": 1796264165836,
       "tag": "0010_miniapp_delivery",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796269336144,
+      "tag": "0011_assistant_contact_delivery",
+      "breakpoints": true
     }
   ]
 }

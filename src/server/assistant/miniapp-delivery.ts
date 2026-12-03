@@ -1,8 +1,8 @@
-import { and, eq, gt, isNotNull, lte, notExists, sql } from "drizzle-orm";
+import { and, eq, isNotNull, lte, notExists, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import { withAssistantSettings } from "./chat-store";
 import { expireMiniAppDeliveries, finishMiniApp } from "./miniapp-receipts";
-import { assistantDialogs as dialogs, assistantLeadContacts as contacts, assistantMessages as messages, assistantTelegramUpdates as updates } from "./schema";
+import { assistantDialogs as dialogs, assistantMessages as messages, assistantTelegramUpdates as updates } from "./schema";
 import { telegramAvailable } from "./settings";
 
 type Endpoint = { target: URL; secret: string };
@@ -26,7 +26,7 @@ async function claim() {
     const { dialog, receipt } = row;
     const entry = and(eq(updates.updateId, receipt.updateId), eq(updates.messageId, receipt.messageId),
       eq(updates.miniAppDue, receipt.miniAppDue!));
-    if (dialog.closed || !dialog.telegramChatId || dialog.version !== state.version || dialog.owner !== state.owner) {
+    if (state.contact || dialog.closed || !dialog.telegramChatId || dialog.version !== state.version || dialog.owner !== state.owner) {
       await tx.update(updates).set(finishMiniApp(state, "cancelled")).where(entry);
       return;
     }
@@ -62,16 +62,6 @@ async function start(job: Job, endpoint: Endpoint, upstream: typeof fetch) {
     if (!dialog) return;
     const [lease] = await tx.select({ id: updates.messageId }).from(updates).where(entry);
     if (!lease) return;
-    if (job.state.leadId) {
-      const [lead] = await tx.select({ status: contacts.status }).from(contacts).where(and(
-        eq(contacts.leadId, job.state.leadId), eq(contacts.dialogId, job.dialogId), eq(contacts.version, job.state.version),
-        gt(contacts.expiresAt, new Date()),
-      ));
-      if (lead?.status !== job.state.contact && !(lead?.status === "approved" && job.state.contact === "ready")) {
-        await tx.update(updates).set(finishMiniApp(job.state, "cancelled")).where(entry);
-        return;
-      }
-    }
     const now = Date.now();
     const budget = Math.min(requestTimeout, job.state.deadline - now, job.due.getTime() - now - 1000);
     if (budget <= 0) return;
@@ -114,7 +104,7 @@ async function finish(job: Job, result: Result) {
     }
     const status = result.status === "accepted" ? "accepted" : uncertain ? "unconfirmed" : "failed";
     const [finished] = await tx.update(updates).set(finishMiniApp(job.state, status)).where(entry).returning({ id: updates.messageId });
-    if (finished && status === "failed" && !job.state.contact) {
+    if (finished && status === "failed") {
       await tx.update(messages).set({ status: "failed" }).where(and(
         eq(messages.dialogId, job.dialogId), eq(messages.id, job.messageId), eq(messages.status, "pending"),
       ));

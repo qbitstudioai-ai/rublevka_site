@@ -263,7 +263,7 @@ export function storeBrowserInput(
       return { ...(row.webhook as WebhookEvent), attempt };
     }
     const contact = await captureLeadPhone(tx, dialog, input.text);
-    if (contact) return { contact: contact.status };
+    if (contact) return { contact };
     const event = await recordGuest(tx, dialog, input, context);
     return { ...event, attempt: 1 };
   }, true);

@@ -1,9 +1,9 @@
-import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
+import { createCipheriv, createDecipheriv, randomBytes, randomUUID } from "node:crypto";
 import { and, eq, gt, gte, lte, ne } from "drizzle-orm";
 import { z } from "zod";
 import type { Dialog, Transaction } from "./chat-store";
 import { normalizePhone } from "./phone";
-import { assistantLeadContacts as contacts, assistantMessages as messages } from "./schema";
+import { assistantContactDeliveries as deliveries, assistantLeadContacts as contacts, assistantMessages as messages } from "./schema";
 import { ApiError, redact } from "./security";
 
 export function leadConfiguration() {
@@ -89,6 +89,7 @@ export async function changeLead(
   if (operation === "cancel") {
     const [cancelled] = await tx.update(contacts).set({ status: "cancelled", phoneCiphertext: null, notificationId: null })
       .where(where).returning();
+    await tx.delete(deliveries).where(eq(deliveries.leadId, row.leadId));
     return presentation(cancelled);
   }
   if (!("notificationId" in input) || !row.phoneCiphertext) throw new ApiError(409, "contact_required");
@@ -107,7 +108,7 @@ export async function changeLead(
   return presentation(row);
 }
 
-export async function captureLeadPhone(tx: Transaction, dialog: Dialog, text: string) {
+export async function captureLeadPhone(tx: Transaction, dialog: Dialog, text: string, eventId: string = randomUUID()) {
   const config = leadConfiguration();
   if (!config || dialog.closed || !/^\+?[\d\s().-]{7,40}$/.test(text) ||
       !/\d(?:\D*\d){6}/.test(text) || /^\d{4}-\d{2}-\d{2}$/.test(text)) return null;
@@ -120,9 +121,16 @@ export async function captureLeadPhone(tx: Transaction, dialog: Dialog, text: st
   if (!row.noticePublished || !notice) throw new ApiError(409, "contact_notice_pending");
   const phone = normalizePhone(text);
   const status: "ready" | "invalid" = phone ? "ready" : "invalid";
-  await tx.update(contacts).set({ status, phoneCiphertext: phone ? seal(row, phone, config.phoneKey) : null })
-    .where(eq(contacts.leadId, row.leadId));
-  return { status, leadId: row.leadId, expiresAt: row.expiresAt };
+  const now = new Date();
+  const [accepted] = await tx.update(contacts).set({ status, phoneCiphertext: phone ? seal(row, phone, config.phoneKey) : null })
+    .where(and(eq(contacts.leadId, row.leadId), gt(contacts.expiresAt, now))).returning({ id: contacts.leadId });
+  if (!accepted) return null;
+  const body = JSON.stringify({
+    protocol: "1", ingress: "contact", channel: dialog.channel, dialogId: dialog.id, id: eventId,
+    version: dialog.version, leadId: row.leadId, contact: status,
+  });
+  await tx.insert(deliveries).values({ id: eventId, leadId: row.leadId, body, contact: status, dueAt: now });
+  return status;
 }
 
 export async function publishLeadNotice(tx: Transaction, dialog: Dialog, leadId: string, noticeId: string) {
