@@ -4,13 +4,25 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { miniAppHref } from "@/content/miniapp";
 import type { miniAppTelegramHistory } from "@/server/assistant/telegram-store";
+import type { MiniAppDeliveryStatus } from "@/server/assistant/miniapp-receipts";
 import { ChatError, chatRequest, type MiniAppSession } from "./assistant-client";
 import { useMiniAppLaunch } from "./telegram-shell";
 
 type Dialog = Awaited<ReturnType<typeof miniAppTelegramHistory>>;
-type Send = { status: string; contact?: "ready" | "invalid" };
+type Send = { id: string; status: MiniAppDeliveryStatus; contact?: "ready" | "invalid" };
 type Message = { id: string; dialogId: string | null; text: string; context: { path: string } };
 const bot = "https://t.me/Rublevka_Assistent_bot";
+
+const deliveryText: Record<MiniAppDeliveryStatus, string> = {
+  queued: "Сохранено. Ожидает отправки.",
+  sending: "Передаём сообщение…",
+  retrying: "Связь временно недоступна. Повторим отправку.",
+  uncertain: "Приём пока не подтверждён. Проверяем повторно.",
+  accepted: "Принято в обработку.",
+  failed: "Передать сообщение не удалось.",
+  unconfirmed: "Приём сообщения не подтверждён. Проверьте ответ в чате с ботом.",
+  cancelled: "Передача остановлена из-за изменения диалога.",
+};
 
 const errors: Record<string, string> = {
   reply_pending: "Дождитесь ответа на предыдущее сообщение.",
@@ -25,12 +37,15 @@ function Conversation({ proof, session, contextPath }: { proof: string; session:
   const [blocked, setBlocked] = useState("");
   const [readError, setReadError] = useState("");
   const [feedback, setFeedback] = useState("");
+  const [submitted, setSubmitted] = useState<Send | null>(null);
   const [draft, setDraft] = useState("");
   const [sending, setSending] = useState(false);
   const last = useRef<HTMLDivElement>(null);
   const send = useRef<Message | null>(null);
   const inFlight = useRef(false);
   const latest = dialog?.messages.at(-1)?.id;
+  const queued = submitted && !submitted.contact && !dialog?.messages.some(({ id }) => id === submitted.id) ? submitted : null;
+  const contact = submitted?.contact ? { contact: submitted.contact, status: submitted.status } : dialog?.contactDelivery;
 
   useEffect(() => {
     const lifetime = new AbortController();
@@ -40,6 +55,7 @@ function Conversation({ proof, session, contextPath }: { proof: string; session:
         const snapshot = await chatRequest<Dialog>("messages", proof, undefined, lifetime.signal);
         if (lifetime.signal.aborted) return;
         setDialog(snapshot);
+        setSubmitted(null);
         setReadError("");
       } catch (error) {
         if (lifetime.signal.aborted) return;
@@ -72,9 +88,7 @@ function Conversation({ proof, session, contextPath }: { proof: string; session:
       const result = await chatRequest<Send>("messages", proof, send.current);
       setDraft("");
       send.current = null;
-      if (result.status === "delivery_unknown") setFeedback("Сообщение принято сайтом. Подтверждение обработки пока недоступно.");
-      else if (result.contact === "ready") setFeedback("Номер принят для этой заявки.");
-      else if (result.contact === "invalid") setFeedback("Проверьте формат номера или продолжите без телефона.");
+      setSubmitted(result);
     } catch (error) {
       if (error instanceof ChatError && (error.status === 401 || error.status === 403)) {
         send.current = null;
@@ -106,12 +120,19 @@ function Conversation({ proof, session, contextPath }: { proof: string; session:
                     ? <Link key={url} href={miniAppHref(target.pathname + target.search + target.hash)}>{title}</Link>
                     : <a key={url} href={url} target="_blank" rel="noopener noreferrer">{title}</a>;
                 })}
-                {message.source === "guest" && message.status === "failed" && <small>Ответ пока недоступен.</small>}
+                {message.delivery && <small>{deliveryText[message.delivery]}</small>}
+                {message.source === "guest" && message.status === "failed" &&
+                  (!message.delivery || message.delivery === "accepted") && <small>Ответ пока недоступен.</small>}
               </article>
             ))}
             <div ref={last} />
           </div>
           {dialog.owner === "staff" && <p role="status">К переписке подключился администратор.</p>}
+          {queued && <p role="status">{deliveryText[queued.status]}</p>}
+          {contact && <p role="status">
+            {contact.contact === "ready" ? "Номер сохранён для этой заявки." : "Проверьте формат номера или продолжите без телефона."}
+            {" "}{deliveryText[contact.status]}
+          </p>}
           {dialog.closed ? <p role="status">{errors.dialog_closed}</p> : (
             <form className="mini-compose" onSubmit={submit}>
               <label htmlFor="mini-message">Сообщение</label>

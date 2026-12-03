@@ -11,12 +11,13 @@ import { mergeMemory, publicNeed } from "./memory";
 import { telegramAvailable } from "./settings";
 import { getSiteUrl } from "../site-url";
 import { captureLeadPhone, changeLead, publishLeadNotice, type leadConfiguration, type LeadInput, type LeadOperation } from "./lead-contact";
+import { clearMiniAppDeliveries, confirmMiniAppCallback, expireMiniAppDeliveries } from "./miniapp-receipts";
 
 export type Dialog = typeof dialogs.$inferSelect;
 export type Transaction = Parameters<Parameters<typeof db.transaction>[0]>[0];
 const windowSize = 40;
 const maxEvents = 1000;
-const answerTimeout = 120_000;
+export const answerTimeout = 120_000;
 const leaseMs = 7000;
 const maxAttempts = 3;
 
@@ -28,6 +29,7 @@ export function digest(token: string) { return createHash("sha256").update(token
 
 export async function cleanupExpired() {
   await db.delete(dialogs).where(lte(dialogs.expiresAt, new Date()));
+  await expireMiniAppDeliveries();
   await db.delete(assistantTelegramUpdates).where(lte(assistantTelegramUpdates.expiresAt, new Date()));
   await db.delete(assistantMiniAppSessions).where(lte(assistantMiniAppSessions.expiresAt, new Date()));
   await db.delete(assistantLeadContacts).where(lte(assistantLeadContacts.expiresAt, new Date()));
@@ -210,6 +212,7 @@ type Dispatch = WebhookEvent & { attempt: number };
 
 export async function recordGuest(
   tx: Transaction, dialog: Dialog, input: z.infer<typeof guestMessage>, context: Context | (() => Promise<Context>),
+  keepWebhook = true,
 ) {
   if (dialog.closed) throw new ApiError(409, "dialog_closed");
   const [pending] = await tx.select({ id: messages.id }).from(messages).where(and(eq(messages.dialogId, dialog.id),
@@ -230,7 +233,8 @@ export async function recordGuest(
   const dispatch = dialog.channel === "web";
   await tx.insert(messages).values({ dialogId: dialog.id, id: input.id, source: "guest", text,
     version: dialog.version, status: dispatch ? "sending" : dialog.owner === "assistant" ? "pending" : "complete",
-    webhook: event, dispatchAttempts: dispatch ? 1 : 0, dispatchLease: dispatch ? new Date(time.getTime() + leaseMs) : null });
+    ...(!keepWebhook && { createdAt: time }),
+    webhook: keepWebhook ? event : null, dispatchAttempts: dispatch ? 1 : 0, dispatchLease: dispatch ? new Date(time.getTime() + leaseMs) : null });
   await prune(tx, dialog.id);
   return event;
 }
@@ -259,7 +263,7 @@ export function storeBrowserInput(
       return { ...(row.webhook as WebhookEvent), attempt };
     }
     const contact = await captureLeadPhone(tx, dialog, input.text);
-    if (contact) return { contact };
+    if (contact) return { contact: contact.status };
     const event = await recordGuest(tx, dialog, input, context);
     return { ...event, attempt: 1 };
   }, true);
@@ -332,6 +336,8 @@ export function receive(input: z.infer<typeof callback>, cards: Card[]) {
     if (guest) await tx.update(messages).set({
       status: input.status === "completed" ? "complete" : "failed", webhook: null, dispatchLease: null,
     }).where(eq(messages.sequence, guest.sequence));
+    if (guest && input.source === "assistant" && dialog.channel === "telegram")
+      await confirmMiniAppCallback(tx, dialog.id, guest.id);
     if (input.status === "completed") {
       if (input.leadNoticeId) await publishLeadNotice(tx, dialog, input.leadNoticeId, input.id);
       if (input.memory) await tx.update(dialogs).set(mergeMemory(dialog, input.memory)).where(eq(dialogs.id, dialog.id));
@@ -411,6 +417,7 @@ export function deliverConsultation(input: z.infer<typeof consultationDelivery>,
 }
 
 export async function invalidateDialogWork(tx: Transaction, id: string) {
+  await clearMiniAppDeliveries(tx, eq(assistantTelegramUpdates.dialogId, id));
   await tx.delete(assistantLeadContacts).where(eq(assistantLeadContacts.dialogId, id));
   await tx.update(messages).set({ status: "cancelled" }).where(and(eq(messages.dialogId, id),
     ne(messages.source, "guest"), isNull(messages.deliveredAt)));

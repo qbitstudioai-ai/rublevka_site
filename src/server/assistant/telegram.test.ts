@@ -4,7 +4,7 @@ import { after, before, test } from "node:test";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { and, eq } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 import { Pool } from "pg";
@@ -15,6 +15,7 @@ import { assistantDialogs, assistantMessages, assistantTelegramUpdates } from ".
 import { saveSettings } from "./settings";
 import { miniAppTelegramHistory, miniAppTelegramMessage } from "./telegram-store";
 import { miniAppIdentity, openMiniAppSession } from "./miniapp-session";
+import * as miniAppDelivery from "./miniapp-delivery";
 
 const clientKey = "test-telegram-client-key-with-32-characters";
 const deliveryKey = "test-telegram-delivery-key-with-32-characters";
@@ -182,11 +183,13 @@ test("Mini App dispatch shares Telegram history and cannot be duplicated or rebo
     miniAppTelegramMessage(guest.userId, input, clientKey),
     miniAppTelegramMessage(guest.userId, input, clientKey),
   ]);
-  const dispatches = simultaneous.flatMap(({ dispatch }) => dispatch ? [dispatch] : []);
-  assert.equal(dispatches.length, 1);
-  const [dispatched] = dispatches;
+  assert.deepEqual(simultaneous[0], simultaneous[1]);
+  const [queued] = simultaneous;
+  const [stored] = await db.select().from(assistantTelegramUpdates).where(eq(assistantTelegramUpdates.messageId, queued.id));
+  assert.ok(stored.miniAppDelivery && "body" in stored.miniAppDelivery);
+  const dispatched = JSON.parse(stored.miniAppDelivery.body);
   assert.equal(dispatched.dialogId, dialogId);
-  assert.equal(dispatched.event?.context.type, "accommodations");
+  assert.equal(dispatched.event.context.type, "accommodations");
   assert.equal((await post("telegram/state", { ...guest, dialogId })).data.history.length, 1);
   const replyId = randomUUID();
   assert.equal((await post("callback", { dialogId, id: replyId, requestId: dispatched.id, version: 1,
@@ -194,6 +197,7 @@ test("Mini App dispatch shares Telegram history and cannot be duplicated or rebo
   const snapshot = await miniAppTelegramHistory(guest.userId, clientKey);
   assert.equal(snapshot.dialogId, dialogId);
   assert.equal(snapshot.messages.find(({ id }) => id === replyId)?.text, "Ответ ИИ");
+  assert.equal(snapshot.messages.find(({ id }) => id === queued.id)?.delivery, "accepted");
   // Reading from Mini App must not acknowledge or duplicate Telegram delivery.
   const { data: { job: reservation } } = await post("telegram/claim", {}, deliveryKey);
   assert.equal(reservation.messageId, replyId);
@@ -210,6 +214,123 @@ test("Mini App dispatch shares Telegram history and cannot be duplicated or rebo
   const reset = await post("telegram/reset", { ...guest, dialogId, updateId: "126" });
   assert.equal((await miniAppTelegramHistory(guest.userId, clientKey)).dialogId, reset.data.dialogId);
   await assert.rejects(() => miniAppTelegramMessage(guest.userId, { ...input, id: randomUUID() }, clientKey), { code: "dialog_changed" });
+});
+
+test("Mini App recovers a committed message and replays the same bytes after a lost acknowledgement", async () => {
+  const guest = identity("6053542526");
+  const { data: { dialogId } } = await post("telegram/session", guest);
+  const input = { dialogId, id: randomUUID(), text: "Два гостя", context: { path: "/" } };
+  const queued = await miniAppTelegramMessage(guest.userId, input, clientKey);
+  assert.equal(queued.status, "queued");
+  const received = new Map<string, string>();
+  const requests: string[] = [];
+  const endpoint = { target: new URL("https://example.invalid/fixture"), secret: "isolated-test-key" };
+  const receiver: typeof fetch = async (_url, init) => {
+    const body = String(init?.body);
+    const id = new Headers(init?.headers).get("idempotency-key")!;
+    const event = JSON.parse(body);
+    assert.equal(event.id, id);
+    requests.push(body);
+    if (!received.has(id)) {
+      received.set(id, body);
+      throw new Error("Lost HTTP acknowledgement after commit");
+    }
+    return new Response(null, { status: 202 });
+  };
+  // A new sender starts from PostgreSQL without an in-memory enqueue or a browser retry.
+  await Promise.all([miniAppDelivery.runMiniAppDelivery(endpoint, receiver), miniAppDelivery.runMiniAppDelivery(endpoint, receiver)]);
+  assert.equal(requests.length, 1);
+  assert.equal((await miniAppTelegramMessage(guest.userId, input, clientKey)).status, "uncertain");
+  await db.update(assistantTelegramUpdates).set({ miniAppDue: new Date(0) })
+    .where(eq(assistantTelegramUpdates.messageId, queued.id));
+  await miniAppDelivery.runMiniAppDelivery(endpoint, receiver);
+  assert.equal(requests.length, 2);
+  assert.equal(requests[0], requests[1]);
+  assert.equal(received.size, 1);
+  assert.equal(JSON.parse(requests[1]).version, 1);
+  assert.equal(JSON.parse(requests[1]).dialogId, dialogId);
+  const snapshot = await miniAppTelegramHistory(guest.userId, clientKey);
+  assert.equal(snapshot.messages[0]?.delivery, "accepted");
+  assert.equal(snapshot.messages.length, 1);
+});
+
+test("Mini App distinguishes a retryable outage from refusal and cancels across versions", async () => {
+  const guest = identity("7053542526");
+  const { data: { dialogId } } = await post("telegram/session", guest);
+  const input = (text: string) => ({ dialogId, id: randomUUID(), text, context: { path: "/" } });
+  const endpoint = { target: new URL("https://example.invalid/fixture"), secret: "isolated-test-key" };
+  const first = input("Проверка временной ошибки");
+  const queued = await miniAppTelegramMessage(guest.userId, first, clientKey);
+  const due = (id: string) => db.update(assistantTelegramUpdates).set({ miniAppDue: new Date(0) })
+    .where(eq(assistantTelegramUpdates.messageId, id));
+  await miniAppDelivery.runMiniAppDelivery(endpoint, async () => new Response(null, { status: 503 }));
+  assert.equal((await miniAppTelegramMessage(guest.userId, first, clientKey)).status, "retrying");
+  await due(queued.id);
+  await miniAppDelivery.runMiniAppDelivery(endpoint, async () => new Response(null, { status: 403 }));
+  assert.equal((await miniAppTelegramMessage(guest.userId, first, clientKey)).status, "failed");
+  const [failed] = await db.select().from(assistantTelegramUpdates).where(eq(assistantTelegramUpdates.messageId, queued.id));
+  assert.equal(failed.miniAppDue, null);
+  assert.deepEqual(failed.miniAppDelivery, { status: "failed" });
+
+  const next = input("Отменяем при перехвате");
+  await miniAppTelegramMessage(guest.userId, next, clientKey);
+  await post("operator", { dialogId, id: randomUUID(), version: 1, action: "takeover" }, operatorKey);
+  assert.equal((await miniAppTelegramMessage(guest.userId, next, clientKey)).status, "cancelled");
+  const closing = input("Отменяем при сбросе");
+  await miniAppTelegramMessage(guest.userId, closing, clientKey);
+  await post("telegram/reset", { ...guest, dialogId, updateId: "127" });
+  assert.equal((await miniAppTelegramMessage(guest.userId, closing, clientKey)).status, "cancelled");
+  let posts = 0;
+  await miniAppDelivery.runMiniAppDelivery(endpoint, async () => { posts++; return new Response(null, { status: 200 }); });
+  assert.equal(posts, 0);
+});
+
+test("Mini App enforces the attempt limit and never starts a delivery after the request deadline", async () => {
+  const guest = identity("8053542526");
+  const { data: { dialogId } } = await post("telegram/session", guest);
+  const endpoint = { target: new URL("https://example.invalid/fixture"), secret: "isolated-test-key" };
+  const input = (text: string) => ({ dialogId, id: randomUUID(), text, context: { path: "/" } });
+  const first = input("Временная недоступность");
+  const queued = await miniAppTelegramMessage(guest.userId, first, clientKey);
+  let posts = 0;
+  const unavailable: typeof fetch = async () => { posts++; return new Response(null, { status: 503 }); };
+  for (let attempt = 0; attempt < 4; attempt++) {
+    await miniAppDelivery.runMiniAppDelivery(endpoint, unavailable);
+    await db.update(assistantTelegramUpdates).set({ miniAppDue: new Date(0) }).where(and(
+      eq(assistantTelegramUpdates.messageId, queued.id),
+      sql`${assistantTelegramUpdates.miniAppDue} is not null`,
+    ));
+  }
+  assert.equal(posts, 3);
+  assert.equal((await miniAppTelegramMessage(guest.userId, first, clientKey)).status, "failed");
+  const second = input("Запрос, переживший перезапуск");
+  const overdue = await miniAppTelegramMessage(guest.userId, second, clientKey);
+  // Simulate process loss after leasing the job and downtime past the answer window.
+  await db.update(assistantTelegramUpdates).set({ miniAppDue: new Date(0), miniAppDelivery: sql`${assistantTelegramUpdates.miniAppDelivery} ||
+    '{"status":"sending","deadline":0,"attempts":1}'::jsonb` }).where(eq(assistantTelegramUpdates.messageId, overdue.id));
+  await miniAppDelivery.runMiniAppDelivery(endpoint, unavailable);
+  assert.equal(posts, 3);
+  assert.equal((await miniAppTelegramMessage(guest.userId, second, clientKey)).status, "unconfirmed");
+  const [receipt] = await db.select().from(assistantTelegramUpdates).where(eq(assistantTelegramUpdates.messageId, overdue.id));
+  assert.equal(receipt.miniAppDue, null);
+  assert.ok(receipt.miniAppDelivery && !("body" in receipt.miniAppDelivery));
+});
+
+test("Mini App stores an HTTP acknowledgement even if cleanup sees the deadline before the active lease ends", async () => {
+  const guest = identity("9053542526");
+  const { data: { dialogId } } = await post("telegram/session", guest);
+  const endpoint = { target: new URL("https://example.invalid/fixture"), secret: "isolated-test-key" };
+  const input = { dialogId, id: randomUUID(), text: "Подтверждённое сообщение", context: { path: "/" } };
+  const queued = await miniAppTelegramMessage(guest.userId, input, clientKey);
+  let duplicate = false;
+  await miniAppDelivery.runMiniAppDelivery(endpoint, async () => {
+    await db.update(assistantTelegramUpdates).set({ miniAppDelivery: sql`${assistantTelegramUpdates.miniAppDelivery} ||
+      '{"deadline":0}'::jsonb` }).where(eq(assistantTelegramUpdates.messageId, queued.id));
+    await miniAppDelivery.runMiniAppDelivery(endpoint, async () => { duplicate = true; return new Response(null, { status: 202 }); });
+    return new Response(null, { status: 202 });
+  });
+  assert.equal(duplicate, false);
+  assert.equal((await miniAppTelegramMessage(guest.userId, input, clientKey)).status, "accepted");
 });
 
 test("Mini App sessions reject replay, wrong browser cookie and mismatched launch proof", async () => {

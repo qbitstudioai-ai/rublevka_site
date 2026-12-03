@@ -1,5 +1,6 @@
 import { sql } from "drizzle-orm";
 import { bigint, bigserial, boolean, check, index, integer, jsonb, pgTable, primaryKey, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
+import type { MiniAppDeliveryState } from "./miniapp-receipts";
 
 export const assistantDialogs = pgTable("assistant_dialogs", {
   id: uuid().primaryKey().defaultRandom(),
@@ -58,8 +59,14 @@ export const assistantTelegramUpdates = pgTable("assistant_telegram_updates", {
   messageId: uuid("message_id").notNull(),
   fingerprint: text().notNull(),
   miniAppAccepted: boolean("miniapp_accepted"),
+  miniAppDue: timestamp("miniapp_due", { withTimezone: true }),
+  miniAppDelivery: jsonb("miniapp_delivery").$type<MiniAppDeliveryState>(),
   expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
-}, (table) => [index("assistant_telegram_updates_expiry").on(table.expiresAt)]);
+}, (table) => [
+  index("assistant_telegram_updates_expiry").on(table.expiresAt),
+  index("assistant_miniapp_delivery_due").on(table.miniAppDue).where(sql`${table.miniAppDue} is not null`),
+  index("assistant_miniapp_receipt").on(table.dialogId, table.messageId).where(sql`${table.miniAppDelivery} is not null`),
+]);
 
 export const assistantMiniAppSessions = pgTable("assistant_miniapp_sessions", {
   proof: text().primaryKey(),

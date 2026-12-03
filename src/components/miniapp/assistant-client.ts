@@ -13,7 +13,7 @@ export async function chatRequest<T>(operation: string, proof?: string, body?: o
     method: body ? "POST" : "GET", headers, body: body && JSON.stringify(body), cache: "no-store", signal,
   });
   const data = await response.json();
-  if (!response.ok && data?.status !== "delivery_unknown") throw new ChatError(data?.error, response.status);
+  if (!response.ok) throw new ChatError(data?.error, response.status);
   return data as T;
 }
 

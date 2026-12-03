@@ -2,7 +2,8 @@ import { and, eq, gt, inArray, isNull, ne, or, sql } from "drizzle-orm";
 import { z } from "zod";
 import { db } from "../events/db";
 import { administrator } from "./knowledge";
-import { assistantConsultations, assistantDialogs, assistantLeadContacts, assistantMessages, assistantSettings, assistantSettingsAudit } from "./schema";
+import { assistantConsultations, assistantDialogs, assistantLeadContacts, assistantMessages, assistantSettings, assistantSettingsAudit, assistantTelegramUpdates } from "./schema";
+import { clearMiniAppDeliveries } from "./miniapp-receipts";
 
 export const settingsInput = z.strictObject({
   enabled: z.boolean(),
@@ -53,6 +54,8 @@ export async function saveSettings(actorId: string, input: z.input<typeof settin
       await tx.delete(assistantLeadContacts).where(inArray(assistantLeadContacts.dialogId, active));
       await tx.update(assistantDialogs).set({ version: sql`${assistantDialogs.version} + 1` })
         .where(filter);
+      if (changes.telegramEnabled === false)
+        await clearMiniAppDeliveries(tx, inArray(assistantTelegramUpdates.dialogId, active));
       await tx.update(assistantConsultations).set({ status: "cancelled", result: null })
         .where(and(inArray(assistantConsultations.dialogId, active), inArray(assistantConsultations.status, ["requested", "answered"])));
       await tx.update(assistantMessages).set({ status: "cancelled" })

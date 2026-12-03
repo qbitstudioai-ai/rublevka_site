@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Script from "next/script";
 import { usePathname, useRouter } from "next/navigation";
-import { createContext, useContext, useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
 import { miniAppPath, miniAppHref } from "@/content/miniapp";
 import { privacyChoicePath } from "@/server/privacy-preference";
 import { privacyLinks } from "../../../events-original/lib/shared/privacy-links";
@@ -42,10 +42,14 @@ const tabs = [
   { href: miniAppPath, label: "Главная" }, { href: miniAppHref("/karta"), label: "Карта" },
   { href: miniAppHref("/meropriyatiya"), label: "Афиша" }, { href: assistant, label: "Ассистент" },
 ];
+const observeHydration = () => () => {};
+const browserReady = () => true;
+const serverReady = () => false;
 
 export function TelegramShell({ children, preference }: { children: ReactNode; preference: boolean }) {
   const pathname = usePathname();
   const router = useRouter();
+  const hydrated = useSyncExternalStore(observeHydration, browserReady, serverReady);
   const shell = useRef<HTMLDivElement>(null);
   const scroll = useRef<HTMLDivElement>(null);
   const position = useRef(0);
@@ -164,8 +168,8 @@ export function TelegramShell({ children, preference }: { children: ReactNode; p
                 onSubmit={(event) => {
                   event.currentTarget.action = privacyChoicePath + "?next=" + encodeURIComponent(location.pathname + location.search) + location.hash;
                 }}>
-                <button className="mini-primary" name="preference" value="accepted">Принять</button>
-                <button className="mini-primary" name="preference" value="declined">Продолжить без необязательных cookie</button>
+                <button className="mini-primary" name="preference" value="accepted" disabled={!hydrated}>Принять</button>
+                <button className="mini-primary" name="preference" value="declined" disabled={!hydrated}>Продолжить без необязательных cookie</button>
               </form>
             </main>
           )}

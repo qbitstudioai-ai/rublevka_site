@@ -6,9 +6,10 @@ import { migrate } from "drizzle-orm/node-postgres/migrator";
 import { db, pool } from "../events/db";
 import { acceptGuest, acknowledge, cleanupExpired, operate, readDialog, readMessages, receive, session, storeBrowserInput } from "./chat-store";
 import { assistantRequest } from "./http";
-import { assistantLeadContacts } from "./schema";
+import { assistantLeadContacts, assistantTelegramUpdates } from "./schema";
 import { saveSettings } from "./settings";
 import { miniAppTelegramHistory, miniAppTelegramMessage } from "./telegram-store";
+import { runMiniAppDelivery } from "./miniapp-delivery";
 
 const operator = "a".repeat(64), delivery = "b".repeat(64), client = "c".repeat(64);
 const context = { route: "/", type: "home", id: null, stay: null };
@@ -120,12 +121,11 @@ test("Telegram captures a Russian number without emitting a model event and remo
 test("Mini App follows the same delivered notice before capturing a phone outside the transcript", async () => {
   const identity = { chatId: "900000022", userId: "900000022", chatType: "private" };
   const { data: { dialogId } } = await post("telegram/session", identity, client);
-  const { dispatch } = await miniAppTelegramMessage(identity.userId, { ...input("Хочу оформить заявку"), dialogId }, client);
-  assert.ok(dispatch?.event);
+  const queued = await miniAppTelegramMessage(identity.userId, { ...input("Хочу оформить заявку"), dialogId }, client);
   const lead = { dialogId, leadId: randomUUID(), version: 1 };
   const notice = randomUUID();
   await post("lead/begin", { ...lead, noticeMessageId: notice });
-  await receive({ dialogId, id: notice, requestId: dispatch.id, version: 1, source: "assistant", status: "completed",
+  await receive({ dialogId, id: notice, requestId: queued.id, version: 1, source: "assistant", status: "completed",
     text: "Телефон можно оставить добровольно. Его получит администратор для связи по заявке.", leadNoticeId: lead.leadId, cards: [] }, []);
   const number = { ...input("8 (800) 555-35-35"), dialogId };
   await miniAppTelegramHistory(identity.userId, client);
@@ -134,10 +134,24 @@ test("Mini App follows the same delivered notice before capturing a phone outsid
   const { data: { job } } = await post("telegram/start", reservation, "d".repeat(64));
   await post("telegram/ack", { ...reservation, lease: job.lease, result: "sent" }, "d".repeat(64));
   const contact = await miniAppTelegramMessage(identity.userId, number, client);
-  assert.equal(contact.dispatch?.contact, "ready");
-  assert.equal(contact.dispatch?.event, null);
-  assert.equal((await miniAppTelegramMessage(identity.userId, number, client)).dispatch, null);
+  assert.equal(contact.contact, "ready");
+  assert.deepEqual(await miniAppTelegramMessage(identity.userId, number, client), contact);
+  const [receipt] = await db.select().from(assistantTelegramUpdates).where(eq(assistantTelegramUpdates.messageId, contact.id));
+  assert.ok(receipt.miniAppDelivery && "body" in receipt.miniAppDelivery);
+  assert.equal(JSON.parse(receipt.miniAppDelivery.body).event, null);
+  assert.equal(JSON.parse(receipt.miniAppDelivery.body).leadId, lead.leadId);
+  assert.ok(!receipt.miniAppDelivery.body.includes("555-35-35"));
   const serialized = JSON.stringify(await miniAppTelegramHistory(identity.userId, client));
   assert.ok(!serialized.includes("555-35-35"));
   assert.equal((await post("lead/status", lead)).data.status, "ready");
+  assert.equal((await post("lead/cancel", lead)).status, 200);
+  assert.equal((await post("lead/begin", { ...lead, leadId: randomUUID(), noticeMessageId: randomUUID() })).status, 200);
+  let delivered = 0;
+  await runMiniAppDelivery({ target: new URL("https://example.invalid/fixture"), secret: "isolated-test-key" }, async () => {
+    delivered++;
+    return new Response(null, { status: 202 });
+  });
+  assert.equal(delivered, 0);
+  assert.equal((await miniAppTelegramMessage(identity.userId, number, client)).status, "cancelled");
+  assert.equal((await miniAppTelegramHistory(identity.userId, client)).contactDelivery, null);
 });

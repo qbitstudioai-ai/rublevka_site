@@ -1,13 +1,14 @@
 import { createHmac, randomBytes, randomUUID } from "node:crypto";
-import { and, desc, eq, gt, ne, or, sql } from "drizzle-orm";
+import { and, desc, eq, gt, isNotNull, ne, or, sql } from "drizzle-orm";
 import { z } from "zod";
 import { guestMessage, pageContext } from "./chat-contract";
-import { dialogState, expirePending, invalidateDialogWork, limitRate, publish, recordGuest, retentionSeconds, withAssistantSettings,
+import { answerTimeout, dialogState, expirePending, invalidateDialogWork, limitRate, publish, recordGuest, retentionSeconds, withAssistantSettings,
   type Dialog, type Transaction } from "./chat-store";
-import { assistantDialogs as dialogs, assistantMessages as messages, assistantTelegramUpdates as updates } from "./schema";
+import { assistantDialogs as dialogs, assistantLeadContacts as contacts, assistantMessages as messages, assistantTelegramUpdates as updates } from "./schema";
 import { ApiError, canonicalJson } from "./security";
 import { readSettings, telegramAvailable, telegramPresentation } from "./settings";
 import { captureLeadPhone } from "./lead-contact";
+import type { MiniAppDeliveryStatus } from "./miniapp-receipts";
 
 const telegramId = z.string().regex(/^[1-9]\d{0,15}$/).refine((value) => Number(value) < 2 ** 52);
 const identity = { userId: telegramId, chatId: telegramId, chatType: z.literal("private") };
@@ -53,7 +54,7 @@ async function claimUpdate(tx: Transaction, id: string, hash: string) {
   const [entry] = await tx.insert(updates).values({
     updateId: id, messageId: randomUUID(), fingerprint: hash, expiresAt: new Date(Date.now() + 6 * 86400_000),
   }).onConflictDoUpdate({ target: updates.updateId,
-    set: { messageId: randomUUID(), dialogId: null, fingerprint: hash, miniAppAccepted: null,
+    set: { messageId: randomUUID(), dialogId: null, fingerprint: hash, miniAppAccepted: null, miniAppDelivery: null, miniAppDue: null,
       expiresAt: new Date(Date.now() + 6 * 86400_000) },
     setWhere: sql`${updates.expiresAt} <= now()` }).returning();
   if (entry) return { entry, duplicate: false };
@@ -133,7 +134,7 @@ export async function telegramGuest(operation: string, body: unknown, key: strin
     const contact = await captureLeadPhone(tx, dialog, message.text);
     const event = contact ? null : await recordGuest(tx, dialog, message, () => pageContext(message.context));
     await tx.update(updates).set({ dialogId: dialog.id }).where(eq(updates.updateId, mutation.updateId));
-    return { status: "accepted", id: entry.messageId, event, ...(contact ? { contact } : {}) };
+    return { status: "accepted", id: entry.messageId, event, ...(contact ? { contact: contact.status } : {}) };
   });
 }
 
@@ -146,14 +147,25 @@ export async function miniAppTelegramHistory(userId: string, key: string) {
     if (!settings || !telegramAvailable(settings.telegramEnabled)) throw new ApiError(503, "channel_unavailable");
     const dialog = await boundDialog(tx, userId);
     if (!dialog || dialog.expiresAt.getTime() <= Date.now()) {
-      return { dialogId: null, closed: false, owner: "assistant", messages: [] };
+      return { dialogId: null, closed: false, owner: "assistant", messages: [], contactDelivery: null };
     }
     await expirePending(tx, dialog.id);
     const rows = await tx.select({
       id: messages.id, source: messages.source, text: messages.text, cards: messages.cards, status: messages.status,
-    }).from(messages).where(and(eq(messages.dialogId, dialog.id), ne(messages.status, "cancelled")))
+      delivery: sql<MiniAppDeliveryStatus | null>`${updates.miniAppDelivery}->>'status'`,
+    }).from(messages).leftJoin(updates, and(eq(updates.dialogId, messages.dialogId), eq(updates.messageId, messages.id),
+      isNotNull(updates.miniAppDelivery))).where(and(eq(messages.dialogId, dialog.id), ne(messages.status, "cancelled")))
       .orderBy(desc(messages.sequence)).limit(40);
-    return { dialogId: dialog.id, closed: dialog.closed, owner: dialog.owner, messages: rows.reverse() };
+    const [item] = await tx.select({ state: updates.miniAppDelivery }).from(contacts)
+      .innerJoin(updates, and(eq(updates.dialogId, contacts.dialogId), isNotNull(updates.miniAppDelivery),
+        sql`${updates.miniAppDelivery}->>'leadId' = ${contacts.leadId}::text
+          AND (${updates.miniAppDelivery}->>'contact' = ${contacts.status}
+            OR (${contacts.status} = 'approved' AND ${updates.miniAppDelivery}->>'contact' = 'ready'))`))
+      .where(and(eq(contacts.dialogId, dialog.id), eq(contacts.version, dialog.version), gt(contacts.expiresAt, new Date())))
+      .orderBy(desc(updates.expiresAt)).limit(1);
+    const state = item?.state;
+    return { dialogId: dialog.id, closed: dialog.closed, owner: dialog.owner, messages: rows.reverse(),
+      contactDelivery: state?.contact ? { contact: state.contact, status: state.status } : null };
   });
 }
 
@@ -164,17 +176,28 @@ export async function miniAppTelegramMessage(userId: string, input: z.infer<type
     const current = await boundDialog(tx, userId);
     const update = "miniapp:" + fingerprint({ userId }, key) + ":" + input.id;
     const { entry, duplicate } = await claimUpdate(tx, update, fingerprint(input, key));
-    if (duplicate) return { dispatch: null, accepted: entry.miniAppAccepted === true };
+    if (duplicate) return { id: entry.messageId,
+      status: entry.miniAppDelivery?.status ?? (entry.miniAppAccepted ? "accepted" : "unconfirmed"),
+      contact: entry.miniAppDelivery?.contact };
     const active = current && current.expiresAt.getTime() > Date.now() ? current : undefined;
     if ((active?.id ?? null) !== input.dialogId) throw new ApiError(409, "dialog_changed");
     const dialog = active ?? await createDialog(tx, userId, current);
     await expirePending(tx, dialog.id);
     const contact = await captureLeadPhone(tx, dialog, input.text);
-    const event = contact ? null : await recordGuest(tx, dialog, { ...input, id: entry.messageId }, () => pageContext(input.context));
-    await tx.update(updates).set({ dialogId: dialog.id }).where(eq(updates.updateId, update));
-    return { receipt: update, dispatch: {
+    const event = contact ? null : await recordGuest(tx, dialog, { ...input, id: entry.messageId }, () => pageContext(input.context), false);
+    const body = JSON.stringify({
       protocol: "1", channel: "telegram", ingress: "miniapp", dialogId: dialog.id, id: entry.messageId,
-      version: dialog.version, event, ...(contact ? { contact } : {}),
-    } };
+      version: dialog.version, event, ...(contact ? { contact: contact.status, leadId: contact.leadId } : {}),
+    });
+    const now = Date.now();
+    const status = "queued" as const;
+    const deadline = Math.min((event ? Date.parse(event.time) : now) + answerTimeout, dialog.expiresAt.getTime(),
+      contact?.expiresAt.getTime() ?? Infinity);
+    await tx.update(updates).set({
+      dialogId: dialog.id, miniAppDue: new Date(now),
+      miniAppDelivery: { status, version: dialog.version, owner: dialog.owner, body, deadline, attempts: 0,
+        uncertain: false, ...(contact && { contact: contact.status, leadId: contact.leadId }) },
+    }).where(eq(updates.updateId, update));
+    return { id: entry.messageId, status, contact: contact?.status };
   });
 }

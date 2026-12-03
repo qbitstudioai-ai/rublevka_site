@@ -119,10 +119,10 @@ export async function captureLeadPhone(tx: Transaction, dialog: Dialog, text: st
     gte(messages.createdAt, row.requestedAt), gt(messages.deliveredAt, row.requestedAt)));
   if (!row.noticePublished || !notice) throw new ApiError(409, "contact_notice_pending");
   const phone = normalizePhone(text);
-  const status = phone ? "ready" : "invalid";
+  const status: "ready" | "invalid" = phone ? "ready" : "invalid";
   await tx.update(contacts).set({ status, phoneCiphertext: phone ? seal(row, phone, config.phoneKey) : null })
     .where(eq(contacts.leadId, row.leadId));
-  return status;
+  return { status, leadId: row.leadId, expiresAt: row.expiresAt };
 }
 
 export async function publishLeadNotice(tx: Transaction, dialog: Dialog, leadId: string, noticeId: string) {

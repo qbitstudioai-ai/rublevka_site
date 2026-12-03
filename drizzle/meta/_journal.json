@@ -71,6 +71,13 @@
       "when": 1796237322754,
       "tag": "0009_assistant_miniapp",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796264165836,
+      "tag": "0010_miniapp_delivery",
+      "breakpoints": true
     }
   ]
 }
