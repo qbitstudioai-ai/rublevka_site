@@ -489,6 +489,23 @@ n8n использует действующий операторский bearer 
 2. Задайте локальный `SITE_URL`, отдельные тестовые ключи знаний и афиши и запустите `npm run dev -- --port 3270`. Проверьте ответы `GET /api/assistant/v1/events?from=2099-04-02&to=2099-04-02` и `GET /api/assistant/v1/accommodations` с bearer. Убедитесь, что браузер показывает недоступность чата при выключенной интеграции.
 3. Выполните `npm run check` в корне. Для SQLite и браузерных сценариев выполните `npm --prefix events-original test` с браузерами Playwright, установленными для его версии. Mock n8n используется в автоматизированном тесте отправки.
 
+## Защищённый вход n8n AI‑05.3.4
+
+Контракт для AI‑02 v0.6.6. Все публичные URL сохраняются на `https://n8n.n8n-qbit-group.ru`. Шлюз принимает POST по точным путям без query string.
+
+| Публичный путь | Путь узла Webhook в n8n (без префикса `/webhook/`) | Заголовок у отправителя | Переменная шлюза |
+|---|---|---|---|
+| `/webhook/rublevka-ai02-site` | `rublevka-internal-ai02-site` | `Authorization: Bearer …` | `ASSISTANT_N8N_WEBHOOK_KEY` |
+| `/webhook/rublevka-ai02-telegram` | `rublevka-internal-ai02-telegram` | `X-Telegram-Bot-Api-Secret-Token` | `RUBLEVKA_TELEGRAM_WEBHOOK_SECRET` |
+| `/webhook/rublevka-ai02-mirror` | `rublevka-internal-ai02-mirror` | `Authorization: Bearer …` | `RUBLEVKA_MIRROR_WEBHOOK_KEY` |
+| `/webhook/rublevka-ai02-consultation` | `rublevka-internal-ai02-consultation` | `Authorization: Bearer …` | `RUBLEVKA_CONSULTATION_WEBHOOK_KEY` |
+| `/webhook/rublevka-ai02-miniapp` | `rublevka-internal-ai02-miniapp` | `Authorization: Bearer …` | `ASSISTANT_MINIAPP_WEBHOOK_KEY` |
+| `/webhook/rublevka-ai02-contact` | `rublevka-internal-ai02-contact` | `Authorization: Bearer …` | `ASSISTANT_N8N_WEBHOOK_KEY` |
+
+1. У шести внутренних Webhook выставить **HTTP Method = POST**, **Authentication = None**, **IP(s) Whitelist = `127.77.0.2`**. Служебный IP задаётся локальным прокси. Удалить проверки входящего Bearer и Telegram secret из веток после Webhook. Удалить регистрации шести прежних прямых путей. Прежние режимы ответа и прикладную валидацию оставить в узлах.
+2. Полезная нагрузка передаётся исходными байтами (JSON UTF‑8 без сжатия, до 128 КиБ). Внутри доступны `Content-Type`, переданный `Idempotency-Key` и технические HTTP-заголовки, созданные шлюзом и прокси. Авторизация заканчивается на шлюзе. Для WEB, Mini App и контакта используйте прежние правила `Idempotency-Key`, проверки конверта и постоянной дедупликации. Зеркало и результаты консультации из самого n8n вызывают публичные HTTPS URL с соответствующими Credential типа Header Auth. Проверьте, что при ошибках этих HTTP Request в данных исполнения и журналах отсутствуют значения Credential.
+3. Коды, тела ответов до 512 КиБ и `Retry-After` проходят обратно. Для неверного или отсутствующего секрета шлюз отвечает `403`. Для неизвестного пути — `404`, метода — `405`, неподдерживаемого типа или сжатия — `415`, превышения тела — `413`, перегрузки маршрута — `429`, транспортной ошибки — `502`, истечения ожидания шлюза — `504`. Шлюз выполняет одну передачу. Порядок повторов по прежнему контракту ведёт отправитель, дедупликацию выполняет AI‑02. Контактный вход подтверждает результат по завершении обработки. Окно для сайта остаётся 125 с, для шлюза 130 с, для локального прокси 135 с, для Traefik 140 с.
+
 ## Сведения, требующие подтверждения
 
 - Правила, время заезда и выезда, FAQ и описание ресторана заполняются в существующем документе «Контакты». API читает их после публикации администратором. Пустые поля остаются пустыми, ресторан появляется в каталоге услуг после заполнения описания.

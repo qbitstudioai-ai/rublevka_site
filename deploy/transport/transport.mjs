@@ -387,4 +387,10 @@ export function createTransport(env=process.env,upstreamFetch=fetch){
  }
  return server;
 }
-if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){const server=createTransport();server.listen(8080,'0.0.0.0');}
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+ if (process.env.RUBLEVKA_N8N_INGRESS_SOCKET !== undefined) {
+  const { createWebhookGateway } = await import("./webhook-gateway.mjs");
+  createWebhookGateway().listen(8081, "0.0.0.0");
+ }
+ createTransport().listen(8080, "0.0.0.0");
+}

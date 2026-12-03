@@ -1,0 +1,32 @@
+# Candidate for the file provider. Keep existing TLS settings and middleware
+# applicable to the host. The generic n8n service must separately use :5680.
+http:
+  routers:
+    rublevka-webhooks:
+      rule: >-
+        Host(`n8n.n8n-qbit-group.ru`) &&
+        (Path(`/webhook/rublevka-ai02-site`) ||
+        Path(`/webhook/rublevka-ai02-telegram`) ||
+        Path(`/webhook/rublevka-ai02-mirror`) ||
+        Path(`/webhook/rublevka-ai02-consultation`) ||
+        Path(`/webhook/rublevka-ai02-miniapp`) ||
+        Path(`/webhook/rublevka-ai02-contact`))
+      priority: 200
+      entryPoints:
+        - websecure
+      tls: {}
+      observability:
+        accessLogs: false
+        tracing: false
+      service: rublevka-webhook-gateway
+  services:
+    rublevka-webhook-gateway:
+      loadBalancer:
+        serversTransport: rublevka-webhook-gateway
+        servers:
+          - url: http://rublevka-transport:8081
+  serversTransports:
+    rublevka-webhook-gateway:
+      forwardingTimeouts:
+        dialTimeout: 3s
+        responseHeaderTimeout: 140s
