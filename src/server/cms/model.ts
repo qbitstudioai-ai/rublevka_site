@@ -238,17 +238,23 @@ const contactsSchema = z.object({
     .max(10),
 });
 
+function mediaText(label: string, limit: number) {
+  return z.string({ error: `Заполните поле «${label}».` }).trim()
+    .min(1, `Заполните поле «${label}».`)
+    .max(limit, `Сократите поле «${label}» до ${limit} символов.`);
+}
+
 const mediaSchema = z.object({
   items: z
     .array(
       z
         .object({
           id,
-          name: text(160),
+          name: mediaText("Название фотографии", 160),
           src: z.string().max(200),
           sourceUrl: z.string().max(800),
-          alt: text(300),
-          description: text(1500),
+          alt: mediaText("Alt-текст", 300),
+          description: mediaText("Описание фотографии", 1500),
           width: z.number().int().positive().max(12000),
           height: z.number().int().positive().max(12000),
           focalPoint: z.string().regex(/^(?:100|\d{1,2})% (?:100|\d{1,2})%$/),
@@ -269,7 +275,7 @@ const mediaSchema = z.object({
           return /^upload-[a-f0-9]{64}$/.test(item.id) && uploadedFile;
         }, "Путь и размеры фотографии связаны с файлом из медиатеки."),
     )
-    .max(1000),
+      .max(1000, "В медиатеке допускается до 1000 фотографий."),
 });
 
 function unique(items: readonly string[]) {
@@ -314,10 +320,32 @@ export function parseSiteData<K extends SiteKey>(
   }
   if (key === "media") {
     const result = mediaSchema.safeParse(input);
-    if (!result.success || !unique(result.data.items.map((item) => item.id))) {
-      throw new CmsError(
-        "Проверьте название, описание, alt-текст и уникальность фотографий.",
+    if (!result.success) {
+      const items = (input as { items?: unknown } | null)?.items;
+      const messages = result.error.issues.map((issue) => {
+        const [, index, field] = issue.path;
+        if (typeof index !== "number") return issue.code === "too_big"
+          ? issue.message : "Не удалось прочитать список фотографий медиатеки.";
+        const name = Array.isArray(items) ? items[index]?.name : undefined;
+        const photo = `Фотография №${index + 1}${typeof name === "string" && name.trim() ? ` «${name.trim().slice(0, 160)}»` : ""}.`;
+        if (field === "name" || field === "alt" || field === "description")
+          return `${photo} ${issue.message}`;
+        const invalid = { id: "идентификатор", src: "путь к файлу", sourceUrl: "адрес источника",
+          width: "ширина", height: "высота", focalPoint: "точка фокуса" };
+        const detail = typeof field === "string" && Object.hasOwn(invalid, field)
+          ? `Некорректное значение поля «${invalid[field as keyof typeof invalid]}».`
+          : "Данные фотографии не соответствуют файлу медиатеки.";
+        return `${photo} ${detail} Выберите файл повторно.`;
+      });
+      throw new CmsError(messages.join(" "));
+    }
+    const positions = new Map<string, number>();
+    for (const [index, item] of result.data.items.entries()) {
+      const first = positions.get(item.id);
+      if (first !== undefined) throw new CmsError(
+        `Фотография №${index + 1} «${item.name}» повторяет идентификатор фотографии №${first + 1}. Проверьте записи в медиатеке.`,
       );
+      positions.set(item.id, index);
     }
     return result.data as SiteData[K];
   }

@@ -3,6 +3,16 @@ import test from "node:test";
 import { siteDefaults } from "./defaults";
 import { hasSiteKey, parseSiteData, photoReferences, CmsError } from "./model";
 
+test("incomplete media identifies the photo and each missing editorial field", () => {
+  const photo = { ...siteDefaults.media.items[0], name: "Большой зал", alt: "", description: " " };
+  assert.throws(() => parseSiteData("media", { items: [photo] }), (error) =>
+    error instanceof CmsError && ["Большой зал", "Alt-текст", "Описание фотографии"].every(
+      (field) => error.message.includes(field),
+    ));
+  const original = siteDefaults.media.items[0];
+  assert.throws(() => parseSiteData("media", { items: [original, original] }), /№2.*идентификатор.*№1/u);
+});
+
 test("all current static content can be imported into the CMS", () => {
   for (const [key, value] of Object.entries(siteDefaults)) {
     assert(hasSiteKey(key));

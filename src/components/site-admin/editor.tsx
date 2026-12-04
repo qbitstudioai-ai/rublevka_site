@@ -6,7 +6,7 @@ import { updateSiteContent, type ContentCommand, type EditorSnapshot } from "@/a
 import type { CmsMedia, SiteData, SiteKey } from "@/server/cms/model";
 import { replaceMediaFile } from "@/server/cms/media-replacement";
 import { BookFields, ContactFields, GuideFields, SeoFields } from "./content-fields";
-import { Status } from "./fields";
+import { Field, Photo, Status } from "./fields";
 import { MediaLibrary } from "./media-library";
 import { ContentPreview } from "./preview";
 
@@ -152,7 +152,9 @@ export function ContentEditor({
         : undefined;
       const asset = existing
         ? replaceMediaFile(existing, payload.asset)
-        : payload.asset;
+        : documentKey === "banketnye-zaly"
+          ? { ...payload.asset, name: file.name.slice(0, 160) || payload.asset.name }
+          : payload.asset;
       const update = (media: SiteData["media"]): SiteData["media"] => ({
         ...media,
         items: existing
@@ -193,6 +195,15 @@ export function ContentEditor({
   const metadata = documentKey === "book" || documentKey === "contacts" || documentKey === "media"
     ? null : value as SiteData[SectionId];
   const currentStatus = saved.state;
+  const savedPhotoIds = new Set((savedMedia.draft as SiteData["media"]).items.map((item) => item.id));
+  const newHallPhotos = documentKey === "banketnye-zaly"
+    ? mediaValue.items.filter((photo) => !savedPhotoIds.has(photo.id))
+    : [];
+  function editPhotoText(id: string, field: "name" | "description" | "alt", text: string) {
+    setMediaValue((media) => ({
+      ...media, items: media.items.map((photo) => photo.id === id ? { ...photo, [field]: text } : photo),
+    }));
+  }
   return (
     <div className="sa-grid">
       <div className="sa-stack">
@@ -220,6 +231,24 @@ export function ContentEditor({
           {!seoOnly && metadata && (
             <GuideFields value={metadata} change={setValue} selectedItem={selectedItem} {...photos} />
           )}
+          {newHallPhotos.length > 0 && (
+            <section className="sa-panel sa-stack" id="hall-photo-details">
+              <h2>Новые фотографии залов</h2>
+              <p>Для сохранения черновика заполните три поля у каждой фотографии.</p>
+              {newHallPhotos.map((photo) => (
+                <fieldset key={photo.id} className="sa-stack">
+                  <legend>{photo.name || "Новая фотография"}</legend>
+                  <Photo asset={photo} small />
+                  <Field label="Название фотографии" value={photo.name} maxLength={160}
+                    onChange={(text) => editPhotoText(photo.id, "name", text)} />
+                  <Field label="Описание фотографии" value={photo.description} maxLength={1500} multiline
+                    onChange={(text) => editPhotoText(photo.id, "description", text)} />
+                  <Field label="Alt-текст" value={photo.alt} maxLength={300} hint="Коротко опишите, что видно на фотографии."
+                    onChange={(text) => editPhotoText(photo.id, "alt", text)} />
+                </fieldset>
+              ))}
+            </section>
+          )}
           {(metadata || documentKey === "book") && (
             <SeoFields canonical={canonical} value={metadata ?? value as SiteData["book"]}
               change={(fields) => setValue({ ...value, ...fields })} />
@@ -228,6 +257,7 @@ export function ContentEditor({
       </div>
       <aside id="site-publish" className="sa-panel sa-publish sa-stack" aria-label="Публикация">
         <h2>Публикация</h2>
+        {newHallPhotos.length > 0 && <a className="sa-button" href="#hall-photo-details">К полям новых фотографий</a>}
         <Status state={currentStatus} />
         {saved.publishedAt && <p className="sa-hint">На сайте с {date.format(new Date(saved.publishedAt))}</p>}
         {isDirty && <p className="sa-warning" role="status">Есть несохранённые изменения</p>}
