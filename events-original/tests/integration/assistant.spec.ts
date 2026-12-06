@@ -10,6 +10,7 @@ import { getPublishedEventBySlug } from "../../lib/server/repo/events";
 import { toEventCardView, toEventView } from "../../lib/server/public-data";
 import { join } from "node:path";
 import { GET } from "../../app/api/internal/assistant/events/route";
+import { GET as miniAppGet, POST as miniAppPost } from "../../app/api/internal/miniapp/route";
 import { eventSchema } from "../../lib/server/validation";
 
 test("assistant API reads current published SQLite details and overlapping dates", () => {
@@ -77,4 +78,30 @@ test("the event knowledge limit counts browser form line endings once", async ()
   };
   assert.equal(eventSchema.parse({ ...event, assistantKnowledge: wire.get("assistantKnowledge") }).assistantKnowledge, field);
   assert.equal(eventSchema.safeParse({ ...event, assistantKnowledge: field + "я" }).success, false);
+});
+
+test("the Mini App event adapter refuses public calls and gates test registration and payment", async () => {
+  const old = process.env.ASSISTANT_EVENTS_KEY;
+  const oldMode = process.env.EVENTS_ORIGINAL_TEST;
+  process.env.ASSISTANT_EVENTS_KEY = "local-events-test-key";
+  process.env.EVENTS_ORIGINAL_TEST = "false";
+  try {
+    const url = "http://localhost/meropriyatiya/api/internal/miniapp";
+    const headers = { host: "localhost", Authorization: "Bearer local-events-test-key" };
+    const payment = new URL(url);
+    payment.searchParams.set("payment", "b3f2d45a-6994-4fa8-af48-7b77af16c9f3");
+    assert.equal(miniAppGet(new Request(url)).status, 401);
+    assert.equal((await miniAppPost(new Request(url, { method: "POST" }))).status, 401);
+    assert.equal(miniAppGet(new Request(payment, { headers })).status, 404);
+    assert.equal((await miniAppPost(new Request(url, { method: "POST", headers }))).status, 403);
+    process.env.EVENTS_ORIGINAL_TEST = "true";
+    const publicHeaders = { ...headers, host: "rublevka.example" };
+    assert.equal(miniAppGet(new Request(payment, { headers: publicHeaders })).status, 404);
+    assert.equal((await miniAppPost(new Request(url, { method: "POST", headers: publicHeaders }))).status, 403);
+  } finally {
+    if (old === undefined) delete process.env.ASSISTANT_EVENTS_KEY;
+    else process.env.ASSISTANT_EVENTS_KEY = old;
+    if (oldMode === undefined) delete process.env.EVENTS_ORIGINAL_TEST;
+    else process.env.EVENTS_ORIGINAL_TEST = oldMode;
+  }
 });

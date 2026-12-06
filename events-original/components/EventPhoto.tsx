@@ -1,4 +1,4 @@
-import type { ImageAsset } from "@/lib/types";
+import type { ImageAsset } from "../lib/types";
 
 type Props = {
   image: ImageAsset;

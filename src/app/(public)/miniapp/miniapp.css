@@ -130,7 +130,8 @@
   text-align: center;
   overflow-wrap: anywhere;
 }
-.mini-tabs a[aria-current="page"] { background: var(--mini-contrast); color: var(--paper); }
+.mini-tabs a[aria-current] { background: var(--mini-contrast); color: var(--paper); }
+.mini-privacy-back { display: inline-flex; align-items: center; min-height: var(--tap); margin: var(--mini-space); }
 .mini-app :is(.guide-body, .legal-page, .territory-frame) {
   width: min(100%, var(--mini-wide));
   min-width: 0;
@@ -144,13 +145,13 @@
     max-height: min(62dvh, calc(var(--mini-height, 100dvh) - var(--mini-tabs-height) - var(--mini-space)));
   }
 }
-.mini-events, .mini-transcript {
+.mini-transcript {
   display: grid;
   gap: var(--mini-gap);
   padding: 0;
   list-style: none;
 }
-.mini-events li, .mini-transcript article {
+.mini-transcript article {
   display: grid;
   justify-items: start;
   gap: var(--mini-gap);
@@ -159,8 +160,6 @@
   border-radius: var(--mini-radius);
   background: var(--mini-surface);
 }
-.mini-events h2 { font: normal 1.9rem/1.1 var(--title); }
-.mini-events img { width: 100%; height: auto; max-height: 16rem; object-fit: cover; border-radius: var(--mini-radius); }
 .mini-rules { white-space: pre-line; }
 .mini-transcript article { max-width: min(100%, 33rem); }
 .mini-transcript article[data-source="guest"] {

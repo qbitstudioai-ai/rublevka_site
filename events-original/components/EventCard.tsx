@@ -1,17 +1,20 @@
 import Link from "next/link";
-import { formatRub } from "@/lib/money";
-import type { EventCardView } from "@/lib/types";
+import { formatRub } from "../lib/money";
+import type { EventCardView } from "../lib/types";
 import { EventPhoto } from "./EventPhoto";
 
 type Props = {
   event: EventCardView;
+  eventBase?: string;
+  actionLabel?: string;
+  scroll?: boolean;
 };
 
 /**
  * Мероприятие в списке на главной. Нажатие в любом месте карточки ведёт на анкету:
  * ссылка «Зарегистрироваться» растянута на всю карточку через ::after.
  */
-export function EventCard({ event }: Props) {
+export function EventCard({ event, eventBase = "/event", actionLabel = "Зарегистрироваться", scroll }: Props) {
   const poster = !!event.heroImage && event.heroFit === "contain";
   return (
     <article className={`event-card${event.heroImage ? "" : " no-photo"}${poster ? " has-poster" : ""}`} data-testid="event-card">
@@ -49,8 +52,8 @@ export function EventCard({ event }: Props) {
         {event.description && <p className="event-card-lead">{event.description}</p>}
         {event.locationLabel && <p className="event-card-place">{event.locationLabel}</p>}
         {event.priceKopecks ? <p className="event-card-price">Участие — {formatRub(event.priceKopecks)}</p> : null}
-        <Link className="button-primary event-card-cta" href={`/event/${event.slug}`} aria-label={`Зарегистрироваться: ${event.title}`}>
-          Зарегистрироваться
+        <Link className="button-primary event-card-cta" href={`${eventBase}/${event.slug}`} scroll={scroll} aria-label={`${actionLabel}: ${event.title}`}>
+          {actionLabel}
           <span aria-hidden="true">→</span>
         </Link>
       </div>

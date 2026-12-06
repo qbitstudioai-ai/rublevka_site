@@ -12,6 +12,8 @@ import { getPublicActivities, getPublicSettings, toEventView } from "@/lib/serve
 import { getPublishedEventBySlug } from "@/lib/server/repo/events";
 import { SLUG_PATTERN } from "@/lib/slug";
 
+import { registerParticipant } from "./actions";
+
 type PageProps = {
   params: Promise<{ slug: string }>;
 };
@@ -46,7 +48,7 @@ export default async function EventPage({ params }: PageProps) {
     <div className="public-site-shell">
       <PublicSiteHeader />
       <main>
-        <RegistrationExperience event={toEventView(event)} activities={activities} logo={BRAND_LOGO} closed={closed} />
+        <RegistrationExperience event={toEventView(event)} activities={activities} logo={BRAND_LOGO} closed={closed} registerAction={registerParticipant} />
         <CommunitySection community={community} />
       </main>
       <GroveFooter />

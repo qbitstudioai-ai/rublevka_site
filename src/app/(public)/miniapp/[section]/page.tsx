@@ -3,7 +3,6 @@ import { BookingContent } from "@/components/booking/booking-content";
 import { GuestGuide } from "@/components/guide/guide-page";
 import { guideSection } from "@/components/guide/section-content";
 import { LegalPage } from "@/components/legal/legal-page";
-import { MiniAppEvents } from "@/components/miniapp/catalog";
 import { TerritoryContent } from "@/components/territory-map/territory-content";
 import { PersonalDataAgreementText, PrivacyPolicyText } from "@/content/legal-documents";
 import { sectionIds } from "@/content/sections";
@@ -19,8 +18,6 @@ export default async function Section({ params }: PageProps<"/miniapp/[section]"
       return <div className="guest-guide territory-page"><TerritoryContent mini /></div>;
     case "bronirovanie":
       return <BookingContent mini />;
-    case "meropriyatiya":
-      return <MiniAppEvents />;
     case "privacy-policy":
       return <LegalPage mini document={{ ...privacyLinks[0], description: "" }}><PrivacyPolicyText /></LegalPage>;
     case "soglashenie-ob-obrabotke-personalnyh-dannyh":

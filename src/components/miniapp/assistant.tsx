@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { miniAppHref } from "@/content/miniapp";
+import { miniAppCardHref } from "@/content/miniapp";
 import type { miniAppTelegramHistory } from "@/server/assistant/telegram-store";
 import type { MiniAppDeliveryStatus } from "@/server/assistant/miniapp-receipts";
 import { ChatError, chatRequest, type MiniAppSession } from "./assistant-client";
@@ -115,10 +115,16 @@ function Conversation({ proof, session, contextPath }: { proof: string; session:
                 <strong>{message.source === "guest" ? "Вы" : message.source === "staff" ? "Администратор" : "Ассистент"}</strong>
                 <p>{message.text}</p>
                 {message.cards.map(({ title, url }) => {
-                  const target = new URL(url, location.origin);
-                  return target.origin === location.origin && miniAppHref(target.pathname + target.search + target.hash).startsWith("/miniapp")
-                    ? <Link key={url} href={miniAppHref(target.pathname + target.search + target.hash)}>{title}</Link>
-                    : <a key={url} href={url} target="_blank" rel="noopener noreferrer">{title}</a>;
+                  const internal = miniAppCardHref(url, location.origin);
+                  if (internal) return <Link key={url} href={internal} scroll={false}>{title}</Link>;
+                  if (/^tel:\+?[\d-]+$/i.test(url)) return <a key={url} href={url}>{title}</a>;
+                  try {
+                    const target = new URL(url, location.origin);
+                    if (target.origin !== location.origin && target.protocol === "https:") {
+                      return <a key={url} href={target.href} target="_blank" rel="noopener noreferrer">{title}</a>;
+                    }
+                  } catch { /* An invalid URL is displayed as text. */ }
+                  return <span key={url}>{title}</span>;
                 })}
                 {message.delivery && <small>{deliveryText[message.delivery]}</small>}
                 {message.source === "guest" && message.status === "failed" &&

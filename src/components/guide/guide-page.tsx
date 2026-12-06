@@ -88,6 +88,7 @@ function GuestAction({
   } as const;
   const [href, label] = choices[action];
   if (mini && action === "stay") return <Link className="guide-action" href={miniAppHref(href)}>{label} ↗</Link>;
+  if (mini && action === "map") return <Link className="guide-action" href={miniAppHref("/karta")}>Карта территории</Link>;
   return (
     <a className="guide-action" href={href}>
       {label} <span aria-hidden="true">↗</span>

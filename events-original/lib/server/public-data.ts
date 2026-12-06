@@ -2,10 +2,10 @@ import type Database from "better-sqlite3";
 import { eventDateParts, formatEventDate, formatEventSchedule, nextIsoDate } from "../format";
 import { mediaUrl } from "../media";
 import { formatRub, priceText } from "../money";
-import type { ActivityView, CommunityView, EventCardView, EventView, PaymentView, RegistrationReceipt } from "../types";
+import type { ActivityView, CommunityView, EventCardView, EventView, PaymentDetails, PaymentView, RegistrationReceipt } from "../types";
 import { listActivities, listGallery, parseDetails } from "./repo/activities";
-import type { PublicEventRow } from "./repo/events";
-import type { RegistrationWithActivities } from "./repo/registrations";
+import { getEventById, type PublicEventRow } from "./repo/events";
+import { getRegistrationByPublicId, type RegistrationWithActivities } from "./repo/registrations";
 import { getSettings } from "./repo/settings";
 import { usesPhone, usesQr } from "./validation";
 
@@ -113,5 +113,25 @@ export function toReceipt(registration: RegistrationWithActivities, eventTitle: 
       priceText: priceText(activity.pricing_type_snapshot, activity.fixed_price_kopecks_snapshot, activity.price_suffix_snapshot),
     })),
     totalKopecks: registration.fixed_total_kopecks,
+  };
+}
+
+export function getPaymentDetails(db: Database.Database, publicId: string): PaymentDetails | null {
+  const registration = getRegistrationByPublicId(db, publicId);
+  if (!registration) return null;
+  const event = getEventById(db, registration.event_id);
+  if (!event) return null;
+  return {
+    event: { slug: event.slug, title: event.title, dateLabel: formatEventDate(event.event_date) },
+    fullName: registration.full_name,
+    total: registration.fixed_total_kopecks,
+    eventPrice: registration.event_price_kopecks,
+    paidActivities: registration.activities.flatMap((activity) => {
+      const price = activity.fixed_price_kopecks_snapshot ?? 0;
+      return activity.pricing_type_snapshot === "fixed" && price > 0
+        ? [{ title: activity.activity_title_snapshot, price }]
+        : [];
+    }),
+    payment: getPublicSettings(db).payment,
   };
 }

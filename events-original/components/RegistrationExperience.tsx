@@ -1,11 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, InputHTMLAttributes, useMemo, useState, useTransition } from "react";
-import { registerParticipant } from "@/app/(public)/event/[slug]/actions";
-import { activityPriceText } from "@/lib/activity-price";
-import { formatRub, paymentSubject } from "@/lib/money";
-import type { ActivityView, EventView, ImageAsset, RegistrationReceipt } from "@/lib/types";
+import { FormEvent, InputHTMLAttributes, useEffect, useMemo, useState, useTransition } from "react";
+import { activityPriceText } from "../lib/activity-price";
+import { formatRub, paymentSubject } from "../lib/money";
+import type { ActivityView, EventView, ImageAsset, RegisterResult, RegistrationReceipt } from "../lib/types";
 import { ActivityCard } from "./ActivityCard";
 import { ActivityDetails } from "./ActivityDetails";
 import { EventDetailsScroll } from "./EventDetailsScroll";
@@ -15,7 +14,14 @@ import { EventPoster } from "./EventPoster";
 type Props = {
   event: EventView;
   activities: ActivityView[];
-  logo: ImageAsset;
+  logo?: ImageAsset;
+  listHref?: string;
+  paymentBase?: string;
+  registrationOpen?: boolean;
+  registerAction: (slug: string, payload: unknown) => Promise<RegisterResult>;
+  mini?: boolean;
+  initialReceipt?: RegistrationReceipt;
+  onReceiptChange?: (receipt: RegistrationReceipt | null) => void;
   /** Мероприятие прошло: вместо анкеты — «Регистрация закрыта». */
   closed?: boolean;
 };
@@ -56,14 +62,22 @@ function Field({ id, label, hint, error, ...inputProps }: FieldProps) {
   );
 }
 
-export function RegistrationExperience({ event, activities, logo, closed = false }: Props) {
+export function RegistrationExperience({
+  event, activities, logo, closed = false, listHref = "/", paymentBase = "/payment",
+  registrationOpen = true, registerAction, mini = false, initialReceipt, onReceiptChange,
+}: Props) {
   const [selectedIds, setSelectedIds] = useState<number[]>([]);
   const [activeDetails, setActiveDetails] = useState<ActivityView | null>(null);
   const [participant, setParticipant] = useState<Participant>(emptyParticipant);
   const [errors, setErrors] = useState<Errors>({});
   const [formError, setFormError] = useState<string | null>(null);
-  const [receipt, setReceipt] = useState<RegistrationReceipt | null>(null);
+  const [receipt, setReceipt] = useState<RegistrationReceipt | null>(initialReceipt ?? null);
   const [pending, startTransition] = useTransition();
+  const returnProps = mini ? { scroll: false, "data-mini-return": "" } : undefined;
+
+  useEffect(() => {
+    if (initialReceipt) document.getElementById("success-state")?.focus();
+  }, [initialReceipt]);
 
   const selectedActivities = useMemo(
     () => activities.filter((activity) => selectedIds.includes(activity.id)),
@@ -95,7 +109,7 @@ export function RegistrationExperience({ event, activities, logo, closed = false
 
   const handleSubmit = (submitEvent: FormEvent<HTMLFormElement>) => {
     submitEvent.preventDefault();
-    if (pending || receipt) return;
+    if (!registrationOpen || pending || receipt) return;
     const next: Errors = {};
     for (const field of requiredFields) next[field] = validateField(field, participant[field]);
     setErrors(next);
@@ -104,9 +118,10 @@ export function RegistrationExperience({ event, activities, logo, closed = false
 
     startTransition(async () => {
       try {
-        const result = await registerParticipant(event.slug, { ...participant, activityIds: selectedIds });
+        const result = await registerAction(event.slug, { ...participant, activityIds: selectedIds });
         if (result.ok) {
           setReceipt(result.receipt);
+          onReceiptChange?.(result.receipt);
           window.requestAnimationFrame(() => document.getElementById("success-state")?.focus());
           return;
         }
@@ -123,6 +138,7 @@ export function RegistrationExperience({ event, activities, logo, closed = false
 
   const startNewRegistration = () => {
     setReceipt(null);
+    onReceiptChange?.(null);
     setParticipant(emptyParticipant);
     setSelectedIds([]);
     setErrors({});
@@ -137,13 +153,13 @@ export function RegistrationExperience({ event, activities, logo, closed = false
         aria-labelledby="event-title"
       >
         <div className="hero-copy">
-          <Link className="back-link hero-back" href="/">
+          <Link className="back-link hero-back" href={listHref} {...returnProps}>
             <span aria-hidden="true">←</span> Назад к списку мероприятий
           </Link>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="brand-logo" src={logo.src} alt={logo.alt} />
+          {logo && <img className="brand-logo" src={logo.src} alt={logo.alt} />}
           <h1 id="event-title">
-            <span className="hero-kicker">{closed ? "Регистрация закрыта" : "Регистрация участников"}</span>
+            <span className="hero-kicker">{closed || !registrationOpen ? "Регистрация закрыта" : "Регистрация участников"}</span>
             <span className="hero-title">«{event.title}»</span>
           </h1>
           <dl className="event-facts">
@@ -176,7 +192,7 @@ export function RegistrationExperience({ event, activities, logo, closed = false
               «{event.title}» состоялось <span className="nowrap">{event.dateLabel}</span>. Посмотрите ближайшие мероприятия — возможно, вам
               подойдёт другое.
             </p>
-            <Link className="button-primary" href="/">
+            <Link className="button-primary" href={listHref} {...returnProps}>
               Ближайшие мероприятия
             </Link>
           </div>
@@ -184,14 +200,14 @@ export function RegistrationExperience({ event, activities, logo, closed = false
       ) : (
         <>
           <form noValidate onSubmit={handleSubmit} aria-label="Анкета регистрации участника">
-            <fieldset className="form-fieldset" disabled={!!receipt}>
+            <fieldset className="form-fieldset" disabled={!!receipt} hidden={mini && !!receipt}>
               <section className="form-step guest-step section-shell" id="registration" aria-labelledby="guest-title">
                 <div className="guest-intro">
                   <div className="step-head">
                     <span className="step-number" aria-hidden="true">1</span>
                     <div>
-                      <h2 id="guest-title">Данные участника</h2>
-                      <p>ФИО и телефон обязательны — по ним мы подтвердим регистрацию и свяжемся с вами. Мессенджер — по желанию.</p>
+                      <h2 id="guest-title">{registrationOpen ? "Данные участника" : "Регистрация"}</h2>
+                      {registrationOpen && <p>ФИО и телефон обязательны — по ним мы подтвердим регистрацию и свяжемся с вами. Мессенджер — по желанию.</p>}
                     </div>
                   </div>
                   {/* Заголовок постоянный, текст задаёт администратор у мероприятия. */}
@@ -202,7 +218,7 @@ export function RegistrationExperience({ event, activities, logo, closed = false
                     </aside>
                   )}
                 </div>
-                <div className="guest-fields">
+                {registrationOpen ? <div className="guest-fields">
                   <Field
                     id="field-fullName"
                     label="ФИО"
@@ -243,7 +259,7 @@ export function RegistrationExperience({ event, activities, logo, closed = false
                     onChange={(e) => updateField("messenger", e.target.value)}
                     error={errors.messenger}
                   />
-                </div>
+                </div> : <p className="registration-unavailable" role="status">Приём заявок пока закрыт.</p>}
               </section>
 
               {activities.length > 0 && (
@@ -304,15 +320,15 @@ export function RegistrationExperience({ event, activities, logo, closed = false
                     <div className="step-head">
                       <span className="step-number" aria-hidden="true">{activities.length > 0 ? 3 : 2}</span>
                       <div>
-                        <h2 id="summary-title">Завершите регистрацию</h2>
-                        <p>Проверьте данные перед отправкой.</p>
+                        <h2 id="summary-title">{registrationOpen ? "Завершите регистрацию" : "Стоимость участия и услуг"}</h2>
+                        {registrationOpen && <p>Проверьте данные перед отправкой.</p>}
                       </div>
                     </div>
                     <dl className="summary-list">
-                      <div>
+                      {registrationOpen && <div>
                         <dt>Участник</dt>
                         <dd className={fullName ? undefined : "is-empty"}>{fullName || "ФИО пока не указано"}</dd>
-                      </div>
+                      </div>}
                       {eventPrice > 0 && (
                         <div>
                           <dt>Участие</dt>
@@ -335,15 +351,15 @@ export function RegistrationExperience({ event, activities, logo, closed = false
                     {selectedActivities.some((item) => item.pricingType === "contact") && (
                       <p className="summary-note">Услуги без фиксированной цены в итог не входят — их стоимость уточнит администратор.</p>
                     )}
-                    {total > 0 && (
+                    {registrationOpen && total > 0 && (
                       <p className="summary-note">
                         Оплатить {paymentSubject(eventPrice, hasPaidActivities)} можно будет сразу после регистрации.
                       </p>
                     )}
                     <div className="register-action">
-                      <button className="button-primary submit-button" type="submit" disabled={pending} aria-busy={pending || undefined}>
+                      {registrationOpen && <button className="button-primary submit-button" type="submit" disabled={pending} aria-busy={pending || undefined}>
                         {pending ? "Сохраняем регистрацию…" : "Зарегистрироваться"}
-                      </button>
+                      </button>}
                       {formError && (
                         <p className="field-error" role="alert">
                           {formError}
@@ -391,7 +407,7 @@ export function RegistrationExperience({ event, activities, logo, closed = false
                     </dl>
                     <div className="success-actions">
                       {receipt.totalKopecks > 0 && (
-                        <Link className="button-primary" href={`/payment/${receipt.publicId}`}>
+                        <Link className="button-primary" href={`${paymentBase}/${receipt.publicId}`} prefetch={false} scroll={mini ? false : undefined}>
                           Оплатить {paymentSubject(receipt.eventPriceKopecks, receipt.hasPaidActivities)}
                         </Link>
                       )}

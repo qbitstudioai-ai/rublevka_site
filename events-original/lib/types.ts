@@ -101,3 +101,16 @@ export type RegistrationReceipt = {
   hasPaidActivities: boolean;
   totalKopecks: number;
 };
+
+export type RegisterResult =
+  | { ok: true; receipt: RegistrationReceipt }
+  | { ok: false; fieldErrors?: Record<string, string>; message?: string };
+
+export type PaymentDetails = {
+  event: { slug: string; title: string; dateLabel: string };
+  fullName: string;
+  total: number;
+  eventPrice: number;
+  paidActivities: { title: string; price: number }[];
+  payment: PaymentView;
+};

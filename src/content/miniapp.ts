@@ -1,11 +1,28 @@
 import { sectionIds } from "./sections";
+import { SLUG_PATTERN } from "../../events-original/lib/slug";
 
 export const miniAppPath = "/miniapp";
+export const miniAppEventsPath = miniAppPath + "/meropriyatiya";
 export const miniAppSections = [...sectionIds, "karta", "bronirovanie",
   "meropriyatiya", "privacy-policy", "soglashenie-ob-obrabotke-personalnyh-dannyh"] as const;
 
 export function miniAppHref(href: string) {
   const [path] = href.split(/[?#]/, 1);
   if (path === "/") return miniAppPath + href.slice(1);
-  return miniAppSections.some((section) => path === "/" + section) ? miniAppPath + href : href;
+  const [, section, operation, id, ...rest] = path.split("/");
+  const eventPage = section === "meropriyatiya" && rest.length === 0 && (
+    (operation === "event" && SLUG_PATTERN.test(id ?? "")) ||
+    (operation === "payment" && /^[\da-f-]{36}$/i.test(id ?? ""))
+  );
+  return eventPage || miniAppSections.some((item) => path === "/" + item) ? miniAppPath + href : href;
+}
+
+export function miniAppCardHref(href: string, origin: string) {
+  let url: URL;
+  try { url = new URL(href, origin); }
+  catch { return null; }
+  if (url.origin !== origin) return null;
+  const target = miniAppHref(url.pathname + url.search + url.hash);
+  return target === miniAppPath || target.startsWith(miniAppPath + "/") ||
+    target.startsWith(miniAppPath + "?") || target.startsWith(miniAppPath + "#") ? target : null;
 }

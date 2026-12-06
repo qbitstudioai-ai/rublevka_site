@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { activityPriceText } from "@/lib/activity-price";
-import type { ActivityView } from "@/lib/types";
+import { activityPriceText } from "../lib/activity-price";
+import type { ActivityView } from "../lib/types";
 
 type Props = {
   activity: ActivityView | null;

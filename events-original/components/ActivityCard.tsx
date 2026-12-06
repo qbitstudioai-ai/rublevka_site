@@ -1,7 +1,7 @@
 "use client";
 
-import { activityPriceText } from "@/lib/activity-price";
-import type { ActivityView } from "@/lib/types";
+import { activityPriceText } from "../lib/activity-price";
+import type { ActivityView } from "../lib/types";
 
 type Props = {
   activity: ActivityView;

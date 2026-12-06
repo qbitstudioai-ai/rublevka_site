@@ -3,10 +3,11 @@
 import Link from "next/link";
 import Script from "next/script";
 import { usePathname, useRouter } from "next/navigation";
-import { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
-import { miniAppPath, miniAppHref } from "@/content/miniapp";
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
+import { miniAppPath, miniAppHref, miniAppCardHref, miniAppEventsPath } from "@/content/miniapp";
 import { privacyChoicePath } from "@/server/privacy-preference";
 import { privacyLinks } from "../../../events-original/lib/shared/privacy-links";
+import type { RegistrationReceipt } from "../../../events-original/lib/types";
 import { ChatError, openMiniApp, type MiniAppSession } from "./assistant-client";
 
 type Insets = Partial<Record<"top" | "right" | "bottom" | "left", number>>;
@@ -35,7 +36,12 @@ const outsideTelegram = "Откройте Mini App из Telegram, чтобы п�
 const connecting = "Подключаем Telegram…";
 const launch = createContext<{
   status: string; proof: string; session: MiniAppSession | null; contextPath: string;
-}>({ status: connecting, proof: "", session: null, contextPath: "/" });
+  eventReceipts: ReadonlyMap<number, RegistrationReceipt>;
+  rememberReceipt: (eventId: number, receipt: RegistrationReceipt | null) => void;
+}>({
+  status: connecting, proof: "", session: null, contextPath: "/",
+  eventReceipts: new Map(), rememberReceipt: () => {},
+});
 export const useMiniAppLaunch = () => useContext(launch);
 const assistant = miniAppPath + "/assistant";
 const tabs = [
@@ -49,15 +55,18 @@ const serverReady = () => false;
 export function TelegramShell({ children, preference }: { children: ReactNode; preference: boolean }) {
   const pathname = usePathname();
   const router = useRouter();
+  const legal = privacyLinks.some(({ href }) => miniAppHref(href) === pathname);
   const hydrated = useSyncExternalStore(observeHydration, browserReady, serverReady);
   const shell = useRef<HTMLDivElement>(null);
   const scroll = useRef<HTMLDivElement>(null);
   const position = useRef(0);
   const currentPath = useRef(pathname);
   const scrollTops = useRef(new Map<string, number>());
+  const historyPaths = useRef(new Map<number, string>());
   const lastCatalog = useRef("/");
   const [initData, setInitData] = useState<string | null>(null);
   const [catalogContext, setCatalogContext] = useState("/");
+  const [eventReceipts, setEventReceipts] = useState(new Map<number, RegistrationReceipt>());
   const [authorization, setAuthorization] = useState<{ proof: string; session: MiniAppSession | null; status: string }>(
     { proof: "", session: null, status: connecting });
 
@@ -109,26 +118,41 @@ export function TelegramShell({ children, preference }: { children: ReactNode; p
     return () => { active = false; };
   }, [initData, preference]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const state = history.state ?? {};
     if (currentPath.current !== pathname) {
       currentPath.current = pathname;
       position.current = typeof state.rublevkaMiniApp === "number" ? state.rublevkaMiniApp : position.current + 1;
-      scroll.current?.scrollTo(0, scrollTops.current.get(pathname) ?? 0);
+      const byId = document.getElementById(location.hash.slice(1));
+      const top = scrollTops.current.get(pathname);
+      if (top === undefined && byId) byId.scrollIntoView();
+      else scroll.current?.scrollTo(0, top ?? 0);
     } else if (typeof state.rublevkaMiniApp === "number") {
       position.current = state.rublevkaMiniApp;
     }
     if (state.rublevkaMiniApp !== position.current) history.replaceState({ ...state, rublevkaMiniApp: position.current }, "");
-    if (pathname !== assistant) lastCatalog.current = pathname.slice(miniAppPath.length) || "/";
+    historyPaths.current.set(position.current, pathname);
+    if (pathname !== assistant) {
+      lastCatalog.current = pathname.startsWith(miniAppEventsPath + "/payment/") ? "/meropriyatiya" :
+        pathname.slice(miniAppPath.length) || "/";
+    }
+  }, [pathname]);
+
+  useEffect(() => {
     if (!initData) return;
     const app = sdk();
     if (!app?.BackButton || app.isVersionAtLeast?.("6.1") === false) return;
     const back = app.BackButton;
     const handleBack = () => {
+      const dialog = shell.current?.querySelector<HTMLDialogElement>("dialog[open]");
+      if (dialog) {
+        dialog.close();
+        return;
+      }
       if (position.current > 0) router.back();
       else {
         position.current = -1;
-        router.replace(miniAppPath);
+        router.replace(pathname.startsWith(miniAppEventsPath + "/") ? miniAppEventsPath : miniAppPath, { scroll: false });
       }
     };
     if (pathname === miniAppPath && position.current === 0) back.hide?.();
@@ -137,13 +161,42 @@ export function TelegramShell({ children, preference }: { children: ReactNode; p
     return () => back.offClick?.(handleBack);
   }, [pathname, router, initData]);
 
-  function external(event: MouseEvent<HTMLDivElement>) {
-    if (!initData || event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const app = sdk();
+  function rememberReceipt(eventId: number, receipt: RegistrationReceipt | null) {
+    setEventReceipts((current) => {
+      const next = new Map(current);
+      if (receipt) next.set(eventId, receipt);
+      else next.delete(eventId);
+      return next;
+    });
+  }
+
+  function returnToPrevious(event: MouseEvent<HTMLDivElement>) {
+    if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const link = (event.target as Element).closest<HTMLAnchorElement>("a[data-mini-return]");
+    if (link && position.current > 0 && historyPaths.current.get(position.current - 1) === link.pathname) {
+      event.preventDefault();
+      router.back();
+    }
+  }
+
+  function followLink(event: MouseEvent<HTMLDivElement>) {
+    if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     const link = (event.target as Element).closest("a[href]") as HTMLAnchorElement | null;
     if (!link || link.hasAttribute("download")) return;
-    const { origin, hostname, protocol, href } = new URL(link.href);
-    if (!["https:", "http:"].includes(protocol) || (origin === location.origin && link.target !== "_blank")) return;
+    const url = new URL(link.href);
+    if (url.origin === location.origin) {
+      const internal = miniAppCardHref(url.href, location.origin);
+      if (internal && (url.pathname !== pathname || link.target === "_blank")) {
+        event.preventDefault();
+        router.push(internal, { scroll: false });
+      } else if (link.target === "_blank") {
+        event.preventDefault();
+      }
+      return;
+    }
+    if (!initData || !["https:", "http:"].includes(url.protocol)) return;
+    const app = sdk();
+    const { hostname, href } = url;
     const method = hostname === "t.me" ? app?.openTelegramLink : app?.openLink;
     if (!method) return;
     try { method.call(app, href); event.preventDefault(); }
@@ -151,18 +204,26 @@ export function TelegramShell({ children, preference }: { children: ReactNode; p
   }
 
   return (
-    <div className="mini-app" ref={shell} onClick={external}>
+    <div className="mini-app" ref={shell} onClick={followLink} onClickCapture={returnToPrevious}>
       <Script src="https://telegram.org/js/telegram-web-app.js?65" strategy="afterInteractive"
         onReady={() => setInitData(sdk()?.initData || "")} onError={() => setInitData("")} />
-      <launch.Provider value={{ ...authorization, contextPath: catalogContext }}>
+      <launch.Provider value={{ ...authorization, contextPath: catalogContext, eventReceipts, rememberReceipt }}>
         <div className="mini-scroll" ref={scroll}
           onScroll={(event) => scrollTops.current.set(currentPath.current, event.currentTarget.scrollTop)}>
-          {preference ? children : (
+          {preference || legal ? (
+            <>
+              {!preference && <Link className="mini-privacy-back" href={miniAppPath} scroll={false}
+                onNavigate={(event) => {
+                  if (position.current > 0) { event.preventDefault(); router.back(); }
+                }}>← К настройкам конфиденциальности</Link>}
+              {children}
+            </>
+          ) : (
             <main className="mini-content mini-privacy">
               <h1>Настройки конфиденциальности</h1>
               <p>Ознакомьтесь с документами и выберите, разрешаете ли вы необязательные cookie.</p>
               <nav className="mini-legal-links" aria-label="Документы">
-                {privacyLinks.map(({ href, label }) => <a key={href} href={href} target="_blank" rel="noopener noreferrer">{label}</a>)}
+                {privacyLinks.map(({ href, label }) => <Link key={href} href={miniAppHref(href)} scroll={false}>{label}</Link>)}
               </nav>
               <form action={privacyChoicePath + "?next=" + encodeURIComponent(pathname)} method="post"
                 onSubmit={(event) => {
@@ -176,8 +237,8 @@ export function TelegramShell({ children, preference }: { children: ReactNode; p
         </div>
         {preference && <nav className="mini-tabs" aria-label="Навигация Mini App">
           {tabs.map(({ href, label }) => (
-            <Link key={href} href={href} prefetch={false}
-              aria-current={pathname === href ? "page" : undefined}
+            <Link key={href} href={href} prefetch={false} scroll={false}
+              aria-current={pathname === href ? "page" : href === miniAppEventsPath && pathname.startsWith(href + "/") ? "location" : undefined}
               onClick={href === assistant ? () => setCatalogContext(lastCatalog.current) : undefined}
             >{label}</Link>
           ))}

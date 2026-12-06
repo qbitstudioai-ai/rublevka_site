@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { ImageAsset } from "@/lib/types";
+import type { ImageAsset } from "../lib/types";
 
 type Props = {
   image: ImageAsset;
