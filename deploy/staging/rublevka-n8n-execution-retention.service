@@ -1,0 +1,17 @@
+[Unit]
+Description=Apply the Rublevka n8n execution retention policy
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+EnvironmentFile=/etc/rublevka-n8n-retention/retention.env
+LoadCredential=n8n-api-key:/etc/rublevka-n8n-retention/n8n-api-key
+ExecStart=/usr/bin/node /opt/rublevka-n8n-retention/cleanup-n8n-executions.mjs
+ProtectSystem=strict
+ProtectHome=yes
+NoNewPrivileges=yes
+UMask=0077
+LimitCORE=0
+TimeoutStartSec=50min
