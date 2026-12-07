@@ -1,9 +1,0 @@
-[Unit]
-Description=Check the Rublevka n8n execution retention policy hourly
-
-[Timer]
-OnCalendar=hourly
-Persistent=true
-
-[Install]
-WantedBy=timers.target
