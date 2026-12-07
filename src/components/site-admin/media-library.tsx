@@ -40,7 +40,7 @@ export function MediaLibrary({
       } else {
         change((current) => current.items.some(({ id }) => id === newAsset.id)
           ? current : { ...current, items: [...current.items, newAsset] });
-        setNotice({ text: "Файл загружен. Укажите название и alt-текст, затем сохраните черновик." });
+        setNotice({ text: "Файл загружен. Укажите название, описание и alt-текст, затем сохраните черновик." });
       }
     } catch {
       setNotice({ text: "Загрузка прервалась. Повторите попытку.", error: true });

@@ -196,7 +196,7 @@ export function ContentEditor({
     ? null : value as SiteData[SectionId];
   const currentStatus = saved.state;
   const savedPhotoIds = new Set((savedMedia.draft as SiteData["media"]).items.map((item) => item.id));
-  const newHallPhotos = documentKey === "banketnye-zaly"
+  const newPhotos = documentKey !== "media"
     ? mediaValue.items.filter((photo) => !savedPhotoIds.has(photo.id))
     : [];
   function editPhotoText(id: string, field: "name" | "description" | "alt", text: string) {
@@ -231,11 +231,11 @@ export function ContentEditor({
           {!seoOnly && metadata && (
             <GuideFields value={metadata} change={setValue} selectedItem={selectedItem} {...photos} />
           )}
-          {newHallPhotos.length > 0 && (
-            <section className="sa-panel sa-stack" id="hall-photo-details">
-              <h2>Новые фотографии залов</h2>
+          {newPhotos.length > 0 && (
+            <section className="sa-panel sa-stack" id="new-photo-details" aria-labelledby="new-photo-heading">
+              <h2 id="new-photo-heading">Новые фотографии</h2>
               <p>Для сохранения черновика заполните три поля у каждой фотографии.</p>
-              {newHallPhotos.map((photo) => (
+              {newPhotos.map((photo) => (
                 <fieldset key={photo.id} className="sa-stack">
                   <legend>{photo.name || "Новая фотография"}</legend>
                   <Photo asset={photo} small />
@@ -257,7 +257,7 @@ export function ContentEditor({
       </div>
       <aside id="site-publish" className="sa-panel sa-publish sa-stack" aria-label="Публикация">
         <h2>Публикация</h2>
-        {newHallPhotos.length > 0 && <a className="sa-button" href="#hall-photo-details">К полям новых фотографий</a>}
+        {newPhotos.length > 0 && <a className="sa-button" href="#new-photo-details">К полям новых фотографий</a>}
         <Status state={currentStatus} />
         {saved.publishedAt && <p className="sa-hint">На сайте с {date.format(new Date(saved.publishedAt))}</p>}
         {isDirty && <p className="sa-warning" role="status">Есть несохранённые изменения</p>}
