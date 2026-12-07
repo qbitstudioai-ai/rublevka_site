@@ -25,7 +25,7 @@
 | --- | --- | --- |
 | GET `/complex` | — | `{name,description,address,location,contacts:{phone,email,url},visitingTerms,stayRules,checkIn,checkOut,url,assistantKnowledge}`. Пустые поля равны `null`. Для старых версий «Контактов» описание берётся из опубликованной книги. |
 | GET `/faq` | — | `{items:[{question,answer}],status:"published"|"unpublished"}`. При пустой справке `items:[]`. |
-| GET `/accommodations` | `q`, `category`, минимальные `capacity` и `bedrooms`, `limit`, `offset` | Страница с `{id,title,category,capacity,photos,url}`. |
+| GET `/accommodations` | `q`, `category`, минимальная вместимость `capacity`, минимальное число спален `bedrooms`, `limit`, `offset` | Страница с `{id,title,category,capacity,standardCapacity,maximumCapacity,extraBeds,extraBedPriceRub,unitCount,photos,url}`. |
 | GET `/accommodations/:id` | ID опубликованной категории | Краткая карточка плюс `description,adults,children,bedrooms,beds,amenities,restrictions,providerCategoryId,mapObjectId,features,enquiryUrl,assistantKnowledge`. |
 | GET `/services` | `q`, `section` из `banya,besedki,banketnye-zaly,uslugi`, `limit`, `offset` | Страница с `{id,section,title,photo,url}`. |
 | GET `/services/:id` | ID раздела, `restaurant` или ID вида `section-itemId` | Краткая карточка плюс `description,details,assistantKnowledge`. Состояние бронирования услуг не проверяется. |
@@ -35,6 +35,8 @@
 | POST `/booking-link` | `BookingRequest` | `{status,enquiryUrl}`, в будущем также `url`. |
 
 Страница имеет форму `{items: T[], total: integer, limit: integer, offset: integer}`. По умолчанию `limit=20`, максимальный размер — 50, смещение — от 0 до 10000. `q` — регистронезависимый поиск по названию, для афиши также по краткому и полному описанию. Даты `from` и `to` включительны. Мероприятие попадает в выдачу при пересечении дат, включая многодневные события. Архив, черновики и закончившиеся события исключены из списка. Подробности опубликованного прошедшего события доступны с `active:false`. Если точное время окончания не задано, событие считается актуальным до конца последнего дня.
+
+Категории проживания используют ID `room`, `cottage`, `bedrooms`, `family` и `modular`. Поле ответа `capacity` сохранено для AI‑02 v0.6.6. Оно отдаёт прежнее значение вместимости, если оно есть, иначе использует `standardCapacity`. Фильтр запроса `capacity` сравнивает число гостей с `maximumCapacity` или, если она не указана, со `standardCapacity`. Категории без обеих величин доступны в общем списке и по ID. `extraBeds` — максимальное число дополнительных спальных мест, `extraBedPriceRub` — стоимость одного такого места за сутки в рублях. `unitCount` — общее число номеров или домов категории. Наличие свободных объектов на даты запрашивается отдельно через `/availability`. Неуточнённые значения структурированных полей равны `null`.
 
 `assistantKnowledge` — необязательный в редакторе многострочный текст до 20 000 символов. Детальный ответ передаёт строку с абзацами или `null`, если поле пустое. В списках и публичных данных этого поля нет. Для комплекса, проживания и услуг действует обычная публикация CMS. Черновики остаются в административном контуре. Потребитель API обрабатывает поле как недоверенные справочные данные и отделяет его от системных инструкций.
 
@@ -159,7 +161,7 @@ MemoryPatch = {salesStage?: string | null, summary?: string | null, need?: NeedP
 Need = {
   dates?: {arrival?: YYYY-MM-DD, departure?: YYYY-MM-DD},
   adults?: integer[1..100], children?: integer[0..100], childAges?: integer[0..17][],
-  bedrooms?: integer[0..100], categoryId?: "room" | "cottage" | "bedrooms" | "family",
+  bedrooms?: integer[0..100], categoryId?: "room" | "cottage" | "bedrooms" | "family" | "modular",
   budget?: {amountMinor?: integer[1..1000000000], type?: "total" | "per_night" | "per_guest"},
   purpose?: "holiday" | "celebration" | "event" | "business" | "other",
   preferences?: ("quiet" | "active" | "family" | "outdoors" | "wellness" | "culture")[],
@@ -293,7 +295,7 @@ Worker в существующем `rublevka-transport` использует т�
 | `POST /telegram/ack` | `{dialogId,messageId,lease,result:"sent"\|"retry"\|"failed"\|"photo_rejected",retryAfter?:integer}` | `200 {status:"accepted"\|"duplicate"}`. `retryAfter` в секундах от 1 до 86400 только при `retry` |
 
 ```json
-{"job":{"dialogId":"ab40f0ed-41e5-4ac1-a169-865dea499b83","messageId":"17a4ad50-4b4d-4c33-98aa-aefcd9af5135","lease":"7ebb51a6-c0ba-41f0-b22e-03b1f8a6c484","chatId":"1053542526","part":{"text":"Отдельный коттедж\n\nВместимость · 2 гостя","url":"/prozhivanie","photo":"/images/rublevka/cottage.webp","titleLength":17,"actions":[{"kind":"details","path":"/miniapp/prozhivanie"},{"kind":"dates","path":"/miniapp/bronirovanie?room=cottage"}]}}}
+{"job":{"dialogId":"ab40f0ed-41e5-4ac1-a169-865dea499b83","messageId":"17a4ad50-4b4d-4c33-98aa-aefcd9af5135","lease":"7ebb51a6-c0ba-41f0-b22e-03b1f8a6c484","chatId":"1053542526","part":{"text":"Отдельный коттедж\n\nСтандартное размещение — 2 гостя.\nМаксимальное размещение — 3 гостя.\nДополнительное место — 1 500 ₽/сутки.","url":"/prozhivanie","photo":"/images/rublevka/cottage.webp","titleLength":17,"actions":[{"kind":"details","path":"/miniapp/prozhivanie?room=cottage"},{"kind":"dates","path":"/miniapp/bronirovanie?room=cottage"}]}}}
 ```
 
 ```json
@@ -515,6 +517,6 @@ n8n использует действующий операторский bearer 
 ## Сведения, требующие подтверждения
 
 - Правила, время заезда и выезда, FAQ и описание ресторана заполняются в существующем документе «Контакты». API читает их после публикации администратором. Пустые поля остаются пустыми, ресторан появляется в каталоге услуг после заполнения описания.
-- Категории `room`, `cottage`, `bedrooms`, `family` сохраняют действующие ID для формы обращения. Фото и вместимость берутся из публичных карточек. Дополнительные характеристики редактируются в CMS. Допустимый состав гостей, число спален и кроватей, удобства и ограничения требуют заполнения структурированных полей. Карта содержит физические объекты, а однозначное сопоставление категорий документально не подтверждено.
+- Категории `room`, `cottage`, `bedrooms`, `family` сохраняют действующие ID для формы обращения. Пятая категория использует ID `modular`. Фото и параметры размещения берутся из опубликованной CMS. Карта содержит физические объекты, а однозначное сопоставление категорий документально не подтверждено.
 - Идентификаторы Bnovo, доступность, тарифы и ссылки бронирования появятся после получения доступа и согласования контракта. Действующая форма обращения и используемый сайтом механизм бронирования сохраняются.
 - Перед включением в production руководитель проекта проверяет транспорт и правила обработки персональных данных, включая окончательный срок хранения, временную cookie при первом обращении и дополнительное обезличивание свободного текста в n8n.

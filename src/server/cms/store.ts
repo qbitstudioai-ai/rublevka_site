@@ -261,7 +261,7 @@ async function change(
       updatedAt: now,
     };
     if (action === "save") {
-      const data = parseSiteData(key, input, { allowLegacyBook: false });
+      const data = parseSiteData(key, input, { allowLegacyBook: false, allowLegacyLodging: false });
       assertStableItems(key, row.draft, data);
       next.draft = data;
       next.state = "draft";
@@ -385,6 +385,7 @@ async function changeRelated(
       if (action === "save") {
         const data = parseSiteData(documentKey, documentInput, {
           allowLegacyBook: false,
+          allowLegacyLodging: false,
         });
         assertStableItems(documentKey, row.draft, data);
         next.draft = data;

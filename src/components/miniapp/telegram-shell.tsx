@@ -5,6 +5,7 @@ import Script from "next/script";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
 import { miniAppPath, miniAppHref, miniAppCardHref, miniAppEventsPath } from "@/content/miniapp";
+import { roomLabels } from "@/content/stay-request";
 import { privacyChoicePath } from "@/server/privacy-preference";
 import { privacyLinks } from "../../../events-original/lib/shared/privacy-links";
 import type { RegistrationReceipt } from "../../../events-original/lib/types";
@@ -120,15 +121,18 @@ export function TelegramShell({ children, preference }: { children: ReactNode; p
 
   useLayoutEffect(() => {
     const state = history.state ?? {};
+    const room = pathname === miniAppHref("/prozhivanie") ? new URLSearchParams(location.search).get("room") : null;
+    const stayCard = room && Object.hasOwn(roomLabels, room) ? document.getElementById(room) : null;
     if (currentPath.current !== pathname) {
       currentPath.current = pathname;
       position.current = typeof state.rublevkaMiniApp === "number" ? state.rublevkaMiniApp : position.current + 1;
-      const byId = document.getElementById(location.hash.slice(1));
+      const byId = stayCard ?? document.getElementById(location.hash.slice(1));
       const top = scrollTops.current.get(pathname);
       if (top === undefined && byId) byId.scrollIntoView();
       else scroll.current?.scrollTo(0, top ?? 0);
-    } else if (typeof state.rublevkaMiniApp === "number") {
-      position.current = state.rublevkaMiniApp;
+    } else {
+      if (typeof state.rublevkaMiniApp === "number") position.current = state.rublevkaMiniApp;
+      if (!historyPaths.current.has(position.current)) stayCard?.scrollIntoView();
     }
     if (state.rublevkaMiniApp !== position.current) history.replaceState({ ...state, rublevkaMiniApp: position.current }, "");
     historyPaths.current.set(position.current, pathname);

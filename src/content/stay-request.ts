@@ -3,8 +3,10 @@ export const roomLabels = {
   cottage: "Отдельный коттедж",
   bedrooms: "Дом с двумя спальнями",
   family: "Семейный дом",
+  modular: "Модульный дом",
 } as const;
 export type Room = keyof typeof roomLabels;
+export const roomIds = Object.keys(roomLabels) as Room[];
 export const initialStay = {
   arrival: "",
   departure: "",

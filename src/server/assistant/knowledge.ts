@@ -18,14 +18,18 @@ function picture(site: SiteData, id?: string) {
 
 export function accommodations(site: SiteData) {
   return site.prozhivanie.items.filter((item) => item.visible).map((item) => {
-    // Legacy CMS records expose capacity as a public label.
-    const capacity = /^(\d+) гост(?:ь|я|ей)(?:$|\s*·)/u.exec(item.detail ?? "");
+    const lodging = item.lodging;
+    const legacyLabel = item.room === "modular" ? null : /^(\d+) гост(?:ь|я|ей)(?:$|\s*·)/u.exec(item.detail ?? "");
+    const standardCapacity = lodging?.standardCapacity ?? null;
     return {
       id: item.id, title: item.name, category: item.room ?? null, description: item.description,
-      capacity: item.lodging?.capacity ?? (capacity ? Number(capacity[1]) : null),
-      adults: item.lodging?.adults ?? null, children: item.lodging?.children ?? null,
-      bedrooms: item.lodging?.bedrooms ?? null, beds: item.lodging?.beds ?? null,
-      amenities: item.lodging?.amenities ?? null, restrictions: item.lodging?.restrictions ?? null,
+      capacity: lodging?.capacity ?? (legacyLabel ? Number(legacyLabel[1]) : standardCapacity),
+      standardCapacity, maximumCapacity: lodging?.maximumCapacity ?? null,
+      extraBeds: lodging?.extraBeds ?? null, extraBedPriceRub: lodging?.extraBedPriceRub ?? null,
+      unitCount: lodging?.unitCount ?? null,
+      adults: lodging?.adults ?? null, children: lodging?.children ?? null,
+      bedrooms: lodging?.bedrooms ?? null, beds: lodging?.beds ?? null,
+      amenities: lodging?.amenities ?? null, restrictions: lodging?.restrictions ?? null,
       providerCategoryId: null, mapObjectId: null, features: item.detail || null,
       photos: [picture(site, item.photo)].filter((url): url is string => url !== null),
       url: siteLink("/prozhivanie"),
@@ -147,13 +151,18 @@ export async function knowledge(resource: string, id: string | undefined, query:
   const filtered = items.filter((item) =>
     (!filters.q || item.title.toLocaleLowerCase("ru").includes(filters.q.toLocaleLowerCase("ru"))) &&
     (!("category" in filters) || !filters.category || ("category" in item && item.category === filters.category)) &&
-    (!("capacity" in filters) || !filters.capacity || ("capacity" in item && (item.capacity ?? 0) >= filters.capacity)) &&
+    (!("capacity" in filters) || !filters.capacity ||
+      ("maximumCapacity" in item && (item.maximumCapacity ?? item.standardCapacity ?? 0) >= filters.capacity)) &&
     (!("bedrooms" in filters) || !filters.bedrooms || ("bedrooms" in item && (item.bedrooms ?? 0) >= filters.bedrooms)) &&
     (!("section" in filters) || !filters.section || ("section" in item && item.section === filters.section)));
   return envelope(source, {
     items: filtered.slice(filters.offset, filters.offset + filters.limit)
       .map(({ id, title, url, ...item }) => ({ id, title, url,
-        ...("capacity" in item ? { category: item.category, capacity: item.capacity, photos: item.photos }
+        ...("capacity" in item ? {
+          category: item.category, capacity: item.capacity, photos: item.photos,
+          standardCapacity: item.standardCapacity, maximumCapacity: item.maximumCapacity,
+          extraBeds: item.extraBeds, extraBedPriceRub: item.extraBedPriceRub, unitCount: item.unitCount,
+        }
           : { section: item.section, photo: item.photo }),
       })),
     total: filtered.length, limit: filters.limit, offset: filters.offset,

@@ -2,10 +2,11 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { bookingRequest, bookingProvider } from "./booking";
 import { authorized, redact } from "./security";
-import { accommodations } from "./knowledge";
+import { accommodations, knowledge } from "./knowledge";
 import { callback, guestMessage, pageContext, resolveCards } from "./chat-contract";
 import { siteDefaults } from "../cms/defaults";
 import { plainTelegramText, withTelegramCard } from "./telegram-cards";
+import { mergeMemory, publicNeed } from "./memory";
 
 test("booking validates dates and never invents inventory", async () => {
   const input = { arrival: "2099-02-27", departure: "2099-03-02", adults: 2, children: 0 };
@@ -25,9 +26,31 @@ test("accommodations omit hidden records and preserve booking IDs", () => {
   const site = structuredClone(siteDefaults);
   site.prozhivanie.items[0].visible = false;
   const items = accommodations(site);
-  assert.deepEqual(items.map(({ id }) => id), ["cottage", "bedrooms", "family"]);
+  assert.deepEqual(items.map(({ id }) => id), ["cottage", "bedrooms", "family", "modular"]);
   assert.equal(items[0].providerCategoryId, null);
   assert.equal(items[0].mapObjectId, null);
+});
+
+test("knowledge keeps legacy capacity and finds six-guest stays by maximum capacity", async () => {
+  const { data } = await knowledge("accommodations", undefined, new URLSearchParams("capacity=6"));
+  assert.ok("items" in data && Array.isArray(data.items));
+  assert.deepEqual(data.items.map((item) => "capacity" in item && [
+    item.id, item.capacity, item.standardCapacity, item.maximumCapacity, item.extraBeds, item.extraBedPriceRub,
+  ]), [["bedrooms", 4, 4, 6, 2, 1500], ["family", 6, 6, 8, 2, 1500]]);
+  const home = (await knowledge("accommodations", "modular", new URLSearchParams())).data;
+  assert.ok("standardCapacity" in home);
+  assert.equal(home.standardCapacity, null);
+  assert.equal(home.maximumCapacity, null);
+  assert.equal(home.extraBeds, null);
+  assert.equal(home.extraBedPriceRub, null);
+  assert.equal(home.unitCount, null);
+  assert.deepEqual(home.photos, []);
+  const [card] = await resolveCards([{ type: "accommodation", id: "modular" }]);
+  assert.equal(card.telegram?.text, "Модульный дом");
+  assert.deepEqual(card.telegram?.actions, [
+    { kind: "details", path: "/miniapp/prozhivanie?room=modular" },
+    { kind: "dates", path: "/miniapp/bronirovanie?room=modular" },
+  ]);
 });
 
 test("booking context validates partial dates and published categories", async () => {
@@ -39,6 +62,17 @@ test("booking context validates partial dates and published categories", async (
   });
   assert.equal(guestMessage.safeParse({ ...base, context: { path: "/bronirovanie", stay: { arrival: "2099-02-30" } } }).success, false);
   assert.deepEqual(await pageContext({ path: "/admin/site" }), { route: "/", type: "other", id: null, stay: null });
+});
+
+test("the assistant callback retains a modular booking preference in memory", () => {
+  const parsed = callback.parse({
+    dialogId: crypto.randomUUID(), id: crypto.randomUUID(), requestId: crypto.randomUUID(),
+    version: 1, source: "assistant", status: "completed", text: "Уточню даты.",
+    memory: { need: { categoryId: "modular" } },
+  });
+  const { need } = mergeMemory({ need: { adults: 2 } }, parsed.memory);
+  assert.ok(need);
+  assert.deepEqual(publicNeed(JSON.parse(JSON.stringify(need))), { adults: 2, categoryId: "modular" });
 });
 
 test("resolves all six Telegram categories through the catalog and event API", async (t) => {
@@ -62,7 +96,7 @@ test("resolves all six Telegram categories through the catalog and event API", a
       { type: "service", id: "uslugi" }, { type: "event", id: "demo" }, { type: "event", id: "partial" },
     ]);
     assert.match(home.photo!, /\/house-oaks\.jpg$/);
-    assert.match(home.telegram!.text, /Вместимость · 2 гостя/u);
+    assert.match(home.telegram!.text, /Стандартное размещение — 2 гостя\.\nМаксимальное размещение — 3 гостя\.\nДополнительное место — 1\s500 ₽\/сутки\./u);
     assert.deepEqual(home.telegram!.actions.map(({ kind }) => kind), ["details", "dates"]);
     assert.match(gazebo.telegram!.text, /до 25 гостей\nОбъект №16/u);
     assert.deepEqual(gazebo.telegram!.actions.at(-1), { kind: "map", path: "/miniapp/karta" });

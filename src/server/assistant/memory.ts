@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { roomIds } from "@/content/stay-request";
 import { redact } from "./security";
 
 const ages = z.array(z.number().int().min(0).max(17)).max(100);
@@ -13,7 +14,7 @@ const needs = z.strictObject({
   children: z.number().int().min(0).max(100).optional(),
   childAges: ages.optional(),
   bedrooms: z.number().int().min(0).max(100).optional(),
-  categoryId: z.enum(["room", "cottage", "bedrooms", "family"]).optional(),
+  categoryId: z.enum(roomIds).optional(),
   budget: budget.optional(),
   purpose: z.enum(["holiday", "celebration", "event", "business", "other"]).optional(),
   preferences: z.array(z.enum(["quiet", "active", "family", "outdoors", "wellness", "culture"])).max(6).optional(),

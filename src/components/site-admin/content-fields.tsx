@@ -1,6 +1,6 @@
 import type { SiteData } from "@/server/cms/model";
 import type { ManifestoChapter } from "@/content/home";
-import { Fragment } from "react";
+import { Fragment, useId } from "react";
 import { sectionIds, sections, type SectionId } from "@/content/sections";
 import { Field, MoveButtons, moveAt } from "./fields";
 import { PhotosField } from "./photo-field";
@@ -16,6 +16,52 @@ type MetadataFields = { title: string; description: string; indexable: boolean }
 type Guide = SiteData[SectionId];
 type Book = SiteData["book"];
 type Contacts = SiteData["contacts"];
+
+const lodgingNumbers = [
+  { key: "standardCapacity", label: "Стандартная вместимость", min: 1, max: 100, hint: "Гостей без дополнительных мест." },
+  { key: "maximumCapacity", label: "Максимальная вместимость", min: 1, max: 100, hint: "Гостей с учётом всех дополнительных мест." },
+  { key: "extraBeds", label: "Максимум дополнительных мест", min: 0, max: 100, hint: "Разница между максимальной и стандартной вместимостью." },
+  { key: "extraBedPriceRub", label: "Стоимость дополнительного места", min: 0, max: 1000000, hint: "Рублей за одно место в сутки." },
+  { key: "unitCount", label: "Количество объектов категории", min: 0, max: 10000, hint: "Общее число номеров или домов. Доступность на даты здесь не указывается." },
+  { key: "adults", label: "Количество взрослых", min: 1, max: 100 },
+  { key: "children", label: "Количество детей", min: 0, max: 100 },
+  { key: "bedrooms", label: "Количество спален", min: 0, max: 100 },
+  { key: "beds", label: "Стандартные спальные места", min: 0, max: 100, hint: "Число спальных мест без дополнительных." },
+] as const satisfies readonly { key: string; label: string; min: number; max: number; hint?: string }[];
+
+type Lodging = NonNullable<Guide["items"][number]["lodging"]>;
+
+function LodgingFields({ value, change }: { value?: Lodging; change: (value: Lodging) => void }) {
+  const id = useId();
+  return (
+    <>
+      <p className="sa-hint" id={id}>Неуточнённые значения оставьте пустыми.</p>
+      <div className="sa-fields">
+        {lodgingNumbers.map((field) => {
+          const { key, label, min, max } = field;
+          const inputId = id + "-" + key;
+          const hint = "hint" in field ? field.hint : undefined;
+          return (
+            <div className="sa-field" key={key}>
+              <label htmlFor={inputId}>{label}</label>
+              <input id={inputId} type="number" min={min} max={max} step={1}
+                aria-describedby={hint ? `${id} ${inputId}-hint` : id}
+                value={value?.[key] ?? ""}
+                onChange={(event) => change({
+                  ...value, [key]: event.target.value === "" ? undefined : event.target.valueAsNumber,
+                })} />
+              {hint && <small id={inputId + "-hint"}>{hint}</small>}
+            </div>
+          );
+        })}
+        <Field label="Удобства" value={value?.amenities} multiline
+          onChange={(amenities) => change({ ...value, amenities })} />
+        <Field label="Ограничения" value={value?.restrictions} multiline
+          onChange={(restrictions) => change({ ...value, restrictions })} />
+      </div>
+    </>
+  );
+}
 
 function AssistantKnowledgeField({ value, onChange }: { value?: string; onChange: (value: string) => void }) {
   return <Field label={ASSISTANT_KNOWLEDGE_LABEL} hint={ASSISTANT_KNOWLEDGE_HINT}
@@ -83,26 +129,7 @@ export function GuideFields({
                   {(value.action === "stay" || value.action === "enquire") &&
                     <AssistantKnowledgeField value={item.assistantKnowledge}
                       onChange={(assistantKnowledge) => update({ assistantKnowledge })} />}
-                  {item.room && (
-                    <div className="sa-fields">
-                      {([
-                        ["capacity", "Вместимость"], ["adults", "Взрослых"], ["children", "Детей"],
-                        ["bedrooms", "Спален"], ["beds", "Спальных мест"],
-                      ] as const).map(([key, label]) => (
-                        <label key={key} className="sa-field">{label}
-                          <input type="number" min={key === "capacity" || key === "adults" ? 1 : 0} max={100}
-                            value={item.lodging?.[key] ?? ""}
-                            onChange={(event) => update({ lodging: { ...item.lodging,
-                              [key]: event.target.value === "" ? undefined : event.target.valueAsNumber,
-                            } })} />
-                        </label>
-                      ))}
-                      <Field label="Удобства" value={item.lodging?.amenities} multiline
-                        onChange={(amenities) => update({ lodging: { ...item.lodging, amenities } })} />
-                      <Field label="Ограничения" value={item.lodging?.restrictions} multiline
-                        onChange={(restrictions) => update({ lodging: { ...item.lodging, restrictions } })} />
-                    </div>
-                  )}
+                  {item.room && <LodgingFields value={item.lodging} change={(lodging) => update({ lodging })} />}
                   <PhotosField label="Фотография объекта" items={items} draftMedia={draftMedia}
                     value={item.photo} onChange={(photo) => update({ photo: photo || undefined })}
                     onUpload={uploadPhoto} optional />

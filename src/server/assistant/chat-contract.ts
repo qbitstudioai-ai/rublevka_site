@@ -133,7 +133,8 @@ export async function resolveCards(references: z.infer<typeof cardReference>[]):
     if (reference.type === "booking") return withTelegramCard({ title: "Оставить заявку · " + item.title,
       url: item.enquiryUrl ?? siteLink("/bronirovanie") });
     return withTelegramCard({ title: item.title, url: item.url, photo: item.photos[0] }, {
-      description: item.description, capacity: item.capacity ? { count: item.capacity } : null, datesUrl: item.enquiryUrl,
+      description: item.description, lodging: item,
+      detailsUrl: siteLink("/prozhivanie?room=" + item.id), datesUrl: item.enquiryUrl,
     });
   }));
 }

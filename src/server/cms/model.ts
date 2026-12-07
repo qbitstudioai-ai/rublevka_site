@@ -9,20 +9,54 @@ import {
 } from "@/content/home";
 import { mediaCatalog, type MediaAsset } from "@/content/media";
 import { sections, type SectionId } from "@/content/sections";
-import { roomLabels } from "@/content/stay-request";
+import { roomIds, roomLabels } from "@/content/stay-request";
 import { ASSISTANT_KNOWLEDGE_LIMIT, normalizeAssistantKnowledge } from "../../../events-original/lib/shared/assistant-knowledge";
 
 const assistantKnowledge = z.string().transform(normalizeAssistantKnowledge)
   .pipe(z.string().max(ASSISTANT_KNOWLEDGE_LIMIT)).transform((value) => value.trim()).optional();
 
+const lodgingFieldLabels = {
+  capacity: "Вместимость",
+  standardCapacity: "Стандартная вместимость",
+  maximumCapacity: "Максимальная вместимость",
+  extraBeds: "Максимум дополнительных мест",
+  extraBedPriceRub: "Стоимость дополнительного места",
+  unitCount: "Количество объектов категории",
+  adults: "Количество взрослых",
+  children: "Количество детей",
+  bedrooms: "Количество спален",
+  beds: "Стандартные спальные места",
+  amenities: "Удобства",
+  restrictions: "Ограничения",
+};
+
 export const lodgingSchema = z.strictObject({
   capacity: z.number().int().min(1).max(100).optional(),
+  standardCapacity: z.number().int().min(1).max(100).optional(),
+  maximumCapacity: z.number().int().min(1).max(100).optional(),
+  extraBeds: z.number().int().min(0).max(100).optional(),
+  extraBedPriceRub: z.number().int().min(0).max(1000000).optional(),
+  unitCount: z.number().int().min(0).max(10000).optional(),
   adults: z.number().int().min(1).max(100).optional(),
   children: z.number().int().min(0).max(100).optional(),
   bedrooms: z.number().int().min(0).max(100).optional(),
   beds: z.number().int().min(0).max(100).optional(),
   amenities: z.string().trim().max(1000).optional(),
   restrictions: z.string().trim().max(1000).optional(),
+}).superRefine(({ standardCapacity, maximumCapacity, extraBeds, extraBedPriceRub }, context) => {
+  if (standardCapacity !== undefined && maximumCapacity !== undefined && standardCapacity > maximumCapacity) {
+    context.addIssue({ code: "custom", path: ["maximumCapacity"],
+      message: "Максимальная вместимость должна быть не меньше стандартной." });
+  }
+  if (extraBeds !== undefined && maximumCapacity !== undefined &&
+      (standardCapacity !== undefined ? standardCapacity + extraBeds !== maximumCapacity : extraBeds >= maximumCapacity)) {
+    context.addIssue({ code: "custom", path: ["extraBeds"],
+      message: "Дополнительные места должны составлять разницу между максимальной и стандартной вместимостью." });
+  }
+  if (extraBeds === 0 && extraBedPriceRub !== undefined) {
+    context.addIssue({ code: "custom", path: ["extraBedPriceRub"],
+      message: "Оставьте стоимость пустой, если дополнительных мест нет." });
+  }
 });
 
 export type CmsItem = Omit<GuideItem, "photo"> & {
@@ -103,7 +137,27 @@ export function hasSiteKey(key: string): key is SiteKey {
 const text = (limit: number) => z.string().trim().min(1).max(limit);
 const optionalText = (limit: number) => z.string().trim().max(limit).optional();
 const id = z.string().regex(/^[a-z0-9][a-z0-9-]{0,79}$/u);
-const rooms = z.enum(["room", "cottage", "bedrooms", "family"]);
+const rooms = z.enum(roomIds);
+const legacyRooms = ["room", "cottage", "bedrooms", "family"] as const;
+const confirmedLodging = {
+  room: { standardCapacity: 2, maximumCapacity: 3, extraBeds: 1, unitCount: 4 },
+  cottage: { standardCapacity: 2, maximumCapacity: 3, extraBeds: 1, unitCount: 1 },
+  bedrooms: { standardCapacity: 4, maximumCapacity: 6, extraBeds: 2 },
+  family: { standardCapacity: 6, maximumCapacity: 8, extraBeds: 2, unitCount: 2 },
+};
+
+function expandLegacyLodging(data: CmsGuide) {
+  if (data.items.length !== legacyRooms.length ||
+      !legacyRooms.every((room) => data.items.some((item) => item.id === room && item.room === room))) return;
+  data.items = data.items.map((item) => ({
+    ...item, lodging: {
+      ...confirmedLodging[item.id as keyof typeof confirmedLodging],
+      extraBedPriceRub: 1500,
+      ...item.lodging,
+    },
+  }));
+  data.items.push({ id: "modular", room: "modular", name: roomLabels.modular, description: "", visible: true });
+}
 const section = z.enum([
   "prozhivanie",
   "besedki",
@@ -142,13 +196,15 @@ const guideSchema = z.object({
       z.object({
         id,
         name: text(120),
-        description: text(5000),
+        description: z.string().trim().max(5000),
         detail: optionalText(1000),
         room: rooms.optional(),
         photo: id.optional(),
         visible: z.boolean(),
         assistantKnowledge,
         lodging: lodgingSchema.optional(),
+      }).refine((item) => item.room === "modular" || item.description.length > 0, {
+        path: ["description"], message: "Заполните описание объекта.",
       }),
     )
     .max(100),
@@ -308,7 +364,7 @@ function normalizeLegacyBook(input: unknown) {
 export function parseSiteData<K extends SiteKey>(
   key: K,
   input: unknown,
-  { allowLegacyBook = true } = {},
+  { allowLegacyBook = true, allowLegacyLodging = true } = {},
 ): SiteData[K] {
   if (key === "contacts") {
     const result = contactsSchema.safeParse(input);
@@ -374,6 +430,18 @@ export function parseSiteData<K extends SiteKey>(
   }
 
   const result = guideSchema.safeParse(input);
+  if (key === "prozhivanie" && !result.success) {
+    const items = (input as { items?: unknown } | null)?.items;
+    const messages = result.error.issues.flatMap((issue) => {
+      const [, index, group, field] = issue.path;
+      if (group !== "lodging" || typeof index !== "number") return [];
+      const name = Array.isArray(items) ? items[index]?.name : undefined;
+      const label = typeof name === "string" ? `«${name.slice(0, 120)}»` : `Карточка №${index + 1}`;
+      return [`${label}. ${issue.code === "custom" ? issue.message
+        : `Проверьте поле «${lodgingFieldLabels[field as keyof typeof lodgingFieldLabels] ?? "Параметры размещения"}».`}`];
+    });
+    if (messages.length) throw new CmsError(messages.join(" "));
+  }
   if (!result.success || result.data.action !== actions[key as SectionId]) {
     throw new CmsError(
       "Проверьте текст, фото и заполненность заголовка и описания SEO.",
@@ -389,15 +457,16 @@ export function parseSiteData<K extends SiteKey>(
     );
   }
   if (key === "prozhivanie") {
+    if (allowLegacyLodging) expandLegacyLodging(data);
     if (
-      data.items.length !== Object.keys(roomLabels).length ||
-      Object.keys(roomLabels).some(
+      data.items.length !== roomIds.length ||
+      roomIds.some(
         (room) =>
           !data.items.some((item) => item.id === room && item.room === room),
       )
     ) {
       throw new CmsError(
-        "Сохраните все четыре категории проживания и их исходные идентификаторы.",
+        "Сохраните все пять категорий проживания и их исходные идентификаторы.",
       );
     }
   } else if (data.items.some((item) => item.room)) {

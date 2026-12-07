@@ -21,6 +21,12 @@ test("Leap nights, calendar rollover and shareable request", () => {
   assert.match(requestText(stay), /Семейный дом/);
   assert.deepEqual(validate(stay, stay.arrival), {});
 });
+test("a link can preselect the modular house and include it in the request", () => {
+  const modular = readStay(new URLSearchParams("room=modular"), stay);
+  assert.equal(stayParams(modular).get("room"), "modular");
+  assert.deepEqual(validate(modular, modular.arrival), {});
+  assert.match(requestText(modular), /Модульный дом/u);
+});
 test("Reject invalid calendar dates, order, past dates, counts and category", () => {
   for (const arrival of ["2028-02-30", "2027-12-31", ""])
     assert.ok(validate({ ...stay, arrival }, "2028-01-01").arrival);

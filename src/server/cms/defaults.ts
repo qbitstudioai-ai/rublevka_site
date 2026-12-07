@@ -2,7 +2,7 @@ import { guide, reception } from "@/content/guest-guide";
 import { chapters } from "@/content/home";
 import { mediaCatalog } from "@/content/media";
 import { sectionIds, type SectionId } from "@/content/sections";
-import type { CmsGuide, SiteData } from "./model";
+import { parseSiteData, type CmsGuide, type SiteData } from "./model";
 
 const itemIds: Partial<Record<SectionId, readonly string[]>> = {
   besedki: ["orange", "green", "beige"],
@@ -28,6 +28,7 @@ const guides = Object.fromEntries(
 
 export const siteDefaults: SiteData = {
   ...guides,
+  prozhivanie: parseSiteData("prozhivanie", guides.prozhivanie),
   book: {
     title: "Загородный комплекс в дубовом лесу",
     description:

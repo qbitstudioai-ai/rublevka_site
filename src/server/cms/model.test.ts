@@ -20,6 +20,57 @@ test("all current static content can be imported into the CMS", () => {
   }
 });
 
+test("legacy lodging documents gain confirmed fields and a fifth card without replacing owner content", () => {
+  const legacy = structuredClone(siteDefaults.prozhivanie);
+  legacy.items = legacy.items.filter(({ id }) => id !== "modular");
+  for (const item of legacy.items) delete item.lodging;
+  const edited = legacy.items[0];
+  edited.name = "Название владельца";
+  edited.description = "Описание владельца";
+  edited.detail = "Условия владельца";
+  edited.assistantKnowledge = "Сведения владельца для ассистента";
+  edited.visible = false;
+  edited.lodging = { capacity: 3, adults: 2, amenities: "Удобства владельца" };
+  const original = structuredClone(legacy);
+
+  const expanded = parseSiteData("prozhivanie", legacy);
+
+  assert.deepEqual(legacy, original);
+  assert.deepEqual(expanded.items.map(({ id }) => id), ["room", "cottage", "bedrooms", "family", "modular"]);
+  assert.deepEqual(expanded.items[0], { ...edited, lodging: {
+    ...edited.lodging, standardCapacity: 2, maximumCapacity: 3, extraBeds: 1, extraBedPriceRub: 1500, unitCount: 4,
+  } });
+  assert.deepEqual(expanded.items[2].lodging, {
+    standardCapacity: 4, maximumCapacity: 6, extraBeds: 2, extraBedPriceRub: 1500,
+  });
+  assert.deepEqual(expanded.items[4], {
+    id: "modular", room: "modular", name: "Модульный дом", description: "", visible: true,
+  });
+  const first = expanded.items[0];
+  const cleared = { ...expanded, items: [
+    { ...first, lodging: { ...first.lodging, standardCapacity: undefined } }, ...expanded.items.slice(1),
+  ] };
+  assert.equal(parseSiteData("prozhivanie", cleared).items[0].lodging?.standardCapacity, undefined);
+});
+
+test("lodging validates capacity and optional numeric values", () => {
+  const guide = structuredClone(siteDefaults.prozhivanie);
+  const item = guide.items.at(-1)!;
+  for (const lodging of [
+    { standardCapacity: 4, maximumCapacity: 3 },
+    { standardCapacity: 4, maximumCapacity: 6, extraBeds: 1 },
+    { maximumCapacity: 2, extraBeds: 2 },
+    { extraBeds: 0, extraBedPriceRub: 1500 },
+    { extraBedPriceRub: -1 },
+    { unitCount: 1.5 },
+  ]) {
+    item.lodging = lodging;
+    assert.throws(() => parseSiteData("prozhivanie", guide), /Модульный дом/u);
+  }
+  item.lodging = { children: 0, extraBeds: 0 };
+  assert.deepEqual(parseSiteData("prozhivanie", guide).items.at(-1)?.lodging, item.lodging);
+});
+
 test("legacy four-chapter books gain events second without losing edited content", () => {
   const legacy = structuredClone(siteDefaults.book);
   legacy.chapters.splice(1, 1);

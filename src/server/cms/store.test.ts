@@ -450,7 +450,87 @@ test("assistant knowledge stays private, follows publication and can be replaced
   }
 });
 
-test("Telegram cards use published capacity, description and photo from CMS", async () => {
+test("legacy lodging revisions preserve distinct owner edits through read, publish and restore", async () => {
+  const { assistantRequest } = await import("../assistant/http");
+  const cmsEnabled = process.env.CMS_ENABLED;
+  const knowledgeKey = process.env.ASSISTANT_KNOWLEDGE_KEY;
+  process.env.CMS_ENABLED = "true";
+  process.env.ASSISTANT_KNOWLEDGE_KEY = "local-cms-01-knowledge";
+  const request = async (path: string, search = "") => {
+    const response = await assistantRequest(new Request("http://localhost/api/assistant/v1/" + path + search, {
+      headers: { authorization: "Bearer " + process.env.ASSISTANT_KNOWLEDGE_KEY },
+    }), path.split("/"));
+    assert.equal(response.status, 200);
+    return (await response.json()).data;
+  };
+  const key = eq(cmsSiteDocuments.key, "prozhivanie");
+  try {
+    const legacy = structuredClone(siteDefaults.prozhivanie);
+    legacy.items.pop();
+    for (const item of legacy.items) delete item.lodging;
+    const edition = (name: string) => {
+      const guide = structuredClone(legacy);
+      Object.assign(guide.items[0], {
+        description: name,
+        assistantKnowledge: name + " для ассистента",
+        photo: "cottage",
+        lodging: { capacity: 3, adults: 2, amenities: name + " об удобствах" },
+      });
+      return guide;
+    };
+    const published = edition("Опубликованный текст владельца");
+    const draft = edition("Новый черновик владельца");
+    const previous = edition("Предыдущий текст владельца");
+    await db.update(cmsSiteDocuments).set({ published, draft, previous, state: "draft" }).where(key);
+
+    const document = await readDocument("prozhivanie");
+    assert.equal(document.draft.items[0].description, draft.items[0].description);
+    assert.equal(document.published.items[0].description, published.items[0].description);
+    const [stored] = await db.select().from(cmsSiteDocuments).where(key);
+    assert.deepEqual([stored.draft, stored.published, stored.previous], [draft, published, previous]);
+    const list = await request("accommodations", "?capacity=6");
+    assert.deepEqual(list.items.map(({ id }: { id: string }) => id), ["bedrooms", "family"]);
+    assert.equal((await request("accommodations/room")).assistantKnowledge, published.items[0].assistantKnowledge);
+    assert.equal((await request("accommodations/room")).capacity, 3);
+    assert.equal((await request("accommodations/modular")).standardCapacity, null);
+
+    const restored = await restorePublished("prozhivanie", document.revision, admin);
+    assert.equal((await request("accommodations/room")).assistantKnowledge, previous.items[0].assistantKnowledge);
+    const editable = await readDocument("prozhivanie");
+    assert.equal(editable.revision, restored.revision);
+    assert.equal(editable.draft.items[0].description, draft.items[0].description);
+    const modular = editable.draft.items.find(({ id }) => id === "modular")!;
+    modular.description = "Описание модульного дома для проверки публикации";
+    modular.lodging = { standardCapacity: 2, maximumCapacity: 3, extraBeds: 1, children: 0 };
+    modular.assistantKnowledge = "Сведения о модульном доме для ассистента";
+    const saved = await saveDraft("prozhivanie", editable.draft, editable.revision, editor);
+    assert.equal((await request("accommodations/modular")).description, "");
+    await submitDraft("prozhivanie", saved.revision, editor);
+    const accepted = await publishDraft("prozhivanie", (await readDocument("prozhivanie")).revision, admin);
+    const detail = await request("accommodations/modular");
+    assert.equal(detail.description, modular.description);
+    assert.equal(detail.assistantKnowledge, modular.assistantKnowledge);
+    assert.equal(detail.children, 0);
+    assert.equal(detail.maximumCapacity, 3);
+    assert.equal(detail.extraBedPriceRub, null);
+    assert.deepEqual(detail.photos, []);
+    assert.equal((await request("accommodations/room")).assistantKnowledge, draft.items[0].assistantKnowledge);
+    const active = await readPublished("prozhivanie");
+    assert.equal(active.items[0].photo, draft.items[0].photo);
+    assert.equal(active.items[0].lodging?.amenities, draft.items[0].lodging?.amenities);
+
+    await restorePublished("prozhivanie", accepted.revision, admin);
+    assert.equal((await request("accommodations/room")).assistantKnowledge, previous.items[0].assistantKnowledge);
+    assert.equal((await request("accommodations/modular")).standardCapacity, null);
+  } finally {
+    if (cmsEnabled === undefined) delete process.env.CMS_ENABLED;
+    else process.env.CMS_ENABLED = cmsEnabled;
+    if (knowledgeKey === undefined) delete process.env.ASSISTANT_KNOWLEDGE_KEY;
+    else process.env.ASSISTANT_KNOWLEDGE_KEY = knowledgeKey;
+  }
+});
+
+test("Telegram cards use published lodging facts, description and photo from CMS", async () => {
   const { resolveCards } = await import("../assistant/chat-contract");
   const previous = process.env.CMS_ENABLED;
   process.env.CMS_ENABLED = "true";
@@ -458,7 +538,7 @@ test("Telegram cards use published capacity, description and photo from CMS", as
     const current = await readDocument("prozhivanie");
     const draft = structuredClone(current.published);
     const room = draft.items.find(({ id }) => id === "cottage")!;
-    room.lodging = { capacity: 3 };
+    room.lodging = { ...room.lodging, capacity: 3, standardCapacity: 3, maximumCapacity: 4 };
     room.description = "Описание из локальной публикации CMS.";
     room.photo = "house-oaks";
     room.assistantKnowledge = "Приватная информация для ассистента.";
@@ -469,7 +549,7 @@ test("Telegram cards use published capacity, description and photo from CMS", as
     await submitDraft("prozhivanie", saved.revision, editor);
     await publishDraft("prozhivanie", (await readDocument("prozhivanie")).revision, admin);
     const [published] = await resolveCards([...reference]);
-    assert.match(published.telegram!.text, /Описание из локальной публикации CMS\.\n\nВместимость · 3 гостя/u);
+    assert.match(published.telegram!.text, /Описание из локальной публикации CMS\.\n\nСтандартное размещение — 3 гостя\.\nМаксимальное размещение — 4 гостя\./u);
     assert.doesNotMatch(published.telegram!.text, /Приватная/u);
     const media = (await readPublished("media")).items.find(({ id }) => id === "house-oaks")!;
     assert.equal(new URL(published.photo!).pathname, media.src);

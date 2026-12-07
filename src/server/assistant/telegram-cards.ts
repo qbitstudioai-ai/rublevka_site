@@ -7,6 +7,7 @@ import type { Card, StoredCard, TelegramCardAction } from "./schema";
 const segmenter = new Intl.Segmenter("ru", { granularity: "grapheme" });
 const guests = new Intl.PluralRules("ru");
 const guestForms = { one: "гость", few: "гостя", many: "гостей", other: "гостя", two: "гостя", zero: "гостей" };
+const guestCount = (count: number) => `${count} ${guestForms[guests.select(count)]}`;
 
 // Published catalog IDs matched to the named objects in docs/territory-map/objects.json.
 const serviceMarkers = new Map([
@@ -85,7 +86,8 @@ export function serviceTelegramCapacity(details: string | null) {
 
 export function withTelegramCard(card: Card, info: {
   description?: string; capacity?: { count: number; maximum?: boolean } | null; service?: { id: string; section: string };
-  datesUrl?: string; event?: EventFacts;
+  detailsUrl?: string; datesUrl?: string; event?: EventFacts;
+  lodging?: { standardCapacity: number | null; maximumCapacity: number | null; extraBedPriceRub: number | null };
 } = {}): StoredCard {
   const cleanTitle = singleLine(card.title);
   const title = shorten(cleanTitle, 160);
@@ -95,10 +97,13 @@ export function withTelegramCard(card: Card, info: {
   const marker = service && territoryObjects.find(({ id, destination }) =>
     id === serviceMarkers.get(service.id) && destination === "/" + service.section);
   const capacity = info.capacity;
-  const capacityLabel = capacity && (capacity.maximum ? `до ${capacity.count} гостей`
-    : `${capacity.count} ${guestForms[guests.select(capacity.count)]}`);
+  const capacityLabel = capacity && (capacity.maximum ? `до ${capacity.count} гостей` : guestCount(capacity.count));
+  const { standardCapacity = null, maximumCapacity = null, extraBedPriceRub = null } = info.lodging ?? {};
   const facts = [
     ...(capacityLabel ? [`Вместимость · ${capacityLabel}`] : []),
+    ...(standardCapacity !== null ? [`Стандартное размещение — ${guestCount(standardCapacity)}.`] : []),
+    ...(maximumCapacity !== null ? [`Максимальное размещение — ${guestCount(maximumCapacity)}.`] : []),
+    ...(extraBedPriceRub !== null ? [`Дополнительное место — ${formatRub(extraBedPriceRub * 100)}/сутки.`] : []),
     ...(info.event ? eventFacts(info.event) : []),
     ...(marker ? [`Объект №${marker.number} на карте`] : []),
   ];
@@ -108,7 +113,7 @@ export function withTelegramCard(card: Card, info: {
   }
   if (facts.length) blocks.push(facts.join("\n"));
 
-  const primary = primaryTelegramAction(card.url);
+  const primary = primaryTelegramAction(info.detailsUrl ?? card.url);
   const actions = [primary, info.datesUrl ? action("dates", info.datesUrl) : null,
     marker ? action("map", "/karta") : null, primary?.kind === "event" ? action("events", "/meropriyatiya") : null]
     .filter((entry): entry is TelegramCardAction => entry !== null);

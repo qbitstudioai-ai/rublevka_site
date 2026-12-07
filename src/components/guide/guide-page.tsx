@@ -154,7 +154,7 @@ function ObjectCard({
 }) {
   const booking = `/bronirovanie?room=${item.room}`;
   return (
-    <article className="guide-object" data-photo={Boolean(item.photo)}>
+    <article id={lodging ? item.id : undefined} className="guide-object" data-photo={Boolean(item.photo)}>
       {item.photo && (
         <MediaFrame
           asset={catalogAsset(catalog, item.photo)}
@@ -244,6 +244,7 @@ export function GuestGuide({
 }) {
   const lodging = id === "prozhivanie";
   const items = page.items.filter((item) => item.visible);
+  const describedStays = lodging ? items.filter(({ detail, description }) => detail || description) : [];
 
   return (
     <div className={`guest-guide guide-${id}`} data-section={id}>
@@ -274,11 +275,11 @@ export function GuestGuide({
             </div>
           )}
         </section>
-        {lodging && items.length > 0 && (
+        {describedStays.length > 0 && (
           <details className="lodging-facts">
             <summary>Подробнее о вариантах размещения</summary>
             <dl>
-              {items.map((item) => (
+              {describedStays.map((item) => (
                 <div key={item.id}>
                   <dt>{item.name}</dt>
                   <dd>{item.detail && <strong>{item.detail}. </strong>}{item.description}</dd>
