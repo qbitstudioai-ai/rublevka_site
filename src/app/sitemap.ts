@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 import { getSiteUrl, isIndexingEnabled } from "@/server/site-url";
 import { publicContent } from "@/server/cms/public";
-import { sectionIds } from "@/content/sections";
+import { guideObjectHref, isObjectGuideSection, sectionIds } from "@/content/sections";
 import { accommodationHref } from "@/content/stay-request";
 import { isPublishedAccommodation } from "@/server/cms/model";
 import { privacyLinks } from "../../events-original/lib/shared/privacy-links";
@@ -36,5 +36,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .map((id) => ({ url: new URL("/" + id, getSiteUrl()).href })),
     ...(lodging.indexable ? lodging.items.flatMap((item) =>
       item.room && isPublishedAccommodation(item) ? [{ url: new URL(accommodationHref(item.room), getSiteUrl()).href }] : []) : []),
+    ...sectionIds.flatMap((section, index) =>
+      isObjectGuideSection(section) && pages[index].indexable
+        ? pages[index].items.filter(({ visible }) => visible).map(({ id }) =>
+            ({ url: new URL(guideObjectHref(section, id), getSiteUrl()).href }))
+        : []),
   ];
 }

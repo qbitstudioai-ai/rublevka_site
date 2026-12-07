@@ -1,4 +1,4 @@
-import { sectionIds } from "./sections";
+import { isObjectGuideSection, sectionIds } from "./sections";
 import { roomLabels } from "./stay-request";
 import { SLUG_PATTERN } from "../../events-original/lib/slug";
 
@@ -17,7 +17,11 @@ export function miniAppHref(href: string) {
   );
   const accommodationPage = section === "prozhivanie" && id === undefined &&
     operation !== undefined && Object.hasOwn(roomLabels, operation);
-  return eventPage || accommodationPage || miniAppSections.some((item) => path === "/" + item) ? miniAppPath + href : href;
+  const guideObjectPage = isObjectGuideSection(section) && id === undefined &&
+    /^[a-z0-9][a-z0-9-]{0,79}$/u.test(operation ?? "");
+  const localPage = eventPage || accommodationPage || guideObjectPage ||
+    miniAppSections.some((item) => path === "/" + item);
+  return localPage ? miniAppPath + href : href;
 }
 
 export function miniAppCardHref(href: string, origin: string) {

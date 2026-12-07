@@ -9,7 +9,7 @@ import {
 type Page = SiteData[SectionId];
 type GuideItem = Page["items"][number];
 type Contact = ReturnType<typeof contactLinks>;
-import { type SectionId } from "@/content/sections";
+import { guideObjectHref, isObjectGuideSection, type SectionId } from "@/content/sections";
 import { mediaCatalog } from "@/content/media";
 import { miniAppHref } from "@/content/miniapp";
 import { accommodationHref } from "@/content/stay-request";
@@ -73,7 +73,7 @@ export function GuideHeader({ id }: { id?: GuideLocation }) {
     </header>
   );
 }
-function GuestAction({
+export function GuestAction({
   action,
   contact,
   mini,
@@ -144,11 +144,13 @@ function PageHeading({
   );
 }
 function ObjectCard({
+  section,
   item,
   catalog,
   lodging,
   mini,
 }: {
+  section: SectionId;
   item: GuideItem;
   catalog: MediaCatalog;
   lodging: boolean;
@@ -156,7 +158,9 @@ function ObjectCard({
 }) {
   const booking = `/bronirovanie?room=${item.room}`;
   const summary = lodging ? accommodationSummary(item) : undefined;
-  const details = item.room && accommodationHref(item.room);
+  const details = isObjectGuideSection(section)
+    ? guideObjectHref(section, item.id)
+    : item.room && accommodationHref(item.room);
   return (
     <article id={lodging ? item.id : undefined} className="guide-object" data-photo={Boolean(item.photo)}>
       {item.photo && (
@@ -180,15 +184,16 @@ function ObjectCard({
         {!lodging && <p>{item.description}</p>}
         {summary && <p className="lodging-card-summary">{summary}</p>}
         {details && (
-          <div className="lodging-card-actions">
-            <Link className="guide-action lodging-more" href={mini ? miniAppHref(details) : details}
+          <div className={lodging ? "lodging-card-actions" : undefined}>
+            <Link className={lodging ? "guide-action lodging-more" : "guide-action"}
+              href={mini ? miniAppHref(details) : details}
               aria-label={`Подробнее: ${item.name}`}>
               Подробнее
             </Link>
-            <Link className="guide-action" href={mini ? miniAppHref(booking) : booking}
+            {lodging && <Link className="guide-action" href={mini ? miniAppHref(booking) : booking}
               aria-label={`Выбрать даты: ${item.name}`}>
               Выбрать даты
-            </Link>
+            </Link>}
           </div>
         )}
       </div>
@@ -278,7 +283,7 @@ export function GuestGuide({
           ) : (
             <div className="guide-objects">
               {items.map((item) => (
-                <ObjectCard key={item.id} item={item} catalog={catalog} lodging={lodging} mini={mini} />
+                <ObjectCard key={item.id} section={id} item={item} catalog={catalog} lodging={lodging} mini={mini} />
               ))}
             </div>
           )}

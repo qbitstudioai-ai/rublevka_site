@@ -12,6 +12,9 @@ test("Mini App section links retain booking state and use the existing event reg
   assert.equal(links.miniAppHref("/prozhivanie?room=cottage"), "/miniapp/prozhivanie?room=cottage");
   assert.equal(links.miniAppHref("/prozhivanie/invalid"), "/prozhivanie/invalid");
   assert.equal(links.miniAppHref("/prozhivanie/room/extra"), "/prozhivanie/room/extra");
+  assert.equal(links.miniAppHref("/banketnye-zaly/large-hall"), "/miniapp/banketnye-zaly/large-hall");
+  assert.equal(links.miniAppHref("/banya/steam-room?from=chat"), "/miniapp/banya/steam-room?from=chat");
+  assert.equal(links.miniAppHref("/banya/steam-room/extra"), "/banya/steam-room/extra");
 });
 
 test("Mini App cards preserve the current origin boundary and handle event and legal links", () => {

@@ -194,8 +194,9 @@ export function ContentEditor({
     draftMedia: [...currentDraftMedia],
     uploadPhoto,
   };
-  const metadata = documentKey === "book" || documentKey === "contacts" || documentKey === "media"
-    ? null : value as SiteData[SectionId];
+  const section = documentKey === "book" || documentKey === "contacts" || documentKey === "media"
+    ? null : documentKey;
+  const metadata = section ? value as SiteData[SectionId] : null;
   const currentStatus = saved.state;
   const savedPhotoIds = new Set((savedMedia.draft as SiteData["media"]).items.map((item) => item.id));
   const newPhotos = documentKey !== "media"
@@ -230,8 +231,8 @@ export function ContentEditor({
                 typeof update === "function" ? update(current as SiteData["media"]) : update
               )} />
           )}
-          {!seoOnly && metadata && (
-            <GuideFields value={metadata} change={(update) => setValue((current) =>
+          {!seoOnly && section && metadata && (
+            <GuideFields section={section} value={metadata} change={(update) => setValue((current) =>
               typeof update === "function" ? update(current as SiteData[SectionId]) : update)}
               selectedItem={selectedItem} {...photos} />
           )}

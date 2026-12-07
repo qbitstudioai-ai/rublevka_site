@@ -1,7 +1,7 @@
 import type { SiteData } from "@/server/cms/model";
 import type { ManifestoChapter } from "@/content/home";
 import { Fragment, useId, type Dispatch, type SetStateAction } from "react";
-import { sectionIds, sections, type SectionId } from "@/content/sections";
+import { isObjectGuideSection, sectionIds, sections, type SectionId } from "@/content/sections";
 import { Field, MoveButtons, moveAt } from "./fields";
 import { PhotosField } from "./photo-field";
 import { ASSISTANT_KNOWLEDGE_HINT, ASSISTANT_KNOWLEDGE_LABEL, ASSISTANT_KNOWLEDGE_LIMIT } from "../../../events-original/lib/shared/assistant-knowledge";
@@ -126,8 +126,8 @@ function GalleryFields({ gallery, update, items, draftMedia, uploadPhoto }: Spar
 }
 
 export function GuideFields({
-  value, change, items, draftMedia, uploadPhoto, selectedItem,
-}: SpareMedia & { value: Guide; change: Dispatch<SetStateAction<Guide>>; selectedItem?: string }) {
+  section, value, change, items, draftMedia, uploadPhoto, selectedItem,
+}: SpareMedia & { section: SectionId; value: Guide; change: Dispatch<SetStateAction<Guide>>; selectedItem?: string }) {
   return (
     <>
       <section className="sa-panel">
@@ -152,6 +152,7 @@ export function GuideFields({
           <h2>Карточки объектов</h2>
           {value.items.map((item, index) => {
             type Item = Guide["items"][number];
+            const hasObjectPage = Boolean(item.room) || isObjectGuideSection(section);
             const update = (patch: Partial<Item> | ((entry: Item) => Partial<Item>)) => change((current) => ({
               ...current,
               items: current.items.map((entry) =>
@@ -166,7 +167,7 @@ export function GuideFields({
                     onChange={(detail) => update({ detail })} />
                   <Field label="Описание объекта" multiline value={item.description}
                     onChange={(description) => update({ description })} />
-                  {item.room && <Field label="Подробное публичное описание" multiline maxLength={12000}
+                  {hasObjectPage && <Field label="Подробное публичное описание" multiline maxLength={12000}
                     hint="Показывается на странице объекта. Если оставить поле пустым, будет использовано описание объекта выше."
                     value={item.publicDescription} onChange={(publicDescription) => update({ publicDescription })} />}
                   {(value.action === "stay" || value.action === "enquire") &&
@@ -175,8 +176,8 @@ export function GuideFields({
                   {item.room && <LodgingFields value={item.lodging} change={(lodging) => update({ lodging })} />}
                   <PhotosField label="Фотография объекта" items={items} draftMedia={draftMedia}
                     value={item.photo} onChange={(photo) => update({ photo: photo || undefined })}
-                    onUpload={item.room ? (file) => uploadPhoto(file) : uploadPhoto} optional />
-                  {item.room && <fieldset className="sa-stack">
+                    onUpload={hasObjectPage ? (file) => uploadPhoto(file) : uploadPhoto} optional />
+                  {hasObjectPage && <fieldset className="sa-stack">
                     <legend>Фотогалерея объекта</legend>
                     <GalleryFields gallery={item.gallery ?? []} items={items} draftMedia={draftMedia} uploadPhoto={uploadPhoto}
                       update={(edit) => update((entry) => ({ gallery: edit(entry.gallery ?? []) }))} />
