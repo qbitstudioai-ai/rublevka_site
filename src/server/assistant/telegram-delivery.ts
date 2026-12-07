@@ -2,9 +2,10 @@ import { randomUUID } from "node:crypto";
 import { and, asc, eq, gt, isNotNull, isNull, lte, ne, or, sql } from "drizzle-orm";
 import { z } from "zod";
 import { prune, withAssistantSettings } from "./chat-store";
-import { assistantDialogs as dialogs, assistantMessages as messages } from "./schema";
+import { assistantDialogs as dialogs, assistantMessages as messages, type TelegramCardAction } from "./schema";
 import { ApiError } from "./security";
 import { telegramAvailable } from "./settings";
+import { plainTelegramText, withTelegramCard } from "./telegram-cards";
 
 const maxAttempts = 5;
 const leaseMs = 30_000;
@@ -26,10 +27,14 @@ function queued() {
 
 function partCount(row: Message) { return Number(Boolean(row.text)) + row.cards.length; }
 
-function deliveryPart(row: Message): { text: string; url?: string; photo?: string } {
-  if (row.text && row.telegramPart === 0) return { text: row.text };
-  const { title, url, photo } = row.cards[row.telegramPart - Number(Boolean(row.text))];
-  return { text: title, url, ...(!row.telegramTextFallback && photo ? { photo } : {}) };
+function deliveryPart(row: Message): { text: string; url?: string; photo?: string; titleLength?: number; actions?: TelegramCardAction[] } {
+  if (row.text && row.telegramPart === 0) {
+    return { text: row.source === "assistant" ? plainTelegramText(row.text).slice(0, 3500).toWellFormed() : row.text };
+  }
+  const card = row.cards[row.telegramPart - Number(Boolean(row.text))];
+  const { title, url, photo } = card;
+  const telegram = card.telegram ?? withTelegramCard(card).telegram;
+  return { text: title, ...telegram, url, ...(!row.telegramTextFallback && photo ? { photo } : {}) };
 }
 
 export async function telegramDelivery(operation: "claim" | "start" | "ack", body: unknown) {

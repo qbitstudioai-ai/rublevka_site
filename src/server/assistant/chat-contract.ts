@@ -6,8 +6,9 @@ import { sectionIds } from "@/content/sections";
 import { ApiError } from "./security";
 import { localDay } from "@/content/stay-request";
 import { publicSettings } from "./settings";
-import type { Card } from "./schema";
+import type { StoredCard } from "./schema";
 import { memoryPatch } from "./memory";
+import { serviceTelegramCapacity, withTelegramCard } from "./telegram-cards";
 
 const messageId = z.uuid();
 const path = z.string().max(140).regex(/^\/(?:[a-z0-9-]+(?:\/[a-z0-9-]+)*\/?)?$/);
@@ -102,7 +103,7 @@ export async function pageContext(input: z.infer<typeof guestMessage>["context"]
   return { route, type, id, stay: stay ?? null, ...(mapObjectId ? { mapObjectId } : {}) };
 }
 
-export async function resolveCards(references: z.infer<typeof cardReference>[]): Promise<Card[]> {
+export async function resolveCards(references: z.infer<typeof cardReference>[]): Promise<StoredCard[]> {
   let catalog: ReturnType<typeof publishedSite> | undefined;
   return Promise.all(references.map(async (reference) => {
     if (reference.type === "contact") {
@@ -115,19 +116,24 @@ export async function resolveCards(references: z.infer<typeof cardReference>[]):
       const item = data.item;
       const url = reference.type === "registration" ? item.registrationUrl : item.url;
       if (!url) throw new ApiError(400, "invalid_card");
-      return { title: reference.type === "registration" ? "Регистрация · " + item.title : item.title,
+      const card = { title: reference.type === "registration" ? "Регистрация · " + item.title : item.title,
         url, photo: item.photo ?? undefined };
+      return withTelegramCard(card, reference.type === "event" ? { description: item.description, event: item } : {});
     }
     const site = await (catalog ??= publishedSite());
     if (reference.type === "service") {
       const item = services(site).find(({ id }) => id === reference.id);
       if (!item) throw new ApiError(400, "invalid_card");
-      return { title: item.title, url: item.url, photo: item.photo ?? undefined };
+      return withTelegramCard({ title: item.title, url: item.url, photo: item.photo ?? undefined }, {
+        description: item.description, capacity: serviceTelegramCapacity(item.details), service: item,
+      });
     }
     const item = accommodations(site).find(({ id }) => id === reference.id);
     if (!item) throw new ApiError(400, "invalid_card");
-    if (reference.type === "booking") return { title: "Оставить заявку · " + item.title,
-      url: item.enquiryUrl ?? siteLink("/bronirovanie") };
-    return { title: item.title, url: item.url, photo: item.photos[0] };
+    if (reference.type === "booking") return withTelegramCard({ title: "Оставить заявку · " + item.title,
+      url: item.enquiryUrl ?? siteLink("/bronirovanie") });
+    return withTelegramCard({ title: item.title, url: item.url, photo: item.photos[0] }, {
+      description: item.description, capacity: item.capacity ? { count: item.capacity } : null, datesUrl: item.enquiryUrl,
+    });
   }));
 }

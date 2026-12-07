@@ -450,6 +450,35 @@ test("assistant knowledge stays private, follows publication and can be replaced
   }
 });
 
+test("Telegram cards use published capacity, description and photo from CMS", async () => {
+  const { resolveCards } = await import("../assistant/chat-contract");
+  const previous = process.env.CMS_ENABLED;
+  process.env.CMS_ENABLED = "true";
+  try {
+    const current = await readDocument("prozhivanie");
+    const draft = structuredClone(current.published);
+    const room = draft.items.find(({ id }) => id === "cottage")!;
+    room.lodging = { capacity: 3 };
+    room.description = "Описание из локальной публикации CMS.";
+    room.photo = "house-oaks";
+    room.assistantKnowledge = "Приватная информация для ассистента.";
+    const saved = await saveDraft("prozhivanie", draft, current.revision, editor);
+    const reference = [{ type: "accommodation", id: "cottage" }] as const;
+    const [unpublished] = await resolveCards([...reference]);
+    assert.doesNotMatch(unpublished.telegram!.text, /локальной публикации/u);
+    await submitDraft("prozhivanie", saved.revision, editor);
+    await publishDraft("prozhivanie", (await readDocument("prozhivanie")).revision, admin);
+    const [published] = await resolveCards([...reference]);
+    assert.match(published.telegram!.text, /Описание из локальной публикации CMS\.\n\nВместимость · 3 гостя/u);
+    assert.doesNotMatch(published.telegram!.text, /Приватная/u);
+    const media = (await readPublished("media")).items.find(({ id }) => id === "house-oaks")!;
+    assert.equal(new URL(published.photo!).pathname, media.src);
+  } finally {
+    if (previous === undefined) delete process.env.CMS_ENABLED;
+    else process.env.CMS_ENABLED = previous;
+  }
+});
+
 test("publishing checks CMS dimensions against the stored image", async () => {
   const media = await readDocument("media");
   const digest = "d".repeat(64);

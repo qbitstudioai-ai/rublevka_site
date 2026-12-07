@@ -24,6 +24,8 @@ export const assistantDialogs = pgTable("assistant_dialogs", {
 ]);
 
 export type Card = { title: string; url: string; photo?: string };
+export type TelegramCardAction = { kind: "details" | "dates" | "map" | "event" | "events"; path: string };
+export type StoredCard = Card & { telegram?: { text: string; titleLength: number; actions: TelegramCardAction[] } };
 export const assistantMessages = pgTable("assistant_messages", {
   sequence: bigserial({ mode: "number" }).primaryKey(),
   dialogId: uuid("dialog_id").notNull().references(() => assistantDialogs.id, { onDelete: "cascade" }),
@@ -31,7 +33,7 @@ export const assistantMessages = pgTable("assistant_messages", {
   source: text().$type<"guest" | "assistant" | "staff">().notNull(),
   requestId: uuid("request_id"),
   text: text().notNull(),
-  cards: jsonb().$type<Card[]>().notNull().default([]),
+  cards: jsonb().$type<StoredCard[]>().notNull().default([]),
   version: integer().notNull(),
   status: text().$type<"sending" | "pending" | "complete" | "failed" | "cancelled">().notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),

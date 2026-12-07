@@ -3,8 +3,9 @@ import { test } from "node:test";
 import { bookingRequest, bookingProvider } from "./booking";
 import { authorized, redact } from "./security";
 import { accommodations } from "./knowledge";
-import { guestMessage, pageContext } from "./chat-contract";
+import { callback, guestMessage, pageContext, resolveCards } from "./chat-contract";
 import { siteDefaults } from "../cms/defaults";
+import { plainTelegramText, withTelegramCard } from "./telegram-cards";
 
 test("booking validates dates and never invents inventory", async () => {
   const input = { arrival: "2099-02-27", departure: "2099-03-02", adults: 2, children: 0 };
@@ -38,4 +39,73 @@ test("booking context validates partial dates and published categories", async (
   });
   assert.equal(guestMessage.safeParse({ ...base, context: { path: "/bronirovanie", stay: { arrival: "2099-02-30" } } }).success, false);
   assert.deepEqual(await pageContext({ path: "/admin/site" }), { route: "/", type: "other", id: null, stay: null });
+});
+
+test("resolves all six Telegram categories through the catalog and event API", async (t) => {
+  t.mock.method(globalThis, "fetch", async (url: URL) => {
+    assert.equal(url.pathname, "/meropriyatiya/api/internal/assistant/events");
+    const paid = url.searchParams.get("id") === "demo";
+    return Response.json({ item: {
+      id: 8, slug: "demo", active: paid || url.searchParams.get("id") === "partial", title: "Тестовое событие",
+      description: "Локальная запись афиши", startsOn: "2099-01-15", startsAt: paid ? "17:30" : null,
+      endsOn: "2099-01-15", endsAt: null, priceKopecks: paid ? 125050 : 0, currency: "RUB",
+      url: "/meropriyatiya/event/demo", registrationUrl: null, activities: [],
+      photo: paid ? "/meropriyatiya/media/photo.jpg" : null,
+    } });
+  });
+  const key = process.env.ASSISTANT_EVENTS_KEY;
+  process.env.ASSISTANT_EVENTS_KEY = "local-fixture";
+  try {
+    const [home, gazebo, hall, bath, service, event, partial] = await resolveCards([
+      { type: "accommodation", id: "room" }, { type: "service", id: "besedki-green" },
+      { type: "service", id: "banketnye-zaly-large-hall" }, { type: "service", id: "banya" },
+      { type: "service", id: "uslugi" }, { type: "event", id: "demo" }, { type: "event", id: "partial" },
+    ]);
+    assert.match(home.photo!, /\/house-oaks\.jpg$/);
+    assert.match(home.telegram!.text, /Вместимость · 2 гостя/u);
+    assert.deepEqual(home.telegram!.actions.map(({ kind }) => kind), ["details", "dates"]);
+    assert.match(gazebo.telegram!.text, /до 25 гостей\nОбъект №16/u);
+    assert.deepEqual(gazebo.telegram!.actions.at(-1), { kind: "map", path: "/miniapp/karta" });
+    assert.equal(gazebo.photo, undefined);
+    assert.match(hall.telegram!.text, /до 120 гостей\nОбъект №22/u);
+    assert.match(bath.photo!, /\/bath-complex\.jpg$/);
+    assert.match(service.photo!, /\/oak-forest\.avif$/);
+    for (const card of [bath, service]) {
+      assert.doesNotMatch(card.telegram!.text, /Вместимость|Участие/u);
+      assert.deepEqual(card.telegram!.actions.map(({ kind }) => kind), ["details"]);
+    }
+    assert.match(event.telegram!.text, /15 января 2099 · 17:30\nУчастие · 1[\s\u00A0]250,50 ₽/u);
+    assert.deepEqual(event.telegram!.actions, [
+      { kind: "event", path: "/miniapp/meropriyatiya/event/demo" },
+      { kind: "events", path: "/miniapp/meropriyatiya" },
+    ]);
+    assert.match(event.photo!, /\/photo\.jpg$/);
+    assert.equal(partial.photo, undefined);
+    assert.match(partial.telegram!.text, /📅 15 января 2099$/u);
+    await assert.rejects(resolveCards([{ type: "event", id: "archived" }]), { code: "invalid_card" });
+    await assert.rejects(resolveCards([{ type: "registration", id: "demo" }]), { code: "invalid_card" });
+  } finally {
+    if (key === undefined) delete process.env.ASSISTANT_EVENTS_KEY;
+    else process.env.ASSISTANT_EVENTS_KEY = key;
+  }
+});
+
+test("bounds captions without splitting emoji and omits repeated or missing text", () => {
+  const card = withTelegramCard({ title: "👩‍👩‍👧‍👦".repeat(200), url: "/banya" }, { description: "🌿".repeat(1300) });
+  const caption = card.telegram!;
+  assert.ok(caption.text.length <= 1024);
+  assert.match(caption.text.slice(0, caption.titleLength), /^(?:👩‍👩‍👧‍👦)+…$/u);
+  assert.match(caption.text.slice(caption.titleLength), /^\n\n🌿+…$/u);
+  assert.equal(withTelegramCard({ title: "Баня", url: "/banya" }, { description: "баня " }).telegram!.text, "Баня");
+});
+
+test("callback accepts only card references and Telegram strips auto-detected links and commands from generated text", () => {
+  const answer = { dialogId: crypto.randomUUID(), id: crypto.randomUUID(), requestId: crypto.randomUUID(),
+    version: 1, source: "assistant", status: "completed", cards: [{ type: "service", id: "banya" }] };
+  assert.ok(callback.safeParse(answer).success);
+  assert.equal(callback.safeParse({ ...answer, cards: [{ ...answer.cards[0], title: "<b>Заголовок</b>",
+    url: "https://bad.example", commands: ["/reset"] }] }).success, false);
+  assert.equal(plainTelegramText("<b>Дата</b> 12.12.2026, https://bad.example/a, пример.рф, x@example.com, @otherbot, /reset@testbot"),
+    "<b>Дата</b> 12.12.2026, [ссылка скрыта] [ссылка скрыта], [ссылка скрыта], [ссылка скрыта], [команда скрыта]");
+  assert.equal(plainTelegramText("203.0.113.8:8080/a @gif @abcd"), "[ссылка скрыта] [ссылка скрыта] [ссылка скрыта]");
 });

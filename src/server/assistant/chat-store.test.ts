@@ -69,7 +69,7 @@ test("callbacks require signatures and reject expired signatures", async () => {
   const event = await acceptGuest(access.token, guest(), context);
   assert.ok(event);
   const body = JSON.stringify({ dialogId: event.dialogId, id: randomUUID(), requestId: event.id,
-    version: 1, source: "assistant", status: "completed", text: "Ответ", cards: [] });
+    version: 1, source: "assistant", status: "completed", text: "Ответ", cards: [{ type: "accommodation", id: "cottage" }] });
   async function call(age: number, signed: boolean) {
     const timestamp = String(Math.floor(Date.now() / 1000) - age);
     const signature = createHmac("sha256", signed ? "test-key" : "wrong").update(timestamp + "." + body).digest("hex");
@@ -83,6 +83,9 @@ test("callbacks require signatures and reject expired signatures", async () => {
     assert.equal((await call(301, true)).status, 401);
     assert.equal((await call(0, true)).status, 200);
     assert.deepEqual(await (await call(0, true)).json(), { status: "duplicate" });
+    const [card] = (await readMessages(access.token)).messages.at(-1)!.cards;
+    assert.deepEqual(Object.keys(card).sort(), ["photo", "title", "url"]);
+    assert.equal(new URL(card.url).pathname, "/prozhivanie");
   } finally {
     delete process.env.ASSISTANT_N8N_CALLBACK_KEY;
   }

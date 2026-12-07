@@ -2,6 +2,7 @@ import { createHmac, randomBytes, randomUUID } from "node:crypto";
 import { and, desc, eq, gt, isNotNull, ne, or, sql } from "drizzle-orm";
 import { z } from "zod";
 import { guestMessage, pageContext } from "./chat-contract";
+import { legacyCard } from "./telegram-cards";
 import { answerTimeout, dialogState, expirePending, invalidateDialogWork, limitRate, publish, recordGuest, retentionSeconds, withAssistantSettings,
   type Dialog, type Transaction } from "./chat-store";
 import { assistantContactDeliveries as deliveries, assistantDialogs as dialogs, assistantLeadContacts as contacts,
@@ -169,7 +170,8 @@ export async function miniAppTelegramHistory(userId: string, key: string) {
       isNotNull(updates.miniAppDelivery))).where(and(eq(messages.dialogId, dialog.id), ne(messages.status, "cancelled")))
       .orderBy(desc(messages.sequence)).limit(40);
     const contactDelivery = dialog.closed ? null : await activeContactDelivery(tx, dialog);
-    return { dialogId: dialog.id, closed: dialog.closed, owner: dialog.owner, messages: rows.reverse(),
+    return { dialogId: dialog.id, closed: dialog.closed, owner: dialog.owner,
+      messages: rows.reverse().map((row) => ({ ...row, cards: row.cards.map(legacyCard) })),
       contactDelivery };
   });
 }

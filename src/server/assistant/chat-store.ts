@@ -5,7 +5,8 @@ import { db } from "../events/db";
 import { ApiError, redact } from "./security";
 import { bindTopic, callback, consultationDelivery, consultationResult, guestMessage, operator, pageContext, updateMemory } from "./chat-contract";
 import { assistantDialogs as dialogs, assistantMessages as messages, assistantRates as rates,
-  assistantReceipts as receipts, assistantConsultations as consultations, assistantLeadContacts, assistantMiniAppSessions, assistantSettings, assistantTelegramUpdates, type Card } from "./schema";
+  assistantReceipts as receipts, assistantConsultations as consultations, assistantLeadContacts, assistantMiniAppSessions, assistantSettings, assistantTelegramUpdates, type StoredCard } from "./schema";
+import { legacyCard } from "./telegram-cards";
 
 import { mergeMemory, publicNeed } from "./memory";
 import { telegramAvailable } from "./settings";
@@ -146,7 +147,7 @@ export function readMessages(token: string) {
     const rows = [...queued, ...recent].sort((first, second) => first.sequence - second.sequence);
     return { owner: dialog.owner, closed: dialog.closed, acknowledge: queued.map((row) => row.id), messages: rows.map((row) => ({
       id: row.id, sequence: row.sequence, source: row.source, requestId: row.requestId, text: row.text,
-      cards: row.cards, status: row.status === "sending" ? "pending" : row.status, sending: row.status === "sending", createdAt: row.createdAt.toISOString(),
+      cards: row.cards.map(legacyCard), status: row.status === "sending" ? "pending" : row.status, sending: row.status === "sending", createdAt: row.createdAt.toISOString(),
     })) };
   });
 }
@@ -297,7 +298,7 @@ function requireVersion(dialog: Dialog, version: number, owner?: Dialog["owner"]
 
 export async function publish(tx: Transaction, dialog: Dialog, input: {
   id: string; source: "assistant" | "staff"; requestId: string | null; text: string;
-}, cards: Card[]) {
+}, cards: StoredCard[]) {
   const [{ total }] = await tx.select({ total: sql<number>`count(*)::int` }).from(messages)
     .where(and(eq(messages.dialogId, dialog.id), ne(messages.source, "guest"), isNull(messages.deliveredAt),
       eq(messages.status, "complete"), eq(messages.telegramFailed, false)));
@@ -309,13 +310,15 @@ export async function publish(tx: Transaction, dialog: Dialog, input: {
       return url.origin === origin ? url.pathname + url.search + url.hash : value;
     };
     cards = cards.map(({ url, photo, ...card }) => ({ ...card, url: relative(url), ...(photo ? { photo: relative(photo) } : {}) }));
+  } else {
+    cards = cards.map(legacyCard);
   }
   await tx.insert(messages).values({ dialogId: dialog.id, id: input.id, source: input.source,
     requestId: input.requestId, version: dialog.version, text: input.text, cards, status: "complete" });
   await prune(tx, dialog.id);
 }
 
-export function receive(input: z.infer<typeof callback>, cards: Card[]) {
+export function receive(input: z.infer<typeof callback>, cards: StoredCard[]) {
   return locked(eq(dialogs.id, input.dialogId), async (tx, dialog) => {
     if (!(await receipt(tx, dialog, input, input.source))) return { status: "duplicate" };
     requireVersion(dialog, input.version, input.source);
@@ -402,7 +405,7 @@ export function answerConsultation(input: z.infer<typeof consultationResult>) {
   });
 }
 
-export function deliverConsultation(input: z.infer<typeof consultationDelivery>, cards: Card[]) {
+export function deliverConsultation(input: z.infer<typeof consultationDelivery>, cards: StoredCard[]) {
   return command(input, "consultation_delivery", async (tx, dialog) => {
     const row = await openConsultation(tx, dialog, input.consultationId, "answered");
     // The employee's result is transport data, never copied into dialog memory by default.

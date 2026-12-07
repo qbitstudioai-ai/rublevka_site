@@ -249,6 +249,29 @@ function ownUrl(value, origin) {
  } catch { return null; }
 }
 
+const guestActions = new Map([
+ ['details', ['Подробнее', /^\/miniapp(?:\/(?:prozhivanie|besedki|banketnye-zaly|banya|uslugi|galereya|kontakty))?$/]],
+ ['dates', ['Выбрать даты', /^\/miniapp\/bronirovanie$/]],
+ ['map', ['На карте', /^\/miniapp\/karta$/]],
+ ['event', ['О мероприятии', /^\/miniapp\/meropriyatiya\/event\/[a-z\d]+(?:-[a-z\d]+)*$/]],
+ ['events', ['Афиша', /^\/miniapp\/meropriyatiya$/]],
+]);
+
+function guestKeyboard(part, url, origin) {
+ if (!Array.isArray(part.actions)) return url ? [[{ text: 'Открыть на сайте', url }]] : [];
+ const buttons = new Map();
+ for (const action of part.actions.slice(0, 3)) {
+  const allowed = guestActions.get(action?.kind);
+  const href = ownUrl(action?.path, origin);
+  if (!allowed || !href) continue;
+  const target = new URL(href);
+  if (target.protocol !== 'https:' || !allowed[1].test(target.pathname)) continue;
+  buttons.set(href, { text: allowed[0], web_app: { url: href } });
+ }
+ const [first, second, third] = buttons.values();
+ return first ? [second ? [first, second] : [first], ...(third ? [[third]] : [])] : [];
+}
+
 async function sendGuestPart(c, telegram, job) {
  const part = job.part;
  if (!privateChat(job.chatId) || typeof part?.text !== 'string' || !part.text.trim() || part.text.length > 3500)
@@ -257,12 +280,15 @@ async function sendGuestPart(c, telegram, job) {
  const url = ownUrl(part.url, c.origin);
  const phone = typeof part.url === 'string' && /^tel:\+?\d{7,15}$/.test(part.url) ? part.url.slice(4) : null;
  const text = part.text + (phone ? '\n' + phone : '');
- const button = url ? { reply_markup: { inline_keyboard: [[{ text: 'Открыть на сайте', url }]] } } : {};
+ const keyboard = guestKeyboard(part, url, c.origin);
+ const button = keyboard.length ? { reply_markup: { inline_keyboard: keyboard } } : {};
+ const entities = Number.isInteger(part.titleLength) && part.titleLength > 0 && part.titleLength <= part.text.length
+  ? [{ type: 'bold', offset: 0, length: part.titleLength }] : null;
  const usePhoto = photo && text.length <= 1024;
  try {
   const { status, data } = usePhoto
-   ? await telegram('sendPhoto', { chat_id: Number(job.chatId), photo, caption: text, ...button })
-   : await telegram('sendMessage', { chat_id: Number(job.chatId), text, link_preview_options: { is_disabled: true }, ...button });
+   ? await telegram('sendPhoto', { chat_id: Number(job.chatId), photo, caption: text, ...(entities && { caption_entities: entities }), ...button })
+   : await telegram('sendMessage', { chat_id: Number(job.chatId), text, ...(entities && { entities }), link_preview_options: { is_disabled: true }, ...button });
   if (status === 200 && data?.ok === true && String(data.result?.chat?.id) === job.chatId) return { result: 'sent' };
   if (status === 429 || data?.error_code === 429) {
    const retry = data?.parameters?.retry_after;

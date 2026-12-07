@@ -75,7 +75,7 @@ test("isolates channel identities, deduplicates updates and routes confirmed rep
 
   const replyId = randomUUID();
   const reply = { dialogId, id: replyId, requestId: event.id, version: 1,
-    source: "assistant", status: "completed", text: "Ответ", memory: { need: { adults: 2 } } };
+    source: "assistant", status: "completed", text: "Ответ https://bad.example /reset", memory: { need: { adults: 2 } } };
   assert.equal((await post("callback", reply, callbackKey)).status, 200);
   assert.equal((await post("telegram/state", { ...first, dialogId })).data.need.adults, 2);
   assert.equal((await post("telegram/claim", {})).status, 401);
@@ -85,7 +85,7 @@ test("isolates channel identities, deduplicates updates and routes confirmed rep
   const { data: { job } } = await post("telegram/start", reservation, deliveryKey);
   assert.equal(job.chatId, first.chatId);
   assert.equal(job.messageId, replyId);
-  assert.equal(job.part.text, "Ответ");
+  assert.equal(job.part.text, "Ответ [ссылка скрыта] [команда скрыта]");
   assert.equal((await post("telegram/start", reservation, deliveryKey)).status, 409);
   const ack = { dialogId, messageId: replyId, lease: job.lease, result: "sent" };
   assert.equal((await post("telegram/ack", ack, deliveryKey)).status, 200);
@@ -142,10 +142,21 @@ test("consultation, takeover and close use the same credentials and invalidate p
   assert.equal((await ack(retried, "sent")).status, 200);
   const photo = await claim();
   assert.match(photo.part.photo, /^\//);
+  assert.match(photo.part.text, /Вместимость · 2 гостя/u);
+  assert.ok(photo.part.titleLength > 0);
+  assert.deepEqual(photo.part.actions, [
+    { kind: "details", path: "/miniapp/prozhivanie" },
+    { kind: "dates", path: "/miniapp/bronirovanie?room=cottage" },
+  ]);
+  const history = await miniAppTelegramHistory(second.userId, "test-miniapp-history-key");
+  assert.deepEqual(Object.keys(history.messages.find(({ id }) => id === replyId)!.cards[0]).sort(), ["photo", "title", "url"]);
   assert.equal((await ack(photo, "photo_rejected")).status, 200);
   const fallback = await claim();
   assert.equal(fallback.part.photo, undefined);
   assert.equal(fallback.part.url, "/prozhivanie");
+  const { photo: rejectedPhoto, ...textPart } = photo.part;
+  assert.match(rejectedPhoto, /^\//);
+  assert.deepEqual(fallback.part, textPart);
   assert.equal((await ack(fallback, "sent")).status, 200);
   const reserved = await reserve();
   assert.ok(reserved);

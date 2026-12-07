@@ -289,18 +289,20 @@ Worker в существующем `rublevka-transport` использует т�
 | Операция | Вход | Успех |
 | --- | --- | --- |
 | `POST /telegram/claim` | `{}` | `200 {job:null\|{dialogId,messageId,lease}}`. Одна резервация на 30 секунд |
-| `POST /telegram/start` | `{dialogId,messageId,lease}` из `claim` | `200 {job:{dialogId,messageId,lease,chatId,part:{text,url?,photo?}}}`. Проверяет актуальную версию и выдаёт новый lease для отправки и подтверждения |
+| `POST /telegram/start` | `{dialogId,messageId,lease}` из `claim` | `200 {job:{dialogId,messageId,lease,chatId,part:{text,url?,photo?,titleLength?,actions?}}}`. Проверяет актуальную версию и выдаёт новый lease для отправки и подтверждения |
 | `POST /telegram/ack` | `{dialogId,messageId,lease,result:"sent"\|"retry"\|"failed"\|"photo_rejected",retryAfter?:integer}` | `200 {status:"accepted"\|"duplicate"}`. `retryAfter` в секундах от 1 до 86400 только при `retry` |
 
 ```json
-{"job":{"dialogId":"ab40f0ed-41e5-4ac1-a169-865dea499b83","messageId":"17a4ad50-4b4d-4c33-98aa-aefcd9af5135","lease":"7ebb51a6-c0ba-41f0-b22e-03b1f8a6c484","chatId":"1053542526","part":{"text":"Отдельный коттедж","url":"/prozhivanie","photo":"/art/house.webp"}}}
+{"job":{"dialogId":"ab40f0ed-41e5-4ac1-a169-865dea499b83","messageId":"17a4ad50-4b4d-4c33-98aa-aefcd9af5135","lease":"7ebb51a6-c0ba-41f0-b22e-03b1f8a6c484","chatId":"1053542526","part":{"text":"Отдельный коттедж\n\nВместимость · 2 гостя","url":"/prozhivanie","photo":"/images/rublevka/cottage.webp","titleLength":17,"actions":[{"kind":"details","path":"/miniapp/prozhivanie"},{"kind":"dates","path":"/miniapp/bronirovanie?room=cottage"}]}}}
 ```
 
 ```json
 {"dialogId":"ab40f0ed-41e5-4ac1-a169-865dea499b83","messageId":"17a4ad50-4b4d-4c33-98aa-aefcd9af5135","lease":"7ebb51a6-c0ba-41f0-b22e-03b1f8a6c484","result":"retry","retryAfter":15}
 ```
 
-Очередь принадлежит подтверждённым сообщениям PostgreSQL. Части идут по порядку внутри чата: текст, затем карточки. Каждая часть подтверждается отдельно. Карточка формирует текст или фото с inline-кнопкой на текущий публичный HTTPS-origin. Телефон выводится текстом. Если Telegram отклонил фото с HTTP 400, та же карточка повторяется как текст с кнопкой. При 429 учитывается `retry_after`, при тайм-аутах и 5xx действует экспоненциальная задержка. Лимит — пять попыток на часть, после чего ответ получает технический признак сбоя, и очередь продолжает обработку. При потере ответа Telegram или остановке транспорта между отправкой и подтверждением повтор может дать дубль. Если отключение, сброс или смена владельца завершились до `start`, часть отменяется. Часть после `start` может дойти до гостя. Формат части можно расширить при отдельном согласовании Rich Messages или виджетов.
+Сайт разрешает ссылки карточек по прежнему контракту AI‑02 v0.6.6 и берёт сведения из опубликованной CMS и афиши. В закрытой доставке `titleLength` задаёт длину жирного заголовка в единицах UTF‑16. `actions` содержит серверные действия `details`, `dates`, `map`, `event` и `events` с путями Mini App. Транспорт открывает эти пути через `web_app` на текущем публичном HTTPS-origin. Поле `url` сохраняется для совместимости со старым транспортом. Кнопка карты ведёт к карте территории, номер подтверждённого маркера указан в карточке. [Локальные примеры для шести категорий](ai-05-4-1-telegram-cards.png)
+
+Очередь принадлежит подтверждённым сообщениям PostgreSQL. Части идут по порядку внутри чата: текст, затем карточки. Каждая часть подтверждается отдельно. Телефон администратора выводится текстом. Если Telegram отклонил фото с HTTP 400, та же карточка повторяется как текст с тем же оформлением и кнопками. При 429 учитывается `retry_after`, при тайм-аутах и 5xx действует экспоненциальная задержка. Лимит — пять попыток на часть, после чего ответ получает технический признак сбоя, и очередь продолжает обработку. При потере ответа Telegram или остановке транспорта между отправкой и подтверждением повтор может дать дубль. Если отключение, сброс или смена владельца завершились до `start`, часть отменяется. Часть после `start` может дойти до гостя.
 
 Для n8n доступен `POST /v1/guest/health` с телом `{}` и тем же bearer. Ответ `{worker:boolean,lastPoll:ISODateTime|null,counts:Record<string,integer>}` содержит агрегаты со старта процесса: `sent`, `retry`, `failed`, `photo_rejected`, `cancelled`, `disabled`, `idle`, `site_error`. `sent` считает части. `lastPoll` обновляется после каждой попытки проверки. Гостевой bearer не открывает маршруты `claim`, `start`, `ack` или произвольные методы Telegram Bot API. Действующие служебные пути и их раздельные bearer сохранены.
 

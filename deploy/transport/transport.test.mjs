@@ -120,6 +120,38 @@ test("classifies Telegram retry, timeout, permanent errors and photo fallback", 
   }
 });
 
+test("delivers formatted private cards with the same Mini App keyboard on photo and text fallback", async () => {
+  const text = "🌿 Дом <b>&</b>\n\nОписание";
+  const job = { chatId: "1053542526", messageId: "message", dialogId: "dialog", lease: "lease",
+    part: { text, photo: "/images/house.webp", url: "/prozhivanie", titleLength: 15, actions: [
+      { kind: "details", path: "/miniapp/prozhivanie" },
+      { kind: "dates", path: "/miniapp/bronirovanie?room=cottage" },
+      { kind: "map", path: "https://elsewhere.example/miniapp/karta" },
+    ] } };
+  for (const withPhoto of [true, false]) {
+    const calls = [];
+    const result = await deliverGuest({ origin: "https://site.example", guest: { delivery: "test" } }, {
+      site: async operation => operation === "ack" ? { status: 200, data: {} }
+        : { status: 200, data: { job: { ...job, part: { ...job.part, photo: withPhoto ? job.part.photo : undefined } } } },
+      telegram: async (method, body) => {
+        calls.push({ method, body });
+        return { status: 200, data: { ok: true, result: { chat: { id: 1053542526 } } } };
+      },
+    });
+    assert.equal(result, "sent");
+    assert.equal(calls.length, 1);
+    const [{ method, body }] = calls;
+    assert.equal(method, withPhoto ? "sendPhoto" : "sendMessage");
+    assert.equal(body[withPhoto ? "caption" : "text"], text);
+    assert.deepEqual(body[withPhoto ? "caption_entities" : "entities"], [{ type: "bold", offset: 0, length: 15 }]);
+    assert.equal(body.parse_mode, undefined);
+    assert.deepEqual(body.reply_markup.inline_keyboard, [[
+      { text: "Подробнее", web_app: { url: "https://site.example/miniapp/prozhivanie" } },
+      { text: "Выбрать даты", web_app: { url: "https://site.example/miniapp/bronirovanie?room=cottage" } },
+    ]]);
+  }
+});
+
 test("does not deliver a reservation invalidated before sending", async () => {
   const result = await deliverGuest({ guest: { delivery: "test" } }, {
     site: async operation => operation === "claim" ? { status: 200, data: { job: { lease: "reservation" } } }
