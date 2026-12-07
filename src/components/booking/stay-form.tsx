@@ -7,7 +7,7 @@ import {
   nextDay,
   readStay,
   requestText,
-  type Room,
+  type RoomLabels,
   stayParams,
   validate,
   type Stay,
@@ -33,7 +33,7 @@ export function StayForm({
   mode: ProviderMode;
   contact: { tel: string; email: string };
   photo: MediaAsset;
-  roomLabels: Record<Room, string>;
+  roomLabels: RoomLabels;
 }) {
   const [stay, setStay] = useState(initialStay),
     [submitted, setAttempt] = useState(false),
@@ -51,6 +51,7 @@ export function StayForm({
         params.has("arrival") || params.has("departure")
           ? initialStay
           : readStay(new URLSearchParams(saved)),
+        roomLabels,
       );
       if (
         saved &&
@@ -58,7 +59,11 @@ export function StayForm({
         !params.has("arrival") &&
         !params.has("departure")
       ) {
-        history.replaceState(history.state, "", "?" + stayParams(draft));
+        history.replaceState(history.state, "", "?" + stayParams(draft) + location.hash);
+      } else if (params.get("room") && !draft.room) {
+        params.delete("room");
+        const search = params.size ? "?" + params : "";
+        history.replaceState(history.state, "", location.pathname + search + location.hash);
       }
       setCopied("");
       setStay(draft);
@@ -74,8 +79,8 @@ export function StayForm({
       clearInterval(clock);
       window.removeEventListener("popstate", restore);
     };
-  }, []);
-  const errors = validate(stay, today),
+  }, [roomLabels]);
+  const errors = validate(stay, today, roomLabels),
     valid = !!today && !Object.keys(errors).length,
     text = valid ? requestText(stay, roomLabels) : "",
     Adapter = bookingAdapters[mode];
@@ -87,7 +92,7 @@ export function StayForm({
     setCopied("");
     setDay(localDay());
     const search = stayParams(next).toString();
-    history.replaceState(history.state, "", "?" + search);
+    history.replaceState(history.state, "", "?" + search + location.hash);
     try {
       sessionStorage.setItem(storageKey, search);
     } catch {}
@@ -102,7 +107,7 @@ export function StayForm({
           setAttempt(true);
           setDay(localDay());
           const firstError = fields.find(
-            (field) => validate(stay, localDay())[field],
+            (field) => validate(stay, localDay(), roomLabels)[field],
           );
           document.getElementById(firstError ?? "stay-summary")?.focus();
         }}

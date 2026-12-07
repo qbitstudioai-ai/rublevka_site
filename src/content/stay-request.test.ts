@@ -27,6 +27,14 @@ test("a link can preselect the modular house and include it in the request", () 
   assert.deepEqual(validate(modular, modular.arrival), {});
   assert.match(requestText(modular), /Модульный дом/u);
 });
+test("booking drops a category hidden from the published options in links and saved state", () => {
+  const options = { family: "Семейный дом" };
+  const hidden = { ...stay, room: "modular" };
+  assert.deepEqual(readStay(new URLSearchParams("room=modular"), stay, options), { ...stay, room: "" });
+  assert.deepEqual(readStay(new URLSearchParams(), hidden, options), { ...stay, room: "" });
+  assert.equal(readStay(new URLSearchParams(), stay, options).room, "family");
+  assert.ok(validate(hidden, stay.arrival, options).room);
+});
 test("Reject invalid calendar dates, order, past dates, counts and category", () => {
   for (const arrival of ["2028-02-30", "2027-12-31", ""])
     assert.ok(validate({ ...stay, arrival }, "2028-01-01").arrival);

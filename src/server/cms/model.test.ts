@@ -44,13 +44,33 @@ test("legacy lodging documents gain confirmed fields and a fifth card without re
     standardCapacity: 4, maximumCapacity: 6, extraBeds: 2, extraBedPriceRub: 1500,
   });
   assert.deepEqual(expanded.items[4], {
-    id: "modular", room: "modular", name: "Модульный дом", description: "", visible: true,
+    id: "modular", room: "modular", name: "Модульный дом", description: "", visible: false,
   });
   const first = expanded.items[0];
   const cleared = { ...expanded, items: [
     { ...first, lodging: { ...first.lodging, standardCapacity: undefined } }, ...expanded.items.slice(1),
   ] };
   assert.equal(parseSiteData("prozhivanie", cleared).items[0].lodging?.standardCapacity, undefined);
+  expanded.items[4].visible = true;
+  assert.equal(parseSiteData("prozhivanie", expanded).items[4].visible, true);
+});
+
+test("lodging writes validate adults, children and standard beds without invalidating older revisions", () => {
+  const guide = structuredClone(siteDefaults.prozhivanie);
+  const modular = guide.items.find(({ id }) => id === "modular")!;
+  for (const lodging of [
+    { standardCapacity: 2, maximumCapacity: 3, adults: 4 },
+    { standardCapacity: 2, maximumCapacity: 3, adults: 2, children: 2 },
+    { standardCapacity: 2, extraBeds: 1, children: 4 },
+    { standardCapacity: 2, maximumCapacity: 4, beds: 3 },
+    { maximumCapacity: 3, beds: 4 },
+  ]) {
+    modular.lodging = lodging;
+    assert.deepEqual(parseSiteData("prozhivanie", guide).items.at(-1)?.lodging, lodging);
+    assert.throws(() => parseSiteData("prozhivanie", guide, { validateLodgingCounts: true }), /Модульный дом/u);
+  }
+  modular.lodging = { standardCapacity: 2, maximumCapacity: 3, extraBeds: 1, adults: 2, children: 1, beds: 2 };
+  assert.doesNotThrow(() => parseSiteData("prozhivanie", guide, { validateLodgingCounts: true }));
 });
 
 test("lodging validates capacity and optional numeric values", () => {

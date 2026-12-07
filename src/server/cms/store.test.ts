@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, test } from "node:test";
@@ -10,7 +10,7 @@ import { db, pool } from "../events/db";
 import { cmsSiteStaff } from "./auth-schema";
 import { siteDefaults } from "./defaults";
 import { storeCmsImage } from "./image";
-import { CmsError } from "./model";
+import { CmsError, type SiteData } from "./model";
 import {
   cmsSiteContentAudit,
   cmsSiteDocumentMediaDrafts,
@@ -456,11 +456,11 @@ test("legacy lodging revisions preserve distinct owner edits through read, publi
   const knowledgeKey = process.env.ASSISTANT_KNOWLEDGE_KEY;
   process.env.CMS_ENABLED = "true";
   process.env.ASSISTANT_KNOWLEDGE_KEY = "local-cms-01-knowledge";
-  const request = async (path: string, search = "") => {
+  const request = async (path: string, search = "", status = 200) => {
     const response = await assistantRequest(new Request("http://localhost/api/assistant/v1/" + path + search, {
       headers: { authorization: "Bearer " + process.env.ASSISTANT_KNOWLEDGE_KEY },
     }), path.split("/"));
-    assert.equal(response.status, 200);
+    assert.equal(response.status, status);
     return (await response.json()).data;
   };
   const key = eq(cmsSiteDocuments.key, "prozhivanie");
@@ -491,8 +491,8 @@ test("legacy lodging revisions preserve distinct owner edits through read, publi
     const list = await request("accommodations", "?capacity=6");
     assert.deepEqual(list.items.map(({ id }: { id: string }) => id), ["bedrooms", "family"]);
     assert.equal((await request("accommodations/room")).assistantKnowledge, published.items[0].assistantKnowledge);
-    assert.equal((await request("accommodations/room")).capacity, 3);
-    assert.equal((await request("accommodations/modular")).standardCapacity, null);
+    assert.equal((await request("accommodations/room")).capacity, 2);
+    await request("accommodations/modular", "", 404);
 
     const restored = await restorePublished("prozhivanie", document.revision, admin);
     assert.equal((await request("accommodations/room")).assistantKnowledge, previous.items[0].assistantKnowledge);
@@ -500,11 +500,17 @@ test("legacy lodging revisions preserve distinct owner edits through read, publi
     assert.equal(editable.revision, restored.revision);
     assert.equal(editable.draft.items[0].description, draft.items[0].description);
     const modular = editable.draft.items.find(({ id }) => id === "modular")!;
+    assert.equal(modular.visible, false);
     modular.description = "Описание модульного дома для проверки публикации";
     modular.lodging = { standardCapacity: 2, maximumCapacity: 3, extraBeds: 1, children: 0 };
     modular.assistantKnowledge = "Сведения о модульном доме для ассистента";
+    modular.photo = "cottage"; // Existing catalog asset used only in the test fixture.
+    modular.visible = true;
+    modular.lodging.adults = 4;
+    await assert.rejects(saveDraft("prozhivanie", editable.draft, editable.revision, editor), /Количество взрослых/u);
+    modular.lodging.adults = 3;
     const saved = await saveDraft("prozhivanie", editable.draft, editable.revision, editor);
-    assert.equal((await request("accommodations/modular")).description, "");
+    await request("accommodations/modular", "", 404);
     await submitDraft("prozhivanie", saved.revision, editor);
     const accepted = await publishDraft("prozhivanie", (await readDocument("prozhivanie")).revision, admin);
     const detail = await request("accommodations/modular");
@@ -513,7 +519,13 @@ test("legacy lodging revisions preserve distinct owner edits through read, publi
     assert.equal(detail.children, 0);
     assert.equal(detail.maximumCapacity, 3);
     assert.equal(detail.extraBedPriceRub, null);
-    assert.deepEqual(detail.photos, []);
+    assert.equal(detail.photos.length, 1);
+    const { resolveCards } = await import("../assistant/chat-contract");
+    const [card] = await resolveCards([{ type: "accommodation", id: "modular" }]);
+    assert.deepEqual(card.telegram?.actions, [
+      { kind: "details", path: "/miniapp/prozhivanie?room=modular" },
+      { kind: "dates", path: "/miniapp/bronirovanie?room=modular" },
+    ]);
     assert.equal((await request("accommodations/room")).assistantKnowledge, draft.items[0].assistantKnowledge);
     const active = await readPublished("prozhivanie");
     assert.equal(active.items[0].photo, draft.items[0].photo);
@@ -521,7 +533,7 @@ test("legacy lodging revisions preserve distinct owner edits through read, publi
 
     await restorePublished("prozhivanie", accepted.revision, admin);
     assert.equal((await request("accommodations/room")).assistantKnowledge, previous.items[0].assistantKnowledge);
-    assert.equal((await request("accommodations/modular")).standardCapacity, null);
+    await request("accommodations/modular", "", 404);
   } finally {
     if (cmsEnabled === undefined) delete process.env.CMS_ENABLED;
     else process.env.CMS_ENABLED = cmsEnabled;
@@ -538,7 +550,7 @@ test("Telegram cards use published lodging facts, description and photo from CMS
     const current = await readDocument("prozhivanie");
     const draft = structuredClone(current.published);
     const room = draft.items.find(({ id }) => id === "cottage")!;
-    room.lodging = { ...room.lodging, capacity: 3, standardCapacity: 3, maximumCapacity: 4 };
+    room.lodging = { ...room.lodging, capacity: 2, standardCapacity: 3, maximumCapacity: 4 };
     room.description = "Описание из локальной публикации CMS.";
     room.photo = "house-oaks";
     room.assistantKnowledge = "Приватная информация для ассистента.";
@@ -556,6 +568,58 @@ test("Telegram cards use published lodging facts, description and photo from CMS
   } finally {
     if (previous === undefined) delete process.env.CMS_ENABLED;
     else process.env.CMS_ENABLED = previous;
+  }
+});
+
+test("the rollback procedure projects and restores every lodging edition and rejects concurrent changes", async () => {
+  const key = eq(cmsSiteDocuments.key, "prozhivanie");
+  const [before] = await db.select().from(cmsSiteDocuments).where(key);
+  const draft = structuredClone(before.draft as SiteData["prozhivanie"]);
+  const modular = draft.items.find(({ id }) => id === "modular")!;
+  Object.assign(modular, {
+    description: "Черновик владельца", assistantKnowledge: "Сведения владельца", photo: "cottage",
+    lodging: { standardCapacity: 2, maximumCapacity: 3, extraBeds: 1 },
+  });
+  const legacyPublished = structuredClone(draft);
+  legacyPublished.items = legacyPublished.items.filter(({ id }) => id !== "modular");
+  for (const item of legacyPublished.items) delete item.lodging;
+  await db.update(cmsSiteDocuments).set({ draft, published: legacyPublished, previous: draft }).where(key);
+
+  const client = await pool.connect();
+  try {
+    await client.query("SET TIME ZONE 'UTC'");
+    const snapshot = async () => (await client.query(
+      "SELECT to_jsonb(d) AS document FROM cms_site_documents d WHERE key = 'prozhivanie'",
+    )).rows[0].document;
+    const original = await snapshot();
+    const sql = await readFile("deploy/staging/cms-01-rollback.sql", "utf8");
+    const apply = (restore: boolean) => client.query(sql.replace(":'restore'", restore ? "'true'" : "'false'"));
+    await client.query("CREATE TEMP TABLE cms01_archive (document jsonb)");
+    await client.query("INSERT INTO cms01_archive VALUES ($1)", [original]);
+    await apply(false);
+
+    const projected = await snapshot();
+    assert.deepEqual(projected.published, legacyPublished);
+    for (const edition of [projected.draft, projected.previous]) {
+      assert.deepEqual(edition.items.map(({ id }: { id: string }) => id), ["room", "cottage", "bedrooms", "family"]);
+      assert.equal(edition.items[0].lodging.capacity, draft.items[0].lodging?.standardCapacity);
+      assert.equal(edition.items[0].lodging.adults, draft.items[0].lodging?.adults);
+      assert.equal(edition.items[0].lodging.amenities, draft.items[0].lodging?.amenities);
+      assert.ok(!("standardCapacity" in edition.items[0].lodging));
+      assert.equal(edition.items[0].assistantKnowledge, draft.items[0].assistantKnowledge);
+    }
+    assert.equal(projected.revision, original.revision);
+    await client.query("UPDATE cms_site_documents SET revision = revision + 1 WHERE key = 'prozhivanie'");
+    await assert.rejects(apply(true), /Lodging changed since the snapshot/u);
+    await client.query("ROLLBACK");
+    assert.equal((await snapshot()).revision, original.revision + 1);
+    await client.query("UPDATE cms_site_documents SET revision = revision - 1 WHERE key = 'prozhivanie'");
+    await apply(true);
+    assert.deepEqual(await snapshot(), original);
+  } finally {
+    client.release(true);
+    const { draft, published, previous } = before;
+    await db.update(cmsSiteDocuments).set({ draft, published, previous }).where(key);
   }
 });
 

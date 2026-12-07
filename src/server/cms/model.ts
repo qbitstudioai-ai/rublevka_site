@@ -66,6 +66,29 @@ export type CmsItem = Omit<GuideItem, "photo"> & {
   assistantKnowledge?: string;
   lodging?: z.infer<typeof lodgingSchema>;
 };
+
+export function isPublishedAccommodation(item: CmsItem) {
+  return item.visible && (item.room !== "modular" || Boolean(item.description && item.photo));
+}
+
+function assertLodgingCounts({ name, lodging }: CmsItem) {
+  if (!lodging) return;
+  const { standardCapacity, maximumCapacity, extraBeds, adults, children, beds } = lodging;
+  const guestLimit = maximumCapacity ??
+    (standardCapacity !== undefined && extraBeds !== undefined ? standardCapacity + extraBeds : undefined);
+  const standardBedLimit = standardCapacity ??
+    (maximumCapacity === undefined ? undefined : maximumCapacity - (extraBeds ?? 0));
+  if (guestLimit !== undefined) {
+    if (adults !== undefined && adults > guestLimit)
+      throw new CmsError(`«${name}». Количество взрослых превышает предельную вместимость.`);
+    if (children !== undefined && children > guestLimit)
+      throw new CmsError(`«${name}». Количество детей превышает предельную вместимость.`);
+    if (adults !== undefined && children !== undefined && adults + children > guestLimit)
+      throw new CmsError(`«${name}». Количество взрослых и детей в сумме превышает предельную вместимость.`);
+  }
+  if (standardBedLimit !== undefined && beds !== undefined && beds > standardBedLimit)
+    throw new CmsError(`«${name}». Стандартных спальных мест больше, чем гостей по указанной вместимости.`);
+}
 export type CmsGuide = Omit<GuidePage, "items" | "photo" | "gallery"> & {
   photo: string;
   items: CmsItem[];
@@ -156,7 +179,7 @@ function expandLegacyLodging(data: CmsGuide) {
       ...item.lodging,
     },
   }));
-  data.items.push({ id: "modular", room: "modular", name: roomLabels.modular, description: "", visible: true });
+  data.items.push({ id: "modular", room: "modular", name: roomLabels.modular, description: "", visible: false });
 }
 const section = z.enum([
   "prozhivanie",
@@ -364,7 +387,7 @@ function normalizeLegacyBook(input: unknown) {
 export function parseSiteData<K extends SiteKey>(
   key: K,
   input: unknown,
-  { allowLegacyBook = true, allowLegacyLodging = true } = {},
+  { allowLegacyBook = true, allowLegacyLodging = true, validateLodgingCounts = false } = {},
 ): SiteData[K] {
   if (key === "contacts") {
     const result = contactsSchema.safeParse(input);
@@ -469,6 +492,7 @@ export function parseSiteData<K extends SiteKey>(
         "Сохраните все пять категорий проживания и их исходные идентификаторы.",
       );
     }
+    if (validateLodgingCounts) data.items.forEach(assertLodgingCounts);
   } else if (data.items.some((item) => item.room)) {
     throw new CmsError(
       "Категории бронирования разрешены только на странице проживания.",

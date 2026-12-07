@@ -23,10 +23,10 @@ const lodgingNumbers = [
   { key: "extraBeds", label: "Максимум дополнительных мест", min: 0, max: 100, hint: "Разница между максимальной и стандартной вместимостью." },
   { key: "extraBedPriceRub", label: "Стоимость дополнительного места", min: 0, max: 1000000, hint: "Рублей за одно место в сутки." },
   { key: "unitCount", label: "Количество объектов категории", min: 0, max: 10000, hint: "Общее число номеров или домов. Доступность на даты здесь не указывается." },
-  { key: "adults", label: "Количество взрослых", min: 1, max: 100 },
+  { key: "adults", label: "Количество взрослых", min: 1, max: 100, hint: "Если указаны взрослые и дети, их сумма должна укладываться в общую вместимость." },
   { key: "children", label: "Количество детей", min: 0, max: 100 },
   { key: "bedrooms", label: "Количество спален", min: 0, max: 100 },
-  { key: "beds", label: "Стандартные спальные места", min: 0, max: 100, hint: "Число спальных мест без дополнительных." },
+  { key: "beds", label: "Стандартные спальные места", min: 0, max: 100, hint: "Число мест без дополнительных, в пределах стандартной вместимости." },
 ] as const satisfies readonly { key: string; label: string; min: number; max: number; hint?: string }[];
 
 type Lodging = NonNullable<Guide["items"][number]["lodging"]>;
@@ -133,6 +133,9 @@ export function GuideFields({
                   <PhotosField label="Фотография объекта" items={items} draftMedia={draftMedia}
                     value={item.photo} onChange={(photo) => update({ photo: photo || undefined })}
                     onUpload={uploadPhoto} optional />
+                  {item.room === "modular" && <p className="sa-hint">
+                    Чтобы показать карточку гостям, добавьте описание и фотографию, отметьте «Показывать на странице» и опубликуйте раздел.
+                  </p>}
                   <div className="sa-item-head">
                     <label className="sa-check">
                       <input type="checkbox" checked={item.visible}

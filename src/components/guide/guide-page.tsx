@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { siteDefaults } from "@/server/cms/defaults";
-import type { SiteData } from "@/server/cms/model";
+import { isPublishedAccommodation, type SiteData } from "@/server/cms/model";
 import {
   catalogAsset,
   type MediaCatalog,
@@ -243,7 +243,7 @@ export function GuestGuide({
   mini?: boolean;
 }) {
   const lodging = id === "prozhivanie";
-  const items = page.items.filter((item) => item.visible);
+  const items = page.items.filter((item) => lodging ? isPublishedAccommodation(item) : item.visible);
   const describedStays = lodging ? items.filter(({ detail, description }) => detail || description) : [];
 
   return (

@@ -261,7 +261,9 @@ async function change(
       updatedAt: now,
     };
     if (action === "save") {
-      const data = parseSiteData(key, input, { allowLegacyBook: false, allowLegacyLodging: false });
+      const data = parseSiteData(key, input, {
+        allowLegacyBook: false, allowLegacyLodging: false, validateLodgingCounts: true,
+      });
       assertStableItems(key, row.draft, data);
       next.draft = data;
       next.state = "draft";
@@ -280,6 +282,7 @@ async function change(
       let content = parseSiteData(
         key,
         action === "publish" ? row.draft : row.previous,
+        { validateLodgingCounts: action === "publish" },
       );
       if (action === "restore" && key === "media") {
         // Already published IDs can be used by other documents and previous versions.
@@ -386,6 +389,7 @@ async function changeRelated(
         const data = parseSiteData(documentKey, documentInput, {
           allowLegacyBook: false,
           allowLegacyLodging: false,
+          validateLodgingCounts: true,
         });
         assertStableItems(documentKey, row.draft, data);
         next.draft = data;
@@ -403,7 +407,7 @@ async function changeRelated(
             "Сначала сохраните изменения как черновик.",
           );
         }
-        const content = parseSiteData(documentKey, row.draft);
+        const content = parseSiteData(documentKey, row.draft, { validateLodgingCounts: true });
         await checkPublication(tx, documentKey, content);
         Object.assign(next, {
           draft: content,

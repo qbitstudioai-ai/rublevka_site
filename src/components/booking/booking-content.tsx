@@ -8,7 +8,8 @@ import {
   catalogFor,
   catalogAsset,
 } from "@/server/cms/public";
-import { roomLabels, type Room } from "@/content/stay-request";
+import type { RoomLabels } from "@/content/stay-request";
+import { isPublishedAccommodation } from "@/server/cms/model";
 import { configuredMode } from "@/components/booking/provider";
 export async function BookingContent({ mini = false }: { mini?: boolean }) {
   const [contacts, media, book, lodging] = await Promise.all([
@@ -20,9 +21,9 @@ export async function BookingContent({ mini = false }: { mini?: boolean }) {
   const contact = contactLinks(contacts);
   const catalog = catalogFor(media.items);
   const cover = book.chapters[0];
-  const labels: Record<Room, string> = { ...roomLabels };
+  const labels: RoomLabels = {};
   for (const item of lodging.items) {
-    if (item.room) labels[item.room] = item.name;
+    if (item.room && isPublishedAccommodation(item)) labels[item.room] = item.name;
   }
   return (
     <div className="guest-guide">

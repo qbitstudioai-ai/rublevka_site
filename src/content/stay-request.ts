@@ -6,6 +6,7 @@ export const roomLabels = {
   modular: "Модульный дом",
 } as const;
 export type Room = keyof typeof roomLabels;
+export type RoomLabels = Partial<Record<Room, string>>;
 export const roomIds = Object.keys(roomLabels) as Room[];
 export const initialStay = {
   arrival: "",
@@ -19,9 +20,11 @@ export const fields = Object.keys(initialStay) as (keyof Stay)[];
 export function readStay(
   params: URLSearchParams,
   defaults: Stay = initialStay,
+  available: RoomLabels = roomLabels,
 ): Stay {
   const result = { ...defaults };
   for (const key of fields) result[key] = params.get(key) ?? defaults[key];
+  if (!Object.hasOwn(available, result.room)) result.room = "";
   return result;
 }
 export function stayParams(stay: Stay) {
@@ -57,6 +60,7 @@ export function nextDay(date: string) {
 export function validate(
   s: Stay,
   today: string,
+  available: RoomLabels = roomLabels,
 ): Partial<Record<keyof Stay, string>> {
   const errors: Partial<Record<keyof Stay, string>> = {};
   if (!Number.isFinite(dayNumber(s.arrival)) || s.arrival < today)
@@ -77,16 +81,17 @@ export function validate(
         k === "adults"
           ? "Укажите хотя бы одного взрослого."
           : "Укажите целое число детей от нуля.";
-  if (s.room && !Object.hasOwn(roomLabels, s.room))
+  if (s.room && !Object.hasOwn(available, s.room))
     errors.room = "Выберите тип размещения из списка.";
   return errors;
 }
-export function requestText(s: Stay, labels: Record<Room, string> = roomLabels) {
+export function requestText(s: Stay, labels: RoomLabels = roomLabels) {
   const date = (d: string) => d.split("-").reverse().join(".");
+  const room = Object.hasOwn(labels, s.room) ? labels[s.room as Room] : undefined;
   return [
     `Заезд: ${date(s.arrival)} · Выезд: ${date(s.departure)}`,
     `Ночей: ${nights(s)}`,
     `Взрослых: ${s.adults} · Детей: ${s.children}`,
-    `Размещение: ${labels[s.room as Room] ?? "Любой вариант"}`,
+    `Размещение: ${room ?? "Любой вариант"}`,
   ].join("\n");
 }

@@ -25,8 +25,10 @@ test("internal credentials fail closed and common contact identifiers are redact
 test("accommodations omit hidden records and preserve booking IDs", () => {
   const site = structuredClone(siteDefaults);
   site.prozhivanie.items[0].visible = false;
+  const incompleteModular = site.prozhivanie.items.find(({ id }) => id === "modular")!;
+  incompleteModular.visible = true;
   const items = accommodations(site);
-  assert.deepEqual(items.map(({ id }) => id), ["cottage", "bedrooms", "family", "modular"]);
+  assert.deepEqual(items.map(({ id }) => id), ["cottage", "bedrooms", "family"]);
   assert.equal(items[0].providerCategoryId, null);
   assert.equal(items[0].mapObjectId, null);
 });
@@ -37,20 +39,17 @@ test("knowledge keeps legacy capacity and finds six-guest stays by maximum capac
   assert.deepEqual(data.items.map((item) => "capacity" in item && [
     item.id, item.capacity, item.standardCapacity, item.maximumCapacity, item.extraBeds, item.extraBedPriceRub,
   ]), [["bedrooms", 4, 4, 6, 2, 1500], ["family", 6, 6, 8, 2, 1500]]);
-  const home = (await knowledge("accommodations", "modular", new URLSearchParams())).data;
-  assert.ok("standardCapacity" in home);
-  assert.equal(home.standardCapacity, null);
-  assert.equal(home.maximumCapacity, null);
-  assert.equal(home.extraBeds, null);
-  assert.equal(home.extraBedPriceRub, null);
-  assert.equal(home.unitCount, null);
-  assert.deepEqual(home.photos, []);
-  const [card] = await resolveCards([{ type: "accommodation", id: "modular" }]);
-  assert.equal(card.telegram?.text, "Модульный дом");
-  assert.deepEqual(card.telegram?.actions, [
-    { kind: "details", path: "/miniapp/prozhivanie?room=modular" },
-    { kind: "dates", path: "/miniapp/bronirovanie?room=modular" },
-  ]);
+  await assert.rejects(knowledge("accommodations", "modular", new URLSearchParams()), { code: "not_found" });
+  await assert.rejects(resolveCards([{ type: "accommodation", id: "modular" }]), { code: "invalid_card" });
+});
+
+test("capacity always mirrors standardCapacity even with an older number in CMS", () => {
+  const site = structuredClone(siteDefaults);
+  const room = site.prozhivanie.items[0];
+  room.lodging = { ...room.lodging, capacity: 2, standardCapacity: 3 };
+  assert.equal(accommodations(site)[0].capacity, 3);
+  room.lodging = { ...room.lodging, standardCapacity: undefined };
+  assert.equal(accommodations(site)[0].capacity, null);
 });
 
 test("booking context validates partial dates and published categories", async () => {

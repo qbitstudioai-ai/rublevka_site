@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { getSiteUrl } from "../site-url";
 import { cmsEnabled, publishedSite, contactLinks } from "../cms/public";
-import type { SiteData } from "../cms/model";
+import { isPublishedAccommodation, type SiteData } from "../cms/model";
 import { siteDefaults } from "../cms/defaults";
 import { readPublishedSite } from "../cms/store";
 import { ApiError } from "./security";
@@ -17,13 +17,12 @@ function picture(site: SiteData, id?: string) {
 }
 
 export function accommodations(site: SiteData) {
-  return site.prozhivanie.items.filter((item) => item.visible).map((item) => {
+  return site.prozhivanie.items.filter(isPublishedAccommodation).map((item) => {
     const lodging = item.lodging;
-    const legacyLabel = item.room === "modular" ? null : /^(\d+) гост(?:ь|я|ей)(?:$|\s*·)/u.exec(item.detail ?? "");
     const standardCapacity = lodging?.standardCapacity ?? null;
     return {
       id: item.id, title: item.name, category: item.room ?? null, description: item.description,
-      capacity: lodging?.capacity ?? (legacyLabel ? Number(legacyLabel[1]) : standardCapacity),
+      capacity: standardCapacity,
       standardCapacity, maximumCapacity: lodging?.maximumCapacity ?? null,
       extraBeds: lodging?.extraBeds ?? null, extraBedPriceRub: lodging?.extraBedPriceRub ?? null,
       unitCount: lodging?.unitCount ?? null,
