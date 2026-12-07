@@ -3,14 +3,20 @@ import { useRef, useState } from "react";
 import type { MediaAsset } from "@/content/media";
 import { MediaFrame } from "../ui/media-frame";
 
-export function PhotoGallery({ photos }: { photos: readonly MediaAsset[] }) {
+export function PhotoGallery({ photos, cover = false }: { photos: readonly MediaAsset[]; cover?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [index, setIndex] = useState(0);
-  const move = (step: number) =>
-    setIndex((i) => (i + step + photos.length) % photos.length);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const [index, setIndex] = useState<number | null>(null);
+  const canNavigate = photos.length > 1;
+  const active = index === null ? null : photos[index] ?? photos[0];
+  const move = (step: number) => {
+    if (canNavigate) setIndex((i) => ((i ?? 0) + step + photos.length) % photos.length);
+  };
+  if (!photos.length) return null;
+
   return (
     <>
-      <ul className="photo-grid">
+      <ul className={cover ? "photo-grid photo-grid-cover" : "photo-grid"}>
         {photos.map((photo, i) => {
           return (
             <li key={photo.id}>
@@ -33,12 +39,13 @@ export function PhotoGallery({ photos }: { photos: readonly MediaAsset[] }) {
               >
                 <MediaFrame
                   asset={photo}
-                  sizes="(max-width: 700px) 92vw, 32vw"
+                  sizes={cover ? "(max-width: 760px) 94vw, 68rem" : "(max-width: 700px) 92vw, 32vw"}
+                  eager={cover}
                 />
-                <span>
+                {!cover && <span>
                   {photo.alt}
                   <b aria-hidden="true">↗</b>
-                </span>
+                </span>}
               </a>
             </li>
           );
@@ -48,8 +55,9 @@ export function PhotoGallery({ photos }: { photos: readonly MediaAsset[] }) {
         className="photo-viewer"
         ref={dialog}
         aria-label="Просмотр фотографий"
+        onClose={() => { touchStart.current = null; setIndex(null); }}
         onKeyDown={(e) => {
-          if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          if (canNavigate && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
             e.preventDefault();
             move(e.key === "ArrowRight" ? 1 : -1);
           }
@@ -61,18 +69,35 @@ export function PhotoGallery({ photos }: { photos: readonly MediaAsset[] }) {
         >
           Закрыть ×
         </button>
-        <MediaFrame asset={photos[index]} sizes="90vw" />
-        <div className="viewer-tools">
-          <button onClick={() => move(-1)} aria-label="Предыдущее фото">
+        {active && <div className="viewer-image"
+          onTouchStart={(event) => {
+            const finger = event.touches[0];
+            touchStart.current = canNavigate && event.touches.length === 1
+              ? { x: finger.clientX, y: finger.clientY } : null;
+          }}
+          onTouchCancel={() => { touchStart.current = null; }}
+          onTouchEnd={(event) => {
+            const start = touchStart.current;
+            touchStart.current = null;
+            const finger = event.changedTouches[0];
+            if (!start || !finger || event.touches.length) return;
+            const dx = finger.clientX - start.x;
+            const dy = finger.clientY - start.y;
+            if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy)) move(dx < 0 ? 1 : -1);
+          }}>
+          <MediaFrame asset={active} sizes="90vw" eager />
+        </div>}
+        {active && <div className="viewer-tools">
+          {canNavigate && <button onClick={() => move(-1)} aria-label="Предыдущее фото">
             ←
-          </button>
+          </button>}
           <p aria-live="polite">
-            {index + 1} / {photos.length} · {photos[index].alt}
+            {canNavigate && `${(index ?? 0) + 1} / ${photos.length} · `}{active.alt}
           </p>
-          <button onClick={() => move(1)} aria-label="Следующее фото">
+          {canNavigate && <button onClick={() => move(1)} aria-label="Следующее фото">
             →
-          </button>
-        </div>
+          </button>}
+        </div>}
       </dialog>
     </>
   );

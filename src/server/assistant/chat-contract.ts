@@ -6,8 +6,10 @@ import { sectionIds } from "@/content/sections";
 import { ApiError } from "./security";
 import { localDay } from "@/content/stay-request";
 import { publicSettings } from "./settings";
+import { isPublishedAccommodation } from "../cms/model";
 import type { StoredCard } from "./schema";
 import { memoryPatch } from "./memory";
+import { accommodationHref, roomIds } from "@/content/stay-request";
 import { serviceTelegramCapacity, withTelegramCard } from "./telegram-cards";
 
 const messageId = z.uuid();
@@ -68,6 +70,14 @@ export async function pageContext(input: z.infer<typeof guestMessage>["context"]
   if (route === "/") type = "home";
   else if (route === "/bronirovanie") type = "booking";
   else if (route === "/prozhivanie") type = "accommodations";
+  else if (roomIds.some((room) => route === accommodationHref(room))) {
+    const listing = (await publishedSite()).prozhivanie.items.find((item) =>
+      item.room && accommodationHref(item.room) === route && isPublishedAccommodation(item));
+    if (listing) {
+      type = "accommodations";
+      id = listing.id;
+    }
+  }
   else if (route === "/karta") {
     type = "map";
     if (input.mapObjectId && validMapObject(input.mapObjectId)) id = input.mapObjectId;
@@ -133,8 +143,7 @@ export async function resolveCards(references: z.infer<typeof cardReference>[]):
     if (reference.type === "booking") return withTelegramCard({ title: "Оставить заявку · " + item.title,
       url: item.enquiryUrl ?? siteLink("/bronirovanie") });
     return withTelegramCard({ title: item.title, url: item.url, photo: item.photos[0] }, {
-      description: item.description, lodging: item,
-      detailsUrl: siteLink("/prozhivanie?room=" + item.id), datesUrl: item.enquiryUrl,
+      description: item.description, lodging: item, datesUrl: item.enquiryUrl,
     });
   }));
 }

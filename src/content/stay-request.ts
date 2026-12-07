@@ -8,6 +8,9 @@ export const roomLabels = {
 export type Room = keyof typeof roomLabels;
 export type RoomLabels = Partial<Record<Room, string>>;
 export const roomIds = Object.keys(roomLabels) as Room[];
+export function accommodationHref(room: Room) {
+  return "/prozhivanie/" + room;
+}
 export const initialStay = {
   arrival: "",
   departure: "",

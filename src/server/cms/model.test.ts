@@ -20,6 +20,24 @@ test("all current static content can be imported into the CMS", () => {
   }
 });
 
+test("lodging keeps its separate main photo, public description and ordered gallery", () => {
+  const guide = structuredClone(siteDefaults.prozhivanie);
+  const room = guide.items[0];
+  const previous = room.description;
+  Object.assign(room, {
+    publicDescription: "Подробный текст владельца.\n\nВторой абзац.",
+    gallery: ["woodland-path", "oak-forest"],
+    assistantKnowledge: "Внутренняя справка",
+  });
+  const parsed = parseSiteData("prozhivanie", guide);
+  assert.deepEqual(parsed.items[0], room);
+  assert.equal(parsed.items[0].description, previous);
+  assert.ok(photoReferences("prozhivanie", parsed).includes("woodland-path"));
+  assert.ok(photoReferences("prozhivanie", parsed).includes("oak-forest"));
+  Object.assign(room, { gallery: ["woodland-path", "woodland-path"] });
+  assert.throws(() => parseSiteData("prozhivanie", guide), CmsError);
+});
+
 test("legacy lodging documents gain confirmed fields and a fifth card without replacing owner content", () => {
   const legacy = structuredClone(siteDefaults.prozhivanie);
   legacy.items = legacy.items.filter(({ id }) => id !== "modular");

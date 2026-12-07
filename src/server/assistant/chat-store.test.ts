@@ -85,7 +85,7 @@ test("callbacks require signatures and reject expired signatures", async () => {
     assert.deepEqual(await (await call(0, true)).json(), { status: "duplicate" });
     const [card] = (await readMessages(access.token)).messages.at(-1)!.cards;
     assert.deepEqual(Object.keys(card).sort(), ["photo", "title", "url"]);
-    assert.equal(new URL(card.url).pathname, "/prozhivanie");
+    assert.equal(new URL(card.url).pathname, "/prozhivanie/cottage");
   } finally {
     delete process.env.ASSISTANT_N8N_CALLBACK_KEY;
   }

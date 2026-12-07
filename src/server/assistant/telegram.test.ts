@@ -145,7 +145,7 @@ test("consultation, takeover and close use the same credentials and invalidate p
   assert.match(photo.part.text, /Стандартное размещение — 2 гостя\.\nМаксимальное размещение — 3 гостя\./u);
   assert.ok(photo.part.titleLength > 0);
   assert.deepEqual(photo.part.actions, [
-    { kind: "details", path: "/miniapp/prozhivanie?room=cottage" },
+    { kind: "details", path: "/miniapp/prozhivanie/cottage" },
     { kind: "dates", path: "/miniapp/bronirovanie?room=cottage" },
   ]);
   const history = await miniAppTelegramHistory(second.userId, "test-miniapp-history-key");
@@ -153,7 +153,7 @@ test("consultation, takeover and close use the same credentials and invalidate p
   assert.equal((await ack(photo, "photo_rejected")).status, 200);
   const fallback = await claim();
   assert.equal(fallback.part.photo, undefined);
-  assert.equal(fallback.part.url, "/prozhivanie");
+  assert.equal(fallback.part.url, "/prozhivanie/cottage");
   const { photo: rejectedPhoto, ...textPart } = photo.part;
   assert.match(rejectedPhoto, /^\//);
   assert.deepEqual(fallback.part, textPart);

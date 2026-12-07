@@ -1,6 +1,6 @@
 import type { SiteData } from "@/server/cms/model";
 import type { ManifestoChapter } from "@/content/home";
-import { Fragment, useId } from "react";
+import { Fragment, useId, type Dispatch, type SetStateAction } from "react";
 import { sectionIds, sections, type SectionId } from "@/content/sections";
 import { Field, MoveButtons, moveAt } from "./fields";
 import { PhotosField } from "./photo-field";
@@ -87,9 +87,47 @@ export function SeoFields({
   );
 }
 
+function GalleryFields({ gallery, update, items, draftMedia, uploadPhoto }: SpareMedia & {
+  gallery: string[]; update: (edit: (current: string[]) => string[]) => void;
+}) {
+  const available = items.filter(({ id }) => !gallery.includes(id));
+  return (
+    <>
+      {gallery.length > 0 && <div className="sa-gallery">
+        {gallery.map((id, index) => {
+          const asset = items.find((photo) => photo.id === id);
+          return (
+            <div className="sa-media-card" key={id}>
+              <PhotosField label={`Фотография ${index + 1}`} value={id}
+                items={items.filter((photo) => photo.id === id || !gallery.includes(photo.id))}
+                draftMedia={draftMedia} onUpload={(file) => uploadPhoto(file)}
+                onChange={(photo) => update((current) =>
+                  current.includes(photo) ? current : current.map((entry) => entry === id ? photo : entry))} />
+              <MoveButtons name={asset?.name ?? id} index={index} count={gallery.length}
+                move={(step) => update((current) => {
+                  const position = current.indexOf(id);
+                  return position < 0 ? current : moveAt(current, position, step);
+                })} />
+              <button type="button" className="sa-button"
+                onClick={() => update((current) => current.filter((entry) => entry !== id))}>
+                Убрать из галереи
+              </button>
+            </div>
+          );
+        })}
+      </div>}
+      <PhotosField label="Добавить фотографию из медиатеки" value=""
+        items={available} draftMedia={draftMedia} onUpload={uploadPhoto} optional
+        onChange={(photo) => {
+          if (photo) update((current) => current.includes(photo) ? current : [...current, photo]);
+        }} />
+    </>
+  );
+}
+
 export function GuideFields({
   value, change, items, draftMedia, uploadPhoto, selectedItem,
-}: Change<Guide> & SpareMedia & { selectedItem?: string }) {
+}: SpareMedia & { value: Guide; change: Dispatch<SetStateAction<Guide>>; selectedItem?: string }) {
   return (
     <>
       <section className="sa-panel">
@@ -103,7 +141,7 @@ export function GuideFields({
         {value.action === "enquire" && <AssistantKnowledgeField value={value.assistantKnowledge}
           onChange={(assistantKnowledge) => change({ ...value, assistantKnowledge })} />}
         <PhotosField label="Главная фотография" items={items} draftMedia={draftMedia}
-          value={value.photo} onChange={(photo) => change({ ...value, photo })} onUpload={uploadPhoto} />
+          value={value.photo} onChange={(photo) => change((current) => ({ ...current, photo }))} onUpload={uploadPhoto} />
         <Field label="Подпись к главной фотографии" value={value.caption}
           onChange={(caption) => change({ ...value, caption })} />
         <Field label="Заголовок раздела" value={value.section}
@@ -113,10 +151,12 @@ export function GuideFields({
         <section className="sa-panel" id="site-objects">
           <h2>Карточки объектов</h2>
           {value.items.map((item, index) => {
-            const update = (patch: Partial<Guide["items"][number]>) => change({
-              ...value,
-              items: value.items.map((entry) => entry.id === item.id ? { ...entry, ...patch } : entry),
-            });
+            type Item = Guide["items"][number];
+            const update = (patch: Partial<Item> | ((entry: Item) => Partial<Item>)) => change((current) => ({
+              ...current,
+              items: current.items.map((entry) =>
+                entry.id === item.id ? { ...entry, ...(typeof patch === "function" ? patch(entry) : patch) } : entry),
+            }));
             return (
               <details className="sa-item" key={item.id} open={selectedItem === item.id ? true : undefined}>
                 <summary>{item.name} {!item.visible && <span className="sa-hint">· Снято с публикации</span>}</summary>
@@ -126,13 +166,21 @@ export function GuideFields({
                     onChange={(detail) => update({ detail })} />
                   <Field label="Описание объекта" multiline value={item.description}
                     onChange={(description) => update({ description })} />
+                  {item.room && <Field label="Подробное публичное описание" multiline maxLength={12000}
+                    hint="Показывается на странице объекта. Если оставить поле пустым, будет использовано описание объекта выше."
+                    value={item.publicDescription} onChange={(publicDescription) => update({ publicDescription })} />}
                   {(value.action === "stay" || value.action === "enquire") &&
                     <AssistantKnowledgeField value={item.assistantKnowledge}
                       onChange={(assistantKnowledge) => update({ assistantKnowledge })} />}
                   {item.room && <LodgingFields value={item.lodging} change={(lodging) => update({ lodging })} />}
                   <PhotosField label="Фотография объекта" items={items} draftMedia={draftMedia}
                     value={item.photo} onChange={(photo) => update({ photo: photo || undefined })}
-                    onUpload={uploadPhoto} optional />
+                    onUpload={item.room ? (file) => uploadPhoto(file) : uploadPhoto} optional />
+                  {item.room && <fieldset className="sa-stack">
+                    <legend>Фотогалерея объекта</legend>
+                    <GalleryFields gallery={item.gallery ?? []} items={items} draftMedia={draftMedia} uploadPhoto={uploadPhoto}
+                      update={(edit) => update((entry) => ({ gallery: edit(entry.gallery ?? []) }))} />
+                  </fieldset>}
                   {item.room === "modular" && <p className="sa-hint">
                     Чтобы показать карточку гостям, добавьте описание и фотографию, отметьте «Показывать на странице» и опубликуйте раздел.
                   </p>}
@@ -152,44 +200,10 @@ export function GuideFields({
         </section>
       )}
       {value.gallery && (
-        <section className="sa-panel">
+        <section className="sa-panel sa-stack">
           <h2>Изображения галереи</h2>
-          <div className="sa-gallery">
-            {value.gallery.map((id, index, gallery) => {
-              const asset = items.find((photo) => photo.id === id);
-              return (
-                <div className="sa-media-card" key={id}>
-                  <PhotosField label={`Фотография ${index + 1}`} value={id}
-                    items={items} draftMedia={draftMedia} onUpload={uploadPhoto}
-                    onChange={(photo) => change({
-                      ...value,
-                      gallery: gallery.map((entry, position) => position === index ? photo : entry),
-                    })} />
-                  <MoveButtons name={asset?.name ?? id} index={index} count={gallery.length}
-                    move={(step) => change({ ...value, gallery: moveAt(gallery, index, step) })} />
-                  <button type="button" className="sa-button"
-                    onClick={() => change({ ...value, gallery: gallery.filter((entry) => entry !== id) })}>
-                    Убрать из галереи
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-          <label className="sa-field">
-            Добавить фотографию из медиатеки
-            <select value="" onChange={(event) => change({ ...value, gallery: [...value.gallery!, event.target.value] })}>
-              <option value="" disabled>Выберите фото</option>
-              {items.filter((photo) => !value.gallery?.includes(photo.id)).map((photo) => (
-                <option key={photo.id} value={photo.id}>{photo.name}</option>
-              ))}
-            </select>
-          </label>
-          <PhotosField label="Загрузить новую фотографию в галерею" value=""
-            items={items.filter((photo) => !value.gallery?.includes(photo.id))}
-            draftMedia={draftMedia} onUpload={uploadPhoto} optional
-            onChange={(photo) => {
-              if (photo) change({ ...value, gallery: [...value.gallery!, photo] });
-            }} />
+          <GalleryFields gallery={value.gallery} items={items} draftMedia={draftMedia} uploadPhoto={uploadPhoto}
+            update={(edit) => change((current) => ({ ...current, gallery: edit(current.gallery ?? []) }))} />
         </section>
       )}
     </>

@@ -88,6 +88,10 @@ export function ContentPreview({
             {item.detail && <p>{item.detail}</p>}
             <p>{item.description}</p>
             {photo(item.photo)}
+            {item.publicDescription && <p>{item.publicDescription}</p>}
+            {!!item.gallery?.length && <div className="sa-gallery">
+              {item.gallery.map((id) => <div key={id}>{photo(id)}</div>)}
+            </div>}
           </article>
         ))}
         {value.gallery?.map((id) => <div key={id}>{photo(id)}</div>)}

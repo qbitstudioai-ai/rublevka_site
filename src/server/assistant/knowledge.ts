@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { accommodationHref } from "@/content/stay-request";
 import { getSiteUrl } from "../site-url";
 import { cmsEnabled, publishedSite, contactLinks } from "../cms/public";
 import { isPublishedAccommodation, type SiteData } from "../cms/model";
@@ -21,7 +22,7 @@ export function accommodations(site: SiteData) {
     const lodging = item.lodging;
     const standardCapacity = lodging?.standardCapacity ?? null;
     return {
-      id: item.id, title: item.name, category: item.room ?? null, description: item.description,
+      id: item.id, title: item.name, category: item.room ?? null, description: item.description || item.publicDescription || "",
       capacity: standardCapacity,
       standardCapacity, maximumCapacity: lodging?.maximumCapacity ?? null,
       extraBeds: lodging?.extraBeds ?? null, extraBedPriceRub: lodging?.extraBedPriceRub ?? null,
@@ -31,7 +32,7 @@ export function accommodations(site: SiteData) {
       amenities: lodging?.amenities ?? null, restrictions: lodging?.restrictions ?? null,
       providerCategoryId: null, mapObjectId: null, features: item.detail || null,
       photos: [picture(site, item.photo)].filter((url): url is string => url !== null),
-      url: siteLink("/prozhivanie"),
+      url: siteLink(item.room ? accommodationHref(item.room) : "/prozhivanie"),
       enquiryUrl: item.room ? siteLink("/bronirovanie?room=" + item.room) : siteLink("/bronirovanie"),
     };
   });

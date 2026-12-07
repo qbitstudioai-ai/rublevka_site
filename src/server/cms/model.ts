@@ -62,13 +62,15 @@ export const lodgingSchema = z.strictObject({
 export type CmsItem = Omit<GuideItem, "photo"> & {
   id: string;
   photo?: string;
+  gallery?: string[];
+  publicDescription?: string;
   visible: boolean;
   assistantKnowledge?: string;
   lodging?: z.infer<typeof lodgingSchema>;
 };
 
 export function isPublishedAccommodation(item: CmsItem) {
-  return item.visible && (item.room !== "modular" || Boolean(item.description && item.photo));
+  return item.visible && (item.room !== "modular" || Boolean((item.publicDescription || item.description) && item.photo));
 }
 
 function assertLodgingCounts({ name, lodging }: CmsItem) {
@@ -221,8 +223,10 @@ const guideSchema = z.object({
         name: text(120),
         description: z.string().trim().max(5000),
         detail: optionalText(1000),
+        publicDescription: optionalText(12000),
         room: rooms.optional(),
         photo: id.optional(),
+        gallery: z.array(id).max(250).optional(),
         visible: z.boolean(),
         assistantKnowledge,
         lodging: lodgingSchema.optional(),
@@ -473,7 +477,8 @@ export function parseSiteData<K extends SiteKey>(
   const data = result.data;
   if (
     !unique(data.items.map((item) => item.id)) ||
-    (data.gallery && !unique(data.gallery))
+    (data.gallery && !unique(data.gallery)) ||
+    data.items.some(({ gallery }) => gallery && !unique(gallery))
   ) {
     throw new CmsError(
       "Идентификаторы объектов и фотографии галереи должны быть уникальными.",
@@ -511,6 +516,6 @@ export function photoReferences(key: SiteKey, data: SiteData[SiteKey]) {
   return [
     guide.photo,
     ...(guide.gallery ?? []),
-    ...guide.items.flatMap((item) => (item.photo ? [item.photo] : [])),
+    ...guide.items.flatMap(({ photo, gallery }) => [...(photo ? [photo] : []), ...(gallery ?? [])]),
   ];
 }

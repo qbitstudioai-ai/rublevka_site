@@ -250,7 +250,7 @@ function ownUrl(value, origin) {
 }
 
 const guestActions = new Map([
- ['details', ['Подробнее', /^\/miniapp(?:\/(?:prozhivanie|besedki|banketnye-zaly|banya|uslugi|galereya|kontakty))?$/]],
+ ['details', ['Подробнее', /^\/miniapp(?:\/(?:prozhivanie(?:\/(?:room|cottage|bedrooms|family|modular))?|besedki|banketnye-zaly|banya|uslugi|galereya|kontakty))?$/]],
  ['dates', ['Выбрать даты', /^\/miniapp\/bronirovanie$/]],
  ['map', ['На карте', /^\/miniapp\/karta$/]],
  ['event', ['О мероприятии', /^\/miniapp\/meropriyatiya\/event\/[a-z\d]+(?:-[a-z\d]+)*$/]],

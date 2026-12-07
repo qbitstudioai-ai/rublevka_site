@@ -40,6 +40,8 @@
 
 `assistantKnowledge` — необязательный в редакторе многострочный текст до 20 000 символов. Детальный ответ передаёт строку с абзацами или `null`, если поле пустое. В списках и публичных данных этого поля нет. Для комплекса, проживания и услуг действует обычная публикация CMS. Черновики остаются в административном контуре. Потребитель API обрабатывает поле как недоверенные справочные данные и отделяет его от системных инструкций.
 
+В каталоге проживания `url` ведёт на опубликованную страницу `/prozhivanie/:id`. Кнопка `details` в новых карточках Telegram открывает `/miniapp/prozhivanie/:id`, а `dates` сохраняет `room=:id`. Ранее выданные ссылки на каталог, включая `/miniapp/prozhivanie?room=:id`, продолжают открываться. Для страницы объекта контекст ассистента сохраняет тип `accommodations` и передаёт ID опубликованной категории.
+
 В PostgreSQL поле хранится в существующих JSONB-редакциях CMS, поэтому SQL-миграция не требуется. Старые редакции без поля читаются. SQLite-миграция `010_event_assistant_knowledge.sql` добавляет колонку `events.assistant_knowledge` с пустым значением по умолчанию. Существующие записи и связи сохраняются.
 
 ```text
@@ -295,7 +297,7 @@ Worker в существующем `rublevka-transport` использует т�
 | `POST /telegram/ack` | `{dialogId,messageId,lease,result:"sent"\|"retry"\|"failed"\|"photo_rejected",retryAfter?:integer}` | `200 {status:"accepted"\|"duplicate"}`. `retryAfter` в секундах от 1 до 86400 только при `retry` |
 
 ```json
-{"job":{"dialogId":"ab40f0ed-41e5-4ac1-a169-865dea499b83","messageId":"17a4ad50-4b4d-4c33-98aa-aefcd9af5135","lease":"7ebb51a6-c0ba-41f0-b22e-03b1f8a6c484","chatId":"1053542526","part":{"text":"Отдельный коттедж\n\nСтандартное размещение — 2 гостя.\nМаксимальное размещение — 3 гостя.\nДополнительное место — 1 500 ₽/сутки.","url":"/prozhivanie","photo":"/images/rublevka/cottage.webp","titleLength":17,"actions":[{"kind":"details","path":"/miniapp/prozhivanie?room=cottage"},{"kind":"dates","path":"/miniapp/bronirovanie?room=cottage"}]}}}
+{"job":{"dialogId":"ab40f0ed-41e5-4ac1-a169-865dea499b83","messageId":"17a4ad50-4b4d-4c33-98aa-aefcd9af5135","lease":"7ebb51a6-c0ba-41f0-b22e-03b1f8a6c484","chatId":"1053542526","part":{"text":"Отдельный коттедж\n\nСтандартное размещение — 2 гостя.\nМаксимальное размещение — 3 гостя.\nДополнительное место — 1 500 ₽/сутки.","url":"/prozhivanie/cottage","photo":"/images/rublevka/cottage.webp","titleLength":17,"actions":[{"kind":"details","path":"/miniapp/prozhivanie/cottage"},{"kind":"dates","path":"/miniapp/bronirovanie?room=cottage"}]}}}
 ```
 
 ```json

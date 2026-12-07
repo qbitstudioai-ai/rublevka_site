@@ -3,6 +3,8 @@ import type { MetadataRoute } from "next";
 import { getSiteUrl, isIndexingEnabled } from "@/server/site-url";
 import { publicContent } from "@/server/cms/public";
 import { sectionIds } from "@/content/sections";
+import { accommodationHref } from "@/content/stay-request";
+import { isPublishedAccommodation } from "@/server/cms/model";
 import { privacyLinks } from "../../events-original/lib/shared/privacy-links";
 
 export const dynamic = "force-dynamic";
@@ -16,6 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     publicContent("book"),
     ...sectionIds.map((id) => publicContent(id)),
   ]);
+  const lodging = pages[sectionIds.indexOf("prozhivanie")];
   return [
     { url: new URL("/karta", getSiteUrl()).href },
     ...privacyLinks.map(({ href }) => ({ url: new URL(href, getSiteUrl()).href })),
@@ -31,5 +34,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...sectionIds
       .filter((_, index) => pages[index].indexable)
       .map((id) => ({ url: new URL("/" + id, getSiteUrl()).href })),
+    ...(lodging.indexable ? lodging.items.flatMap((item) =>
+      item.room && isPublishedAccommodation(item) ? [{ url: new URL(accommodationHref(item.room), getSiteUrl()).href }] : []) : []),
   ];
 }

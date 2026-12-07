@@ -298,6 +298,8 @@
   font: 600 0.95rem/1.35 var(--reading);
 }
 .photo-grid b { color: var(--wine); }
+.photo-grid-cover li:first-child { grid-column: 1 / -1; }
+.photo-grid-cover figure { aspect-ratio: 16 / 9; }
 .photo-viewer {
   width: min(92vw, 76rem);
   max-height: 94dvh;
@@ -308,6 +310,7 @@
 }
 .photo-viewer::backdrop { background: #090604e8; }
 .photo-viewer figure { height: min(72dvh, 62vw); }
+.viewer-image { touch-action: pan-y pinch-zoom; }
 .photo-viewer img { width: 100%; height: 100%; object-fit: contain; }
 .photo-viewer button {
   min-width: 46px;
@@ -319,7 +322,7 @@
 }
 .viewer-close { display: block; margin: 0 0 0.6rem auto; padding-inline: 1rem; }
 .viewer-tools { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 0.6rem; }
-.viewer-tools p { margin: 0; font: 0.95rem/1.35 var(--utility); text-align: center; }
+.viewer-tools p { flex: 1; margin: 0; font: 0.95rem/1.35 var(--utility); text-align: center; }
 .contacts-list {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);

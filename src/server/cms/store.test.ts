@@ -523,7 +523,7 @@ test("legacy lodging revisions preserve distinct owner edits through read, publi
     const { resolveCards } = await import("../assistant/chat-contract");
     const [card] = await resolveCards([{ type: "accommodation", id: "modular" }]);
     assert.deepEqual(card.telegram?.actions, [
-      { kind: "details", path: "/miniapp/prozhivanie?room=modular" },
+      { kind: "details", path: "/miniapp/prozhivanie/modular" },
       { kind: "dates", path: "/miniapp/bronirovanie?room=modular" },
     ]);
     assert.equal((await request("accommodations/room")).assistantKnowledge, draft.items[0].assistantKnowledge);
@@ -621,6 +621,34 @@ test("the rollback procedure projects and restores every lodging edition and rej
     const { draft, published, previous } = before;
     await db.update(cmsSiteDocuments).set({ draft, published, previous }).where(key);
   }
+});
+
+test("an accommodation gallery is private until published, validated against media, and restored with its edition", async () => {
+  const current = await readDocument("prozhivanie");
+  const draft = structuredClone(current.published);
+  const item = draft.items.find(({ id }) => id === "bedrooms")!;
+  const original = structuredClone(item);
+  item.publicDescription = "Подробное описание владельца для проверки.";
+  item.assistantKnowledge = "Сведения ассистента, доступные в закрытом API.";
+  item.gallery = ["missing-gallery-photo"];
+  const invalid = await saveDraft("prozhivanie", draft, current.revision, editor);
+  await assert.rejects(publishDraft("prozhivanie", invalid.revision, admin), /Сначала опубликуйте выбранные фотографии/u);
+  assert.deepEqual((await readPublished("prozhivanie")).items.find(({ id }) => id === item.id), original);
+
+  item.gallery = ["woodland-path", "oak-forest"];
+  const saved = await saveDraft("prozhivanie", draft, invalid.revision, editor);
+  const published = await publishDraft("prozhivanie", saved.revision, admin);
+  const publicItem = (await readPublished("prozhivanie", true)).items.find(({ id }) => id === item.id)!;
+  assert.deepEqual(publicItem.gallery, item.gallery);
+  assert.equal(publicItem.photo, original.photo);
+  assert.equal(publicItem.publicDescription, item.publicDescription);
+  assert.equal(publicItem.description, original.description);
+  assert.ok(!Object.hasOwn(publicItem, "assistantKnowledge"));
+  const removed = await restorePublished("prozhivanie", published.revision, admin);
+  assert.deepEqual((await readPublished("prozhivanie")).items.find(({ id }) => id === item.id), original);
+  assert.ok((await readPublished("media")).items.some(({ id }) => id === "woodland-path"));
+  await restorePublished("prozhivanie", removed.revision, admin);
+  assert.deepEqual((await readPublished("prozhivanie")).items.find(({ id }) => id === item.id), item);
 });
 
 test("publishing checks CMS dimensions against the stored image", async () => {

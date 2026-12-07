@@ -39,6 +39,12 @@ test("knowledge keeps legacy capacity and finds six-guest stays by maximum capac
   assert.deepEqual(data.items.map((item) => "capacity" in item && [
     item.id, item.capacity, item.standardCapacity, item.maximumCapacity, item.extraBeds, item.extraBedPriceRub,
   ]), [["bedrooms", 4, 4, 6, 2, 1500], ["family", 6, 6, 8, 2, 1500]]);
+  assert.deepEqual(data.items.map((item) => "url" in item && new URL(item.url).pathname),
+    ["/prozhivanie/bedrooms", "/prozhivanie/family"]);
+  const cottage = (await knowledge("accommodations", "cottage", new URLSearchParams())).data;
+  assert.ok("url" in cottage && "enquiryUrl" in cottage);
+  assert.equal(new URL(cottage.url).pathname, "/prozhivanie/cottage");
+  assert.equal(new URL(cottage.enquiryUrl).searchParams.get("room"), "cottage");
   await assert.rejects(knowledge("accommodations", "modular", new URLSearchParams()), { code: "not_found" });
   await assert.rejects(resolveCards([{ type: "accommodation", id: "modular" }]), { code: "invalid_card" });
 });
@@ -52,6 +58,13 @@ test("capacity always mirrors standardCapacity even with an older number in CMS"
   assert.equal(accommodations(site)[0].capacity, null);
 });
 
+test("a published accommodation with only a detailed description keeps that text for the assistant", () => {
+  const site = structuredClone(siteDefaults);
+  const item = site.prozhivanie.items.find(({ id }) => id === "modular")!;
+  Object.assign(item, { visible: true, photo: "cottage", publicDescription: "Подробный текст." });
+  assert.equal(accommodations(site).find(({ id }) => id === item.id)?.description, item.publicDescription);
+});
+
 test("booking context validates partial dates and published categories", async () => {
   process.env.CMS_ENABLED = "false";
   const base = { id: "68012265-400f-4edb-be2a-896de907f84d", text: "Подскажите" };
@@ -61,6 +74,10 @@ test("booking context validates partial dates and published categories", async (
   });
   assert.equal(guestMessage.safeParse({ ...base, context: { path: "/bronirovanie", stay: { arrival: "2099-02-30" } } }).success, false);
   assert.deepEqual(await pageContext({ path: "/admin/site" }), { route: "/", type: "other", id: null, stay: null });
+  assert.deepEqual(await pageContext({ path: "/prozhivanie/cottage" }), {
+    route: "/prozhivanie/cottage", type: "accommodations", id: "cottage", stay: null,
+  });
+  assert.deepEqual(await pageContext({ path: "/prozhivanie/modular" }), { route: "/", type: "other", id: null, stay: null });
 });
 
 test("the assistant callback retains a modular booking preference in memory", () => {
@@ -97,6 +114,7 @@ test("resolves all six Telegram categories through the catalog and event API", a
     assert.match(home.photo!, /\/house-oaks\.jpg$/);
     assert.match(home.telegram!.text, /Стандартное размещение — 2 гостя\.\nМаксимальное размещение — 3 гостя\.\nДополнительное место — 1\s500 ₽\/сутки\./u);
     assert.deepEqual(home.telegram!.actions.map(({ kind }) => kind), ["details", "dates"]);
+    assert.equal(home.telegram!.actions[0].path, "/miniapp/prozhivanie/room");
     assert.match(gazebo.telegram!.text, /до 25 гостей\nОбъект №16/u);
     assert.deepEqual(gazebo.telegram!.actions.at(-1), { kind: "map", path: "/miniapp/karta" });
     assert.equal(gazebo.photo, undefined);

@@ -12,6 +12,7 @@ type Contact = ReturnType<typeof contactLinks>;
 import { type SectionId } from "@/content/sections";
 import { mediaCatalog } from "@/content/media";
 import { miniAppHref } from "@/content/miniapp";
+import { accommodationHref } from "@/content/stay-request";
 import {
   bookingHref,
   publicNavigation,
@@ -20,6 +21,7 @@ import {
 import { MediaFrame } from "../ui/media-frame";
 import { BookReturn } from "./book-return";
 import { PhotoGallery } from "./gallery";
+import { accommodationSummary } from "./accommodation-facts";
 import { GroveFooter } from "../../../events-original/components/GroveFooter";
 
 type GuideLocation = PublicNavigationId;
@@ -153,6 +155,8 @@ function ObjectCard({
   mini: boolean;
 }) {
   const booking = `/bronirovanie?room=${item.room}`;
+  const summary = lodging ? accommodationSummary(item) : undefined;
+  const details = item.room && accommodationHref(item.room);
   return (
     <article id={lodging ? item.id : undefined} className="guide-object" data-photo={Boolean(item.photo)}>
       {item.photo && (
@@ -174,14 +178,18 @@ function ObjectCard({
           </dl>
         )}
         {!lodging && <p>{item.description}</p>}
-        {item.room && (
-          <Link
-            className="guide-action"
-            href={mini ? miniAppHref(booking) : booking}
-            aria-label={`Выбрать даты: ${item.name}`}
-          >
-            Выбрать даты{!lodging && " →"}
-          </Link>
+        {summary && <p className="lodging-card-summary">{summary}</p>}
+        {details && (
+          <div className="lodging-card-actions">
+            <Link className="guide-action lodging-more" href={mini ? miniAppHref(details) : details}
+              aria-label={`Подробнее: ${item.name}`}>
+              Подробнее
+            </Link>
+            <Link className="guide-action" href={mini ? miniAppHref(booking) : booking}
+              aria-label={`Выбрать даты: ${item.name}`}>
+              Выбрать даты
+            </Link>
+          </div>
         )}
       </div>
     </article>

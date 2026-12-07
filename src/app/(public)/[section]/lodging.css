@@ -82,7 +82,7 @@
 .guide-prozhivanie .guide-object { border-radius: var(--lodging-card-radius); }
 .guide-prozhivanie .guide-object-copy {
   display: grid;
-  grid-template-rows: 1fr auto 1fr;
+  grid-template-rows: 1fr auto auto 1fr;
   align-items: center;
   justify-items: stretch;
   gap: clamp(0.55rem, 1.1vw, 1.25rem);
@@ -108,13 +108,29 @@
   overflow-wrap: anywhere;
 }
 .guide-prozhivanie .guide-object .guide-action {
-  grid-row: 3;
-  align-self: start;
   min-height: clamp(2.75rem, 4.15vw, 4.75rem);
   margin: 0;
   padding: 0.5rem;
   font-size: clamp(1rem, 1.72vw, 1.9rem);
 }
+.guide-prozhivanie .guide-object .lodging-card-summary {
+  grid-row: 3;
+  margin: 0;
+  color: var(--ink);
+}
+.lodging-card-actions {
+  grid-row: 4;
+  align-self: start;
+  display: grid;
+  gap: var(--lodging-action-gap, 0.45rem);
+}
+.guide-prozhivanie .guide-object .lodging-more {
+  color: var(--wine);
+  background: transparent;
+  border-color: var(--wine);
+  box-shadow: none;
+}
+.guide-prozhivanie .guide-object .lodging-more:hover { background: var(--paper-light); }
 .lodging-facts {
   width: min(60rem, calc(100% - 2 * var(--grove-gutter)));
   margin: clamp(1.6rem, 3vw, 3rem) auto 0;
@@ -133,6 +149,46 @@
 .lodging-facts dl { display: grid; gap: 0.75rem; margin: 0.25rem 0 0.85rem; }
 .lodging-facts dt { font-weight: 700; }
 .lodging-facts dd { margin: 0.25rem 0 0; }
+
+.lodging-profile {
+  --lodging-profile-width: 68rem;
+  --lodging-profile-gap: clamp(1rem, 2.2vw, 1.8rem);
+  display: grid;
+  gap: var(--lodging-profile-gap);
+  max-width: var(--lodging-profile-width);
+}
+.lodging-profile-title {
+  padding: var(--lodging-profile-gap);
+  color: var(--ink);
+  background: var(--grove-paper);
+  border: var(--grove-frame);
+  border-radius: var(--grove-radius);
+}
+.lodging-profile-info {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.lodging-profile-info section + section { margin-block-start: var(--lodging-profile-gap); }
+.lodging-profile-info h2 {
+  margin: 0;
+  color: var(--wine);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  line-height: 1.1;
+}
+.lodging-profile-info p { margin: 0.65rem 0 0; }
+.lodging-profile-info .guide-action,
+.lodging-profile-gallery .guide-action { margin-block-start: var(--lodging-profile-gap); }
+.lodging-profile-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--lodging-profile-gap);
+  margin: var(--lodging-profile-gap) 0 0;
+}
+.lodging-profile-facts dt { font-weight: 700; }
+.lodging-profile-facts dd { margin: 0; }
+.lodging-profile-gallery { padding: 0; }
 
 @media (min-width: 761px) {
   .guide-prozhivanie .guide-plate::before {

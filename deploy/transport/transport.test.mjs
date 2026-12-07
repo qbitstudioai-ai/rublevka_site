@@ -124,7 +124,7 @@ test("delivers formatted private cards with the same Mini App keyboard on photo 
   const text = "🌿 Дом <b>&</b>\n\nОписание";
   const job = { chatId: "1053542526", messageId: "message", dialogId: "dialog", lease: "lease",
     part: { text, photo: "/images/house.webp", url: "/prozhivanie", titleLength: 15, actions: [
-      { kind: "details", path: "/miniapp/prozhivanie?room=cottage" },
+      { kind: "details", path: "/miniapp/prozhivanie/cottage" },
       { kind: "dates", path: "/miniapp/bronirovanie?room=cottage" },
       { kind: "map", path: "https://elsewhere.example/miniapp/karta" },
     ] } };
@@ -146,7 +146,7 @@ test("delivers formatted private cards with the same Mini App keyboard on photo 
     assert.deepEqual(body[withPhoto ? "caption_entities" : "entities"], [{ type: "bold", offset: 0, length: 15 }]);
     assert.equal(body.parse_mode, undefined);
     assert.deepEqual(body.reply_markup.inline_keyboard, [[
-      { text: "Подробнее", web_app: { url: "https://site.example/miniapp/prozhivanie?room=cottage" } },
+      { text: "Подробнее", web_app: { url: "https://site.example/miniapp/prozhivanie/cottage" } },
       { text: "Выбрать даты", web_app: { url: "https://site.example/miniapp/bronirovanie?room=cottage" } },
     ]]);
   }

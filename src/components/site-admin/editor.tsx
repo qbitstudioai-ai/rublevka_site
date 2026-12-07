@@ -43,7 +43,9 @@ export function ContentEditor({
   const [mediaLinked, setMediaLinked] = useState(initialMediaLinked);
   const [draftMediaIds, setDraftMediaIds] = useState(draftMedia);
   const [preview, setPreview] = useState(false);
-  const [uploading, setUploading] = useState(false);
+  const [mediaLibraryUploading, setMediaLibraryUploading] = useState(false);
+  const [pendingUploads, setPendingUploads] = useState(0);
+  const uploading = mediaLibraryUploading || pendingUploads > 0;
   const previewRegion = useRef<HTMLDivElement>(null);
   const [message, setMessage] = useState<{ text: string; error?: true }>();
   const [pending, startTransition] = useTransition();
@@ -134,7 +136,7 @@ export function ContentEditor({
     ? value as SiteData["media"]
     : mediaValue;
   async function uploadPhoto(file: File, currentId?: string) {
-    setUploading(true);
+    setPendingUploads((count) => count + 1);
     try {
       const response = await fetch("/admin/site/media/upload", {
         method: "POST",
@@ -174,7 +176,7 @@ export function ContentEditor({
         : [...current, asset.id]);
       return asset.id;
     } finally {
-      setUploading(false);
+      setPendingUploads((count) => count - 1);
     }
   }
 
@@ -222,14 +224,16 @@ export function ContentEditor({
           )}
           {!seoOnly && documentKey === "media" && (
             <MediaLibrary value={value as SiteData["media"]} draftMedia={[...currentDraftMedia]}
-              uploading={uploading} setUploading={setUploading}
+              uploading={uploading} setUploading={setMediaLibraryUploading}
               uploadPhoto={uploadPhoto}
               change={(update) => setValue((current) =>
                 typeof update === "function" ? update(current as SiteData["media"]) : update
               )} />
           )}
           {!seoOnly && metadata && (
-            <GuideFields value={metadata} change={setValue} selectedItem={selectedItem} {...photos} />
+            <GuideFields value={metadata} change={(update) => setValue((current) =>
+              typeof update === "function" ? update(current as SiteData[SectionId]) : update)}
+              selectedItem={selectedItem} {...photos} />
           )}
           {newPhotos.length > 0 && (
             <section className="sa-panel sa-stack" id="new-photo-details" aria-labelledby="new-photo-heading">

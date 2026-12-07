@@ -86,7 +86,7 @@ export function serviceTelegramCapacity(details: string | null) {
 
 export function withTelegramCard(card: Card, info: {
   description?: string; capacity?: { count: number; maximum?: boolean } | null; service?: { id: string; section: string };
-  detailsUrl?: string; datesUrl?: string; event?: EventFacts;
+  datesUrl?: string; event?: EventFacts;
   lodging?: { standardCapacity: number | null; maximumCapacity: number | null; extraBedPriceRub: number | null };
 } = {}): StoredCard {
   const cleanTitle = singleLine(card.title);
@@ -113,7 +113,7 @@ export function withTelegramCard(card: Card, info: {
   }
   if (facts.length) blocks.push(facts.join("\n"));
 
-  const primary = primaryTelegramAction(info.detailsUrl ?? card.url);
+  const primary = primaryTelegramAction(card.url);
   const actions = [primary, info.datesUrl ? action("dates", info.datesUrl) : null,
     marker ? action("map", "/karta") : null, primary?.kind === "event" ? action("events", "/meropriyatiya") : null]
     .filter((entry): entry is TelegramCardAction => entry !== null);
