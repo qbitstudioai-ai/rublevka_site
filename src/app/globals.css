@@ -302,6 +302,12 @@ h2 {
 .close-dialog {
   min-width: var(--tap);
   min-height: var(--tap);
+}
+.folio-nav button {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.close-dialog {
   font-size: 1.6rem;
 }
 .contents {
@@ -460,11 +466,6 @@ h2 {
   text-align: center;
   text-wrap: balance;
   overflow-wrap: anywhere;
-}
-.folio-nav .manifesto-return {
-  font-size: inherit;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
 }
 .folio-nav .manifesto-return span::before,
 .folio-nav .manifesto-return span::after {
@@ -761,6 +762,19 @@ h2 {
     animation: mobile-turn var(--turn) var(--curve) reverse both;
   }
 }
+@media (max-width: 420px) {
+  /* Keep the page controls clear of the chat launcher on narrow screens. */
+  .folio-nav,
+  .manifesto .folio-nav {
+    align-self: stretch;
+    gap: 0;
+    padding-inline-end: calc(var(--tap) + var(--reading-pad) + var(--rhythm));
+  }
+  .folio-nav > span::before,
+  .folio-nav > span::after {
+    margin-inline: 0.25em;
+  }
+}
 @media (max-width: 640px) and (max-height: 700px) {
   .index.spread { padding-top: max(env(safe-area-inset-top), 2.6cqh); }
   .index .carving { height: 25.5cqh; }
@@ -803,7 +817,6 @@ h2 {
 }
 
 .book-dates { display:inline-flex;align-items:center;justify-content:center;text-decoration:none; }
-.folio-nav .turn-next {font:inherit;text-decoration:underline;text-underline-offset:.2em;}
 .chapter-photo-caption {
   position: absolute;
   inset: auto 4% 4%;

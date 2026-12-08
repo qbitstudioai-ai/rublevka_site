@@ -20,7 +20,7 @@ test("the closed cover presents the exact Rublevka invitation", () => {
   assert.match(markup, /Окунуться в волшебство загородного отдыха/);
 });
 
-test("the fourth leaf uses only the lower next-chapter arrow", () => {
+test("the fourth leaf labels the lower page-turn buttons", () => {
   const chapter = chapters[3];
   assert.equal(chapter.layout, "closing");
   if (chapter.layout !== "closing") return;
@@ -36,6 +36,6 @@ test("the fourth leaf uses only the lower next-chapter arrow", () => {
     />,
   );
 
-  assert.doesNotMatch(markup, /Листать дальше/);
-  assert.match(markup, /aria-label="Следующая глава"/);
+  assert.match(markup, /<button[^>]*>Назад<\/button>/);
+  assert.match(markup, /<button[^>]*>Вперед<\/button>/);
 });

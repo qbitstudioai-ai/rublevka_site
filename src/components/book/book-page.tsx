@@ -123,27 +123,16 @@ export function BookPage({
         )}
         <nav className="folio-nav" aria-label="Страницы книги">
           {index > 0 && (
-            <button
-              onClick={() => select(index - 1)}
-              aria-label="Предыдущая глава"
-            >
-              ←
+            <button onClick={() => select(index - 1)}>
+              Назад
             </button>
           )}
           <span aria-label={`Глава ${index + 1} из ${count}`}>
             {roman(index + 1)} / {roman(count)}
           </span>
-          {opening && (
-            <button className="turn-next" onClick={() => select(index + 1)}>
-              Листать дальше →
-            </button>
-          )}
-          {index > 0 && index + 1 < count && (
-            <button
-              onClick={() => select(index + 1)}
-              aria-label="Следующая глава"
-            >
-              →
+          {index + 1 < count && (
+            <button onClick={() => select(index + 1)}>
+              Вперед
             </button>
           )}
           {manifesto && (
