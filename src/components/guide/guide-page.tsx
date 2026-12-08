@@ -1,4 +1,6 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
+import { getGuideBanner, getGuideDescription } from "@/content/guide-banner";
 import { siteDefaults } from "@/server/cms/defaults";
 import { isPublishedAccommodation, type SiteData } from "@/server/cms/model";
 import {
@@ -99,41 +101,35 @@ export function GuestAction({
   );
 }
 function PageHeading({
-  id,
   page,
-  contact,
   catalog,
   lodging,
-  mini,
+  banner,
+  intro,
+  children,
+  actions,
 }: {
-  id: SectionId;
   page: Page;
-  contact: Contact;
   catalog: MediaCatalog;
   lodging: boolean;
-  mini: boolean;
+  banner: ReturnType<typeof getGuideBanner>;
+  intro: string;
+  children?: ReactNode;
+  actions?: ReactNode;
 }) {
   const photo = catalogAsset(catalog, page.photo);
   const defaultHouse = mediaCatalog["house-oaks"];
   const defaultLodgingCrop =
     lodging && photo.src === defaultHouse.src && photo.focalPoint === defaultHouse.focalPoint;
+  const heroClass = banner ? "guide-hero--standard guide-hero--section" : lodging ? "guide-hero--standard" : "";
 
   return (
-    <div className="guide-hero">
+    <div className={`guide-hero ${heroClass}`.trim()}>
       <div className="guide-heading">
-        {!lodging && !mini && <BookReturn />}
-        <h1>{page.heading}</h1>
-        <p>
-          {page.action === "map" && page.intro === siteDefaults.kontakty.intro
-            ? contact.address + "."
-            : page.intro}
-        </p>
-        {!lodging && <GuestAction action={page.action} contact={contact} mini={mini} />}
-        {id === "kontakty" && hasGuestRules(contact.guestInformation) && (
-          <Link className="guest-rules-link" href={mini ? miniAppHref(guestRulesHref) : guestRulesHref}>
-            {guestRulesTitle + " →"}
-          </Link>
-        )}
+        {children}
+        <h1>{banner?.heading ?? page.heading}</h1>
+        <p>{banner?.subtitle ?? intro}</p>
+        {actions}
       </div>
       <div className="guide-plate">
         <MediaFrame
@@ -142,11 +138,11 @@ function PageHeading({
           sizes={
             lodging
               ? "(max-width: 760px) 100vw, 73vw"
-              : "(max-width: 760px) 94vw, 100vw"
+              : banner ? "100vw" : "(max-width: 760px) 94vw, 100vw"
           }
           eager
         />
-        <p className={lodging ? "visually-hidden" : undefined}>{page.caption}</p>
+        {!banner && <p className={lodging ? "visually-hidden" : undefined}>{page.caption}</p>}
       </div>
     </div>
   );
@@ -261,6 +257,18 @@ export function GuestGuide({
   mini?: boolean;
 }) {
   const lodging = id === "prozhivanie";
+  const banner = mini ? undefined : getGuideBanner(id, page.banner);
+  const intro = page.action === "map" && page.intro === siteDefaults.kontakty.intro
+    ? contact.address + "." : page.intro;
+  const description = banner && getGuideDescription(banner, page.heading, intro, page.body);
+  const actions = !lodging && <>
+    <GuestAction action={page.action} contact={contact} mini={mini} />
+    {id === "kontakty" && hasGuestRules(contact.guestInformation) && (
+      <Link className="guest-rules-link" href={mini ? miniAppHref(guestRulesHref) : guestRulesHref}>
+        {guestRulesTitle + " →"}
+      </Link>
+    )}
+  </>;
   const items = page.items.filter((item) => lodging ? isPublishedAccommodation(item) : item.visible);
   const describedStays = lodging ? items.filter(({ detail, description }) => detail || description) : [];
 
@@ -271,10 +279,22 @@ export function GuestGuide({
       </a>
       {!mini && <GuideHeader id={id} />}
       <main className="guide-body" id="guest-content">
-        <PageHeading id={id} page={page} contact={contact} catalog={catalog} lodging={lodging} mini={mini} />
-        {!lodging && page.body && <p className="guide-editorial">{page.body}</p>}
+        <PageHeading page={page} catalog={catalog} lodging={lodging} intro={intro} banner={banner} actions={!banner && actions}>
+          {!banner && !lodging && !mini && <BookReturn />}
+        </PageHeading>
+        {(banner || lodging) && <div className="guide-divider" aria-hidden="true" />}
+        {description ? (
+          <div className="guide-editorial guide-section-intro">
+            <div className="guide-section-copy">
+              {description.heading && <h2>{description.heading}</h2>}
+              {description.paragraphs.map((text) => <p key={text}>{text}</p>)}
+              <p className="guide-section-caption">{page.caption}</p>
+              <div className="guide-section-actions">{actions}<BookReturn /></div>
+            </div>
+          </div>
+        ) : !lodging && page.body && <p className="guide-editorial">{page.body}</p>}
         <section
-          className="guide-details"
+          className={banner || lodging ? "guide-details guide-details--after-divider" : "guide-details"}
           id="guide-details"
           aria-labelledby="detail-title"
         >

@@ -9,18 +9,20 @@
   --grove-focus: #32758c;
   --grove-type: Georgia, "Times New Roman", serif;
   --grove-paper: #f1d29a var(--grove-paper-image) center / 32rem;
-  --grove-frame: 4px double #a76c32;
+  --grove-frame-width: 4px;
+  --grove-frame: var(--grove-frame-width) double #a76c32;
   --grove-rim: 1px solid #ffda91;
   --grove-radius: clamp(1rem, 1.7vw, 1.75rem);
   --grove-shadow: 0 0.2rem 0.65rem #100a0659;
   --grove-gutter: clamp(0.75rem, 1.45vw, 1.75rem);
+  --grove-header-gutter: clamp(0.35rem, 1.2vw, 1.2rem);
 }
 
 :is(.guide-bar, .public-site-header) {
   position: sticky;
   z-index: 30;
   top: 0;
-  margin-inline: clamp(0.35rem, 1.2vw, 1.2rem);
+  margin-inline: var(--grove-header-gutter);
   color: var(--grove-ink);
   background: var(--grove-paper);
   border: var(--grove-frame);
@@ -199,7 +201,7 @@
   :is(.small-nav-date, .public-site-menu-booking) { font-weight: 700 !important; }
 }
 @media (max-width: 760px) {
-  :is(.guide-bar, .public-site-header) { margin-inline: 0; }
+  :is(.guest-guide, .public-site-shell) { --grove-header-gutter: 0rem; }
   :is(.guide-bar-inner, .public-site-header-inner) {
     min-height: 4.1rem;
     gap: 0.45rem;

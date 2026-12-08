@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { GuideItem, GuidePage } from "@/content/guest-guide";
+import { guideBannerLimits } from "@/content/guide-banner";
 import {
   eventsChapter,
   manifestoChapter,
@@ -96,6 +97,7 @@ export type CmsGuide = Omit<GuidePage, "items" | "photo" | "gallery"> & {
   items: CmsItem[];
   gallery?: string[];
   body?: string;
+  banner?: { heading?: string; subtitle?: string };
   assistantKnowledge?: string;
   indexable: boolean;
 };
@@ -211,6 +213,10 @@ const guideSchema = z.object({
   heading: text(100),
   intro: text(1000),
   body: optionalText(12000),
+  banner: z.object({
+    heading: optionalText(guideBannerLimits.heading),
+    subtitle: optionalText(guideBannerLimits.subtitle),
+  }).optional(),
   assistantKnowledge,
   photo: id,
   caption: text(300),

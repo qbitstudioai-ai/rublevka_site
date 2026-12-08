@@ -20,6 +20,16 @@ test("all current static content can be imported into the CMS", () => {
   }
 });
 
+test("short banner copy survives CMS validation without replacing the existing title or descriptions", () => {
+  const legacy = { ...siteDefaults["banketnye-zaly"], body: "Подробное описание владельца." };
+  const banner = { heading: "Праздник среди дубов", subtitle: "Тёплые встречи в любое время года" };
+  assert.deepEqual(parseSiteData("banketnye-zaly", legacy), legacy);
+  assert.deepEqual(parseSiteData("banketnye-zaly", { ...legacy, banner }), { ...legacy, banner });
+  assert.throws(() => parseSiteData("banketnye-zaly", {
+    ...legacy, banner: { ...banner, subtitle: "А".repeat(57) },
+  }), CmsError);
+});
+
 test("lodging keeps its separate main photo, public description and ordered gallery", () => {
   const guide = structuredClone(siteDefaults.prozhivanie);
   const room = guide.items[0];

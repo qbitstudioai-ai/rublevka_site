@@ -1,5 +1,6 @@
 import type { SiteData } from "@/server/cms/model";
 import type { ManifestoChapter } from "@/content/home";
+import { getGuideBanner, guideBannerLimits } from "@/content/guide-banner";
 import { Fragment, useId, type Dispatch, type SetStateAction } from "react";
 import { isObjectGuideSection, sectionIds, sections, type SectionId } from "@/content/sections";
 import { Field, MoveButtons, moveAt } from "./fields";
@@ -128,13 +129,23 @@ function GalleryFields({ gallery, update, items, draftMedia, uploadPhoto }: Spar
 export function GuideFields({
   section, value, change, items, draftMedia, uploadPhoto, selectedItem,
 }: SpareMedia & { section: SectionId; value: Guide; change: Dispatch<SetStateAction<Guide>>; selectedItem?: string }) {
+  const banner = getGuideBanner(section);
   return (
     <>
       <section className="sa-panel">
         <h2>Страница</h2>
+        {banner && <>
+          <Field label="Заголовок баннера" value={value.banner?.heading ?? banner.heading}
+            maxLength={guideBannerLimits.heading} hint="Пустое поле возвращает утверждённый заголовок баннера."
+            onChange={(heading) => change((current) => ({ ...current, banner: { ...current.banner, heading } }))} />
+          <Field label="Подзаголовок баннера" value={value.banner?.subtitle ?? banner.subtitle}
+            maxLength={guideBannerLimits.subtitle} hint="Пустое поле возвращает утверждённый подзаголовок."
+            onChange={(subtitle) => change((current) => ({ ...current, banner: { ...current.banner, subtitle } }))} />
+        </>}
         <Field label="Заголовок страницы" value={value.heading}
+          hint={banner ? "Используется в описании, Mini App и в структурированных данных сайта." : undefined}
           onChange={(heading) => change({ ...value, heading })} />
-        <Field label="Краткое описание" multiline value={value.intro}
+        <Field label={banner ? "Введение" : "Краткое описание"} multiline value={value.intro}
           onChange={(intro) => change({ ...value, intro })} />
         <Field label="Основной текст" multiline value={value.body}
           onChange={(body) => change({ ...value, body })} />

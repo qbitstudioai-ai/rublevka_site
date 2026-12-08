@@ -1,5 +1,6 @@
 import type { CmsMedia, SiteData, SiteKey } from "@/server/cms/model";
 import { sections, type SectionId } from "@/content/sections";
+import { getGuideBanner, getGuideDescription } from "@/content/guide-banner";
 import { Photo } from "./fields";
 import { ManifestoText } from "../book/manifesto-text";
 
@@ -73,13 +74,18 @@ export function ContentPreview({
     );
   }
   const value = data as SiteData[SectionId];
+  const banner = getGuideBanner(document, value.banner);
+  const description = banner && getGuideDescription(banner, value.heading, value.intro, value.body);
   return (
     <section className="sa-panel sa-preview">
       <h2>Предпросмотр страницы</h2>
       <article className="sa-stack">
-        <h3>{value.heading}</h3>
-        <p>{value.intro}</p>
-        {value.body && <p>{value.body}</p>}
+        <h3>{banner?.heading ?? value.heading}</h3>
+        {banner && <p>{banner.subtitle}</p>}
+        {description?.heading && <h4>{description.heading}</h4>}
+        {description
+          ? description.paragraphs.map((text) => <p key={text}>{text}</p>)
+          : <><p>{value.intro}</p>{value.body && <p>{value.body}</p>}</>}
         {photo(value.photo)}
         <p>{value.caption}</p>
         {value.items.filter((item) => item.visible).map((item) => (

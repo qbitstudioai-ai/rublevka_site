@@ -1,12 +1,9 @@
 .guide-prozhivanie {
   --lodging-earth: #ae721f;
-  --lodging-leaves: url("/art/territory/lodging-oak.webp");
   --lodging-card-radius: clamp(1.1rem, 1.9vw, 1.85rem);
-  --lodging-plaque-gutter: clamp(1.25rem, 3.15vw, 3.65rem);
-  --lodging-plaque-width: clamp(22rem, 34.5vw, 41rem);
 }
 
-.guide-prozhivanie .guide-heading,
+.guide-hero--standard .guide-heading,
 .guide-prozhivanie .guide-object,
 .lodging-facts {
   background: var(--grove-paper);
@@ -16,9 +13,19 @@
   box-shadow: var(--grove-shadow);
 }
 
-.guide-prozhivanie .guide-hero {
-  grid-template-rows: minmax(clamp(25rem, 36.65vw, 43rem), auto);
+.guide-hero--standard {
+  --guide-hero-height: clamp(25rem, 36.65vw, 43rem);
+  --guide-plaque-gutter: clamp(1.25rem, 3.15vw, 3.65rem);
+  --guide-plaque-width: clamp(22rem, 34.5vw, 41rem);
+  --guide-plaque-title-size: clamp(2.35rem, 4.45vw, 5.1rem);
+  --guide-plaque-title-leading: 0.99;
+  --guide-plaque-subtitle-size: clamp(1.22rem, 2.16vw, 2.5rem);
+  --guide-plaque-subtitle-leading: 1.1;
+  --guide-plaque-subtitle-gap: clamp(0.8rem, 1.1vw, 1.3rem);
+  --guide-plaque-inner-shadow: inset 0 0 1.25rem #a3541d24;
+  grid-template-rows: minmax(var(--guide-hero-height), auto);
 }
+.guide-hero--section { grid-template-rows: var(--guide-hero-height); }
 .guide-prozhivanie .guide-plate {
   border: none;
   border-radius: 0;
@@ -26,42 +33,46 @@
 }
 .guide-prozhivanie .guide-plate::after { content: none; }
 
-.guide-prozhivanie .guide-heading {
+.guide-hero--standard .guide-heading {
   position: relative;
   align-self: end;
-  width: min(var(--lodging-plaque-width), calc(100% - 3rem));
+  width: min(var(--guide-plaque-width), calc(100% - 3rem));
   margin: 2rem 0 clamp(2.6rem, 4vw, 4.75rem) clamp(1.1rem, 2vw, 2.4rem);
-  padding: clamp(1.25rem, 1.7vw, 2rem) var(--lodging-plaque-gutter) clamp(1.7rem, 2.3vw, 2.65rem);
+  padding: clamp(1.25rem, 1.7vw, 2rem) var(--guide-plaque-gutter) clamp(1.7rem, 2.3vw, 2.65rem);
   padding-inline-end: clamp(0.6rem, 1.45vw, 1.75rem);
   border-radius: clamp(1.1rem, 1.55vw, 1.6rem);
-  box-shadow: var(--grove-shadow), inset 0 0 1.25rem #a3541d24;
+  box-shadow: var(--grove-shadow), var(--guide-plaque-inner-shadow);
 }
-.guide-prozhivanie .guide-heading h1 {
+.guide-hero--standard .guide-heading h1 {
   margin: 0;
-  font-size: clamp(2.35rem, 4.45vw, 5.1rem);
-  line-height: 0.99;
+  font-size: var(--guide-plaque-title-size);
+  line-height: var(--guide-plaque-title-leading);
   text-wrap: balance;
   word-spacing: -0.19em;
 }
-.guide-prozhivanie .guide-heading > p {
+.guide-hero--standard .guide-heading > p {
   max-width: 25ch;
-  margin: clamp(0.8rem, 1.1vw, 1.3rem) 0 0;
-  font: 400 clamp(1.22rem, 2.16vw, 2.5rem)/1.1 var(--reading);
+  margin: var(--guide-plaque-subtitle-gap) 0 0;
+  font: 400 var(--guide-plaque-subtitle-size)/var(--guide-plaque-subtitle-leading) var(--reading);
 }
-.guide-prozhivanie .guide-heading::after {
+.guide-hero--section .guide-heading > p {
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.guide-hero--standard .guide-heading::after {
   position: absolute;
   inset: auto -8% -12% auto;
   width: clamp(5.5rem, 13vw, 14rem);
   height: auto;
   aspect-ratio: 1.28;
   margin: 0;
-  background: var(--lodging-leaves) center / contain no-repeat;
   opacity: 1;
   pointer-events: none;
   filter: drop-shadow(0 0.25rem 0.25rem #21200c66);
 }
 
-.guide-prozhivanie .guide-details::before,
+.guide-divider { display: flow-root; }
+.guide-divider::before,
 .guide-prozhivanie .guide-object-copy::before {
   display: block;
   content: "";
@@ -70,7 +81,7 @@
     linear-gradient(90deg, transparent, var(--divider-gold) 45%, var(--divider-gold)) left center / calc((100% - var(--crest-gap)) / 2) var(--rule-height) no-repeat,
     linear-gradient(90deg, var(--divider-gold), var(--divider-gold) 55%, transparent) right center / calc((100% - var(--crest-gap)) / 2) var(--rule-height) no-repeat;
 }
-.guide-prozhivanie .guide-details::before {
+.guide-divider::before {
   --crest-width: clamp(5rem, 10.5vw, 11rem);
   --crest-gap: calc(var(--crest-width) + 2rem);
   --rule-height: 2px;
@@ -191,6 +202,7 @@
 .lodging-profile-gallery { padding: 0; }
 
 @media (min-width: 761px) {
+  .guide-hero--section .guide-heading { align-self: safe end; margin-block-start: 0; }
   .guide-prozhivanie .guide-plate::before {
     position: absolute;
     inset: 0 44% 0 0;
@@ -220,17 +232,47 @@
   .guide-prozhivanie .guide-object-copy { padding-inline: clamp(0.5rem, 1.45vw, 1.6rem) 0.25rem; }
 }
 @media (max-width: 760px) {
-  .guide-prozhivanie .guide-plate { min-height: clamp(12rem, 60vw, 19rem); }
-  .guide-prozhivanie .guide-heading {
+  .guide-hero--standard {
+    --guide-plate-mobile-height: clamp(12rem, 60vw, 19rem);
+    --guide-plaque-title-size: clamp(2rem, 10.5vw, 3.65rem);
+    --guide-plaque-overlap: 1.5rem;
+    --guide-plaque-pad-top: 1rem;
+    --guide-plaque-pad-bottom: 1.45rem;
+  }
+  .guide-hero--standard .guide-plate { min-height: var(--guide-plate-mobile-height); }
+  .guide-hero--standard .guide-heading {
     align-self: center;
     width: calc(100% - 2 * var(--grove-gutter));
-    margin: -1.5rem 0 0;
-    padding: 1rem 1.1rem 1.45rem;
+    margin: calc(-1 * var(--guide-plaque-overlap)) 0 0;
+    padding: var(--guide-plaque-pad-top) 1.1rem var(--guide-plaque-pad-bottom);
   }
-  .guide-prozhivanie .guide-heading h1 { font-size: clamp(2rem, 10.5vw, 3.65rem); }
-  .guide-prozhivanie .guide-heading > p { max-width: 22ch; padding-inline-end: 2.25rem; }
-  .guide-prozhivanie .guide-heading::after { inset: auto -0.4rem -0.85rem auto; }
-  .guide-prozhivanie .guide-details::before { margin-block-start: 0.85rem; }
+  .guide-hero--standard .guide-heading > p { max-width: 22ch; padding-inline-end: 2.25rem; }
+  .guide-hero--standard .guide-heading::after { inset: auto -0.4rem -0.85rem auto; }
+  .guide-hero--section {
+    /* Match the two lines each of title and subtitle in the reference plaque. */
+    --guide-plaque-mobile-height: calc(
+      2 * var(--guide-plaque-title-size) * var(--guide-plaque-title-leading) +
+      2 * var(--guide-plaque-subtitle-size) * var(--guide-plaque-subtitle-leading) +
+      var(--guide-plaque-subtitle-gap) + var(--guide-plaque-pad-top) + var(--guide-plaque-pad-bottom) +
+      2 * var(--grove-frame-width)
+    );
+    height: calc(var(--guide-plate-mobile-height) + var(--guide-plaque-mobile-height) - var(--guide-plaque-overlap));
+    justify-content: flex-end;
+  }
+  .guide-hero--section .guide-plate {
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--guide-plate-mobile-height);
+  }
+  .guide-hero--section .guide-heading {
+    min-height: var(--guide-plaque-mobile-height);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 0;
+  }
+  .guide-hero--section .guide-heading > p { max-width: 100%; }
+  .guide-divider::before { margin-block-start: 0.85rem; }
   .guide-prozhivanie .guide-object figure {
     width: auto;
     margin: 0.55rem 0.55rem 0;

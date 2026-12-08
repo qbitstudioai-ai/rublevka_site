@@ -5,9 +5,8 @@ import Image from "next/image";
 import styles from "./GuestAssistant.module.css";
 import { useAssistantChat } from "./useAssistantChat";
 
-type Conversation = { open: boolean; size: number; draft: string };
-const initial: Conversation = { open: true, size: 1, draft: "" };
-const initialView: Conversation = { ...initial, open: false };
+type Conversation = { open?: boolean; size: number; draft: string };
+const initial: Conversation = { size: 1, draft: "" };
 const storageKey = "rublevka.guest-assistant.v2";
 
 function restore(): Conversation {
@@ -18,10 +17,11 @@ function restore(): Conversation {
   return initial;
 }
 
-export function GuestAssistant({ connected = true }: { connected?: boolean }) {
+export function GuestAssistant({ connected = true, defaultOpen = true }: { connected?: boolean; defaultOpen?: boolean }) {
   const [chat, setChat] = useState<Conversation | null>(null);
-  const view = chat ?? initialView;
-  const transport = useAssistantChat(connected && (chat?.open ?? false));
+  const view = chat ?? initial;
+  const open = chat !== null && (view.open ?? defaultOpen);
+  const transport = useAssistantChat(connected && open);
   const messages = transport.dialog?.messages;
   const lastMessageId = messages?.at(-1)?.id;
   const history = useRef<HTMLDivElement>(null);
@@ -33,7 +33,7 @@ export function GuestAssistant({ connected = true }: { connected?: boolean }) {
     photo.current?.showModal();
   }
   const portraitButton = (
-    <button type="button" className={view.open ? styles.portrait : styles.launcher}
+    <button type="button" className={open ? styles.portrait : styles.launcher}
       aria-label="Открыть фотографию ассистента" aria-haspopup="dialog" disabled={!chat} onClick={openPhoto} />
   );
   useEffect(() => {
@@ -42,10 +42,10 @@ export function GuestAssistant({ connected = true }: { connected?: boolean }) {
   }, []);
   useEffect(() => {
     if (history.current && lastMessageId) history.current.scrollTop = history.current.scrollHeight;
-  }, [lastMessageId, chat?.open]);
+  }, [lastMessageId, open]);
 
   function update(patch: Partial<Conversation>) {
-    const next = { ...current.current, ...patch };
+    const next = { ...current.current, open: current.current.open ?? defaultOpen, ...patch };
     current.current = next;
     setChat(next);
     try { sessionStorage.setItem(storageKey, JSON.stringify({ open: next.open, size: next.size })); }
@@ -58,7 +58,7 @@ export function GuestAssistant({ connected = true }: { connected?: boolean }) {
   }
   return (
     <aside className={styles.widget} data-assistant="" data-size={view.size} aria-label="Ассистент Рублевки">
-      {view.open ? (
+      {open ? (
         <section className={styles.panel}>
           <header className={styles.header}>
             {portraitButton}
