@@ -160,7 +160,6 @@
   border-radius: var(--mini-radius);
   background: var(--mini-surface);
 }
-.mini-rules { white-space: pre-line; }
 .mini-transcript article { max-width: min(100%, 33rem); }
 .mini-transcript article[data-source="guest"] {
   justify-self: end;

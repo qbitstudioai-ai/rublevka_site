@@ -10,6 +10,7 @@ type Page = SiteData[SectionId];
 type GuideItem = Page["items"][number];
 type Contact = ReturnType<typeof contactLinks>;
 import { guideObjectHref, isObjectGuideSection, type SectionId } from "@/content/sections";
+import { guestRulesHref, guestRulesTitle, hasGuestRules } from "@/content/guest-rules";
 import { mediaCatalog } from "@/content/media";
 import { miniAppHref } from "@/content/miniapp";
 import { accommodationHref } from "@/content/stay-request";
@@ -98,12 +99,14 @@ export function GuestAction({
   );
 }
 function PageHeading({
+  id,
   page,
   contact,
   catalog,
   lodging,
   mini,
 }: {
+  id: SectionId;
   page: Page;
   contact: Contact;
   catalog: MediaCatalog;
@@ -126,6 +129,11 @@ function PageHeading({
             : page.intro}
         </p>
         {!lodging && <GuestAction action={page.action} contact={contact} mini={mini} />}
+        {id === "kontakty" && hasGuestRules(contact.guestInformation) && (
+          <Link className="guest-rules-link" href={mini ? miniAppHref(guestRulesHref) : guestRulesHref}>
+            {guestRulesTitle + " →"}
+          </Link>
+        )}
       </div>
       <div className="guide-plate">
         <MediaFrame
@@ -201,7 +209,6 @@ function ObjectCard({
   );
 }
 function ContactDetails({ contact, mini }: { contact: Contact; mini: boolean }) {
-  const { visitingTerms, stayRules } = contact.guestInformation ?? {};
   return (
     <dl className="contacts-list">
       <dt>Телефон</dt>
@@ -234,8 +241,6 @@ function ContactDetails({ contact, mini }: { contact: Contact; mini: boolean }) 
           {contact.latitude}, {contact.longitude}
         </a>
       </dd>
-      {mini && visitingTerms && <><dt>Условия посещения</dt><dd className="mini-rules">{visitingTerms}</dd></>}
-      {mini && stayRules && <><dt>Правила проживания</dt><dd className="mini-rules">{stayRules}</dd></>}
     </dl>
   );
 }
@@ -266,7 +271,7 @@ export function GuestGuide({
       </a>
       {!mini && <GuideHeader id={id} />}
       <main className="guide-body" id="guest-content">
-        <PageHeading page={page} contact={contact} catalog={catalog} lodging={lodging} mini={mini} />
+        <PageHeading id={id} page={page} contact={contact} catalog={catalog} lodging={lodging} mini={mini} />
         {!lodging && page.body && <p className="guide-editorial">{page.body}</p>}
         <section
           className="guide-details"

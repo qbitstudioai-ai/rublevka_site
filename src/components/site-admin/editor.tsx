@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useTransition } from "react";
 import type { SectionId } from "@/content/sections";
 import { updateSiteContent, type ContentCommand, type EditorSnapshot } from "@/app/admin/site/content-actions";
-import type { CmsMedia, SiteData, SiteKey } from "@/server/cms/model";
+import type { SiteData, SiteKey } from "@/server/cms/model";
 import { replaceMediaFile } from "@/server/cms/media-replacement";
 import { BookFields, ContactFields, GuideFields, SeoFields } from "./content-fields";
 import { Field, Photo, Status } from "./fields";
