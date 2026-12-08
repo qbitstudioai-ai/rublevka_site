@@ -508,24 +508,18 @@ test.describe("управление мероприятием", () => {
       await waitForImages(visitor);
       const box = (await posterImage.boundingBox())!;
       expect(box.height / box.width).toBeCloseTo(1920 / 1080, 1);
-      expect(box.height).toBeGreaterThan(viewport.width > 700 ? 600 : 400);
-      // Листок с датой и подпись места рядом с афишей.
-      await expect(visitor.locator(".poster-leaf")).toHaveAttribute("aria-hidden", "true");
+      expect(box.height).toBeGreaterThan(viewport.width > 700 ? 400 : 240);
+      // Подпись места и кнопка просмотра остаются рядом с афишей внутри шапки.
+      await expect(visitor.getByTestId("hero-poster").locator(".event-leaf")).toHaveCount(0);
       await expect(visitor.locator(".poster-caption")).toHaveText("Рублёвка · Краснослободск");
+      const hero = (await visitor.locator(".hero").boundingBox())!;
+      const open = (await visitor.getByRole("button", { name: "Открыть афишу" }).boundingBox())!;
+      const field = (await visitor.getByLabel("ФИО").boundingBox())!;
+      expect(open.y).toBeGreaterThan(box.y + box.height);
+      expect(open.y + open.height).toBeLessThanOrEqual(hero.y + hero.height);
+      expect(field.y).toBeGreaterThan(hero.y + hero.height);
       await expectNoHorizontalOverflow(visitor);
       await visitor.screenshot({ path: shot(`v13-${device}-poster-event.png`) });
-      if (device === "desktop") {
-        // Афиша выходит за нижний край шапки, но не наезжает на поля анкеты.
-        const heroBottom = (await visitor.locator(".hero").boundingBox())!;
-        const sheet = (await visitor.locator(".hero-poster .poster-sheet").boundingBox())!;
-        expect(sheet.y + sheet.height).toBeGreaterThan(heroBottom.y + heroBottom.height);
-        const field = (await visitor.getByLabel("ФИО").boundingBox())!;
-        expect(field.y).toBeGreaterThan(sheet.y + sheet.height);
-      } else {
-        // На телефоне первый экран показывает афишу целиком и кнопку «Открыть афишу».
-        expect(box.y + box.height).toBeLessThanOrEqual(viewport.height);
-        await expect(visitor.getByRole("button", { name: "Открыть афишу" })).toBeInViewport();
-      }
 
       // Афиша на весь экран: открывается кнопкой, закрывается крестиком и клавишей Escape.
       await visitor.getByRole("button", { name: "Открыть афишу" }).click();
@@ -713,7 +707,6 @@ test.describe("управление мероприятием", () => {
       await visitor.goto(`/meropriyatiya/event/${slug}`);
       const rolled = visitor.getByRole("button", { name: "Подробнее о мероприятии" });
       await expect(rolled).toBeVisible();
-      await expect(rolled.locator(".scroll-closed-label")).toHaveCSS("font-family", /Balkara/);
       await expectNoHorizontalOverflow(visitor);
       if (shots) await visitor.locator(".hero").screenshot({ path: shot(`v14-${device}-scroll-closed.png`) });
       await rolled.click();
@@ -721,9 +714,8 @@ test.describe("управление мероприятием", () => {
       await expect(dialog).toBeVisible();
       await visitor.waitForTimeout(900); // анимация разворачивания
       const height = (await dialog.locator(".scroll-sheet").boundingBox())!.height;
-      // Текст — шрифтом заголовка; заглавные набраны крупнее строчных; полосы прокрутки нет, свиток открыт с начала.
-      await expect(dialog.locator(".scroll-text")).toHaveCSS("font-family", /Balkara/);
-      expect(await dialog.locator(".scroll-text .scroll-cap").count()).toBeGreaterThan(0);
+      // Основной текст читается обычным шрифтом; свиток открыт с начала.
+      await expect(dialog.locator(".scroll-text")).toHaveCSS("font-family", /Montserrat/);
       expect(await dialog.evaluate((el) => [(el as HTMLElement).offsetWidth - el.clientWidth, el.scrollTop])).toEqual([0, 0]);
       await expect(dialog.locator(".scroll-close")).toBeFocused();
       if (shots) await visitor.screenshot({ path: shot(`v14-${device}-scroll-open.png`) });

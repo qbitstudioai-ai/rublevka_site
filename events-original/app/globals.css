@@ -9,6 +9,7 @@
 
 :root {
   --heading-font: "Balkara", Georgia, serif;
+  --body-font: "Montserrat", "Segoe UI", Arial, sans-serif;
   --peach: #f4ccbb;
   --peach-deep: #efb69e;
   --peach-light: #f9e4db;
@@ -67,7 +68,7 @@ body {
   margin: 0;
   color: var(--ink);
   background: var(--paper);
-  font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
+  font-family: var(--body-font);
   font-size: 16px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
@@ -123,21 +124,42 @@ h1, h2, h3, p { text-wrap: pretty; }
 
 /* ---------- Hero: назначение страницы + мероприятие ---------- */
 
+.registration-page {
+  --registration-gutter: clamp(1.125rem, 4vw, 3.5rem);
+  --registration-gap: clamp(1.25rem, 3.5vw, 3.5rem);
+  --registration-section-space: clamp(1.75rem, 3.5vw, 3.25rem);
+  --registration-paper: #fff7e6;
+  --registration-tint: color-mix(in srgb, var(--peach-light) 60%, var(--registration-paper));
+  --registration-rule: color-mix(in srgb, var(--line) 45%, transparent);
+  --registration-small-text: 0.875rem;
+  --registration-body-text: 1rem;
+  width: min(calc(100% - 2 * var(--grove-gutter)), var(--container));
+  margin: clamp(0.75rem, 2vw, 1.5rem) auto var(--space-section);
+  border: var(--grove-frame);
+  border-radius: var(--grove-radius);
+  box-shadow: var(--grove-shadow);
+  color: var(--ink);
+  background: var(--registration-paper);
+}
+
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
-  min-height: clamp(420px, 46vh, 500px);
-  background: var(--peach);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  align-items: start;
+  gap: var(--registration-gap);
+  padding: var(--registration-section-space) var(--registration-gutter);
+  border-bottom: 1px solid var(--registration-rule);
+  border-radius: inherit;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+  background: var(--registration-tint);
 }
 .hero-copy {
   display: flex;
+  min-width: 0;
   flex-direction: column;
-  justify-content: center;
-  padding: clamp(32px, 4vw, 56px) clamp(24px, 5vw, 80px);
 }
-.brand-logo { width: 92px; height: auto; margin-bottom: 26px; mix-blend-mode: multiply; }
-/* Возврат к списку — первым в шапке анкеты, до логотипа и заголовка. */
-.hero-back { align-self: flex-start; margin: -12px 0 14px -2px; }
+.hero-back { align-self: flex-start; margin-bottom: 0.75rem; }
 h1 { margin: 0; font-weight: 400; }
 .hero-kicker {
   display: block;
@@ -154,12 +176,38 @@ h1 { margin: 0; font-weight: 400; }
   line-height: 0.98;
   letter-spacing: 0.015em;
 }
-.event-facts { display: flex; flex-wrap: wrap; gap: 12px 36px; margin: 26px 0 0; }
-.event-facts dt { color: #4f4a45; font-size: 13px; font-weight: 500; }
-.event-facts dd { margin: 2px 0 0; font-size: 19px; font-weight: 600; }
-.hero-lead { max-width: 44ch; margin: 18px 0 0; font-size: 17px; }
+.hero .hero-kicker {
+  color: var(--muted);
+  font: 600 var(--registration-small-text)/1.4 var(--body-font);
+}
+.hero .hero-title {
+  margin-top: 0.625rem;
+  font-size: clamp(2.375rem, 4vw, 3.75rem);
+  line-height: 1.04;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.event-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  gap: 0.75rem 1.25rem;
+  margin: 1.5rem 0 0;
+  padding-block: 0.875rem;
+  border-block: 1px solid var(--registration-rule);
+}
+.event-facts dt { color: var(--muted); font-size: var(--registration-small-text); font-weight: 500; }
+.event-facts dd { margin: 0.125rem 0 0; font-size: var(--registration-body-text); font-weight: 600; }
+.hero-lead { max-width: 52ch; margin: 1rem 0 0; font-size: 1.0625rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+.hero-actions :is(.button-primary, .button-secondary) { min-height: 3rem; padding: 0.5rem 1rem; }
+.hero-actions .button-secondary { font-size: var(--registration-small-text); border-width: 1px; }
 
-.hero-photo { position: relative; min-height: 100%; overflow: hidden; }
+.hero-photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
 .hero-photo::after {
   content: "";
   position: absolute;
@@ -182,9 +230,7 @@ h1 { margin: 0; font-weight: 400; }
   text-transform: uppercase;
 }
 
-/* ---------- Афиша (hero_fit = contain): «афиша на доске» ----------
-   Афиша всегда целиком, без обрезки: белая рамка-паспарту на персиковой подложке.
-   Высоту ограничивает --poster-height, ширина следует пропорциям файла (9:16, 4:5, 3:4). */
+/* ---------- Афиша (hero_fit = contain) ---------- */
 
 .poster-sheet {
   position: relative;
@@ -198,78 +244,50 @@ h1 { margin: 0; font-weight: 400; }
 }
 .poster-image { width: auto; height: auto; max-width: 100%; max-height: var(--poster-height, 700px); border-radius: 4px; }
 
-/* Узкая шапка: обычно её высоту задаёт афиша (минус 68 px выступа); длинный текст слева может сделать её выше. */
-.hero.has-poster {
-  --poster-height: clamp(440px, calc(100svh - 160px), 700px);
-  position: relative;
-  z-index: 1;
-  /* Подложка достаточно широкая, чтобы и афиша 3:4 доросла до нужной высоты. */
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  min-height: calc(var(--poster-height) + 24px - 68px);
-}
-.hero.has-poster .hero-copy { padding-block: 28px 24px; }
-/* Подложка — контейнер размеров: афиша меряется от высоты шапки (cqh), а не наоборот. */
 .hero-poster {
-  container-type: size;
-  position: relative;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
+  --poster-height: clamp(20rem, 49svh, 32rem);
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
   min-width: 0;
-  padding: 0 clamp(36px, 3vw, 48px);
-  background: var(--peach-deep);
 }
-/* Афиша свисает от верхнего края экрана (верхние углы прямые) и всегда выходит на 68 px за нижний край
-   шапки, как печатный лист, даже если текст слева длинный: высота афиши = высота шапки + 68 − 24 px полей. */
-.hero-poster .poster-sheet { border-top-left-radius: 0; border-top-right-radius: 0; }
-.hero-poster .poster-image { max-height: calc(100cqh + 44px); }
-.hero.has-poster + form .guest-step,
-.hero.has-poster + .closed-section { padding-top: calc(var(--space-section) + 56px); }
-/* Листок с датой — тот же, что в карточке списка, «приколот» к углу афиши. */
-/* Листок заходит на афишу всего на ~12 px — не закрывает её заголовок. */
-.poster-leaf { position: absolute; z-index: 1; left: -60px; top: 40px; transform: rotate(-4deg); box-shadow: 0 10px 24px rgba(70, 35, 20, 0.22); }
-/* Кнопка «прищеплена» к нижнему краю рамки: внизу афиши обычно цены и телефон, их нельзя закрывать. */
+.hero-poster .poster-sheet {
+  display: grid;
+  justify-items: center;
+  min-width: 0;
+  padding: 0.5rem;
+  border: 1px solid var(--registration-rule);
+  background: var(--registration-paper);
+  box-shadow: var(--grove-shadow);
+}
+.hero-poster .poster-image { min-width: 0; object-fit: contain; }
 .poster-open {
-  position: absolute;
-  right: 24px;
-  bottom: -24px;
-  min-height: 48px;
+  width: 100%;
+  min-height: 3rem;
+  margin-top: 0.375rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 0 18px;
+  padding: 0 0.5rem;
   border: 0;
   border-radius: var(--radius-sm);
-  background: white;
+  background: var(--registration-paper);
   color: var(--green-dark);
-  font-size: 15px;
+  font-size: var(--registration-small-text);
   font-weight: 600;
-  box-shadow: 0 6px 16px rgba(23, 27, 23, 0.3);
   cursor: zoom-in;
   transition: background-color 160ms ease;
 }
-.poster-open:hover { background: #eef4ed; }
+.poster-open:hover { background: var(--registration-tint); }
 .poster-open svg { width: 18px; height: 18px; flex: none; }
-/* Подпись места идёт вертикально у правого края подложки — в её поле, поэтому не выходит за экран,
-   даже когда широкая афиша занимает всю ширину подложки. */
 .poster-caption {
-  position: absolute;
-  right: clamp(8px, 1vw, 14px);
-  top: 12px;
-  bottom: 24px;
   margin: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  text-align: end;
-  color: #6b3a24;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  white-space: nowrap;
+  max-width: 36ch;
+  color: var(--muted);
+  font-size: var(--registration-small-text);
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
 /* Афиша на весь экран: мелкий текст становится читаемым. */
@@ -310,43 +328,7 @@ h1 { margin: 0; font-weight: 400; }
   .poster-dialog-hint { display: none; }
 }
 
-/* ---------- Свиток «Подробнее» ----------
-   Свёрнутый пергамент — кнопка в шапке; развёрнутый — окно с подробным описанием.
-   Картинки с прозрачным фоном генерирует scripts/generate-parchment.mjs. */
-
-/* Справа внизу колонки, ближе к афише. Отрицательные поля компенсируют прозрачные края картинки. */
-.scroll-closed {
-  position: relative;
-  align-self: flex-end;
-  width: min(340px, 100%);
-  margin: 6px -48px -22px 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-  transition: transform 220ms ease, filter 220ms ease;
-}
-.scroll-closed img { width: 100%; height: auto; }
-.scroll-closed:hover { transform: translateY(-3px) rotate(-1.2deg); filter: drop-shadow(0 10px 12px rgba(70, 35, 20, 0.18)); }
-.scroll-closed:active { transform: translateY(0) rotate(0); }
-.scroll-closed:focus-visible { outline-offset: 0; border-radius: var(--radius-md); }
-/* Надпись «чернилами» на свитке — справа от шнурка, по центру цилиндра. */
-.scroll-closed-label {
-  position: absolute;
-  top: 31%;
-  right: 7%;
-  bottom: 33%;
-  left: 31%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #3d2410;
-  font-family: var(--heading-font);
-  font-size: 27px;
-  line-height: 1;
-  letter-spacing: 0.04em;
-  text-shadow: 0 1px 0 rgba(255, 244, 214, 0.55);
-}
+/* ---------- Свиток «Подробнее» ---------- */
 
 .scroll-dialog {
   width: min(680px, calc(100% - 24px));
@@ -381,18 +363,12 @@ h1 { margin: 0; font-weight: 400; }
 .scroll-kicker { margin: 0; color: #6b3a24; font-family: var(--heading-font); font-size: 20px; line-height: 1.2; letter-spacing: 0.08em; text-align: center; }
 .scroll-title { margin: 6px 0 0; font-family: var(--heading-font); font-size: clamp(32px, 6vw, 46px); font-weight: 400; line-height: 1; letter-spacing: 0.015em; text-align: center; overflow-wrap: anywhere; }
 .scroll-title::after { content: ""; display: block; width: 72px; height: 2px; margin: 18px auto 0; background: #9a6a32; opacity: 0.6; }
-/* Текст свитка — шрифтом заголовка. Строчные Balkara той же формы, что заглавные, поэтому
-   заглавные (.scroll-cap) набираются крупнее; кегль крупный — для аудитории 40–60+. */
 .scroll-text {
-  margin-top: 22px;
-  font-family: var(--heading-font);
-  font-size: 22px;
-  line-height: 1.5;
-  letter-spacing: 0.03em;
+  margin-top: 1.375rem;
+  font: 400 var(--registration-body-text)/1.65 var(--body-font);
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
-.scroll-cap { font-size: 1.32em; line-height: 0; }
 .scroll-fold {
   display: flex;
   min-height: 48px;
@@ -439,6 +415,16 @@ h1 { margin: 0; font-weight: 400; }
   margin-inline: auto;
   padding-block: var(--space-section);
 }
+.registration-page .section-shell {
+  width: 100%;
+  margin: 0;
+  padding: var(--registration-section-space) var(--registration-gutter);
+}
+.registration-page :is(.activities-step, .day-section, .summary-section) {
+  border-top: 1px solid var(--registration-rule);
+}
+#registration { scroll-margin-block-start: 5.5rem; }
+.registration-page .field input { scroll-margin-block-start: 6.5rem; }
 .step-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: start; }
 .step-number {
   width: 40px;
@@ -458,7 +444,7 @@ h1 { margin: 0; font-weight: 400; }
   line-height: 1.12;
   letter-spacing: -0.03em;
 }
-.step-head p { max-width: 52ch; margin: 12px 0 0; color: var(--muted); font-size: 17px; }
+.step-head p { max-width: 48ch; margin: 0.5rem 0 0; color: var(--muted); font-size: var(--registration-body-text); }
 .optional-badge {
   display: inline-block;
   margin-left: 6px;
@@ -466,19 +452,18 @@ h1 { margin: 0; font-weight: 400; }
   border-radius: 999px;
   background: var(--peach-light);
   color: #6b3a24;
-  font-size: 15px;
-  font-weight: 600;
+  font: 600 var(--registration-small-text)/1.3 var(--body-font);
   letter-spacing: 0;
   vertical-align: 0.35em;
 }
 
-.guest-step { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(32px, 6vw, 96px); }
-.guest-intro { display: grid; gap: 28px; align-content: start; min-width: 0; }
+.guest-step { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: var(--registration-gap); }
+.guest-intro { display: grid; gap: 1.25rem; align-content: start; min-width: 0; }
 /* «Дополнительно» — текст администратора; отступ слева выравнивает плашку по тексту шага (кольцо 40 px + 18 px). */
-.extra-info { margin-left: 58px; padding: 20px 24px; background: var(--peach-light); border-radius: var(--radius-md); }
-.extra-info h3 { margin: 0; font-size: 19px; font-weight: 600; line-height: 1.3; }
-.extra-info p { max-width: 52ch; margin: 8px 0 0; font-size: 16px; white-space: pre-line; overflow-wrap: anywhere; }
-.guest-fields { display: grid; gap: 24px; max-width: 640px; }
+.extra-info { margin-left: 58px; padding: 1rem 1.25rem; background: var(--registration-tint); border: 1px solid var(--registration-rule); border-radius: var(--radius-md); }
+.extra-info h3 { margin: 0; font-size: 1.25rem; font-weight: 400; line-height: 1.3; color: var(--green-dark); }
+.extra-info p { max-width: 52ch; margin: 0.375rem 0 0; font-size: var(--registration-body-text); white-space: pre-line; overflow-wrap: anywhere; }
+.guest-fields { display: grid; gap: 1rem; }
 .field { display: grid; gap: 8px; }
 .field label { font-size: 15px; font-weight: 600; }
 .field input {
@@ -492,7 +477,7 @@ h1 { margin: 0; font-weight: 400; }
   font-size: 17px;
   transition: border-color 160ms ease, box-shadow 160ms ease;
 }
-.field input::placeholder { color: #80847d; }
+.field input::placeholder { color: var(--muted); opacity: 1; }
 .field input:hover { border-color: var(--ink); }
 .field input:focus { border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); outline: 0; }
 .field input:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
@@ -502,11 +487,12 @@ h1 { margin: 0; font-weight: 400; }
 
 /* ---------- Активности ---------- */
 
-.activities-step { border-top: 1px solid var(--line); }
-.activities-step .step-head { margin-bottom: 36px; }
+.activities-step .step-head { margin-bottom: 1.5rem; }
 .activities-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
 .activities-grid[data-count="2"], .activities-grid[data-count="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .activity-card {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   overflow: hidden;
   background: white;
@@ -516,12 +502,12 @@ h1 { margin: 0; font-weight: 400; }
 }
 .activity-card:hover { transform: translateY(-2px); border-color: #abb6a8; box-shadow: 0 14px 34px rgba(28, 45, 29, 0.08); }
 .activity-card:focus-within { border-color: var(--green); }
-.activity-card.is-selected { border: 2px solid var(--green); }
+.activity-card.is-selected { border-color: var(--green); }
 .activity-image-wrap { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--peach-light); }
 .activity-image { width: 100%; height: 100%; object-fit: cover; transition: transform 260ms ease; }
 .activity-card:hover .activity-image { transform: scale(1.015); }
 .activity-time { position: absolute; top: 14px; left: 14px; padding: 7px 10px; background: white; border-radius: var(--radius-sm); font-size: 14px; font-weight: 600; }
-.activity-content { min-height: 260px; display: flex; flex-direction: column; gap: 16px; padding: 22px 24px 24px; }
+.activity-content { flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 22px 24px 24px; }
 .activity-content h3 { margin: 0; font-size: clamp(21px, 1.8vw, 25px); line-height: 1.16; font-weight: 500; letter-spacing: -0.02em; overflow-wrap: anywhere; }
 .activity-content p { margin: 10px 0 0; color: var(--muted); }
 .activity-price { display: block; margin-top: auto; font-size: 16px; overflow-wrap: anywhere; }
@@ -539,15 +525,13 @@ h1 { margin: 0; font-weight: 400; }
 .day-section {
   display: grid;
   grid-template-columns: minmax(200px, 0.5fr) minmax(0, 1.5fr);
-  gap: clamp(24px, 6vw, 96px);
-  padding-block: 40px 48px;
-  border-top: 1px solid var(--line);
+  gap: var(--registration-gap);
 }
 .day-title { margin: 0; color: var(--muted); font-size: 19px; font-weight: 500; }
 .day-line { position: relative; display: grid; gap: 18px; margin: 0; padding: 0 0 0 26px; list-style: none; }
 .day-line::before { content: ""; position: absolute; left: 6px; top: 10px; bottom: 10px; width: 1px; background: #aebaa9; }
 .day-stop { position: relative; display: grid; grid-template-columns: minmax(110px, 0.4fr) minmax(160px, 1fr) minmax(140px, 0.8fr); gap: 16px; align-items: baseline; min-width: 0; }
-.day-dot { position: absolute; left: -25px; top: 7px; width: 11px; height: 11px; border-radius: 50%; border: 3px solid var(--paper); background: var(--green); box-shadow: 0 0 0 1px var(--green); }
+.day-dot { position: absolute; left: -25px; top: 7px; width: 11px; height: 11px; border-radius: 50%; border: 3px solid var(--registration-paper); background: var(--green); box-shadow: 0 0 0 1px var(--green); }
 .day-time { color: var(--green-dark); font-size: 14px; font-weight: 600; }
 .day-stop strong { font-size: 17px; font-weight: 500; overflow-wrap: anywhere; }
 .day-stop > span:last-child { color: var(--muted); font-size: 15px; }
@@ -559,12 +543,10 @@ h1 { margin: 0; font-weight: 400; }
 .summary-section {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 40px;
   align-items: start;
-  margin-bottom: clamp(56px, 6vw, 88px);
-  padding-inline: clamp(24px, 5vw, 72px);
-  background: var(--peach-light);
-  border-radius: var(--radius-lg);
+  background: var(--registration-tint);
+  border-end-start-radius: var(--grove-radius);
+  border-end-end-radius: var(--grove-radius);
 }
 .summary-list { display: grid; gap: 14px; margin: 30px 0 0; }
 .summary-list div { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 22px; }
@@ -574,7 +556,7 @@ h1 { margin: 0; font-weight: 400; }
 .summary-list .summary-total { font-size: 20px; font-weight: 600; }
 .summary-note { margin: 16px 0 0; color: var(--muted); font-size: 15px; }
 .register-action { display: grid; gap: 10px; max-width: 380px; margin-top: 34px; }
-.register-action p { margin: 0; color: var(--muted); font-size: 14px; }
+.register-action .field-error { font-size: var(--registration-small-text); }
 .submit-button { width: 100%; min-height: 58px; font-size: 17px; }
 
 .success-state { max-width: 640px; }
@@ -834,48 +816,9 @@ h1 { margin: 0; font-weight: 400; }
 @media (max-width: 980px) {
   .activities-grid, .activities-grid[data-count="2"], .activities-grid[data-count="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .guest-step, .day-section { grid-template-columns: 1fr; }
-  .guest-fields { max-width: none; }
   .day-empty { grid-column: auto; margin-top: 0; }
   .event-card, .event-card.has-poster { grid-template-columns: 1fr; }
   .event-card-photo { min-height: 0; aspect-ratio: 16 / 9; }
-  /* Афиша на планшете и телефоне: в половине экрана она слишком мелкая, поэтому шапка в одну колонку —
-     «Назад» и название → афиша на подложке во всю ширину → даты и описание.
-     Содержимое hero-copy встаёт в общий поток шапки через display: contents и order. */
-  .hero.has-poster { --hero-gutter: clamp(16px, 5vw, 40px); display: flex; flex-direction: column; min-height: 0; padding: 8px 0 24px; }
-  .hero.has-poster .hero-copy { display: contents; }
-  .hero.has-poster .hero-back { order: 1; align-self: flex-start; margin: 0 var(--hero-gutter); }
-  .hero.has-poster .brand-logo { order: 2; margin: 10px var(--hero-gutter) 16px; }
-  .hero.has-poster h1 { order: 3; margin: 2px var(--hero-gutter) 22px; }
-  .hero-poster { --poster-height: min(480px, 60svh); container-type: normal; order: 4; flex-direction: column; align-items: center; padding: 26px 16px 24px; }
-  .hero-poster .poster-image { max-height: var(--poster-height); }
-  .hero.has-poster .event-facts { order: 5; margin: 22px var(--hero-gutter) 0; }
-  .hero.has-poster .hero-lead { order: 6; margin: 14px var(--hero-gutter) 0; }
-  .hero.has-poster .scroll-closed { order: 7; margin: 18px var(--hero-gutter) -10px; }
-  .scroll-closed { align-self: center; margin: 12px 0 -18px; }
-  .hero-poster .poster-sheet { border-radius: var(--radius-md); }
-  /* Широкой афише (3:4, горизонтальной) по бокам нужен запас: туда выходит листок даты.
-     Снизу — место под кнопку «Открыть афишу», подпись места идёт следом в обычном потоке. */
-  .hero-poster .poster-sheet { max-width: calc(100% - 72px); margin-bottom: 64px; padding: 10px; }
-  .hero.has-poster + form .guest-step, .hero.has-poster + .closed-section { padding-top: var(--space-section); }
-  .poster-leaf { left: -44px; top: 22px; }
-  /* Кнопка под афишей, во всю её ширину: на маленькой афише она перекрыла бы текст. */
-  .poster-open { top: calc(100% + 16px); right: 0; bottom: auto; left: 0; border: 2px solid var(--green-dark); box-shadow: none; }
-  .poster-caption {
-    position: static;
-    max-width: 100%;
-    margin: 14px 0 0;
-    writing-mode: horizontal-tb;
-    transform: none;
-    font-size: 12px;
-    letter-spacing: 0.14em;
-    text-align: center;
-    white-space: normal;
-    /* Под подпись оставлено место на две строки. */
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-  }
   /* Планшет: текст на всю ширину, ниже кнопки и QR рядом. */
   .community-inner { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr) auto; }
   .community-copy { grid-column: 1 / -1; }
@@ -884,28 +827,27 @@ h1 { margin: 0; font-weight: 400; }
 
 @media (max-width: 700px) {
   :root { --space-section: 48px; }
-  .hero { display: flex; flex-direction: column; min-height: 0; }
-  .hero-photo { order: -1; height: min(22svh, 168px); min-height: 136px; }
-  .hero.has-poster + form .guest-step, .hero.has-poster + .closed-section { padding-top: 32px; }
+  .hero { grid-template-columns: minmax(0, 1fr); align-items: stretch; padding-block-start: 0.75rem; }
+  .hero .hero-title { font-size: clamp(1.875rem, 8.2vw, 2.375rem); }
+  .hero-photo { aspect-ratio: 16 / 9; }
+  .hero-poster { --poster-height: clamp(15rem, 34svh, 22rem); }
   .poster-dialog { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 8px 16px 24px; border-radius: 0; }
   .poster-dialog-image { width: 100%; max-height: none; }
-  .scroll-closed { width: min(320px, 100%); }
-  .scroll-closed-label { font-size: 25px; }
   .scroll-dialog { width: calc(100% - 12px); max-height: calc(100dvh - 12px); }
   .scroll-roll.is-top { margin-bottom: -30px; }
   .scroll-roll.is-bottom { margin-top: -34px; }
   .scroll-sheet { padding: 50px 9% 50px; }
   .scroll-kicker { font-size: 17px; }
-  .scroll-text { font-size: 20px; }
   .scroll-close { top: -6px; right: -2px; }
   .photo-caption { left: 20px; bottom: 14px; font-size: 11px; }
-  .hero-copy { padding: 18px 16px 22px; }
-  .hero-back { margin: -12px 0 4px -2px; }
-  .brand-logo { display: none; }
   .hero-kicker { font-size: 18px; }
   .hero-title { margin-top: 4px; font-size: clamp(36px, 10.5vw, 44px); }
-  .event-facts { margin-top: 14px; gap: 8px 28px; }
-  .event-facts dd { font-size: 17px; }
+  .event-facts {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.5rem), 1fr));
+    gap: 0.5rem 0.75rem;
+    margin-top: 1rem;
+  }
+  .event-facts dd { font-size: 0.9375rem; }
   .hero-lead { margin-top: 12px; font-size: 16px; }
   .section-shell { width: min(calc(100% - 32px), var(--container)); }
   .events-hero-inner { width: calc(100% - 32px); padding-block: 8px 28px; }
@@ -931,7 +873,6 @@ h1 { margin: 0; font-weight: 400; }
   .step-head h2 { font-size: 27px; }
   .step-head p { font-size: 16px; }
   .optional-badge { margin: 8px 0 0; vertical-align: baseline; display: table; font-size: 14px; }
-  .guest-step { gap: 24px; padding-top: 32px; }
   .guest-intro { gap: 20px; }
   .extra-info { margin-left: 0; padding: 16px 18px; }
   .guest-fields { gap: 20px; }
@@ -941,10 +882,9 @@ h1 { margin: 0; font-weight: 400; }
   .activity-content { min-height: 0; padding: 20px; }
   .activity-card:hover { transform: none; box-shadow: none; }
   .details-link, .select-control span { min-height: 52px; }
-  .day-section { gap: 20px; padding-block: 32px 40px; }
+  .day-section { gap: 20px; }
   .day-stop { grid-template-columns: 1fr; gap: 2px; }
   .day-empty { margin-left: 26px; }
-  .summary-section { width: 100%; gap: 28px; margin-bottom: 0; padding: 52px 16px; border-radius: 0; }
   .summary-list div { grid-template-columns: 1fr; gap: 2px; }
   .register-action { max-width: none; }
   .community-inner { width: calc(100% - 32px); grid-template-columns: 1fr; }
@@ -981,12 +921,6 @@ h1 { margin: 0; font-weight: 400; }
 
 /* Public pages use quiet parchment surfaces over the forest, while admin CSS remains separate. */
 .events-hero,
-.hero,
-.guest-step,
-.activities-step,
-.day-section,
-.summary-section,
-.closed-section,
 .events-empty,
 .event-card,
 .details-dialog,
@@ -1029,20 +963,12 @@ h1 { margin: 0; font-weight: 400; }
 .event-card-photo,
 .event-card-poster { border-right: 2px solid var(--line); }
 .event-leaf { border: 2px solid var(--line); background: var(--peach); }
-.event-card h2 { color: var(--green); font-size: clamp(34px, 3.5vw, 48px); font-weight: 400; letter-spacing: 0; }
+.event-card h2 { color: var(--green); font-size: clamp(34px, 3.5vw, 48px); font-weight: 400; letter-spacing: 0; text-wrap: balance; }
 .events-empty { border: 4px double var(--line); box-shadow: 0 14px 36px rgba(8, 5, 3, 0.35); }
 .events-empty h2 { color: var(--green); font-size: clamp(34px, 4vw, 48px); font-weight: 400; letter-spacing: 0; }
 
-.hero { border-bottom: 4px double var(--line); }
-.hero-copy { background: var(--grove-paper); }
 .hero-title { color: var(--green); }
-.hero-kicker { color: #6f4a28; }
 .hero-back { color: var(--green-dark); }
-.hero-poster { background: #d8b36f; }
-.guest-step,
-.activities-step,
-.day-section,
-.closed-section { border-bottom: 1px solid var(--line); }
 .step-number { color: #fff0c9; background: var(--green); }
 .step-head h2,
 .community-copy h2,
@@ -1052,14 +978,12 @@ h1 { margin: 0; font-weight: 400; }
 .payment-card h1 { color: var(--green); font-weight: 400; letter-spacing: 0; }
 .field input,
 .field select { background: #fffaf0; border: 2px solid var(--field-border); }
-.activity-card { background: #fff3d5; border: 3px double var(--line); box-shadow: 0 8px 20px rgba(55, 29, 13, 0.18); }
+.activity-card { background: var(--registration-tint); }
 .activity-card:hover { border-color: var(--green); }
 .select-control span { border-color: var(--green-dark); color: var(--green-dark); background: #fffaf0; }
-.summary-section { border: 4px double var(--line); box-shadow: 0 18px 44px rgba(8, 5, 3, 0.32); }
 .public-site-shell .button-secondary { color: var(--green-dark); background: #fff6df; border-color: var(--green-dark); }
 .public-site-shell .button-secondary:hover,
-.select-control:hover span,
-.poster-open:hover { background: #f4dfb6; }
+.select-control:hover span { background: #f4dfb6; }
 
 .community-section { color: var(--gold-light); background: #182b1d; border-block: 4px double var(--gold); }
 .community-copy h2 { color: var(--gold-light); }

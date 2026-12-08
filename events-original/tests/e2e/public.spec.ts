@@ -28,10 +28,16 @@ test.describe("публичная анкета", () => {
     const h1 = page.getByRole("heading", { level: 1 });
     await expect(h1).toContainText("Регистрация участников");
     await expect(h1).toContainText("Встреча на Рублёвке");
+    await expect(page.locator(".hero .brand-logo")).toHaveCount(0);
     await expect(page.getByText(demoDateLabel())).toBeVisible();
     await expect(page.locator(".activity-card")).toHaveCount(4);
     const heading = await page.getByRole("heading", { name: "Данные участника" }).boundingBox();
     expect(heading!.y).toBeLessThan(page.viewportSize()!.height);
+    await page.getByRole("link", { name: "К анкете" }).click();
+    await expect(page).toHaveURL(/#registration$/);
+    await expect(page.getByRole("heading", { name: "Данные участника" })).toBeInViewport();
+    await page.keyboard.press("Tab");
+    await expect(page.getByLabel("ФИО")).toBeFocused();
   });
 
   test("главная — список мероприятий, неизвестный slug — 404", async ({ page }) => {
@@ -96,11 +102,12 @@ test.describe("публичная анкета", () => {
   test("обязательны ФИО и телефон, мессенджер — по желанию", async ({ page }) => {
     await page.goto(DEMO);
     await expect(page.getByText("ФИО и телефон обязательны")).toBeVisible();
-    await expect(page.getByLabel("Мессенджер для связи (необязательно)")).not.toHaveAttribute("required", "");
+    const messenger = page.getByLabel("Мессенджер для связи (необязательно)");
+    await expect(messenger).not.toHaveAttribute("required", "");
     await page.getByRole("button", { name: "Зарегистрироваться" }).click();
     await expect(page.getByText("Укажите фамилию, имя и отчество.")).toBeVisible();
     await expect(page.getByText("Укажите телефон полностью")).toBeVisible();
-    await expect(page.getByText(/Укажите мессенджер/)).toHaveCount(0);
+    await expect(messenger).not.toHaveAttribute("aria-invalid", "true");
     await expect(page.getByLabel("ФИО")).toBeFocused();
 
     // Только ФИО — телефон по-прежнему обязателен.

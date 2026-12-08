@@ -5,31 +5,13 @@ import { useEffect, useRef, useState } from "react";
 type Props = {
   title: string;
   text: string;
+  mini?: boolean;
 };
 
 /**
- * Balkara — «уникейс»: строчные буквы нарисованы теми же заглавными формами и той же высоты.
- * Чтобы в тексте свитка различались заглавные и строчные, заглавные набираются крупнее (как капитель).
+ * Свиток с подробным описанием мероприятия. Полотно подстраивается под объём текста.
  */
-function withCapitals(text: string) {
-  return text.split(/(\p{Lu}+)/u).map((part, index) =>
-    index % 2 === 1 ? (
-      <span key={index} className="scroll-cap">
-        {part}
-      </span>
-    ) : (
-      part
-    ),
-  );
-}
-
-/**
- * Свиток «Подробнее» в шапке анкеты. Свёрнутый пергамент — кнопка; по нажатию пергамент
- * разворачивается во всю длину подробного описания: полотно повторяется по вертикали,
- * поэтому свиток подстраивается под любой объём текста. Картинки — public/parchment
- * (scripts/generate-parchment.mjs).
- */
-export function EventDetailsScroll({ title, text }: Props) {
+export function EventDetailsScroll({ title, text, mini = false }: Props) {
   const [open, setOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
@@ -51,16 +33,20 @@ export function EventDetailsScroll({ title, text }: Props) {
     <>
       {/* Имя для экранного диктора уточнено: «Подробнее» есть и у карточек услуг. */}
       <button
-        className="scroll-closed"
+        className={mini ? "scroll-closed" : "button-secondary"}
         type="button"
         aria-haspopup="dialog"
         aria-label="Подробнее о мероприятии"
         onClick={() => setOpen(true)}
         data-testid="details-scroll"
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/meropriyatiya/parchment/rolled.webp" alt="" width={900} height={250} />
-        <span className="scroll-closed-label">Подробнее</span>
+        {mini ? (
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/meropriyatiya/parchment/rolled.webp" alt="" width={900} height={250} />
+            <span className="scroll-closed-label">Подробнее</span>
+          </>
+        ) : "Подробнее"}
       </button>
 
       <dialog
@@ -84,7 +70,7 @@ export function EventDetailsScroll({ title, text }: Props) {
             <h2 className="scroll-title" id="scroll-title">
               «{title}»
             </h2>
-            <div className="scroll-text">{withCapitals(text)}</div>
+            <div className="scroll-text">{text.trim().replace(/\r?\n(?:[ \t]*\r?\n){2,}/g, "\n\n")}</div>
             <button className="scroll-fold" type="button" onClick={() => setOpen(false)}>
               Свернуть свиток
             </button>

@@ -256,8 +256,8 @@ export function EventForm({ mode, initial, origin, action }: Props) {
           onChange={(event) => set("longDescription", event.target.value)}
         />
         <p className="a-hint" id="longDescription-hint">
-          В шапке страницы регистрации появится свёрнутый свиток «Подробнее». Гость нажимает на него — свиток разворачивается во всю
-          длину текста. Длина не ограничена, абзацы и переносы строк сохраняются. Пусто — свитка нет.
+          Кнопка «Подробнее» появится в шапке регистрации и откроет описание. Абзацы и переносы строк сохраняются.
+          Если оставить поле пустым, кнопка будет скрыта.
         </p>
         <FieldError id="longDescription-error" message={errors.longDescription} />
       </div>

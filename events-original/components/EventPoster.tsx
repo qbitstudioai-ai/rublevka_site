@@ -6,19 +6,14 @@ import type { ImageAsset } from "../lib/types";
 type Props = {
   image: ImageAsset;
   title: string;
-  day: string;
-  month: string;
+  dateBadge?: { day: string; month: string };
   caption: string | null;
   /** Мероприятие прошло — в окне просмотра нет возврата к регистрации. */
   closed?: boolean;
 };
 
-/**
- * Афиша в шапке анкеты (режим «Афиша»): целиком, без обрезки, в белой рамке на персиковой подложке,
- * с листком даты. Высота рамки задана, ширина следует пропорциям файла (9 : 16, 4 : 5, 3 : 4).
- * Мелкий текст афиши в уменьшенном виде не прочитать — кнопка открывает её на весь экран.
- */
-export function EventPoster({ image, title, day, month, caption, closed = false }: Props) {
+/** Афиша сохраняет исходные пропорции и открывается для просмотра в полном размере. */
+export function EventPoster({ image, title, dateBadge, caption, closed = false }: Props) {
   const [open, setOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -34,10 +29,12 @@ export function EventPoster({ image, title, day, month, caption, closed = false 
       <div className="poster-sheet">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="poster-image" src={image.src} alt={image.alt} />
-        <span className="event-leaf poster-leaf" aria-hidden="true">
-          <span className="event-leaf-day">{day}</span>
-          <span className="event-leaf-month">{month}</span>
-        </span>
+        {dateBadge && (
+          <span className="event-leaf" aria-hidden="true">
+            <span className="event-leaf-day">{dateBadge.day}</span>
+            <span className="event-leaf-month">{dateBadge.month}</span>
+          </span>
+        )}
         <button className="poster-open" type="button" aria-haspopup="dialog" onClick={() => setOpen(true)}>
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="2" />
@@ -46,7 +43,6 @@ export function EventPoster({ image, title, day, month, caption, closed = false 
           Открыть афишу
         </button>
       </div>
-      {/* Подпись места — у края подложки: на компьютере вертикально, на телефоне под кнопкой. */}
       {caption && <p className="poster-caption">{caption}</p>}
 
       <dialog

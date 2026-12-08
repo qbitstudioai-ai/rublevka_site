@@ -5,7 +5,6 @@ import { CommunitySection } from "@/components/CommunitySection";
 import { RegistrationExperience } from "@/components/RegistrationExperience";
 import { PublicSiteHeader } from "@/components/PublicSiteHeader";
 import { GroveFooter } from "@/components/GroveFooter";
-import { BRAND_LOGO } from "@/lib/brand";
 import { isPastEvent } from "@/lib/format";
 import { getDb } from "@/lib/server/db";
 import { getPublicActivities, getPublicSettings, toEventView } from "@/lib/server/public-data";
@@ -48,7 +47,7 @@ export default async function EventPage({ params }: PageProps) {
     <div className="public-site-shell">
       <PublicSiteHeader />
       <main>
-        <RegistrationExperience event={toEventView(event)} activities={activities} logo={BRAND_LOGO} closed={closed} registerAction={registerParticipant} />
+        <RegistrationExperience event={toEventView(event)} activities={activities} closed={closed} registerAction={registerParticipant} />
         <CommunitySection community={community} />
       </main>
       <GroveFooter />

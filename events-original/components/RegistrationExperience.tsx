@@ -4,7 +4,7 @@ import Link from "next/link";
 import { FormEvent, InputHTMLAttributes, useEffect, useMemo, useState, useTransition } from "react";
 import { activityPriceText } from "../lib/activity-price";
 import { formatRub, paymentSubject } from "../lib/money";
-import type { ActivityView, EventView, ImageAsset, RegisterResult, RegistrationReceipt } from "../lib/types";
+import type { ActivityView, EventView, RegisterResult, RegistrationReceipt } from "../lib/types";
 import { ActivityCard } from "./ActivityCard";
 import { ActivityDetails } from "./ActivityDetails";
 import { EventDetailsScroll } from "./EventDetailsScroll";
@@ -14,7 +14,6 @@ import { EventPoster } from "./EventPoster";
 type Props = {
   event: EventView;
   activities: ActivityView[];
-  logo?: ImageAsset;
   listHref?: string;
   paymentBase?: string;
   registrationOpen?: boolean;
@@ -63,7 +62,7 @@ function Field({ id, label, hint, error, ...inputProps }: FieldProps) {
 }
 
 export function RegistrationExperience({
-  event, activities, logo, closed = false, listHref = "/", paymentBase = "/payment",
+  event, activities, closed = false, listHref = "/", paymentBase = "/payment",
   registrationOpen = true, registerAction, mini = false, initialReceipt, onReceiptChange,
 }: Props) {
   const [selectedIds, setSelectedIds] = useState<number[]>([]);
@@ -156,8 +155,6 @@ export function RegistrationExperience({
           <Link className="back-link hero-back" href={listHref} {...returnProps}>
             <span aria-hidden="true">←</span> Назад к списку мероприятий
           </Link>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          {logo && <img className="brand-logo" src={logo.src} alt={logo.alt} />}
           <h1 id="event-title">
             <span className="hero-kicker">{closed || !registrationOpen ? "Регистрация закрыта" : "Регистрация участников"}</span>
             <span className="hero-title">«{event.title}»</span>
@@ -171,11 +168,24 @@ export function RegistrationExperience({
             ))}
           </dl>
           {event.description && !closed && <p className="hero-lead">{event.description}</p>}
-          {event.longDescription && <EventDetailsScroll title={event.title} text={event.longDescription} />}
+          {((!mini && !closed && registrationOpen) || event.longDescription) && (
+            <div className="hero-actions">
+              {!mini && !closed && registrationOpen && (
+                <a className="button-primary" href="#registration">К анкете <span aria-hidden="true">↓</span></a>
+              )}
+              {event.longDescription && <EventDetailsScroll title={event.title} text={event.longDescription} mini={mini} />}
+            </div>
+          )}
         </div>
         {event.heroImage &&
           (event.heroFit === "contain" ? (
-            <EventPoster image={event.heroImage} title={event.title} day={event.day} month={event.month} caption={event.locationLabel} closed={closed} />
+            <EventPoster
+              image={event.heroImage}
+              title={event.title}
+              dateBadge={mini ? { day: event.day, month: event.month } : undefined}
+              caption={event.locationLabel}
+              closed={closed || !registrationOpen}
+            />
           ) : (
             <figure className="hero-photo">
               <EventPhoto image={event.heroImage} />
@@ -201,13 +211,13 @@ export function RegistrationExperience({
         <>
           <form noValidate onSubmit={handleSubmit} aria-label="Анкета регистрации участника">
             <fieldset className="form-fieldset" disabled={!!receipt} hidden={mini && !!receipt}>
-              <section className="form-step guest-step section-shell" id="registration" aria-labelledby="guest-title">
+              <section className="form-step guest-step section-shell" id="registration" aria-labelledby="guest-title" tabIndex={mini ? undefined : -1}>
                 <div className="guest-intro">
                   <div className="step-head">
                     <span className="step-number" aria-hidden="true">1</span>
                     <div>
                       <h2 id="guest-title">{registrationOpen ? "Данные участника" : "Регистрация"}</h2>
-                      {registrationOpen && <p>ФИО и телефон обязательны — по ним мы подтвердим регистрацию и свяжемся с вами. Мессенджер — по желанию.</p>}
+                      {registrationOpen && <p>ФИО и телефон обязательны. Мы свяжемся с вами для подтверждения регистрации.</p>}
                     </div>
                   </div>
                   {/* Заголовок постоянный, текст задаёт администратор у мероприятия. */}
@@ -254,7 +264,7 @@ export function RegistrationExperience({
                     autoComplete="off"
                     placeholder="Telegram: @username"
                     maxLength={120}
-                    hint="Если удобнее переписываться, напишите мессенджер и контакт, например «WhatsApp: +7 900 000-00-00»."
+                    hint="Укажите мессенджер и имя пользователя или номер телефона."
                     value={participant.messenger}
                     onChange={(e) => updateField("messenger", e.target.value)}
                     error={errors.messenger}
@@ -270,7 +280,7 @@ export function RegistrationExperience({
                       <h2 id="activities-title">
                         Дополнительные активности <span className="optional-badge">по желанию</span>
                       </h2>
-                      <p>Зарегистрироваться можно и без них. Отметьте то, что хотите добавить к своему дню.</p>
+                      <p>Выберите, что хотите добавить к участию.</p>
                     </div>
                   </div>
                   <div className="activities-grid" data-count={Math.min(activities.length, 4)}>
