@@ -1,6 +1,7 @@
 import { useState, type Dispatch, type SetStateAction } from "react";
 import type { CmsMedia, SiteData } from "@/server/cms/model";
 import { Field, moveAt, MoveButtons, Photo } from "./fields";
+import { requestPhotoUpload } from "./photo-upload";
 
 export function MediaLibrary({
   value, change, draftMedia, uploading, setUploading, uploadPhoto,
@@ -27,13 +28,7 @@ export function MediaLibrary({
     setNotice(undefined);
     setUploading(true);
     try {
-      const response = await fetch("/admin/site/media/upload", { method: "POST", body: file });
-      const payload = await response.json() as { asset?: CmsMedia; error?: string };
-      if (!response.ok || !payload.asset) {
-        setNotice({ text: payload.error ?? "Не удалось загрузить файл.", error: true });
-        return;
-      }
-      const newAsset = payload.asset;
+      const newAsset = await requestPhotoUpload(file);
       setSelected(newAsset.id);
       if (value.items.some(({ id }) => id === newAsset.id)) {
         setNotice({ text: "Эта фотография уже есть в медиатеке." });
@@ -42,8 +37,11 @@ export function MediaLibrary({
           ? current : { ...current, items: [...current.items, newAsset] });
         setNotice({ text: "Файл загружен. Укажите название, описание и alt-текст, затем сохраните черновик." });
       }
-    } catch {
-      setNotice({ text: "Загрузка прервалась. Повторите попытку.", error: true });
+    } catch (error) {
+      setNotice({
+        text: error instanceof Error ? error.message : "Не удалось загрузить фотографию.",
+        error: true,
+      });
     } finally {
       setUploading(false);
     }

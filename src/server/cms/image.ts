@@ -9,9 +9,8 @@ import {
 } from "node:fs/promises";
 import { isAbsolute, join, resolve } from "node:path";
 import sharp from "sharp";
-import type { MediaAsset } from "@/content/media";
+import { cmsPhotoMaxBytes, cmsPhotoSizeError, type MediaAsset } from "@/content/media";
 
-export const maxImageBytes = 8 * 1024 * 1024;
 export const cmsImageName = /^[a-f0-9]{64}\.webp$/;
 
 export class ImageInputError extends Error {}
@@ -26,9 +25,9 @@ export async function readImageInput(body: ReadableStream<Uint8Array> | null) {
       const { value, done } = await reader.read();
       if (done) return Buffer.concat(chunks, length);
       length += value.byteLength;
-      if (length > maxImageBytes) {
+      if (length > cmsPhotoMaxBytes) {
         await reader.cancel();
-        throw new ImageInputError("Максимальный размер файла — 8 МБ.");
+        throw new ImageInputError(cmsPhotoSizeError);
       }
       chunks.push(value);
     }
@@ -38,8 +37,8 @@ export async function readImageInput(body: ReadableStream<Uint8Array> | null) {
 }
 
 export async function prepareCmsImage(input: Buffer) {
-  if (input.length > maxImageBytes)
-    throw new ImageInputError("Максимальный размер файла — 8 МБ.");
+  if (input.length > cmsPhotoMaxBytes)
+    throw new ImageInputError(cmsPhotoSizeError);
   try {
     const photo = sharp(input, {
       limitInputPixels: 24_000_000,

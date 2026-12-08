@@ -9,6 +9,9 @@ export type MediaAsset = {
   focalPoint: `${number}% ${number}%`;
 };
 
+export const cmsPhotoMaxBytes = 8 * 1024 * 1024;
+export const cmsPhotoSizeError = "Максимальный размер файла — 8 МБ.";
+
 export const mediaCatalog = {
   "event-loto": {
     id: "event-loto",

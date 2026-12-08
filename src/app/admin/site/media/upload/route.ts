@@ -1,7 +1,7 @@
+import { cmsPhotoMaxBytes, cmsPhotoSizeError } from "@/content/media";
 import { requireSiteMutation } from "@/server/cms/auth";
 import {
   ImageInputError,
-  maxImageBytes,
   prepareCmsImage,
   readImageInput,
   storeCmsImage,
@@ -14,8 +14,8 @@ export async function POST(request: Request) {
     return Response.json({ error: "Доступ запрещён." }, { status: 403 });
   }
   try {
-    if (Number(request.headers.get("content-length")) > maxImageBytes)
-      throw new ImageInputError("Максимальный размер файла — 8 МБ.");
+    if (Number(request.headers.get("content-length")) > cmsPhotoMaxBytes)
+      throw new ImageInputError(cmsPhotoSizeError);
     const { asset, bytes, filename } = await prepareCmsImage(
       await readImageInput(request.body),
     );

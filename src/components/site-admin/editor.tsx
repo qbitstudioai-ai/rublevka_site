@@ -8,6 +8,7 @@ import { replaceMediaFile } from "@/server/cms/media-replacement";
 import { BookFields, ContactFields, GuideFields, SeoFields } from "./content-fields";
 import { Field, Photo, Status } from "./fields";
 import { MediaLibrary } from "./media-library";
+import { requestPhotoUpload } from "./photo-upload";
 import { ContentPreview } from "./preview";
 
 const messages: Record<ContentCommand, string> = {
@@ -138,25 +139,15 @@ export function ContentEditor({
   async function uploadPhoto(file: File, currentId?: string) {
     setPendingUploads((count) => count + 1);
     try {
-      const response = await fetch("/admin/site/media/upload", {
-        method: "POST",
-        body: file,
-      });
-      const payload = await response.json() as {
-        asset?: CmsMedia;
-        error?: string;
-      };
-      if (!response.ok || !payload.asset) {
-        throw new Error(payload.error ?? "Не удалось загрузить фотографию.");
-      }
+      const uploaded = await requestPhotoUpload(file);
       const existing = currentId
         ? currentMedia.items.find((item) => item.id === currentId)
         : undefined;
       const asset = existing
-        ? replaceMediaFile(existing, payload.asset)
+        ? replaceMediaFile(existing, uploaded)
         : documentKey === "banketnye-zaly"
-          ? { ...payload.asset, name: file.name.slice(0, 160) || payload.asset.name }
-          : payload.asset;
+          ? { ...uploaded, name: file.name.slice(0, 160) || uploaded.name }
+          : uploaded;
       const update = (media: SiteData["media"]): SiteData["media"] => ({
         ...media,
         items: existing
