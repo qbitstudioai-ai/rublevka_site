@@ -9,7 +9,7 @@ import {
 } from "node:fs/promises";
 import { isAbsolute, join, resolve } from "node:path";
 import sharp from "sharp";
-import { cmsPhotoMaxBytes, cmsPhotoSizeError, type MediaAsset } from "@/content/media";
+import { cmsPhotoMaxBytes, cmsPhotoMaxPixels, cmsPhotoSizeError, type MediaAsset } from "@/content/media";
 
 export const cmsImageName = /^[a-f0-9]{64}\.webp$/;
 
@@ -41,7 +41,7 @@ export async function prepareCmsImage(input: Buffer) {
     throw new ImageInputError(cmsPhotoSizeError);
   try {
     const photo = sharp(input, {
-      limitInputPixels: 24_000_000,
+      limitInputPixels: cmsPhotoMaxPixels,
       failOn: "error",
     });
     const meta = await photo.metadata();

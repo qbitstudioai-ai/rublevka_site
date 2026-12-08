@@ -10,6 +10,7 @@ export type MediaAsset = {
 };
 
 export const cmsPhotoMaxBytes = 8 * 1024 * 1024;
+export const cmsPhotoMaxPixels = 24_000_000;
 export const cmsPhotoSizeError = "Максимальный размер файла — 8 МБ.";
 
 export const mediaCatalog = {
