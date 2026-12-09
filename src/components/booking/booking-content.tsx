@@ -26,7 +26,7 @@ export async function BookingContent({ mini = false }: { mini?: boolean }) {
     if (item.room && isPublishedAccommodation(item)) labels[item.room] = item.name;
   }
   return (
-    <div className="guest-guide">
+    <div className={mini ? "guest-guide" : "guest-guide storybook"}>
       <a className="guide-skip" href="#guest-content">К выбору дат</a>
       {!mini && <GuideHeader />}
       <main className="guide-body stay-main" id="guest-content">

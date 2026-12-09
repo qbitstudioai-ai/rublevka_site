@@ -20,7 +20,7 @@ export function GuestRulesPage({ contacts, mini = false }: { contacts: SiteData[
   };
 
   return (
-    <div className="guest-guide guest-rules-page">
+    <div className={mini ? "guest-guide guest-rules-page" : "guest-guide guest-rules-page storybook"}>
       <a href="#guest-content" className="guide-skip">К содержанию</a>
       {!mini && <GuideHeader />}
       <main id="guest-content" className="legal-page">

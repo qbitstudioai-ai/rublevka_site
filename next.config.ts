@@ -6,6 +6,12 @@ const nextConfig: NextConfig = {
   // The CMS saves whole sections, including up to 100 multi-line descriptions.
   experimental: { serverActions: { bodySizeLimit: "16mb" } },
   distDir: process.env.EVENTS_MOUNT_LOCAL === "1" ? ".next/mounted" : ".next",
+  async headers() {
+    return [{
+      source: "/art/book/leaves/:file",
+      headers: [{ key: "Cache-Control", value: "public, max-age=86400" }],
+    }];
+  },
   async rewrites() {
     return {
       beforeFiles: [

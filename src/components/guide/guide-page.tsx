@@ -257,7 +257,6 @@ export function GuestGuide({
   mini?: boolean;
 }) {
   const lodging = id === "prozhivanie";
-  const storybook = !mini && (lodging || id === "banketnye-zaly" || id === "kontakty");
   const banner = mini ? undefined : getGuideBanner(id, page.banner);
   const intro = page.action === "map" && page.intro === siteDefaults.kontakty.intro
     ? contact.address + "." : page.intro;
@@ -274,7 +273,7 @@ export function GuestGuide({
   const describedStays = lodging ? items.filter(({ detail, description }) => detail || description) : [];
 
   return (
-    <div className={`guest-guide guide-${id}${storybook ? " storybook-preview" : ""}`} data-section={id}>
+    <div className={`guest-guide guide-${id}${!mini ? " storybook" : ""}`} data-section={id}>
       <a className="guide-skip" href="#guest-content">
         К содержанию
       </a>

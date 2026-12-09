@@ -1,3 +1,4 @@
+import "./[section]/storybook.css";
 import { cookies } from "next/headers";
 import { PublicAssistant } from "@/components/guide/public-assistant";
 import { isPrivacyPreference, privacyPreferenceCookie } from "@/server/privacy-preference";

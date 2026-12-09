@@ -1011,3 +1011,61 @@ h1 { margin: 0; font-weight: 400; }
   .event-card-photo,
   .event-card-poster { border-right: 0; border-bottom: 2px solid var(--line); }
 }
+
+/* The public mount shares these assets with the main site's guide. */
+.public-site-shell {
+  --event-leaf: url("/art/book/leaves/reading.webp");
+  --event-banner: url("/art/book/leaves/banner.webp");
+  --event-joints: url("/art/book/leaves/joints.webp");
+  --event-page-edge: clamp(0.75rem, 2vw, 1.5rem);
+}
+.public-site-shell :is(.events-hero, .hero-copy, .event-card, .payment-card, .extra-info, .closed-panel, .events-empty) {
+  position: relative;
+  isolation: isolate;
+  border-color: transparent;
+  background: transparent;
+}
+.public-site-shell :is(.events-hero, .hero-copy, .event-card, .payment-card, .extra-info, .closed-panel, .events-empty)::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+  border: var(--event-page-edge) solid transparent;
+  border-image: var(--event-leaf) 51 72 61 fill / 1 stretch;
+  background: var(--peach-light) content-box;
+}
+.public-site-shell :is(.events-hero, .hero-copy)::before {
+  border-width: clamp(1.05rem, 3.2vw, 2.8rem);
+  border-image-source: var(--event-banner);
+  border-image-slice: 84 152 94 fill;
+}
+.public-site-shell :is(.events-hero-inner, .hero-copy) {
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  overflow-wrap: anywhere;
+}
+.public-site-shell .events-hero-inner { width: 100%; }
+.public-site-shell :is(.event-card-poster, .hero-poster) .poster-sheet {
+  padding: 0.18rem;
+  border: 0.35rem solid transparent;
+  border-image: var(--event-joints) 90 / 1 stretch;
+  border-radius: 0;
+  background: none;
+}
+.public-site-shell .event-card-poster { background: transparent; }
+.public-site-shell .poster-image { object-fit: contain; }
+
+.public-site-shell .registration-page {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.public-site-shell .registration-page :is(.form-fieldset, .guest-step, .guest-intro, .guest-fields, .register-action) {
+  min-inline-size: 0;
+}
+.public-site-shell .registration-page .button-primary {
+  max-inline-size: 100%;
+  white-space: normal;
+}
+@media (max-width: 700px) {
+  .public-site-shell .guest-step { grid-template-columns: minmax(0, 1fr); }
+}

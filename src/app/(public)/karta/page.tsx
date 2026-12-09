@@ -28,7 +28,7 @@ export default function MapPage() {
   };
 
   return (
-    <div className="guest-guide territory-page">
+    <div className="guest-guide territory-page storybook">
       <a className="guide-skip" href="#territory-content">К карте</a>
       <GuideHeader id="karta" />
       <TerritoryContent />

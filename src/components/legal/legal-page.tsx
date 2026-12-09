@@ -24,7 +24,7 @@ export function LegalPage({ document, children, mini = false }: { document: Lega
   };
 
   return (
-    <div className="guest-guide">
+    <div className={mini ? "guest-guide" : "guest-guide storybook"}>
       <a href="#legal-content" className="guide-skip">К содержанию</a>
       {!mini && <GuideHeader />}
       <main id="legal-content" className="legal-page">

@@ -64,7 +64,7 @@ export async function AccommodationPage({ id, mini = false }: { id: string; mini
     },
   };
   return (
-    <div className="guest-guide">
+    <div className={mini ? "guest-guide" : "guest-guide storybook"}>
       <a className="guide-skip" href="#guest-content">К содержанию</a>
       {!mini && <GuideHeader id="prozhivanie" />}
       <main className="guide-body lodging-profile" id="guest-content">

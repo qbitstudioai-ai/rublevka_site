@@ -1,4 +1,4 @@
-.guest-guide.storybook-preview {
+.guest-guide.storybook {
   --book-leaf-light: #ffebc4;
   --book-leaf-shadow: #0e120d73;
   --book-leaf-art: url("/art/book/leaves/reading.webp");
@@ -8,7 +8,7 @@
   --book-frame-crest: url("/art/book/leaves/crest.webp");
 }
 
-.guest-guide.storybook-preview :is(.guide-heading, .guide-section-intro, .guide-object, .contacts-list, .lodging-profile-title, .lodging-profile-info) {
+.guest-guide.storybook :is(.guide-heading, .guide-editorial, .guide-object, .contacts-list, .lodging-profile-title, .lodging-facts, .legal-document, .stay-form, .stay-aside, .territory-intro) {
   --focus: var(--grove-focus);
   position: relative;
   isolation: isolate;
@@ -19,13 +19,13 @@
   box-shadow: none;
 }
 
-.guest-guide.storybook-preview :is(.guide-heading, .lodging-profile-title) {
+.guest-guide.storybook :is(.guide-heading, .lodging-profile-title, .territory-intro) {
   --book-leaf-art: url("/art/book/leaves/banner.webp");
   --book-leaf-slice: 84 152 94 fill;
   --book-leaf-margin: clamp(1.35rem, 4vw, 3.9rem);
 }
 
-.guest-guide.storybook-preview :is(.guide-heading, .guide-section-intro, .guide-object, .contacts-list, .lodging-profile-title, .lodging-profile-info)::before {
+.guest-guide.storybook :is(.guide-heading, .guide-editorial, .guide-object, .contacts-list, .lodging-profile-title, .lodging-facts, .legal-document, .stay-form, .stay-aside, .territory-intro)::before {
   content: "";
   position: absolute;
   inset: -0.15rem;
@@ -37,45 +37,45 @@
   filter: drop-shadow(0 0.32rem 0.34rem var(--book-leaf-shadow));
 }
 
-.guest-guide.storybook-preview .guide-object-copy {
+.guest-guide.storybook .guide-object-copy {
   min-inline-size: 0;
   grid-template-columns: minmax(0, 1fr);
 }
 
-.guest-guide.storybook-preview .guide-object h3 {
+.guest-guide.storybook .guide-object h3 {
   hyphens: auto;
   overflow-wrap: break-word;
 }
 
-.guest-guide.storybook-preview .guide-action {
+.guest-guide.storybook .guide-action {
   max-inline-size: 100%;
   overflow-wrap: anywhere;
 }
 
-.guest-guide.storybook-preview .lodging-profile {
+.guest-guide.storybook .lodging-profile {
   grid-template-columns: minmax(0, 1fr);
   overflow-wrap: anywhere;
 }
 
-.guest-guide.storybook-preview.guide-prozhivanie .guide-object-copy {
+.guest-guide.storybook.guide-prozhivanie .guide-object-copy {
   container-type: inline-size;
 }
 
-.guest-guide.storybook-preview.guide-prozhivanie .guide-object h3 {
+.guest-guide.storybook.guide-prozhivanie .guide-object h3 {
   font-size: clamp(1.4rem, 10.7cqi, 3.05rem);
 }
 
-.guest-guide.storybook-preview .guide-object .lodging-more {
+.guest-guide.storybook .guide-object .lodging-more {
   color: var(--wine) !important;
   background: var(--book-leaf-light);
   border-color: var(--wine);
 }
 
-.guest-guide.storybook-preview .guide-object .lodging-more:is(:hover, :focus-visible) {
+.guest-guide.storybook .guide-object .lodging-more:is(:hover, :focus-visible) {
   background: var(--paper-light);
 }
 
-.guest-guide.storybook-preview :is(.guide-object > figure, .lodging-profile-gallery figure, .photo-grid-cover figure) {
+.guest-guide.storybook :is(.guide-object > figure, .photo-grid figure) {
   position: relative;
   border: var(--book-frame-rail) solid transparent;
   border-radius: 0;
@@ -83,7 +83,7 @@
 }
 
 /* Paint joints over the photo perimeter so the corners can be wider than the rails. */
-.guest-guide.storybook-preview :is(.guide-object > figure, .lodging-profile-gallery figure, .photo-grid-cover figure)::after {
+.guest-guide.storybook :is(.guide-object > figure, .photo-grid figure)::after {
   content: "";
   position: absolute;
   inset: calc(-1 * var(--book-frame-rail));
@@ -92,21 +92,21 @@
   pointer-events: none;
 }
 
-.guest-guide.storybook-preview .guide-object > figure {
+.guest-guide.storybook .guide-object > figure {
   --book-frame-rail: clamp(0.25rem, 0.56vw, 0.52rem);
   overflow: visible;
 }
 
-.guest-guide.storybook-preview .lodging-profile-gallery figure {
+.guest-guide.storybook .photo-grid:not(.photo-grid-cover) figure {
   --book-frame-rail: clamp(0.15rem, 0.34vw, 0.3rem);
   overflow: visible;
 }
 
-.guest-guide.storybook-preview .photo-grid-cover {
+.guest-guide.storybook .photo-grid-cover {
   --book-frame-rail: clamp(0.5rem, 1.3vw, 1.1rem);
 }
 
-.guest-guide.storybook-preview .photo-grid-cover a {
+.guest-guide.storybook .photo-grid-cover a {
   width: calc(var(--book-photo-width) + 2 * var(--book-frame-rail));
   max-width: 100%;
   margin-inline: auto;
@@ -117,13 +117,13 @@
   overflow: visible;
 }
 
-.guest-guide.storybook-preview .photo-grid-cover figure {
+.guest-guide.storybook .photo-grid-cover figure {
   aspect-ratio: auto;
   margin: clamp(1.2rem, 3vw, 2.8rem) 0 0;
   overflow: visible;
 }
 
-.guest-guide.storybook-preview .photo-grid-cover figure::before {
+.guest-guide.storybook .photo-grid-cover figure::before {
   content: "";
   position: absolute;
   z-index: 1;
@@ -136,7 +136,7 @@
   pointer-events: none;
 }
 
-.guest-guide.storybook-preview .photo-grid-cover img {
+.guest-guide.storybook .photo-grid-cover img {
   aspect-ratio: auto var(--book-photo-aspect);
   width: 100%;
   max-width: 100%;
@@ -146,11 +146,46 @@
 }
 
 @media (max-width: 760px) {
-  .guest-guide.storybook-preview .guide-section-intro::before {
+  .guest-guide.storybook .guide-section-intro::before {
     inset-inline: 0.15rem;
   }
 
-  .guest-guide.storybook-preview .guide-object-copy {
+  .guest-guide.storybook .guide-object-copy {
     padding-inline: min(1.25rem, 5vw);
   }
 }
+
+/* Keep the painted corners and the oak sprig outside the text rectangle. */
+.guest-guide.storybook :is(.guide-heading, .lodging-profile-title, .territory-intro) {
+  padding: var(--book-leaf-margin) calc(var(--book-leaf-margin) + 0.45rem);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.guest-guide.storybook .guide-heading {
+  padding-bottom: calc(var(--book-leaf-margin) + 1.15rem);
+}
+.guest-guide.storybook .guide-heading::after {
+  inset: auto 0 -0.5rem auto;
+  width: min(22%, calc(var(--book-leaf-margin) * 1.75));
+}
+.guest-guide.storybook .guide-heading > p { padding-inline-end: 0; }
+.guest-guide.storybook :is(.territory-card, .territory-directory) {
+  background: var(--map-pale) padding-box;
+  border: 0.8rem solid transparent;
+  border-image: var(--book-leaf-art) var(--book-leaf-slice) / 1 stretch;
+  border-radius: 0;
+}
+.guest-guide.storybook .territory-portrait {
+  border: 0.28rem solid transparent;
+  border-image: var(--book-frame-art) 90 / 1 stretch;
+  border-radius: 0;
+}
+.guest-guide.storybook .stay-layout > * { min-width: 0; }
+.guest-guide.storybook .stay-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.guest-guide.storybook .legal-document { grid-template-columns: minmax(0, 1fr); }
+
+.guest-guide.storybook :is(.guide-object, .stay-main, .territory-directory, .guide-heading) {
+  overflow-wrap: anywhere;
+}
+.guest-guide.storybook .stay-aside :is(a, button) { max-inline-size: 100%; }
+.guest-guide.storybook .guide-heading::before { inset-inline: 0; }

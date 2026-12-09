@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import type { MediaAsset } from "@/content/media";
 import { MediaFrame } from "../ui/media-frame";
 
@@ -19,7 +19,10 @@ export function PhotoGallery({ photos, cover = false }: { photos: readonly Media
       <ul className={cover ? "photo-grid photo-grid-cover" : "photo-grid"}>
         {photos.map((photo, i) => {
           return (
-            <li key={photo.id}>
+            <li key={photo.id} style={cover ? {
+              "--book-photo-width": `${photo.width}px`,
+              "--book-photo-aspect": `${photo.width} / ${photo.height}`,
+            } as CSSProperties : undefined}>
               <a
                 href={photo.src}
                 aria-haspopup="dialog"

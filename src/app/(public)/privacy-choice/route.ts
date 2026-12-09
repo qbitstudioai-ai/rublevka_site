@@ -75,10 +75,11 @@ export function GET(request: NextRequest) {
     }
     main {
       width: min(100%, 34rem);
-      background: var(--paper);
-      border: 3px double var(--accent);
-      border-radius: var(--radius);
-      outline: 1px solid var(--gold);
+      background: var(--paper) padding-box;
+      border: var(--space) solid transparent;
+      border-image: url("/art/book/leaves/reading.webp") 51 72 61 fill / 1 stretch;
+      min-width: 0;
+      overflow-wrap: anywhere;
       padding: clamp(var(--space), 5vw, calc(2 * var(--space)));
     }
     h1 { margin-top: 0; font-size: clamp(1.6rem, 5vw, 2rem); line-height: 1.15; }
