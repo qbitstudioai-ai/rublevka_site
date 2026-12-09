@@ -1,0 +1,9 @@
+﻿viewport_px,route,before_bytes,after_bytes,before_lcp_ms,after_lcp_ms,before_cls,after_cls
+1440,/prozhivanie,2325756,2396830,228,340,0.002,0.001
+1440,/banketnye-zaly,1004476,1075552,260,300,0.0,0.0
+1440,/banketnye-zaly/large-hall,939887,1011558,224,304,0.0,0.0
+1440,/kontakty,921069,923283,268,300,0.0,0.0
+390,/prozhivanie,1537894,1608995,260,252,0.0,0.001
+390,/banketnye-zaly,877936,949035,240,288,0.004,0.004
+390,/banketnye-zaly/large-hall,929160,1000245,224,292,0.058,0.058
+390,/kontakty,911514,913743,240,256,0.0,0.0
