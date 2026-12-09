@@ -38,6 +38,7 @@ export async function guideObjectMetadata({ section, id }: ObjectRoute, mini = f
 export async function GuideObjectPage({ section, id, mini = false }: ObjectRoute & { mini?: boolean }) {
   const object = await loadObject(section, id);
   const { item, page, contact, description, cover, photos } = object;
+  const storybook = !mini && object.section === "banketnye-zaly";
   const catalogHref = `/${object.section}`;
   const backLabel = object.section === "banya" ? "К банному комплексу" : "Все банкетные залы";
   const base = getSiteUrl();
@@ -58,7 +59,7 @@ export async function GuideObjectPage({ section, id, mini = false }: ObjectRoute
   };
 
   return (
-    <div className="guest-guide">
+    <div className={storybook ? "guest-guide storybook-preview" : "guest-guide"}>
       <a className="guide-skip" href="#guest-content">К содержанию</a>
       {!mini && <GuideHeader id={object.section} />}
       <main className="guide-body lodging-profile" id="guest-content">

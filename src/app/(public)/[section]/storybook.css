@@ -1,0 +1,130 @@
+.guest-guide.storybook-preview {
+  --book-leaf-edge: #d3a66d;
+  --book-leaf-layer: #e2bc83;
+  --book-leaf-light: #ffebc4;
+  --book-leaf-shade: #7d4828;
+  --book-leaf-shadow: #0e120d73;
+  --book-leaf-grain: url("/art/book/paper-grain.webp");
+  --book-leaf-contour: polygon(
+    0.08rem 0.78rem, 0.29rem 0.39rem, 0.93rem 0.18rem, 8% 0.04rem, 18% 0.19rem,
+    31% 0.08rem, 49% 0.18rem, 57% 0.03rem, 73% 0.12rem, 85% 0.05rem,
+    calc(100% - 0.7rem) 0.13rem, calc(100% - 0.24rem) 0.36rem, 100% 1rem,
+    calc(100% - 0.22rem) 30%, calc(100% - 0.06rem) 51%, calc(100% - 0.18rem) 74%,
+    100% calc(100% - 0.83rem), calc(100% - 0.57rem) calc(100% - 0.12rem),
+    86% calc(100% - 0.18rem), 74% 100%, 61% calc(100% - 0.17rem), 47% calc(100% - 0.08rem),
+    30% calc(100% - 0.21rem), 14% 100%, 0.62rem calc(100% - 0.16rem), 0.21rem calc(100% - 0.61rem),
+    0.12rem 72%, 0.24rem 53%, 0 32%, 0.11rem 18%
+  );
+}
+
+.guest-guide.storybook-preview :is(.guide-heading, .guide-section-intro, .guide-object, .contacts-list, .lodging-profile-title, .lodging-profile-info) {
+  --focus: var(--grove-focus);
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  background: none;
+  border-color: transparent;
+  outline: 0;
+  box-shadow: none;
+  filter: drop-shadow(0.03rem 0.12rem 0 var(--book-leaf-edge))
+    drop-shadow(0.035rem 0.12rem 0 var(--book-leaf-layer))
+    drop-shadow(0 0.38rem 0.57rem var(--book-leaf-shadow));
+}
+
+.guest-guide.storybook-preview :is(.guide-heading, .guide-section-intro, .guide-object, .contacts-list, .lodging-profile-title, .lodging-profile-info)::before {
+  position: absolute;
+  z-index: -1;
+  inset: -0.20rem -0.17rem -0.16rem;
+  content: "";
+  pointer-events: none;
+  clip-path: var(--book-leaf-contour);
+  background:
+    radial-gradient(ellipse at 2% 2%, color-mix(in srgb, var(--book-leaf-shade) 22%, transparent), transparent 44%),
+    radial-gradient(ellipse at 97% 98%, var(--book-leaf-light), transparent 28%),
+    linear-gradient(112deg, color-mix(in srgb, var(--book-leaf-light) 45%, transparent), transparent 86%),
+    var(--book-leaf-grain) 0 0 / 12.5rem,
+    var(--paper) var(--grove-paper-image) center / 32rem;
+  background-blend-mode: normal, normal, normal, multiply, normal;
+  box-shadow: inset 0 0 0.88rem color-mix(in srgb, var(--book-leaf-shade) 35%, transparent);
+}
+
+.guest-guide.storybook-preview .guide-heading {
+  filter: drop-shadow(0.05rem 0.16rem 0 var(--book-leaf-edge))
+    drop-shadow(0.06rem 0.17rem 0 var(--book-leaf-layer))
+    drop-shadow(0 0.45rem 0.7rem var(--book-leaf-shadow));
+}
+
+.guest-guide.storybook-preview .guide-object-copy {
+  min-inline-size: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.guest-guide.storybook-preview .guide-object h3 {
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+.guest-guide.storybook-preview .guide-action {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+.guest-guide.storybook-preview .lodging-profile {
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+
+.guest-guide.storybook-preview.guide-prozhivanie .guide-object-copy {
+  container-type: inline-size;
+}
+
+.guest-guide.storybook-preview.guide-prozhivanie .guide-object h3 {
+  font-size: clamp(1.4rem, 10.7cqi, 3.05rem);
+}
+
+.guest-guide.storybook-preview .guide-object .lodging-more {
+  color: var(--wine) !important;
+  background: var(--book-leaf-light);
+  border-color: var(--wine);
+}
+
+.guest-guide.storybook-preview .guide-object .lodging-more:is(:hover, :focus-visible) {
+  background: var(--paper-light);
+}
+
+/* Preserve the carved corners and repeat the edge artwork as the photo changes aspect. */
+.guest-guide.storybook-preview :is(.guide-object > figure, .lodging-profile-gallery figure, .photo-grid-cover figure) {
+  border-style: solid;
+  border-color: transparent;
+  border-width: calc(var(--book-frame-rail) * 2.55) var(--book-frame-rail) calc(var(--book-frame-rail) * 1.77);
+  border-image: var(--carving) 124 48 85 48 round;
+  border-radius: 0;
+  background: var(--wood) padding-box;
+  box-shadow: 0 0.16rem 0.48rem var(--book-leaf-shadow);
+}
+
+.guest-guide.storybook-preview .photo-grid-cover figure {
+  --book-frame-rail: clamp(0.38rem, 0.91vw, 0.8rem);
+}
+
+.guest-guide.storybook-preview .guide-object > figure {
+  --book-frame-rail: clamp(0.25rem, 0.56vw, 0.52rem);
+}
+
+.guest-guide.storybook-preview .lodging-profile-gallery figure {
+  --book-frame-rail: clamp(0.15rem, 0.34vw, 0.3rem);
+}
+
+.guest-guide.storybook-preview .photo-grid-cover img {
+  object-fit: contain;
+}
+
+@media (max-width: 760px) {
+  .guest-guide.storybook-preview .guide-section-intro::before {
+    inset-inline: 0.15rem;
+  }
+
+  .guest-guide.storybook-preview .guide-object-copy {
+    padding-inline: min(1.25rem, 5vw);
+  }
+}

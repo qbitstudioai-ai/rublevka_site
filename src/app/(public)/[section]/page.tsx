@@ -11,6 +11,7 @@ import { sectionIds, type SectionId } from "@/content/sections";
 import { getSiteUrl, isIndexingEnabled } from "@/server/site-url";
 import "./guide.css";
 import "./lodging.css";
+import "./storybook.css";
 
 export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ section: string }> };
