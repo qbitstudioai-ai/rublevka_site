@@ -1,20 +1,11 @@
 .guest-guide.storybook-preview {
-  --book-leaf-edge: #d3a66d;
-  --book-leaf-layer: #e2bc83;
   --book-leaf-light: #ffebc4;
-  --book-leaf-shade: #7d4828;
   --book-leaf-shadow: #0e120d73;
-  --book-leaf-grain: url("/art/book/paper-grain.webp");
-  --book-leaf-contour: polygon(
-    0.08rem 0.78rem, 0.29rem 0.39rem, 0.93rem 0.18rem, 8% 0.04rem, 18% 0.19rem,
-    31% 0.08rem, 49% 0.18rem, 57% 0.03rem, 73% 0.12rem, 85% 0.05rem,
-    calc(100% - 0.7rem) 0.13rem, calc(100% - 0.24rem) 0.36rem, 100% 1rem,
-    calc(100% - 0.22rem) 30%, calc(100% - 0.06rem) 51%, calc(100% - 0.18rem) 74%,
-    100% calc(100% - 0.83rem), calc(100% - 0.57rem) calc(100% - 0.12rem),
-    86% calc(100% - 0.18rem), 74% 100%, 61% calc(100% - 0.17rem), 47% calc(100% - 0.08rem),
-    30% calc(100% - 0.21rem), 14% 100%, 0.62rem calc(100% - 0.16rem), 0.21rem calc(100% - 0.61rem),
-    0.12rem 72%, 0.24rem 53%, 0 32%, 0.11rem 18%
-  );
+  --book-leaf-art: url("/art/book/leaves/reading.webp");
+  --book-leaf-slice: 51 72 61 fill;
+  --book-leaf-margin: clamp(0.9rem, 2vw, 1.8rem);
+  --book-frame-art: url("/art/book/leaves/joints.webp");
+  --book-frame-crest: url("/art/book/leaves/crest.webp");
 }
 
 .guest-guide.storybook-preview :is(.guide-heading, .guide-section-intro, .guide-object, .contacts-list, .lodging-profile-title, .lodging-profile-info) {
@@ -26,32 +17,24 @@
   border-color: transparent;
   outline: 0;
   box-shadow: none;
-  filter: drop-shadow(0.03rem 0.12rem 0 var(--book-leaf-edge))
-    drop-shadow(0.035rem 0.12rem 0 var(--book-leaf-layer))
-    drop-shadow(0 0.38rem 0.57rem var(--book-leaf-shadow));
+}
+
+.guest-guide.storybook-preview :is(.guide-heading, .lodging-profile-title) {
+  --book-leaf-art: url("/art/book/leaves/banner.webp");
+  --book-leaf-slice: 84 152 94 fill;
+  --book-leaf-margin: clamp(1.35rem, 4vw, 3.9rem);
 }
 
 .guest-guide.storybook-preview :is(.guide-heading, .guide-section-intro, .guide-object, .contacts-list, .lodging-profile-title, .lodging-profile-info)::before {
-  position: absolute;
-  z-index: -1;
-  inset: -0.20rem -0.17rem -0.16rem;
   content: "";
+  position: absolute;
+  inset: -0.15rem;
+  z-index: -1;
   pointer-events: none;
-  clip-path: var(--book-leaf-contour);
-  background:
-    radial-gradient(ellipse at 2% 2%, color-mix(in srgb, var(--book-leaf-shade) 22%, transparent), transparent 44%),
-    radial-gradient(ellipse at 97% 98%, var(--book-leaf-light), transparent 28%),
-    linear-gradient(112deg, color-mix(in srgb, var(--book-leaf-light) 45%, transparent), transparent 86%),
-    var(--book-leaf-grain) 0 0 / 12.5rem,
-    var(--paper) var(--grove-paper-image) center / 32rem;
-  background-blend-mode: normal, normal, normal, multiply, normal;
-  box-shadow: inset 0 0 0.88rem color-mix(in srgb, var(--book-leaf-shade) 35%, transparent);
-}
-
-.guest-guide.storybook-preview .guide-heading {
-  filter: drop-shadow(0.05rem 0.16rem 0 var(--book-leaf-edge))
-    drop-shadow(0.06rem 0.17rem 0 var(--book-leaf-layer))
-    drop-shadow(0 0.45rem 0.7rem var(--book-leaf-shadow));
+  border: var(--book-leaf-margin) solid transparent;
+  border-image: var(--book-leaf-art) var(--book-leaf-slice) / 1 stretch;
+  background: var(--paper) content-box;
+  filter: drop-shadow(0 0.32rem 0.34rem var(--book-leaf-shadow));
 }
 
 .guest-guide.storybook-preview .guide-object-copy {
@@ -92,31 +75,74 @@
   background: var(--paper-light);
 }
 
-/* Preserve the carved corners and repeat the edge artwork as the photo changes aspect. */
 .guest-guide.storybook-preview :is(.guide-object > figure, .lodging-profile-gallery figure, .photo-grid-cover figure) {
-  border-style: solid;
-  border-color: transparent;
-  border-width: calc(var(--book-frame-rail) * 2.55) var(--book-frame-rail) calc(var(--book-frame-rail) * 1.77);
-  border-image: var(--carving) 124 48 85 48 round;
+  position: relative;
+  border: var(--book-frame-rail) solid transparent;
   border-radius: 0;
-  background: var(--wood) padding-box;
   box-shadow: 0 0.16rem 0.48rem var(--book-leaf-shadow);
 }
 
-.guest-guide.storybook-preview .photo-grid-cover figure {
-  --book-frame-rail: clamp(0.38rem, 0.91vw, 0.8rem);
+/* Paint joints over the photo perimeter so the corners can be wider than the rails. */
+.guest-guide.storybook-preview :is(.guide-object > figure, .lodging-profile-gallery figure, .photo-grid-cover figure)::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--book-frame-rail));
+  border: calc(2.15 * var(--book-frame-rail)) solid transparent;
+  border-image: var(--book-frame-art) 90 / 1 stretch;
+  pointer-events: none;
 }
 
 .guest-guide.storybook-preview .guide-object > figure {
   --book-frame-rail: clamp(0.25rem, 0.56vw, 0.52rem);
+  overflow: visible;
 }
 
 .guest-guide.storybook-preview .lodging-profile-gallery figure {
   --book-frame-rail: clamp(0.15rem, 0.34vw, 0.3rem);
+  overflow: visible;
+}
+
+.guest-guide.storybook-preview .photo-grid-cover {
+  --book-frame-rail: clamp(0.5rem, 1.3vw, 1.1rem);
+}
+
+.guest-guide.storybook-preview .photo-grid-cover a {
+  width: calc(var(--book-photo-width) + 2 * var(--book-frame-rail));
+  max-width: 100%;
+  margin-inline: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.guest-guide.storybook-preview .photo-grid-cover figure {
+  aspect-ratio: auto;
+  margin: clamp(1.2rem, 3vw, 2.8rem) 0 0;
+  overflow: visible;
+}
+
+.guest-guide.storybook-preview .photo-grid-cover figure::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  width: min(32%, 9.5rem);
+  aspect-ratio: 378 / 128;
+  bottom: calc(100% - var(--book-frame-rail) / 3);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--book-frame-crest) bottom center / contain no-repeat;
+  pointer-events: none;
 }
 
 .guest-guide.storybook-preview .photo-grid-cover img {
+  aspect-ratio: auto var(--book-photo-aspect);
+  width: 100%;
+  max-width: 100%;
+  height: auto;
   object-fit: contain;
+  transform: none;
 }
 
 @media (max-width: 760px) {

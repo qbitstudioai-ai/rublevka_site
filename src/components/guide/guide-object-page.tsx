@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { cache } from "react";
+import { cache, type CSSProperties } from "react";
 import { miniAppHref } from "@/content/miniapp";
 import { guideObjectHref, isObjectGuideSection } from "@/content/sections";
 import { catalogAsset } from "@/server/cms/public";
@@ -62,7 +62,14 @@ export async function GuideObjectPage({ section, id, mini = false }: ObjectRoute
     <div className={storybook ? "guest-guide storybook-preview" : "guest-guide"}>
       <a className="guide-skip" href="#guest-content">К содержанию</a>
       {!mini && <GuideHeader id={object.section} />}
-      <main className="guide-body lodging-profile" id="guest-content">
+      <main
+        className="guide-body lodging-profile"
+        id="guest-content"
+        style={storybook && cover ? {
+          "--book-photo-width": `${cover.width}px`,
+          "--book-photo-aspect": `${cover.width} / ${cover.height}`,
+        } as CSSProperties : undefined}
+      >
         <div className="lodging-profile-title">
           <Link className="back-to-book" href={mini ? miniAppHref(catalogHref) : catalogHref}>← {backLabel}</Link>
           <h1>{item.name}</h1>
