@@ -25,7 +25,6 @@
   --guide-plaque-inner-shadow: inset 0 0 1.25rem #a3541d24;
   grid-template-rows: minmax(var(--guide-hero-height), auto);
 }
-.guide-hero--section { grid-template-rows: var(--guide-hero-height); }
 .guide-prozhivanie .guide-plate {
   border: none;
   border-radius: 0;
@@ -248,28 +247,18 @@
   }
   .guide-hero--standard .guide-heading > p { max-width: 22ch; padding-inline-end: 2.25rem; }
   .guide-hero--standard .guide-heading::after { inset: auto -0.4rem -0.85rem auto; }
-  .guide-hero--section {
-    /* Match the two lines each of title and subtitle in the reference plaque. */
+  .guide-hero--section .guide-heading {
+    /* Reserve the reference's two-line slots while letting longer text expand in flow. */
     --guide-plaque-mobile-height: calc(
       2 * var(--guide-plaque-title-size) * var(--guide-plaque-title-leading) +
       2 * var(--guide-plaque-subtitle-size) * var(--guide-plaque-subtitle-leading) +
       var(--guide-plaque-subtitle-gap) + var(--guide-plaque-pad-top) + var(--guide-plaque-pad-bottom) +
       2 * var(--grove-frame-width)
     );
-    height: calc(var(--guide-plate-mobile-height) + var(--guide-plaque-mobile-height) - var(--guide-plaque-overlap));
-    justify-content: flex-end;
-  }
-  .guide-hero--section .guide-plate {
-    position: absolute;
-    inset: 0 0 auto;
-    height: var(--guide-plate-mobile-height);
-  }
-  .guide-hero--section .guide-heading {
     min-height: var(--guide-plaque-mobile-height);
     display: flex;
     flex-direction: column;
     justify-content: center;
-    margin: 0;
   }
   .guide-hero--section .guide-heading > p { max-width: 100%; }
   .guide-divider::before { margin-block-start: 0.85rem; }

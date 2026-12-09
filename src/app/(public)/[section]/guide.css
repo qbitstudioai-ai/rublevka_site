@@ -220,12 +220,12 @@
   outline: var(--grove-rim);
   outline-offset: -1px;
   box-shadow: var(--grove-shadow);
+  font-size: clamp(1.02rem, 0.875rem + 0.3vw, 1.2rem);
 }
 .guide-section-copy {
   display: grid;
   gap: clamp(0.65rem, 1.4vw, 1.15rem);
-  max-width: 72ch;
-  margin-inline: auto;
+  max-inline-size: max(80%, 100ch);
   overflow-wrap: anywhere;
 }
 .guide-section-copy p { margin: 0; }
