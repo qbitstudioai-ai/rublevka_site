@@ -26,7 +26,10 @@ const guides = Object.fromEntries(
   ]),
 ) as Record<SectionId, CmsGuide>;
 
+import partnersDefaults from "./partners-defaults.json";
+
 export const siteDefaults: SiteData = {
+  partnery: partnersDefaults,
   ...guides,
   prozhivanie: parseSiteData("prozhivanie", guides.prozhivanie),
   book: {

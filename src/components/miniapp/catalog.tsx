@@ -3,6 +3,7 @@ import { bookingHref, publicNavigation } from "@/content/public-nav";
 import { miniAppHref } from "@/content/miniapp";
 import { catalogAsset, catalogFor, publicContent } from "@/server/cms/public";
 import { MediaFrame } from "@/components/ui/media-frame";
+import { partnersPath, partnersTitle } from "@/server/cms/partners";
 import { privacyLinks } from "../../../events-original/lib/shared/privacy-links";
 
 export async function MiniAppHome() {
@@ -23,6 +24,7 @@ export async function MiniAppHome() {
         {publicNavigation.filter(({ id }) => id !== "karta" && id !== "meropriyatiya").map(({ id, href, label }) => (
           <Link key={id} href={miniAppHref(href)} prefetch={false}>{label}<span aria-hidden="true">→</span></Link>
         ))}
+        <Link href={miniAppHref(partnersPath)}>{partnersTitle}<span aria-hidden="true">→</span></Link>
       </nav>
       <footer className="mini-legal-links">
         {privacyLinks.map(({ href, label }) => <Link key={href} href={miniAppHref(href)}>{label}</Link>)}

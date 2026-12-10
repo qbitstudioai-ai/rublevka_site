@@ -1,3 +1,4 @@
+import { partnersSchema, visibleDirections, type PartnersDocument } from "./partners";
 import { z } from "zod";
 import type { GuideItem, GuidePage } from "@/content/guest-guide";
 import { guideBannerLimits } from "@/content/guide-banner";
@@ -143,20 +144,33 @@ export type CmsContacts = {
   socials: { name: string; url: string }[];
 };
 export type CmsMedia = MediaAsset & { name: string };
-export type SiteKey = SectionId | "book" | "contacts" | "media";
+export type SiteKey = SectionId | "book" | "contacts" | "media" | "partnery";
 export type SiteData = Record<SectionId, CmsGuide> & {
   book: CmsBook;
+  partnery: PartnersDocument;
   contacts: CmsContacts;
   media: { items: CmsMedia[] };
 };
 
 export class CmsError extends Error {}
 
+export function assertPartnerDirections(before: PartnersDocument, after: PartnersDocument) {
+  const directions = new Set(after.directions.map(({ id }) => id));
+  const partners = new Set(after.directions.flatMap((direction) =>
+    direction.partners.map(({ id }) => id)));
+  const removed = before.directions.find((direction) =>
+    !directions.has(direction.id) && direction.partners.some(({ id }) => !partners.has(id)));
+  if (removed) {
+    throw new CmsError(`Перенесите партнёров из направления «${removed.name}», сохраните их отдельное удаление или скройте направление.`);
+  }
+}
+
 export function hasSiteKey(key: string): key is SiteKey {
   return (
     key === "book" ||
     key === "contacts" ||
     key === "media" ||
+    key === "partnery" ||
     Object.hasOwn(sections, key)
   );
 }
@@ -397,8 +411,26 @@ function normalizeLegacyBook(input: unknown) {
 export function parseSiteData<K extends SiteKey>(
   key: K,
   input: unknown,
-  { allowLegacyBook = true, allowLegacyLodging = true, validateLodgingCounts = false } = {},
+  { allowLegacyBook = true, allowLegacyLodging = true, validateLodgingCounts = false, publishing = false } = {},
 ): SiteData[K] {
+  if (key === "partnery") {
+    const result = partnersSchema.safeParse(input);
+    if (!result.success) {
+      throw new CmsError(result.error.issues.map(({ path, message }) =>
+        `${path.join(" / ")}: ${message}`).join(" "));
+    }
+    const data = result.data;
+    const partners = data.directions.flatMap((direction) => direction.partners);
+    const allIds = [...data.directions, ...partners].map(({ id }) => id);
+    if (!unique(allIds)) throw new CmsError("Внутренние идентификаторы направлений и партнёров должны быть уникальны.");
+    if (publishing) {
+      for (const direction of visibleDirections(data)) {
+        const incomplete = direction.partners.find(({ phone, website }) => !phone && !website);
+        if (incomplete) throw new CmsError(`Укажите телефон или адрес сайта партнёра «${incomplete.name}».`);
+      }
+    }
+    return data as SiteData[K];
+  }
   if (key === "contacts") {
     const result = contactsSchema.safeParse(input);
     if (!result.success)
@@ -518,6 +550,10 @@ export function photoReferences(key: SiteKey, data: SiteData[SiteKey]) {
       chapter.layout !== "manifesto" && chapter.photo ? [chapter.photo] : [],
     );
   if (key === "contacts" || key === "media") return [];
+  if (key === "partnery") {
+    const partners = data as PartnersDocument;
+    return [partners.photo, ...partners.directions.map(({ photo }) => photo)];
+  }
   const guide = data as CmsGuide;
   return [
     guide.photo,

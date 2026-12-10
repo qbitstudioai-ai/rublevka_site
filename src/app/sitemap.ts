@@ -5,6 +5,7 @@ import { guestRulesHref, hasGuestRules } from "@/content/guest-rules";
 import { publicContent } from "@/server/cms/public";
 import { guideObjectHref, isObjectGuideSection, sectionIds } from "@/content/sections";
 import { accommodationHref } from "@/content/stay-request";
+import { partnersPath } from "@/server/cms/partners";
 import { isPublishedAccommodation } from "@/server/cms/model";
 import { privacyLinks } from "../../events-original/lib/shared/privacy-links";
 
@@ -15,14 +16,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return [];
   }
 
-  const [book, contacts, ...pages] = await Promise.all([
+  const [book, contacts, partners, ...pages] = await Promise.all([
     publicContent("book"),
     publicContent("contacts"),
+    publicContent("partnery"),
     ...sectionIds.map((id) => publicContent(id)),
   ]);
   const lodging = pages[sectionIds.indexOf("prozhivanie")];
   return [
     { url: new URL("/karta", getSiteUrl()).href },
+    ...(partners.indexable ? [{ url: new URL(partnersPath, getSiteUrl()).href }] : []),
     ...(hasGuestRules(contacts.guestInformation) ? [{ url: new URL(guestRulesHref, getSiteUrl()).href }] : []),
     ...privacyLinks.map(({ href }) => ({ url: new URL(href, getSiteUrl()).href })),
     ...(book.indexable

@@ -21,10 +21,12 @@ export function GroveFooter({
   contact,
   bookReturn,
   staff = false,
+  extraNavigation,
 }: {
   contact?: FooterContact;
   bookReturn?: ReactNode;
   staff?: boolean;
+  extraNavigation?: ReactNode;
 }) {
   return (
     <footer className="grove-footer">
@@ -39,6 +41,7 @@ export function GroveFooter({
           <a href={links.stay}>Проживание</a>
           <a href={links.map}>Карта комплекса</a>
           <a href={links.booking}>Выбрать даты</a>
+          {extraNavigation}
         </nav>
         <address>
           <p className="grove-footer-label">Контакты</p>

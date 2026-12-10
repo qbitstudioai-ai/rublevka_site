@@ -21,6 +21,7 @@ import {
   publicNavigation,
   type PublicNavigationId,
 } from "@/content/public-nav";
+import { partnersPath, partnersTitle } from "@/server/cms/partners";
 import { MediaFrame } from "../ui/media-frame";
 import { BookReturn } from "./book-return";
 import { PhotoGallery } from "./gallery";
@@ -100,7 +101,7 @@ export function GuestAction({
     </a>
   );
 }
-function PageHeading({
+export function GuidePageHeading({
   page,
   catalog,
   lodging,
@@ -109,7 +110,7 @@ function PageHeading({
   children,
   actions,
 }: {
-  page: Page;
+  page: Pick<Page, "photo" | "heading" | "caption">;
   catalog: MediaCatalog;
   lodging: boolean;
   banner: ReturnType<typeof getGuideBanner>;
@@ -242,7 +243,8 @@ function ContactDetails({ contact, mini }: { contact: Contact; mini: boolean }) 
   );
 }
 export function GuideFooter({ contact }: { contact?: Contact }) {
-  return <GroveFooter contact={contact} bookReturn={<BookReturn />} staff />;
+  return <GroveFooter contact={contact} bookReturn={<BookReturn />} staff
+    extraNavigation={<Link href={partnersPath}>{partnersTitle}</Link>} />;
 }
 export function GuestGuide({
   id,
@@ -280,9 +282,9 @@ export function GuestGuide({
       </a>
       {!mini && <GuideHeader id={id} />}
       <main className="guide-body" id="guest-content">
-        <PageHeading page={page} catalog={catalog} lodging={lodging} intro={intro} banner={banner} actions={!banner && actions}>
+        <GuidePageHeading page={page} catalog={catalog} lodging={lodging} intro={intro} banner={banner} actions={!banner && actions}>
           {!banner && !lodging && !mini && <BookReturn />}
-        </PageHeading>
+        </GuidePageHeading>
         {(banner || lodging) && <div className="guide-divider" aria-hidden="true" />}
         {description ? (
           <div className="guide-editorial guide-section-intro">

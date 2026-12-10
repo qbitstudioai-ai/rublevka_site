@@ -45,6 +45,7 @@ before(async () => {
   await migrate(db, { migrationsFolder: "drizzle" });
   assert.equal(await seedSiteContent(), 10);
   assert.equal(await seedSiteContent(), 0);
+  assert.deepEqual(await readPublished("partnery"), siteDefaults.partnery);
 
   const staff = await db
     .insert(cmsSiteStaff)
@@ -164,6 +165,30 @@ test("editing and review preserve the public page until an administrator publish
   const restored = await readDocument("prozhivanie");
   assert.equal(restored.state, "draft");
   assert.deepEqual(restored.draft, pending);
+});
+
+test("the Partners document uses CMS review, publication and restoration in PostgreSQL", async () => {
+  const initial = await readDocument("partnery");
+  const document = structuredClone(initial.draft);
+  const direction = document.directions[0];
+  direction.partners.push({
+    id: "test-partner", name: "Локальная проверка", phone: "", website: "",
+    contact: "", description: "", visible: true,
+  });
+  const draft = await saveDraft("partnery", document, initial.revision, editor);
+  assert.deepEqual(await readPublished("partnery"), initial.published);
+  await assert.rejects(publishDraft("partnery", draft.revision, admin), /телефон или адрес сайта/u);
+  const removed = { ...document, directions: document.directions.slice(1) };
+  await assert.rejects(saveDraft("partnery", removed, draft.revision, editor), /Перенесите/u);
+  direction.partners[0].website = "https://example.com/";
+  const saved = await saveDraft("partnery", document, draft.revision, editor);
+  const review = await submitDraft("partnery", saved.revision, editor);
+  await assert.rejects(publishDraft("partnery", review.revision, editor), CmsError);
+  const published = await publishDraft("partnery", review.revision, admin);
+  assert.deepEqual(await readPublished("partnery"), document);
+  await assert.rejects(restorePublished("partnery", published.revision, editor), CmsError);
+  await restorePublished("partnery", published.revision, admin);
+  assert.deepEqual(await readPublished("partnery"), initial.published);
 });
 
 test("concurrent saves reject stale revisions and contact publications are audited", async () => {

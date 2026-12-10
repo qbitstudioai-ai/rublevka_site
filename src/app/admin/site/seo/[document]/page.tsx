@@ -5,6 +5,6 @@ import { hasSiteKey } from "@/server/cms/model";
 
 export default async function EditSeo({ params }: { params: Promise<{ document: string }> }) {
   const { document } = await params;
-  if (!hasSiteKey(document) || (document !== "book" && !sectionIds.includes(document as SectionId))) notFound();
+  if (!hasSiteKey(document) || (document !== "book" && document !== "partnery" && !sectionIds.includes(document as SectionId))) notFound();
   return <SiteEditScreen documentKey={document} seoOnly />;
 }

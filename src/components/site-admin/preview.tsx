@@ -1,6 +1,7 @@
 import type { CmsMedia, SiteData, SiteKey } from "@/server/cms/model";
 import { sections, type SectionId } from "@/content/sections";
 import { getGuideBanner, getGuideDescription } from "@/content/guide-banner";
+import { emptyPartnersText, visibleDirections } from "@/server/cms/partners";
 import { Photo } from "./fields";
 import { ManifestoText } from "../book/manifesto-text";
 
@@ -31,7 +32,7 @@ export function ContentPreview({
     );
   }
   if (seoOnly) {
-    const value = data as SiteData["book"] | SiteData[SectionId];
+    const value = data as SiteData["book"] | SiteData[SectionId] | SiteData["partnery"];
     return (
       <section className="sa-panel sa-preview">
         <h2>Предпросмотр сниппета</h2>
@@ -68,6 +69,36 @@ export function ContentPreview({
                 ))}
               </>
             )}
+          </article>
+        ))}
+      </section>
+    );
+  }
+  if (document === "partnery") {
+    const value = data as SiteData["partnery"];
+    const directions = visibleDirections(value);
+    return (
+      <section className="sa-panel sa-preview sa-stack">
+        <h2>Предпросмотр страницы</h2>
+        {photo(value.photo)}
+        <h3>{value.heading}</h3>
+        <p>{value.subtitle}</p>
+        <p>{value.intro}</p>
+        {!directions.length && <p>{emptyPartnersText}</p>}
+        {directions.map((direction) => (
+          <article className="sa-panel sa-stack" key={direction.id}>
+            {photo(direction.photo)}
+            <h4>{direction.name}</h4>
+            {direction.description && <p>{direction.description}</p>}
+            {direction.partners.map((partner) => (
+              <div className="sa-stack" key={partner.id}>
+                <strong>{partner.name}</strong>
+                {partner.description && <p>{partner.description}</p>}
+                {partner.phone && <p>Телефон: {partner.phone}</p>}
+                {partner.contact && <p>Контакт: {partner.contact}</p>}
+                {partner.website && <p>Адрес сайта: {partner.website}</p>}
+              </div>
+            ))}
           </article>
         ))}
       </section>

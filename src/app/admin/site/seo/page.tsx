@@ -8,7 +8,7 @@ import { Status } from "@/components/site-admin/fields";
 export default async function SeoPages() {
   await requireSiteUser();
   const records = await listDocuments();
-  const keys = ["book", ...sectionIds] as const;
+  const keys = ["book", ...sectionIds, "partnery"] as const;
   return <SiteShell active="seo">
     <div className="sa-heading">
       <h1>SEO</h1>
@@ -21,7 +21,7 @@ export default async function SeoPages() {
           const record = records.find((entry) => entry.key === key);
           return <li key={key}>
             <Link href={`/admin/site/seo/${key}`}>
-              <span><strong>{key === "book" ? "Главная книга" : sections[key]}</strong><small> {key === "book" ? "/" : `/${key}`}</small></span>
+              <span><strong>{key === "book" ? "Главная книга" : key === "partnery" ? "Партнёры" : sections[key]}</strong><small> {key === "book" ? "/" : `/${key}`}</small></span>
               {record && <Status state={record.state} />}
             </Link>
           </li>;

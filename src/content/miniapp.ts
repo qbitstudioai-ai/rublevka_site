@@ -5,7 +5,7 @@ import { SLUG_PATTERN } from "../../events-original/lib/slug";
 export const miniAppPath = "/miniapp";
 export const miniAppEventsPath = miniAppPath + "/meropriyatiya";
 export const miniAppSections = [...sectionIds, "karta", "bronirovanie",
-  "meropriyatiya", "pravila", "privacy-policy", "soglashenie-ob-obrabotke-personalnyh-dannyh"] as const;
+  "meropriyatiya", "partnery", "pravila", "privacy-policy", "soglashenie-ob-obrabotke-personalnyh-dannyh"] as const;
 
 export function miniAppHref(href: string) {
   const [path] = href.split(/[?#]/, 1);

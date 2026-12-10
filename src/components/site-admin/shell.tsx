@@ -9,6 +9,7 @@ export const siteAdminNav = [
   ...sectionIds.filter((id) => id !== "kontakty").map((id) => ({
     id, name: sections[id], icon: "·",
   })),
+  { id: "partnery", name: "Партнёры", icon: "·" },
   { id: "media", name: "Медиатека", icon: "▧" },
   { id: "book", name: "Главная книга", icon: "◫" },
   { id: "contacts", name: "Контакты", icon: "◎" },

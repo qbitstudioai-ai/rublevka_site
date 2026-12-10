@@ -1,8 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { sectionIds } from "@/content/sections";
-import { CmsError, type SiteData, type SiteKey } from "@/server/cms/model";
+import { CmsError, hasSiteKey, type SiteData, type SiteKey } from "@/server/cms/model";
 import { requireSiteMutation, SiteAccessError } from "@/server/cms/auth";
 import { cmsEnabled } from "@/server/cms/public";
 import {
@@ -53,7 +52,7 @@ export async function updateSiteContent(
     if ((command === "publish" || command === "restore") && !cmsEnabled()) {
       return { error: "Публикация отключена. Включите CMS_ENABLED=true и перезапустите сайт. Черновик сохранён." };
     }
-    if (![...sectionIds, "book", "contacts", "media"].includes(key)) return { error: "Раздел не найден." };
+    if (!hasSiteKey(key)) return { error: "Раздел не найден." };
     if (!Number.isSafeInteger(revision) || revision < 0) return { error: "Обновите страницу редактора." };
     let mediaChanged = false;
     switch (command) {
@@ -106,6 +105,7 @@ export async function updateSiteContent(
       if (key === "media" || key === "contacts" || relatedMedia || mediaChanged) {
         revalidatePath("/", "layout");
       }
+      if (key === "partnery") revalidatePath("/miniapp/partnery");
       revalidatePath("/sitemap.xml");
     }
     const [record, mediaRecord] = await Promise.all([

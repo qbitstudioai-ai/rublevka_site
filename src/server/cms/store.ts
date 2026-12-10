@@ -5,6 +5,7 @@ import { siteDefaults } from "./defaults";
 import { cmsImageMetadata, hasCmsImage } from "./image";
 import {
   CmsError,
+  assertPartnerDirections,
   hasSiteKey,
   parseSiteData,
   photoReferences,
@@ -206,6 +207,10 @@ function assertStableItems(
   before: SiteData[SiteKey],
   after: SiteData[SiteKey],
 ) {
+  if (key === "partnery") {
+    assertPartnerDirections(before as SiteData["partnery"], after as SiteData["partnery"]);
+    return;
+  }
   if (key === "book" || key === "media" || key === "contacts") return;
   const existing = new Set(
     (before as SiteData[typeof key]).items.map((item) => item.id),
@@ -282,7 +287,7 @@ async function change(
       let content = parseSiteData(
         key,
         action === "publish" ? row.draft : row.previous,
-        { validateLodgingCounts: action === "publish" },
+        { validateLodgingCounts: action === "publish", publishing: true },
       );
       if (action === "restore" && key === "media") {
         // Already published IDs can be used by other documents and previous versions.
@@ -407,7 +412,7 @@ async function changeRelated(
             "Сначала сохраните изменения как черновик.",
           );
         }
-        const content = parseSiteData(documentKey, row.draft, { validateLodgingCounts: true });
+        const content = parseSiteData(documentKey, row.draft, { validateLodgingCounts: true, publishing: true });
         await checkPublication(tx, documentKey, content);
         Object.assign(next, {
           draft: content,

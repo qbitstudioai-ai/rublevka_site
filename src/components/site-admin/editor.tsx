@@ -6,6 +6,7 @@ import { updateSiteContent, type ContentCommand, type EditorSnapshot } from "@/a
 import type { SiteData, SiteKey } from "@/server/cms/model";
 import { replaceMediaFile } from "@/server/cms/media-replacement";
 import { BookFields, ContactFields, GuideFields, SeoFields } from "./content-fields";
+import { PartnersFields } from "./partners-fields";
 import { Field, Photo, Status } from "./fields";
 import { MediaLibrary } from "./media-library";
 import { requestPhotoUpload } from "./photo-upload";
@@ -183,9 +184,9 @@ export function ContentEditor({
   const photos = {
     items: currentMedia.items,
     draftMedia: [...currentDraftMedia],
-    uploadPhoto,
+    uploadPhoto: documentKey === "partnery" ? (file: File) => uploadPhoto(file) : uploadPhoto,
   };
-  const section = documentKey === "book" || documentKey === "contacts" || documentKey === "media"
+  const section = documentKey === "book" || documentKey === "contacts" || documentKey === "media" || documentKey === "partnery"
     ? null : documentKey;
   const metadata = section ? value as SiteData[SectionId] : null;
   const currentStatus = saved.state;
@@ -222,6 +223,10 @@ export function ContentEditor({
                 typeof update === "function" ? update(current as SiteData["media"]) : update
               )} />
           )}
+          {!seoOnly && documentKey === "partnery" && (
+            <PartnersFields value={value as SiteData["partnery"]} change={(update) =>
+              setValue((current) => update(current as SiteData["partnery"]))} {...photos} />
+          )}
           {!seoOnly && section && metadata && (
             <GuideFields section={section} value={metadata} change={(update) => setValue((current) =>
               typeof update === "function" ? update(current as SiteData[SectionId]) : update)}
@@ -245,8 +250,8 @@ export function ContentEditor({
               ))}
             </section>
           )}
-          {(metadata || documentKey === "book") && (
-            <SeoFields canonical={canonical} value={metadata ?? value as SiteData["book"]}
+          {(metadata || documentKey === "book" || documentKey === "partnery") && (
+            <SeoFields canonical={canonical} value={metadata ?? value as SiteData["book"] | SiteData["partnery"]}
               change={(fields) => setValue({ ...value, ...fields })} />
           )}
         </fieldset>

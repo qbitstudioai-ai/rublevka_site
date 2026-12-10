@@ -8,6 +8,7 @@ import { ContentEditor } from "./editor";
 import { SiteShell } from "./shell";
 
 function getTitle(key: SiteKey) {
+  if (key === "partnery") return "Партнёры";
   if (key === "book") return "Главная книга";
   if (key === "contacts") return "Контакты";
   if (key === "media") return "Медиатека";
