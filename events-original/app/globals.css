@@ -640,6 +640,10 @@ h1 { margin: 0; font-weight: 400; }
 /* Reserve the poster slot before lazy image decoding, including unknown uploads. */
 .event-card-poster { min-height: calc(var(--poster-height, 700px) + 40px); }
 .events-logo { aspect-ratio: 360 / 303; }
+@media (max-width: 420px) {
+  /* Reserve the mobile lead's four lines while Montserrat replaces its fallback. */
+  .events-hero .hero-lead { min-block-size: 4lh; }
+}
 .event-card-body { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; min-width: 0; padding: clamp(28px, 3vw, 44px); }
 .event-card-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; }
 
