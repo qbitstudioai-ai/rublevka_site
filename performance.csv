@@ -1,0 +1,7 @@
+﻿width,route,ui01_1_bytes,ui02_3_bytes,ui01_1_lcp_ms,ui02_3_lcp_ms,ui01_1_cls,ui02_3_cls
+1440,/prozhivanie,2326875,2442391,152,192,0.00192,0.0008
+1440,/meropriyatiya,939239,1052048,276,268,0.08314,0.04844
+1440,/meropriyatiya/event/novogodnyaya-noch,646009,760653,332,312,0.01348,0.00861
+390,/prozhivanie,1538945,1654524,216,228,0.00012,0.00037
+390,/meropriyatiya,937412,835905,224,316,0.2181,0.09517
+390,/meropriyatiya/event/novogodnyaya-noch,646008,760674,268,336,0.015,0.00187
