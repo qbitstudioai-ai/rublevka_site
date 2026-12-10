@@ -1,0 +1,595 @@
+{
+  "reference": "staging",
+  "lodgingArt": [
+    "url(\"https://rublevka.allqbit.ru/art/book/leaves/reading.webp\")",
+    "url(\"https://rublevka.allqbit.ru/art/book/leaves/joints.webp\")"
+  ],
+  "blogArt": [
+    "url(\"http://127.0.0.1:3412/art/book/leaves/reading.webp\")",
+    "url(\"http://127.0.0.1:3412/art/book/leaves/joints.webp\")"
+  ],
+  "errors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "httpIssues": [
+    "404 http://127.0.0.1:3412/blog/unknown"
+  ],
+  "result": [
+    {
+      "width": 320,
+      "scale": 100,
+      "route": "/blog",
+      "issues": []
+    },
+    {
+      "width": 320,
+      "scale": 200,
+      "route": "/blog",
+      "issues": []
+    },
+    {
+      "width": 320,
+      "scale": 100,
+      "route": "/blog/kogda-zasypaet-dubovaya-roshcha",
+      "issues": []
+    },
+    {
+      "width": 320,
+      "scale": 200,
+      "route": "/blog/kogda-zasypaet-dubovaya-roshcha",
+      "issues": []
+    },
+    {
+      "width": 320,
+      "scale": 100,
+      "route": "/blog/neskolko-slov-o-schastye",
+      "issues": []
+    },
+    {
+      "width": 320,
+      "scale": 200,
+      "route": "/blog/neskolko-slov-o-schastye",
+      "issues": []
+    },
+    {
+      "width": 320,
+      "scale": 100,
+      "route": "/blog?state=empty",
+      "issues": []
+    },
+    {
+      "width": 320,
+      "scale": 200,
+      "route": "/blog?state=empty",
+      "issues": []
+    },
+    {
+      "width": 320,
+      "scale": 100,
+      "route": "/admin/site/blog-preview",
+      "issues": []
+    },
+    {
+      "width": 320,
+      "scale": 200,
+      "route": "/admin/site/blog-preview",
+      "issues": []
+    },
+    {
+      "width": 320,
+      "scale": 100,
+      "route": "/admin/site/blog-preview?mode=editor",
+      "issues": []
+    },
+    {
+      "width": 320,
+      "scale": 200,
+      "route": "/admin/site/blog-preview?mode=editor",
+      "issues": []
+    },
+    {
+      "width": 360,
+      "scale": 100,
+      "route": "/blog",
+      "issues": []
+    },
+    {
+      "width": 360,
+      "scale": 200,
+      "route": "/blog",
+      "issues": []
+    },
+    {
+      "width": 360,
+      "scale": 100,
+      "route": "/blog/kogda-zasypaet-dubovaya-roshcha",
+      "issues": []
+    },
+    {
+      "width": 360,
+      "scale": 200,
+      "route": "/blog/kogda-zasypaet-dubovaya-roshcha",
+      "issues": []
+    },
+    {
+      "width": 360,
+      "scale": 100,
+      "route": "/blog/neskolko-slov-o-schastye",
+      "issues": []
+    },
+    {
+      "width": 360,
+      "scale": 200,
+      "route": "/blog/neskolko-slov-o-schastye",
+      "issues": []
+    },
+    {
+      "width": 360,
+      "scale": 100,
+      "route": "/blog?state=empty",
+      "issues": []
+    },
+    {
+      "width": 360,
+      "scale": 200,
+      "route": "/blog?state=empty",
+      "issues": []
+    },
+    {
+      "width": 360,
+      "scale": 100,
+      "route": "/admin/site/blog-preview",
+      "issues": []
+    },
+    {
+      "width": 360,
+      "scale": 200,
+      "route": "/admin/site/blog-preview",
+      "issues": []
+    },
+    {
+      "width": 360,
+      "scale": 100,
+      "route": "/admin/site/blog-preview?mode=editor",
+      "issues": []
+    },
+    {
+      "width": 360,
+      "scale": 200,
+      "route": "/admin/site/blog-preview?mode=editor",
+      "issues": []
+    },
+    {
+      "width": 390,
+      "scale": 100,
+      "route": "/blog",
+      "issues": []
+    },
+    {
+      "width": 390,
+      "scale": 200,
+      "route": "/blog",
+      "issues": []
+    },
+    {
+      "width": 390,
+      "scale": 100,
+      "route": "/blog/kogda-zasypaet-dubovaya-roshcha",
+      "issues": []
+    },
+    {
+      "width": 390,
+      "scale": 200,
+      "route": "/blog/kogda-zasypaet-dubovaya-roshcha",
+      "issues": []
+    },
+    {
+      "width": 390,
+      "scale": 100,
+      "route": "/blog/neskolko-slov-o-schastye",
+      "issues": []
+    },
+    {
+      "width": 390,
+      "scale": 200,
+      "route": "/blog/neskolko-slov-o-schastye",
+      "issues": []
+    },
+    {
+      "width": 390,
+      "scale": 100,
+      "route": "/blog?state=empty",
+      "issues": []
+    },
+    {
+      "width": 390,
+      "scale": 200,
+      "route": "/blog?state=empty",
+      "issues": []
+    },
+    {
+      "width": 390,
+      "scale": 100,
+      "route": "/admin/site/blog-preview",
+      "issues": []
+    },
+    {
+      "width": 390,
+      "scale": 200,
+      "route": "/admin/site/blog-preview",
+      "issues": []
+    },
+    {
+      "width": 390,
+      "scale": 100,
+      "route": "/admin/site/blog-preview?mode=editor",
+      "issues": []
+    },
+    {
+      "width": 390,
+      "scale": 200,
+      "route": "/admin/site/blog-preview?mode=editor",
+      "issues": []
+    },
+    {
+      "width": 768,
+      "scale": 100,
+      "route": "/blog",
+      "issues": []
+    },
+    {
+      "width": 768,
+      "scale": 200,
+      "route": "/blog",
+      "issues": []
+    },
+    {
+      "width": 768,
+      "scale": 100,
+      "route": "/blog/kogda-zasypaet-dubovaya-roshcha",
+      "issues": []
+    },
+    {
+      "width": 768,
+      "scale": 200,
+      "route": "/blog/kogda-zasypaet-dubovaya-roshcha",
+      "issues": []
+    },
+    {
+      "width": 768,
+      "scale": 100,
+      "route": "/blog/neskolko-slov-o-schastye",
+      "issues": []
+    },
+    {
+      "width": 768,
+      "scale": 200,
+      "route": "/blog/neskolko-slov-o-schastye",
+      "issues": []
+    },
+    {
+      "width": 768,
+      "scale": 100,
+      "route": "/blog?state=empty",
+      "issues": []
+    },
+    {
+      "width": 768,
+      "scale": 200,
+      "route": "/blog?state=empty",
+      "issues": []
+    },
+    {
+      "width": 768,
+      "scale": 100,
+      "route": "/admin/site/blog-preview",
+      "issues": []
+    },
+    {
+      "width": 768,
+      "scale": 200,
+      "route": "/admin/site/blog-preview",
+      "issues": []
+    },
+    {
+      "width": 768,
+      "scale": 100,
+      "route": "/admin/site/blog-preview?mode=editor",
+      "issues": []
+    },
+    {
+      "width": 768,
+      "scale": 200,
+      "route": "/admin/site/blog-preview?mode=editor",
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "scale": 100,
+      "route": "/blog",
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "scale": 200,
+      "route": "/blog",
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "scale": 100,
+      "route": "/blog/kogda-zasypaet-dubovaya-roshcha",
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "scale": 200,
+      "route": "/blog/kogda-zasypaet-dubovaya-roshcha",
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "scale": 100,
+      "route": "/blog/neskolko-slov-o-schastye",
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "scale": 200,
+      "route": "/blog/neskolko-slov-o-schastye",
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "scale": 100,
+      "route": "/blog?state=empty",
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "scale": 200,
+      "route": "/blog?state=empty",
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "scale": 100,
+      "route": "/admin/site/blog-preview",
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "scale": 200,
+      "route": "/admin/site/blog-preview",
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "scale": 100,
+      "route": "/admin/site/blog-preview?mode=editor",
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "scale": 200,
+      "route": "/admin/site/blog-preview?mode=editor",
+      "issues": []
+    },
+    {
+      "width": 1280,
+      "scale": 100,
+      "route": "/blog",
+      "issues": []
+    },
+    {
+      "width": 1280,
+      "scale": 200,
+      "route": "/blog",
+      "issues": []
+    },
+    {
+      "width": 1280,
+      "scale": 100,
+      "route": "/blog/kogda-zasypaet-dubovaya-roshcha",
+      "issues": []
+    },
+    {
+      "width": 1280,
+      "scale": 200,
+      "route": "/blog/kogda-zasypaet-dubovaya-roshcha",
+      "issues": []
+    },
+    {
+      "width": 1280,
+      "scale": 100,
+      "route": "/blog/neskolko-slov-o-schastye",
+      "issues": []
+    },
+    {
+      "width": 1280,
+      "scale": 200,
+      "route": "/blog/neskolko-slov-o-schastye",
+      "issues": []
+    },
+    {
+      "width": 1280,
+      "scale": 100,
+      "route": "/blog?state=empty",
+      "issues": []
+    },
+    {
+      "width": 1280,
+      "scale": 200,
+      "route": "/blog?state=empty",
+      "issues": []
+    },
+    {
+      "width": 1280,
+      "scale": 100,
+      "route": "/admin/site/blog-preview",
+      "issues": []
+    },
+    {
+      "width": 1280,
+      "scale": 200,
+      "route": "/admin/site/blog-preview",
+      "issues": []
+    },
+    {
+      "width": 1280,
+      "scale": 100,
+      "route": "/admin/site/blog-preview?mode=editor",
+      "issues": []
+    },
+    {
+      "width": 1280,
+      "scale": 200,
+      "route": "/admin/site/blog-preview?mode=editor",
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "scale": 100,
+      "route": "/blog",
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "scale": 200,
+      "route": "/blog",
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "scale": 100,
+      "route": "/blog/kogda-zasypaet-dubovaya-roshcha",
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "scale": 200,
+      "route": "/blog/kogda-zasypaet-dubovaya-roshcha",
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "scale": 100,
+      "route": "/blog/neskolko-slov-o-schastye",
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "scale": 200,
+      "route": "/blog/neskolko-slov-o-schastye",
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "scale": 100,
+      "route": "/blog?state=empty",
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "scale": 200,
+      "route": "/blog?state=empty",
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "scale": 100,
+      "route": "/admin/site/blog-preview",
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "scale": 200,
+      "route": "/admin/site/blog-preview",
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "scale": 100,
+      "route": "/admin/site/blog-preview?mode=editor",
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "scale": 200,
+      "route": "/admin/site/blog-preview?mode=editor",
+      "issues": []
+    },
+    {
+      "width": 1920,
+      "scale": 100,
+      "route": "/blog",
+      "issues": []
+    },
+    {
+      "width": 1920,
+      "scale": 200,
+      "route": "/blog",
+      "issues": []
+    },
+    {
+      "width": 1920,
+      "scale": 100,
+      "route": "/blog/kogda-zasypaet-dubovaya-roshcha",
+      "issues": []
+    },
+    {
+      "width": 1920,
+      "scale": 200,
+      "route": "/blog/kogda-zasypaet-dubovaya-roshcha",
+      "issues": []
+    },
+    {
+      "width": 1920,
+      "scale": 100,
+      "route": "/blog/neskolko-slov-o-schastye",
+      "issues": []
+    },
+    {
+      "width": 1920,
+      "scale": 200,
+      "route": "/blog/neskolko-slov-o-schastye",
+      "issues": []
+    },
+    {
+      "width": 1920,
+      "scale": 100,
+      "route": "/blog?state=empty",
+      "issues": []
+    },
+    {
+      "width": 1920,
+      "scale": 200,
+      "route": "/blog?state=empty",
+      "issues": []
+    },
+    {
+      "width": 1920,
+      "scale": 100,
+      "route": "/admin/site/blog-preview",
+      "issues": []
+    },
+    {
+      "width": 1920,
+      "scale": 200,
+      "route": "/admin/site/blog-preview",
+      "issues": []
+    },
+    {
+      "width": 1920,
+      "scale": 100,
+      "route": "/admin/site/blog-preview?mode=editor",
+      "issues": []
+    },
+    {
+      "width": 1920,
+      "scale": 200,
+      "route": "/admin/site/blog-preview?mode=editor",
+      "issues": []
+    }
+  ]
+}
