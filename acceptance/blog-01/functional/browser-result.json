@@ -1,0 +1,245 @@
+{
+  "matrix": [
+    {
+      "width": 320,
+      "scale": 100,
+      "route": "/blog",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "scale": 200,
+      "route": "/blog",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "scale": 100,
+      "route": "/blog/kogda-zasypaet-dubovaya-roshcha-i-zagoraetsya-svet-v-tyoplykh-oknakh-rublevki",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "scale": 200,
+      "route": "/blog/kogda-zasypaet-dubovaya-roshcha-i-zagoraetsya-svet-v-tyoplykh-oknakh-rublevki",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "scale": 100,
+      "route": "/blog",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "scale": 200,
+      "route": "/blog",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "scale": 100,
+      "route": "/blog/kogda-zasypaet-dubovaya-roshcha-i-zagoraetsya-svet-v-tyoplykh-oknakh-rublevki",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "scale": 200,
+      "route": "/blog/kogda-zasypaet-dubovaya-roshcha-i-zagoraetsya-svet-v-tyoplykh-oknakh-rublevki",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "scale": 100,
+      "route": "/blog",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "scale": 200,
+      "route": "/blog",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "scale": 100,
+      "route": "/blog/kogda-zasypaet-dubovaya-roshcha-i-zagoraetsya-svet-v-tyoplykh-oknakh-rublevki",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "scale": 200,
+      "route": "/blog/kogda-zasypaet-dubovaya-roshcha-i-zagoraetsya-svet-v-tyoplykh-oknakh-rublevki",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "scale": 100,
+      "route": "/blog",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "scale": 200,
+      "route": "/blog",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "scale": 100,
+      "route": "/blog/kogda-zasypaet-dubovaya-roshcha-i-zagoraetsya-svet-v-tyoplykh-oknakh-rublevki",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "scale": 200,
+      "route": "/blog/kogda-zasypaet-dubovaya-roshcha-i-zagoraetsya-svet-v-tyoplykh-oknakh-rublevki",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "scale": 100,
+      "route": "/blog",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "scale": 200,
+      "route": "/blog",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "scale": 100,
+      "route": "/blog/kogda-zasypaet-dubovaya-roshcha-i-zagoraetsya-svet-v-tyoplykh-oknakh-rublevki",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "scale": 200,
+      "route": "/blog/kogda-zasypaet-dubovaya-roshcha-i-zagoraetsya-svet-v-tyoplykh-oknakh-rublevki",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 1280,
+      "scale": 100,
+      "route": "/blog",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 1280,
+      "scale": 200,
+      "route": "/blog",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 1280,
+      "scale": 100,
+      "route": "/blog/kogda-zasypaet-dubovaya-roshcha-i-zagoraetsya-svet-v-tyoplykh-oknakh-rublevki",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 1280,
+      "scale": 200,
+      "route": "/blog/kogda-zasypaet-dubovaya-roshcha-i-zagoraetsya-svet-v-tyoplykh-oknakh-rublevki",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "scale": 100,
+      "route": "/blog",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "scale": 200,
+      "route": "/blog",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "scale": 100,
+      "route": "/blog/kogda-zasypaet-dubovaya-roshcha-i-zagoraetsya-svet-v-tyoplykh-oknakh-rublevki",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 1440,
+      "scale": 200,
+      "route": "/blog/kogda-zasypaet-dubovaya-roshcha-i-zagoraetsya-svet-v-tyoplykh-oknakh-rublevki",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 1920,
+      "scale": 100,
+      "route": "/blog",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 1920,
+      "scale": 200,
+      "route": "/blog",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 1920,
+      "scale": 100,
+      "route": "/blog/kogda-zasypaet-dubovaya-roshcha-i-zagoraetsya-svet-v-tyoplykh-oknakh-rublevki",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 1920,
+      "scale": 200,
+      "route": "/blog/kogda-zasypaet-dubovaya-roshcha-i-zagoraetsya-svet-v-tyoplykh-oknakh-rublevki",
+      "pageOverflow": false,
+      "issues": []
+    }
+  ],
+  "proof": [
+    "Draft route and public image denied; private authorized blog image served.",
+    "CMS direct reads and shared upload denied; blog upload rejects foreign Origin and invalid input.",
+    {
+      "link": {
+        "color": "rgb(240, 206, 134)",
+        "hovered": "rgb(250, 233, 194)",
+        "focus": {
+          "color": "rgb(250, 233, 194)",
+          "outline": "3px"
+        }
+      }
+    },
+    "Live widget posted a message and displayed its reply via the local callback fixture.",
+    "Mini App used internal URLs and Telegram Back API fixture."
+  ],
+  "errors": []
+}

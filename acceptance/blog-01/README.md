@@ -1,6 +1,6 @@
 # BLOG-01.1 — «Записки Хозяйки»
 
-**Статус** — разработано · ожидает художественной приёмки.
+**Статус** — художественное оформление согласовано.
 
 **Кандидат** — `5f0eaefce8e0b4fc775675544edbb6dba11a439b` в `feat/blog-01`. База — документационный коммит PARTNERS-01 `6a8d8384db20a27e5a21aab028dd5636f8112832` поверх приложения `ac63934de597504ee7559f3e0a4d3fd277b9c706`.
 
@@ -22,9 +22,9 @@
 - Существующие стили `admin.css` и компоненты CMS `Field` и `Status`.
 - Новый ресурс — только фоновая иллюстрация баннера `public/images/rublevka/diary-banner.webp` (ImageGen, WebP 1920 × 640). Сюжет: раскрытая записная книга, перо и чашка чая на дубовом столе, тёплый свет, дубовая роща. Генерация без текста, рамок и накладной графики.
 
-## Локальный просмотр
+## Локальный просмотр исторического кандидата
 
-Для демонстрации запустите приложение с `BLOG_REVIEW_MODE=demo`, откройте `/blog` и пройдите действующий экран выбора настроек конфиденциальности. Пустая лента доступна по `/blog?state=empty`. Макет редактора открывается из кнопки «Новая запись». Кнопки сохранения и публикации показывают демонстрационные состояния, сбрасываемые при перезагрузке. По умолчанию лента пуста, а адреса демонстрационных записок и редактора отвечают 404. Для BLOG-01.2 зарезервированы авторизация, запись данных, обработка фотографий и публикация.
+Для просмотра BLOG-01.1 из указанного исторического SHA запустите приложение с `BLOG_REVIEW_MODE=demo`, откройте `/blog` и пройдите действующий экран выбора настроек конфиденциальности. Пустая лента доступна по `/blog?state=empty`. Макет редактора открывается из кнопки «Новая запись». Кнопки сохранения и публикации показывают демонстрационные состояния, сбрасываемые при перезагрузке. По умолчанию лента пуста, а адреса демонстрационных записок и редактора отвечают 404. Для BLOG-01.2 зарезервированы авторизация, запись данных, обработка фотографий и публикация.
 
 ## Проверки
 
@@ -49,3 +49,111 @@
 - `src/components/site-admin/blog-preview.tsx`
 - `src/content/blog.test.ts`
 - `src/content/blog.ts`
+
+## BLOG-01.2 — функциональная реализация
+
+**Статус** — разработано · ожидает приёмки.
+
+**Кандидат** — `73470c96e3beb1e3ce2121929eacef278ea0f972` в ветке `feat/blog-01`. Основа — согласованный художественный кандидат `5f0eaefce8e0b4fc775675544edbb6dba11a439b`.
+
+### Скриншоты
+
+| Сценарий | Материал |
+| --- | --- |
+| Лента | [Desktop](functional/05-blog-desktop.png) · [Mobile](functional/06-blog-mobile.png) · [Пустая лента](functional/00-empty.png) |
+| Чтение | [Desktop](functional/07-article.png) · [Mobile](functional/09-article-mobile.png) · [320 px с текстом 200% и длинным заголовком](functional/12-blog-320-text-200.png) |
+| Автор | [Вход](functional/01-login.png) · [Редактор](functional/02-editor.png) · [Редактор на 390 px](functional/13-editor-mobile.png) · [Предпросмотр](functional/03-preview.png) · [Публикация](functional/04-published.png) |
+| Интеграции | [Настройки CMS](functional/10-settings.png) · [Telegram Mini App](functional/11-miniapp.png) · [Открытый ассистент с ответом](functional/08-assistant.png) |
+
+За основу снимков взяты записи, созданные через реальный редактор в изолированной базе. Данные на снимках тестовые.
+
+### Хранение и права
+
+- Документ `blog` в действующей CMS хранит страницу, баннер и SEO. Миграция `0013_blog_notes` добавляет роль и таблицы `cms_blog_notes`, `cms_blog_history`, `cms_blog_media`. Проверка обновления с PARTNERS-01 подтвердила сохранение всех одиннадцати прежних документов и их редакций.
+- Каждая записка хранит отдельные черновик, опубликованный снимок и историю. При публикации сохраняются стабильный URL и дата первой публикации. Снятие с публикации и удаление прекращают публичную выдачу записки и связанных с ней фотографий, если их не использует другая опубликованная записка. Редакция восстанавливается как черновик. Параллельные изменения проверяются по номеру редакции.
+- Автор ведёт записки и их фотографии, администратор также управляет настройками блога и остальной CMS. Блоговые фотографии используют общий оптимизатор, закрытый подкаталог медиатеки и отдельную проверку доступа. Удаление ссылки из записи сохраняет медиаданные для предыдущих редакций.
+- `BLOG_OWNER_LOGIN` и `BLOG_OWNER_PASSWORD` задаются в защищённом окружении. Для смены доступа измените их и выполните `npm run site:blog-owner:sync` на действующей версии с её настройками PostgreSQL. Команда сохраняет идентификатор автора и отзывает прежние сессии. Подробная последовательность смены доступа, выпуска и отката описана в [регламенте](../../docs/DEPLOYMENT.md#настройка-доступа-автора-блога).
+
+### Проверки
+
+- `npm run check` прошёл. ESLint, TypeScript, 59 обычных тестов, 93 теста PostgreSQL, производственная сборка сайта. Производственная сборка афиши также прошла.
+- В Chrome проверены 80 сочетаний экрана, ширины и масштаба. Для ленты, записки, входа, редактора и Mini App использованы 320, 360, 390, 768, 1024, 1280, 1440 и 1920 px при корневом масштабе текста 100% и 200%. Горизонтального переполнения не обнаружено. Для ссылки «Все записки» зафиксированы цвет покоя, наведения и клавиатурного фокуса. [Чтение и жизненный цикл](functional/browser-result.json) · [Вход, редактор и Mini App](functional/additional-layout.json).
+- Проверены ограничение попыток через действующий механизм CMS, неверный пароль, смена env-данных и отзыв сессий, конфликт логинов, закрытие чужих маршрутов и общих загрузок, отказ при внешнем Origin и некорректном файле, невидимость черновиков и фотографий. В браузере проверены подтверждение удаления, возврат с несохранённым текстом, предпросмотр, восстановление и повторная публикация с прежним URL.
+- Производственная сборка проверена с включённым SEO на локальном тестовом origin. Проверены canonical, Open Graph, sitemap, две страницы ленты, отсутствие в sitemap скрытых и неиндексируемых записок, защищённая cookie и выход. При отключённом SEO блог выдавал `noindex`. Публичные страницы главной книги, проживания, партнёров, карты и бронирования ответили 200. [Результат production-проверки](functional/production-result.json).
+- Видимый виджет отправил сообщение в тестовый локальный обработчик и получил ответ через действующие API сайта. В Mini App проверены внутренние ссылки и сценарий кнопки «Назад» с тестовой реализацией Telegram SDK. Действующий n8n и установленное приложение Telegram в этой приёмке не использовались.
+- `npm audit --omit=dev` не сообщил об уязвимостях. Полный аудит показал те же шесть замечаний в зависимостях разработки, что и у согласованной базы BLOG-01.1.
+
+### Изменённые файлы кандидата
+
+- `M` `.env.example`
+- `M` `deploy/staging/permissions.sql`
+- `M` `docs/ARCHITECTURE.md`
+- `M` `docs/DEPLOYMENT.md`
+- `M` `docs/DESIGN_SYSTEM.md`
+- `M` `docs/PLAN.md`
+- `M` `drizzle.config.ts`
+- `A` `drizzle/0013_blog_notes.sql`
+- `A` `drizzle/meta/0013_snapshot.json`
+- `M` `drizzle/meta/_journal.json`
+- `M` `package-lock.json`
+- `M` `package.json`
+- `A` `scripts/sync-blog-owner.ts`
+- `M` `scripts/test-events-db.mjs`
+- `M` `src/app/(public)/blog/[slug]/page.tsx`
+- `M` `src/app/(public)/blog/blog.css`
+- `M` `src/app/(public)/blog/page.tsx`
+- `A` `src/app/(public)/miniapp/blog/[slug]/page.tsx`
+- `A` `src/app/(public)/miniapp/blog/page.tsx`
+- `M` `src/app/admin/site/admin.css`
+- `D` `src/app/admin/site/blog-preview/page.tsx`
+- `D` `src/app/admin/site/blog-preview/preview.css`
+- `A` `src/app/admin/site/blog/[id]/page.tsx`
+- `A` `src/app/admin/site/blog/actions.ts`
+- `A` `src/app/admin/site/blog/editor.css`
+- `A` `src/app/admin/site/blog/layout.tsx`
+- `A` `src/app/admin/site/blog/media/[name]/route.ts`
+- `A` `src/app/admin/site/blog/media/upload/route.ts`
+- `A` `src/app/admin/site/blog/page.tsx`
+- `A` `src/app/admin/site/blog/settings/page.tsx`
+- `M` `src/app/admin/site/content-actions.ts`
+- `M` `src/app/admin/site/login/form.tsx`
+- `M` `src/app/admin/site/login/page.tsx`
+- `M` `src/app/admin/site/media-file/[name]/route.ts`
+- `M` `src/app/admin/site/page.tsx`
+- `M` `src/app/admin/site/seo/page.tsx`
+- `M` `src/app/admin/site/session-actions.ts`
+- `M` `src/app/admin/site/users/page.tsx`
+- `A` `src/app/cms-media/blog/[name]/route.ts`
+- `M` `src/app/sitemap.ts`
+- `M` `src/components/blog/blog-page.tsx`
+- `M` `src/components/blog/note.tsx`
+- `M` `src/components/guide/gallery.tsx`
+- `M` `src/components/guide/guide-page.tsx`
+- `M` `src/components/miniapp/catalog.tsx`
+- `A` `src/components/site-admin/blog-editor.tsx`
+- `D` `src/components/site-admin/blog-preview.tsx`
+- `A` `src/components/site-admin/blog-rich-text.tsx`
+- `A` `src/components/site-admin/blog-settings.tsx`
+- `M` `src/components/site-admin/edit-screen.tsx`
+- `M` `src/components/site-admin/editor.tsx`
+- `M` `src/components/site-admin/photo-upload.ts`
+- `M` `src/components/site-admin/preview.tsx`
+- `M` `src/components/site-admin/shell.tsx`
+- `M` `src/components/ui/media-frame.tsx`
+- `A` `src/content/blog-headings.ts`
+- `M` `src/content/blog.test.ts`
+- `M` `src/content/blog.ts`
+- `M` `src/content/miniapp.ts`
+- `M` `src/server/cms/access.test.ts`
+- `M` `src/server/cms/access.ts`
+- `M` `src/server/cms/auth-schema.ts`
+- `M` `src/server/cms/auth.ts`
+- `A` `src/server/cms/blog-public.ts`
+- `A` `src/server/cms/blog-schema.ts`
+- `A` `src/server/cms/blog.test.ts`
+- `A` `src/server/cms/blog.ts`
+- `M` `src/server/cms/defaults.ts`
+- `M` `src/server/cms/image.ts`
+- `M` `src/server/cms/model.ts`
+- `M` `src/server/cms/staff.ts`
+- `M` `src/server/cms/store.ts`

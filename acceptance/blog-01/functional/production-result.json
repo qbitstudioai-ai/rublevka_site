@@ -1,0 +1,22 @@
+{
+  "sitemap": "published indexable only",
+  "pagination": [
+    10,
+    2
+  ],
+  "robots": "indexable plus noindex exclusions",
+  "canonicalAndOpenGraph": true,
+  "publicSmoke": [
+    "/",
+    "/prozhivanie",
+    "/partnery",
+    "/karta",
+    "/bronirovanie"
+  ],
+  "productionCookie": {
+    "secure": true,
+    "httpOnly": true,
+    "sameSite": "Strict"
+  },
+  "logout": true
+}
