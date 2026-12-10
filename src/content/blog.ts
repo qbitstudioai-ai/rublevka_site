@@ -1,107 +1,84 @@
-import type { MediaAsset, MediaId } from "@/content/media";
+import type { MediaAsset } from "@/content/media";
 
-export type BlogNote = {
-  slug: string;
-  date: string;
-  title: string;
-  paragraphs: readonly string[];
-  photos: readonly MediaId[];
-};
+export const blogPath = "/blog";
+export const blogAdminPath = "/admin/site/blog";
+export const blogLoginPath = "/admin/site/login?next=blog";
+export const blogTitle = "Блог Рублевки";
 
-export const blogSettings = {
+export const blogDefaults = {
   title: "Записки Хозяйки",
+  heading: "Записки Хозяйки",
   subtitle: "О жизни среди дубов, маленьких радостях и больших событиях",
   intro: "У каждого дня на Рублевке своя маленькая история. Здесь я делюсь своими мыслями, радостями, воспоминаниями и событиями, которые хочется сохранить. Возможно, в этих записках вы найдёте частичку собственной сказки.",
   signature: "С теплом, Хозяйка Рублевки",
-  seoTitle: "Записки Хозяйки",
-  seoDescription: "Личный дневник о жизни среди дубов, маленьких радостях и больших событиях на Рублевке.",
+  description: "Личный дневник о жизни среди дубов, маленьких радостях и больших событиях на Рублевке.",
+  empty: "Здесь появятся первые записки Хозяйки.",
+  photo: "",
+  indexable: true,
 };
 
 const bannerSrc = "/images/rublevka/diary-banner.webp";
 export const blogBanner = {
-  id: "diary-banner",
-  src: bannerSrc,
-  sourceUrl: bannerSrc,
+  id: "diary-banner", src: bannerSrc, sourceUrl: bannerSrc,
   alt: "Раскрытая записная книга и чашка чая на деревянном столе у дубовой рощи",
-  description: "Иллюстрация для баннера дневника.",
-  width: 1920,
-  height: 640,
-  focalPoint: "50% 58%",
+  description: "Иллюстрация для баннера дневника.", width: 1920, height: 640, focalPoint: "50% 58%",
 } satisfies MediaAsset;
 
-export const blogPath = "/blog";
-export const blogPreviewPath = "/admin/site/blog-preview";
-export const previewRobots = { index: false, follow: false };
+export type BlogInline = { text: string; bold?: boolean; italic?: boolean; href?: string };
+export type BlogPhoto = { id: string; alt: string; caption: string };
+export type BlogBlock =
+  | { kind: "paragraph" | "heading"; text: BlogInline[] }
+  | { kind: "list"; ordered: boolean; items: BlogInline[][] }
+  | { kind: "photo"; photo: BlogPhoto };
+export type BlogContent = {
+  title: string;
+  blocks: BlogBlock[];
+  cover: BlogPhoto | null;
+  gallery: BlogPhoto[];
+  announcement: string;
+  seoTitle: string;
+  seoDescription: string;
+  indexable: boolean;
+};
 
-const demoNotes: readonly BlogNote[] = [
-  {
-    slug: "kogda-zasypaet-dubovaya-roshcha",
-    date: "2026-12-08",
-    title: "Когда засыпает дубовая роща",
-    photos: ["oak-forest", "woodland-path"],
-    paragraphs: [
-      "Есть короткое время между последним светом и первой звездой. Вечером я выхожу к дубам именно ради него. Дорожка ещё видна, а всё вокруг уже приготовилось к тишине.",
-      "Издалека доносится чей-то негромкий разговор. Потом стихает и он. Остаётся только шорох под ногами, да где-то в листве срывается капля. Я останавливаюсь у дерева, которое летом даёт самую густую тень, и жду, пока глаза привыкнут к сумеркам.",
-      "Днём мимо этого места проходишь быстро. То торопишься встретить гостей, то вспоминаешь про чайник. А сейчас можно постоять и увидеть, как на самой высокой ветке держится один светлый лист.",
-      "Иногда я беру с собой записную книжку. В этот раз вернулась с пустой страницей, зато точно помнила, как пахла влажная кора. Через несколько дней, когда дома снова станет шумно, эта подробность и вернёт мне весь вечер.",
-      "У крыльца я обернулась. Там, где только что ещё угадывались стволы, остались одни тёмные силуэты. На кухне горел свет, и из приоткрытого окна пахло яблоками.",
-      "Я долго откладывала этот рассказ. Казалось, о такой прогулке хватит двух строк. Но, пока писала, вспомнила и холодные перила, и то, как редкий ветер перелистывал сухую траву. Теперь мне кажется, что именно из таких подробностей и складывается память о месте.",
-    ],
-  },
-  {
-    slug: "v-ozhidanii-malenkogo-chuda",
-    date: "2026-12-04",
-    title: "В ожидании маленького чуда",
-    photos: ["house-oaks"],
-    paragraphs: [
-      "Сегодня на столе лежали ножницы, бечёвка и несколько веточек, принесённых с прогулки. Я хотела украсить окно, а в итоге почти весь вечер решала, что написать на маленькой бумажной звезде.",
-      "Слова пришли, когда я уже убирала со стола. На одной стороне звезды написала «для тех, кого ждём», а другую оставила пустой. Утром подвешу её повыше, чтобы она шевелилась от каждого сквозняка.",
-    ],
-  },
-  {
-    slug: "neskolko-slov-o-schastye",
-    date: "2026-11-28",
-    title: "Несколько слов о счастье",
-    photos: [],
-    paragraphs: [
-      "Вчера за чаем кто-то вспомнил детскую считалку. Мы перебивали друг друга, пытаясь восстановить последнюю строчку, и так и не вспомнили её. Зато давно я не слышала, чтобы мы столько смеялись за одним столом.",
-      "Утром считалка всё-таки нашлась. Я записала её на обрывке бумаги и оставила рядом с чайником. Теперь жду вечера, чтобы посмотреть, кто заметит записку первым.",
-    ],
-  },
-  {
-    slug: "kak-rozhdayutsya-nashi-prazdniki",
-    date: "2026-11-21",
-    title: "Как рождаются наши праздники",
-    photos: ["book-events-banquet"],
-    paragraphs: [
-      "Мне нравится заходить в зал до прихода гостей. Можно поправить убегающий угол скатерти, подвинуть вазу на пол-ладони и представить, кто сядет у окна.",
-      "Потом открывается дверь, кто-то ищет знакомое лицо, и то, о чём мы столько говорили и договаривались, наконец начинается. К концу вечера я обычно уже не помню, ровно ли стояла ваза.",
-    ],
-  },
-  {
-    slug: "odin-den-iz-zhizni-rublevki",
-    date: "2026-11-14",
-    title: "Один день из жизни Рублевки",
-    photos: ["gazebo-oaks"],
-    paragraphs: [
-      "Утром я вышла на крыльцо без пальто и сразу вернулась за ним. За это короткое время солнце успело пробиться между ветками и осветить путь до дальней беседки. Прогулку, которую я всё откладывала, я наконец совершила.",
-      "День получился самым обыкновенным. А вечером на подоконнике нашёлся дубовый лист, который я принесла в кармане. Его я и вложила между страницами.",
-    ],
-  },
-];
+export const emptyBlogContent: BlogContent = {
+  title: "", blocks: [], cover: null, gallery: [], announcement: "", seoTitle: "", seoDescription: "", indexable: true,
+};
 
-export function blogNotes(mode: string | undefined): readonly BlogNote[] {
-  return mode === "demo" ? demoNotes : [];
+export function safeBlogLink(value: string) {
+  const href = value.trim();
+  if (/[\s\\\u0000-\u001f\u007f]/u.test(href)) return undefined;
+  if (href.startsWith("/") && !href.startsWith("//")) return href;
+  try {
+    const url = new URL(href);
+    if (["http:", "https:"].includes(url.protocol) && !url.username && !url.password) return url.href;
+  } catch { /* Invalid URL. */ }
+  return undefined;
 }
 
-export function findBlogNote(slug: string, notes: readonly BlogNote[]) {
-  const index = notes.findIndex((note) => note.slug === slug);
-  if (index < 0) return undefined;
-  return { note: notes[index], newer: notes[index - 1], older: notes[index + 1] };
+const cyrillic = "абвгдеёжзийклмнопрстуфхцчшщъыьэюя";
+const latin = ["a", "b", "v", "g", "d", "e", "yo", "zh", "z", "i", "y", "k", "l", "m", "n", "o", "p", "r", "s", "t", "u", "f", "kh", "ts", "ch", "sh", "shch", "", "y", "", "e", "yu", "ya"];
+
+export function blogSlug(title: string) {
+  return title.toLowerCase().replace(/[а-яё]/gu, (letter) => latin[cyrillic.indexOf(letter)])
+    .normalize("NFKD").replace(/[^a-z0-9]+/gu, "-").replace(/^-|-$/gu, "").slice(0, 96).replace(/-$/u, "") || "zapiska";
 }
 
-const dateFormat = new Intl.DateTimeFormat("ru-RU", { dateStyle: "long", timeZone: "UTC" });
-
-export function formatBlogDate(date: string) {
-  return dateFormat.format(new Date(date));
+export function blogExcerpt({ blocks, announcement }: Pick<BlogContent, "blocks" | "announcement">) {
+  const text = announcement || blocks.flatMap((block) =>
+    block.kind === "photo" ? [] : block.kind === "list"
+      ? block.items.map((item) => item.map(({ text }) => text).join(""))
+      : [block.text.map(({ text }) => text).join("")]).join(" ");
+  const plain = text.replace(/\s+/gu, " ").trim();
+  if (plain.length <= 280) return plain;
+  const clipped = plain.slice(0, 281);
+  const boundary = clipped.lastIndexOf(" ");
+  return (boundary > 0 ? clipped.slice(0, boundary) : clipped.slice(0, 280)) + "…";
 }
+
+export function blogPhotos({ cover, gallery, blocks }: BlogContent) {
+  return [...(cover ? [cover] : []), ...gallery, ...blocks.flatMap((block) => block.kind === "photo" ? [block.photo] : [])];
+}
+
+const dateFormat = new Intl.DateTimeFormat("ru-RU", { dateStyle: "long", timeZone: "Europe/Moscow" });
+export function formatBlogDate(date: string | Date) { return dateFormat.format(new Date(date)); }

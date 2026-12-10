@@ -1,4 +1,4 @@
-﻿export type SiteRole = "admin" | "editor";
+export type SiteRole = "admin" | "editor" | "blog_author";
 
 export function normalizeSiteLogin(value: string) {
   const login = value.trim().toLowerCase();
@@ -11,6 +11,10 @@ export function acceptsSitePassword(password: string) {
     Buffer.byteLength(password) <= 72 &&
     !/[\u0000-\u001f\u007f]/.test(password)
   );
+}
+
+export function siteRoleAllowsBlog(role: string) {
+  return role === "admin" || role === "blog_author";
 }
 
 export function siteRoleAllows(role: string, adminOnly: boolean) {

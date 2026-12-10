@@ -26,6 +26,7 @@ import { MediaFrame } from "../ui/media-frame";
 import { BookReturn } from "./book-return";
 import { PhotoGallery } from "./gallery";
 import { accommodationSummary } from "./accommodation-facts";
+import { blogPath, blogTitle } from "@/content/blog";
 import { GroveFooter } from "../../../events-original/components/GroveFooter";
 
 type GuideLocation = PublicNavigationId;
@@ -107,6 +108,7 @@ export function GuidePageHeading({
   lodging,
   banner,
   intro,
+  displayTitle,
   children,
   actions,
 }: {
@@ -115,6 +117,7 @@ export function GuidePageHeading({
   lodging: boolean;
   banner: ReturnType<typeof getGuideBanner>;
   intro: string;
+  displayTitle?: string;
   children?: ReactNode;
   actions?: ReactNode;
 }) {
@@ -128,7 +131,9 @@ export function GuidePageHeading({
     <div className={`guide-hero ${heroClass}`.trim()}>
       <div className="guide-heading">
         {children}
-        <h1>{banner?.heading ?? page.heading}</h1>
+        <h1 aria-label={displayTitle ? banner?.heading ?? page.heading : undefined}>
+          {displayTitle ?? banner?.heading ?? page.heading}
+        </h1>
         <p>{banner?.subtitle ?? intro}</p>
         {actions}
       </div>
@@ -244,7 +249,7 @@ function ContactDetails({ contact, mini }: { contact: Contact; mini: boolean }) 
 }
 export function GuideFooter({ contact }: { contact?: Contact }) {
   return <GroveFooter contact={contact} bookReturn={<BookReturn />} staff
-    extraNavigation={<Link href={partnersPath}>{partnersTitle}</Link>} />;
+    extraNavigation={<><Link href={partnersPath}>{partnersTitle}</Link><Link href={blogPath}>{blogTitle}</Link></>} />;
 }
 export function GuestGuide({
   id,

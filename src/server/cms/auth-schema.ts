@@ -1,4 +1,4 @@
-﻿import {
+import {
   boolean,
   index,
   integer,
@@ -9,7 +9,7 @@
   uuid,
 } from "drizzle-orm/pg-core";
 
-export const siteStaffRole = pgEnum("cms_site_staff_role", ["admin", "editor"]);
+export const siteStaffRole = pgEnum("cms_site_staff_role", ["admin", "editor", "blog_author"]);
 
 export const cmsSiteStaff = pgTable("cms_site_staff", {
   id: uuid().primaryKey().defaultRandom(),

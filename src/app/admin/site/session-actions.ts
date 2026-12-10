@@ -1,4 +1,4 @@
-﻿"use server";
+"use server";
 
 import { redirect } from "next/navigation";
 import { sameOrigin } from "@/server/admin/session";
@@ -7,7 +7,7 @@ import {
   siteSessionCookie,
   validSiteSessionId,
 } from "@/server/cms/auth";
-import { endSiteLogin, startSiteLogin } from "@/server/cms/staff";
+import { endSiteLogin, findSiteUser, startSiteLogin } from "@/server/cms/staff";
 
 export type SignInState = { error?: string };
 
@@ -21,23 +21,26 @@ export async function signInSite(
     return { error: "Вход в панель пока не настроен." };
   const login = form.get("login");
   const password = form.get("password");
+  const blog = form.get("next") === "blog";
+  let destination = "/admin/site";
   const invalid = {
     error: "Не удалось войти. Проверьте данные или повторите попытку позже.",
   };
   if (typeof login !== "string" || typeof password !== "string") return invalid;
 
   try {
-    const id = await startSiteLogin(login, password);
+    const id = await startSiteLogin(login, password, blog);
     if (!id) return invalid;
     const session = await siteSessionCookie();
     const previous = session.id;
     session.id = id;
     await session.save();
     if (validSiteSessionId(previous)) await endSiteLogin(previous);
+    if (blog || (await findSiteUser(id))?.role === "blog_author") destination = "/admin/site/blog/new";
   } catch {
     return { error: "Вход временно недоступен." };
   }
-  redirect("/admin/site");
+  redirect(destination);
 }
 
 export async function signOutSite(): Promise<void> {

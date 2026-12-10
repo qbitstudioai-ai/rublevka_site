@@ -84,7 +84,7 @@ export async function prepareCmsImage(input: Buffer) {
 }
 
 // Replace this byte store with an object storage adapter without changing document references.
-function directory() {
+function directory(scope?: "blog") {
   const location = process.env.CMS_MEDIA_DIR;
   if (
     process.env.NODE_ENV === "production" &&
@@ -92,7 +92,7 @@ function directory() {
   ) {
     throw new Error("CMS_MEDIA_DIR must be a persistent absolute path.");
   }
-  return resolve(/*turbopackIgnore: true*/ location ?? ".cms-media");
+  return resolve(/*turbopackIgnore: true*/ location ?? ".cms-media", scope ?? ".");
 }
 
 export async function hasCmsImage(filename: string) {
@@ -124,9 +124,9 @@ export async function cmsImageMetadata(filename: string) {
   }
 }
 
-export async function storeCmsImage(filename: string, bytes: Buffer) {
+export async function storeCmsImage(filename: string, bytes: Buffer, scope?: "blog") {
   if (!cmsImageName.test(filename)) throw new Error("Invalid media name.");
-  const dir = directory();
+  const dir = directory(scope);
   await mkdir(/*turbopackIgnore: true*/ dir, { recursive: true });
   const temporary = join(dir, randomUUID() + ".tmp");
   try {
@@ -144,11 +144,11 @@ export async function storeCmsImage(filename: string, bytes: Buffer) {
   }
 }
 
-export async function cmsImageResponse(filename: string, cacheControl: string) {
+export async function cmsImageResponse(filename: string, cacheControl: string, scope?: "blog") {
   if (!cmsImageName.test(filename)) return new Response(null, { status: 404 });
   try {
     const bytes = await readFile(
-      /*turbopackIgnore: true*/ join(directory(), filename),
+      /*turbopackIgnore: true*/ join(directory(scope), filename),
     );
     return new Response(new Uint8Array(bytes), {
       headers: {

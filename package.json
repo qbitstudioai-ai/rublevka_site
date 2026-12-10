@@ -18,12 +18,14 @@
     "admin:create": "tsx scripts/create-admin.ts",
     "test:db": "node scripts/test-events-db.mjs",
     "site:admin:create": "node --env-file-if-exists=.env --import tsx scripts/create-site-admin.ts",
+    "site:blog-owner:sync": "node --env-file-if-exists=.env --import tsx scripts/sync-blog-owner.ts",
     "site:seed": "node --env-file-if-exists=.env --import tsx scripts/seed-site-cms.ts",
     "assistant:cleanup": "node --env-file-if-exists=.env --import tsx scripts/cleanup-assistant.ts"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "drizzle-orm": "^0.45.4",
+    "hyphen": "1.14.1",
     "iron-session": "^9.1.0",
     "libphonenumber-js": "1.13.17",
     "next": "16.4.6",
@@ -34,6 +36,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@types/hyphen": "1.14.0",
     "@types/node": "26.6.6",
     "@types/pg": "^8.23.1",
     "@types/react": "19.3.0",

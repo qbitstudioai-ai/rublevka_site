@@ -5,7 +5,7 @@ import { SLUG_PATTERN } from "../../events-original/lib/slug";
 export const miniAppPath = "/miniapp";
 export const miniAppEventsPath = miniAppPath + "/meropriyatiya";
 export const miniAppSections = [...sectionIds, "karta", "bronirovanie",
-  "meropriyatiya", "partnery", "pravila", "privacy-policy", "soglashenie-ob-obrabotke-personalnyh-dannyh"] as const;
+  "meropriyatiya", "partnery", "blog", "pravila", "privacy-policy", "soglashenie-ob-obrabotke-personalnyh-dannyh"] as const;
 
 export function miniAppHref(href: string) {
   const [path] = href.split(/[?#]/, 1);
@@ -19,7 +19,8 @@ export function miniAppHref(href: string) {
     operation !== undefined && Object.hasOwn(roomLabels, operation);
   const guideObjectPage = isObjectGuideSection(section) && id === undefined &&
     /^[a-z0-9][a-z0-9-]{0,79}$/u.test(operation ?? "");
-  const localPage = eventPage || accommodationPage || guideObjectPage ||
+  const notePage = section === "blog" && id === undefined && /^[a-z0-9-]{1,120}$/u.test(operation ?? "");
+  const localPage = notePage || eventPage || accommodationPage || guideObjectPage ||
     miniAppSections.some((item) => path === "/" + item);
   return localPage ? miniAppPath + href : href;
 }

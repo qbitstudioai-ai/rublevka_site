@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { signOutSite } from "@/app/admin/site/session-actions";
 import { sectionIds, sections } from "@/content/sections";
-import { requireSiteUser } from "@/server/cms/auth";
+import { requireBlogUser, requireSiteUser } from "@/server/cms/auth";
 
 export const siteAdminNav = [
   { id: "", name: "Обзор сайта", icon: "▦" },
@@ -22,15 +22,15 @@ export async function SiteShell({
   active: string;
   children: ReactNode;
 }) {
-  const user = await requireSiteUser();
+  const user = active === "blog" ? await requireBlogUser() : await requireSiteUser();
   const nav = user.role === "admin"
-    ? [...siteAdminNav, { id: "assistant", name: "Ассистент", icon: "·" }, { id: "users", name: "Сотрудники", icon: "♙" }]
-    : siteAdminNav;
+    ? [...siteAdminNav, { id: "blog", name: "Блог Рублевки", icon: "·" }, { id: "assistant", name: "Ассистент", icon: "·" }, { id: "users", name: "Сотрудники", icon: "♙" }]
+    : user.role === "blog_author" ? [{ id: "blog", name: "Блог Рублевки", icon: "·" }] : siteAdminNav;
   return (
-    <div className="site-admin">
+    <div className={active === "blog" ? "site-admin site-admin-blog" : "site-admin"}>
       <a className="sa-skip" href="#site-admin-content">К содержанию</a>
       <aside className="sa-sidebar">
-        <Link href="/admin/site" className="sa-brand">
+        <Link href={user.role === "blog_author" ? "/admin/site/blog" : "/admin/site"} className="sa-brand">
           <span className="sa-mark" aria-hidden="true">Р</span>
           <span><strong>Рублевка</strong><small>Управление сайтом</small></span>
         </Link>
@@ -48,9 +48,9 @@ export async function SiteShell({
       </aside>
       <div className="sa-main">
         <header className="sa-top">
-          <Link href="/">Открыть сайт ↗</Link>
+          <Link href={user.role === "blog_author" ? "/blog" : "/"}>Открыть сайт ↗</Link>
           <div className="sa-account">
-            <span>{user.login} <small>{user.role === "admin" ? "Администратор" : "Редактор"}</small></span>
+            <span>{user.login} <small>{user.role === "admin" ? "Администратор" : user.role === "blog_author" ? "Автор блога" : "Редактор"}</small></span>
             <form action={signOutSite}>
               <button className="sa-button" type="submit">Выйти</button>
             </form>

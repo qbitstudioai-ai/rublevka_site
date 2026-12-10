@@ -2,63 +2,97 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { GuideFooter, GuideHeader, GuidePageHeading } from "@/components/guide/guide-page";
 import { MediaFrame } from "@/components/ui/media-frame";
-import { blogBanner, blogPath, blogPreviewPath, blogSettings, type BlogNote } from "@/content/blog";
-import { mediaCatalog } from "@/content/media";
+import { blogAdminPath, blogBanner, blogExcerpt, blogPath } from "@/content/blog";
+import { formattedBlogHeading } from "@/content/blog-headings";
+import { miniAppHref } from "@/content/miniapp";
+import { blogArticleData, blogListData, blogPageData } from "@/server/cms/blog-public";
 import { contactLinks, publicContent } from "@/server/cms/public";
-import { NoteDate } from "./note";
+import { getSiteUrl, isIndexingEnabled } from "@/server/site-url";
+import { BlogArticle, NoteDate } from "./note";
 
-export async function BlogPage({ children, index = false }: { children: ReactNode; index?: boolean }) {
-  const contact = contactLinks(await publicContent("contacts"));
+async function BlogPage({ children, index = false, mini = false }: { children: ReactNode; index?: boolean; mini?: boolean }) {
+  const contact = mini ? undefined : contactLinks(await publicContent("contacts"));
   return (
     <div className="guest-guide storybook guide-blog" data-section={index ? "blog" : undefined}>
       <a className="guide-skip" href="#guest-content">К содержанию</a>
-      <GuideHeader />
+      {!mini && <GuideHeader />}
       <main className="guide-body" id="guest-content">{children}</main>
-      <GuideFooter contact={contact} />
+      {!mini && <GuideFooter contact={contact} />}
     </div>
   );
 }
 
-export function NoteCard({ note }: { note: BlogNote }) {
-  const [cover] = note.photos;
+function structured(data: object) {
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</gu, "\\u003c") }} />;
+}
+
+export async function BlogIndex({ query, mini = false }: { query?: string; mini?: boolean }) {
+  const [{ settings, catalog, banner }, { notes, assets, more, page }] = await Promise.all([blogPageData(), blogListData(query)]);
+  const base = mini ? miniAppHref(blogPath) : blogPath;
   return (
-    <article className="guide-object blog-card" data-photo={Boolean(cover)}>
-      {cover && <MediaFrame mediaId={cover} sizes="(max-width: 760px) 90vw, (max-width: 1200px) 35vw, 25rem" />}
-      <div className="guide-object-copy">
-        <NoteDate date={note.date} />
-        <h2>{note.title}</h2>
-        <p>{note.paragraphs[0]}</p>
-        <div className="guide-divider" aria-hidden="true" />
-        <Link className="guide-action lodging-more" href={blogPath + "/" + note.slug}
-          aria-label={"Читать подробнее: " + note.title}>Читать подробнее</Link>
+    <BlogPage index mini={mini}>
+      <GuidePageHeading page={{ photo: settings.photo || blogBanner.id, heading: settings.heading, caption: "" }}
+        catalog={catalog} lodging={false} intro={settings.subtitle} displayTitle={formattedBlogHeading(settings.heading)}
+        banner={{ heading: settings.heading, subtitle: settings.subtitle }} />
+      <div className="guide-divider" aria-hidden="true" />
+      <div className="guide-editorial guide-section-intro">
+        <div className="guide-section-copy"><p>{settings.intro}</p></div>
       </div>
-    </article>
+      <section className="guide-details guide-details--after-divider blog-feed" aria-label="Записки">
+        {!mini && <div className="blog-toolbar">
+          <Link className="guide-action" href={blogAdminPath + "/new"}>Новая запись</Link>
+        </div>}
+        {notes.length > 0 ? <div className="guide-objects blog-notes">{notes.map(({ id, slug, content, publishedAt }) => {
+          const cover = content.cover && assets[content.cover.id];
+          return <article className="guide-object blog-card" data-photo={Boolean(cover)} key={id}>
+            {cover && <MediaFrame asset={{ ...cover, alt: content.cover!.alt }} sizes="(max-width: 760px) 90vw, (max-width: 1200px) 35vw, 25rem" />}
+            <div className="guide-object-copy">
+              {publishedAt && <NoteDate date={publishedAt} />}
+              <h2 aria-label={content.title}>{formattedBlogHeading(content.title)}</h2>
+              <p>{blogExcerpt(content)}</p>
+              <div className="guide-divider" aria-hidden="true" />
+              <Link className="guide-action lodging-more" href={base + "/" + slug}
+                aria-label={"Читать подробнее: " + content.title}>Читать подробнее</Link>
+            </div>
+          </article>;
+        })}</div> : <p className="guide-editorial blog-empty">{settings.empty}</p>}
+        {(page > 1 || more) && <nav className="blog-neighbours" aria-label="Страницы блога">
+          {page > 1 && <Link rel="prev" href={page === 2 ? base : base + "?page=" + (page - 1)}>← Новее</Link>}
+          {more && <Link rel="next" href={base + "?page=" + (page + 1)}>Раньше →</Link>}
+        </nav>}
+      </section>
+      {!mini && isIndexingEnabled && settings.indexable && page === 1 && structured({
+        "@context": "https://schema.org", "@type": "Blog", name: settings.heading,
+        description: settings.description, inLanguage: "ru", url: new URL(blogPath, getSiteUrl()).href,
+        image: new URL(banner.src, getSiteUrl()).href,
+      })}
+    </BlogPage>
   );
 }
 
-const blogCatalog = { ...mediaCatalog, [blogBanner.id]: blogBanner };
-
-export function BlogIndex({ notes, preview }: { notes: readonly BlogNote[]; preview: boolean }) {
-  const { title, subtitle, intro } = blogSettings;
+export async function BlogDetail({ slug, mini = false }: { slug: string; mini?: boolean }) {
+  const { note, assets, signature, older, newer } = await blogArticleData(slug);
+  const base = mini ? miniAppHref(blogPath) : blogPath;
   return (
-    <BlogPage index>
-      <GuidePageHeading
-        page={{ photo: blogBanner.id, heading: title, caption: "" }}
-        catalog={blogCatalog} lodging={false} intro={subtitle}
-        banner={{ heading: title, subtitle }}
-      />
-      <div className="guide-divider" aria-hidden="true" />
-      <div className="guide-editorial guide-section-intro">
-        <div className="guide-section-copy"><p>{intro}</p></div>
+    <BlogPage mini={mini}>
+      <div className="blog-reading">
+        <Link className="back-to-book" href={base}>← Все записки</Link>
+        <BlogArticle content={note.content} displayTitle={formattedBlogHeading(note.content.title)} date={note.publishedAt} signature={signature} assets={assets} mini={mini} />
+        {(older || newer) && <nav className="blog-neighbours" aria-label="Соседние записки">
+          {older && <Link rel="prev" href={base + "/" + older.slug}>
+            <span>← Предыдущая записка</span><strong>{older.title}</strong>
+          </Link>}
+          {newer && <Link rel="next" href={base + "/" + newer.slug}>
+            <span>Следующая записка →</span><strong>{newer.title}</strong>
+          </Link>}
+        </nav>}
       </div>
-      <section className="guide-details guide-details--after-divider blog-feed" aria-label="Записки">
-        {preview && <div className="blog-toolbar">
-          <Link className="guide-action" href={blogPreviewPath}>Новая запись</Link>
-        </div>}
-        {notes.length > 0
-          ? <div className="guide-objects blog-notes">{notes.map((note) => <NoteCard key={note.slug} note={note} />)}</div>
-          : <p className="guide-editorial blog-empty">Здесь появятся первые записки Хозяйки.</p>}
-      </section>
+      {!mini && isIndexingEnabled && note.content.indexable && structured({
+        "@context": "https://schema.org", "@type": "BlogPosting", headline: note.content.title,
+        description: note.content.seoDescription || blogExcerpt(note.content), inLanguage: "ru",
+        datePublished: note.publishedAt?.toISOString(), url: new URL(blogPath + "/" + slug, getSiteUrl()).href,
+        ...(note.content.cover && assets[note.content.cover.id] ? { image: new URL(assets[note.content.cover.id].src, getSiteUrl()).href } : {}),
+      })}
     </BlogPage>
   );
 }

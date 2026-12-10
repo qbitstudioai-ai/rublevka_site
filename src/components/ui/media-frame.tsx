@@ -33,7 +33,7 @@ export function MediaFrame({
         width={asset.width}
         height={asset.height}
         sizes={sizes}
-        unoptimized={asset.src.startsWith("/cms-media/")}
+        unoptimized={asset.src.startsWith("/cms-media/") || asset.src.startsWith("/admin/site/blog/media/")}
         loading={eager ? "eager" : "lazy"}
         fetchPriority={fetchPriority}
         style={{ objectPosition: asset.focalPoint }}

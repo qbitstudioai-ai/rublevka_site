@@ -1,0 +1,14 @@
+.site-admin .blog-editor { max-inline-size: 65rem; overflow-wrap: anywhere; }
+.blog-editor .sa-stack[hidden] { display: none; }
+.blog-editor .blog-admin-preview { min-height: 0; padding: var(--sa-pad); }
+.blog-editor .blog-admin-preview .blog-article h1 { font-family: var(--title); }
+.blog-editor .blog-admin-preview .blog-signature { margin: var(--blog-gap) auto 0; }
+.blog-editor :is(.sa-panel, .sa-item) { grid-template-columns: minmax(0, 1fr); }
+.blog-editor .blog-rich-text {
+  min-block-size: 3em; padding: .5em .7em; background: var(--sa-contrast);
+  border: 1px solid var(--sa-border); border-radius: var(--sa-radius);
+  white-space: pre-wrap;
+}
+.blog-editor .blog-rich-text a { text-decoration: underline; }
+.blog-editor .blog-image-preview { max-inline-size: min(100%, 14rem); block-size: auto; }
+.blog-editor .blog-separator { border: 0; border-block-start: 1px solid var(--sa-border); margin: 0; }

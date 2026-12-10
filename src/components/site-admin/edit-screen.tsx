@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { sectionIds, sections, type SectionId } from "@/content/sections";
 import { requireSiteUser } from "@/server/cms/auth";
 import { photoReferences, type CmsGuide, type SiteKey } from "@/server/cms/model";
@@ -8,6 +9,7 @@ import { ContentEditor } from "./editor";
 import { SiteShell } from "./shell";
 
 function getTitle(key: SiteKey) {
+  if (key === "blog") return "Настройки блога";
   if (key === "partnery") return "Партнёры";
   if (key === "book") return "Главная книга";
   if (key === "contacts") return "Контакты";
@@ -24,6 +26,7 @@ export async function SiteEditScreen({
   selectedItem?: string;
 }) {
   const user = await requireSiteUser();
+  if (documentKey === "blog" && user.role !== "admin") notFound();
   const [record, media] = await Promise.all([readDocument(documentKey), readDocument("media")]);
   const path = documentKey === "book" ? "/" : documentKey === "contacts" ? "/kontakty" : `/${documentKey}`;
   const title = getTitle(documentKey);
@@ -42,7 +45,7 @@ export async function SiteEditScreen({
     media.state !== "published" &&
     photoReferences(documentKey, record.draft).some((id) => changedMedia.has(id));
   return (
-    <SiteShell active={seoOnly ? "seo" : documentKey === "kontakty" ? "contacts" : documentKey}>
+    <SiteShell active={documentKey === "blog" ? "blog" : seoOnly ? "seo" : documentKey === "kontakty" ? "contacts" : documentKey}>
       <div className="sa-heading">
         <Link className="sa-back" href={seoOnly ? "/admin/site/seo" : "/admin/site"}>
           ← {seoOnly ? "Все страницы SEO" : "Обзор сайта"}

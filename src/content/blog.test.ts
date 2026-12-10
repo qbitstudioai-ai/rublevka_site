@@ -1,28 +1,24 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { blogNotes, findBlogNote } from "./blog";
+import { blogExcerpt, blogSlug, safeBlogLink } from "./blog";
+import { formattedBlogHeading } from "./blog-headings";
 
-test("demo notes stay out of the default and empty blog", () => {
-  assert.deepEqual(blogNotes(undefined), []);
-  assert.deepEqual(blogNotes("empty"), []);
-  assert.equal(findBlogNote("kogda-zasypaet-dubovaya-roshcha", []), undefined);
+test("blog links accept relative site paths and web URLs", () => {
+  assert.equal(safeBlogLink("/blog"), "/blog");
+  assert.equal(safeBlogLink("https://example.com/a"), "https://example.com/a");
+  for (const value of ["//example.com", "/\\example.com", "JaVaScRiPt:alert(1)", "https://x:y@example.com/", "data:text/html,hello", "/\texample.com"]) {
+    assert.equal(safeBlogLink(value), undefined);
+  }
 });
 
-test("the demo includes photo and no-photo variants in newest-first order", () => {
-  const notes = blogNotes("demo");
-  assert.equal(notes.length, 5);
-  assert.equal(new Set(notes.map(({ slug }) => slug)).size, notes.length);
-  assert.deepEqual(notes.map(({ date }) => date), notes.map(({ date }) => date).sort().reverse());
-  assert.ok([0, 1, 2].every((count) => notes.some(({ photos }) => photos.length === count)));
+test("Russian headings offer word breaks at syllable boundaries while preserving their wording", () => {
+  const plain = "Записки о маленьких радостях";
+  const formatted = formattedBlogHeading(plain);
+  assert.equal(formatted.replace(/\u00ad/gu, ""), plain);
+  assert.match(formatted, /ма\u00adлень\u00adких/u);
 });
 
-test("individual notes link to adjacent notes and omit missing neighbours", () => {
-  const notes = blogNotes("demo");
-  const first = findBlogNote(notes[0].slug, notes);
-  const last = findBlogNote(notes.at(-1)!.slug, notes);
-  assert.equal(first?.newer, undefined);
-  assert.equal(first?.older, notes[1]);
-  assert.equal(last?.older, undefined);
-  assert.equal(last?.newer, notes.at(-2));
-  assert.equal(findBlogNote("unknown", notes), undefined);
+test("note slugs transliterate and excerpts preserve complete words", () => {
+  assert.equal(blogSlug("Когда засыпает дубовая роща"), "kogda-zasypaet-dubovaya-roshcha");
+  assert.equal(blogExcerpt({ announcement: "", blocks: [{ kind: "paragraph", text: [{ text: "Слово ".repeat(100) }] }] }).endsWith("Слово…"), true);
 });

@@ -144,10 +144,15 @@ export type CmsContacts = {
   socials: { name: string; url: string }[];
 };
 export type CmsMedia = MediaAsset & { name: string };
-export type SiteKey = SectionId | "book" | "contacts" | "media" | "partnery";
+export type SiteKey = SectionId | "book" | "contacts" | "media" | "partnery" | "blog";
+export type CmsBlogSettings = {
+  title: string; heading: string; subtitle: string; intro: string; signature: string;
+  description: string; empty: string; photo: string; indexable: boolean;
+};
 export type SiteData = Record<SectionId, CmsGuide> & {
   book: CmsBook;
   partnery: PartnersDocument;
+  blog: CmsBlogSettings;
   contacts: CmsContacts;
   media: { items: CmsMedia[] };
 };
@@ -171,6 +176,7 @@ export function hasSiteKey(key: string): key is SiteKey {
     key === "contacts" ||
     key === "media" ||
     key === "partnery" ||
+    key === "blog" ||
     Object.hasOwn(sections, key)
   );
 }
@@ -413,6 +419,15 @@ export function parseSiteData<K extends SiteKey>(
   input: unknown,
   { allowLegacyBook = true, allowLegacyLodging = true, validateLodgingCounts = false, publishing = false } = {},
 ): SiteData[K] {
+  if (key === "blog") {
+    const result = z.strictObject({
+      title: text(160), heading: text(180), subtitle: text(300), intro: text(8000),
+      signature: text(300), description: text(500), empty: text(800), photo: z.string().max(100),
+      indexable: z.boolean(),
+    }).safeParse(input);
+    if (!result.success) throw new CmsError("Проверьте настройки блога и длину полей.");
+    return result.data as SiteData[K];
+  }
   if (key === "partnery") {
     const result = partnersSchema.safeParse(input);
     if (!result.success) {
@@ -550,6 +565,10 @@ export function photoReferences(key: SiteKey, data: SiteData[SiteKey]) {
       chapter.layout !== "manifesto" && chapter.photo ? [chapter.photo] : [],
     );
   if (key === "contacts" || key === "media") return [];
+  if (key === "blog") {
+    const { photo } = data as CmsBlogSettings;
+    return photo ? [photo] : [];
+  }
   if (key === "partnery") {
     const partners = data as PartnersDocument;
     return [partners.photo, ...partners.directions.map(({ photo }) => photo)];

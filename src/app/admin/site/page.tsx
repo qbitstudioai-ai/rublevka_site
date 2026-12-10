@@ -5,7 +5,7 @@ import { requireSiteUser } from "@/server/cms/auth";
 import { listDocuments } from "@/server/cms/store";
 
 export default async function AdminHome() {
-  await requireSiteUser();
+  const user = await requireSiteUser();
   const records = await listDocuments();
   const pending = records.filter((entry) => entry.state === "review");
   const nav = siteAdminNav.filter(({ id }) => id !== "" && id !== "seo");
@@ -19,6 +19,7 @@ export default async function AdminHome() {
         <section className="sa-panel">
           <h2>Разделы сайта</h2>
           <ul className="sa-list">
+            {user.role === "admin" && <li><Link href="/admin/site/blog"><strong>Блог Рублевки</strong><span aria-hidden="true">→</span></Link></li>}
             {nav.map(({ id, name }) => {
               const record = records.find((entry) => entry.key === id);
               return <li key={id}>

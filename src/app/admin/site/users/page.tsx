@@ -1,4 +1,4 @@
-﻿import { notFound } from "next/navigation";
+import { notFound } from "next/navigation";
 import { requireSiteUser } from "@/server/cms/auth";
 import { listSiteStaff } from "@/server/cms/staff";
 import { SiteShell } from "@/components/site-admin/shell";
@@ -28,14 +28,14 @@ export default async function StaffPage() {
           <details key={account.id} className="sa-item">
             <summary>
               {account.login} ·{" "}
-              {account.role === "admin" ? "администратор" : "редактор"}
+              {account.role === "admin" ? "администратор" : account.role === "blog_author" ? "автор блога" : "редактор"}
               {!account.active && " · доступ отключён"}
             </summary>
-            <StaffForm
+            {account.role === "blog_author" ? <p>Доступ автора управляется настройками окружения.</p> : <StaffForm
               key={account.role + String(account.active)}
               staff={account}
               currentId={current.id}
-            />
+            />}
           </details>
         ))}
       </section>
