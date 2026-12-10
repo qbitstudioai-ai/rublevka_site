@@ -1,4 +1,4 @@
-﻿import { compare, hash } from "bcryptjs";
+import { compare, hash } from "bcryptjs";
 import { createHash } from "node:crypto";
 import { and, asc, eq, gt, lte, sql } from "drizzle-orm";
 import { db } from "../events/db";
@@ -6,6 +6,7 @@ import {
   acceptsSitePassword,
   normalizeSiteLogin,
   siteRoleAllows,
+  siteRoleAllowsBlog,
   type SiteRole,
 } from "./access";
 import {
@@ -46,25 +47,36 @@ async function takeLoginAttempt(login: string) {
   return bucket?.key;
 }
 
-export async function startSiteLogin(rawLogin: string, password: string) {
+export function configuredBlogOwner() {
+  const rawLogin = process.env.BLOG_OWNER_LOGIN;
+  const password = process.env.BLOG_OWNER_PASSWORD;
+  const login = rawLogin && normalizeSiteLogin(rawLogin);
+  return login && password && acceptsSitePassword(password) ? { login, password } : null;
+}
+
+export async function startSiteLogin(rawLogin: string, password: string, blogOnly = false) {
   const login = normalizeSiteLogin(rawLogin);
-  if (!login || !acceptsSitePassword(password)) return null;
+  if (!login) return null;
   const bucketKey = await takeLoginAttempt(login);
-  if (!bucketKey) return null;
+  if (!bucketKey || !acceptsSitePassword(password)) return null;
 
   const [staff] = await db
     .select()
     .from(cmsSiteStaff)
     .where(eq(cmsSiteStaff.login, login));
   const matches = await compare(password, staff?.passwordHash ?? dummyHash);
-  if (!matches || !staff?.active) return null;
+  if (!matches || !staff?.active || (blogOnly && !siteRoleAllowsBlog(staff.role))) return null;
+  if (staff.role === "blog_author") {
+    const configured = configuredBlogOwner();
+    if (!configured || configured.login !== login || configured.password !== password) return null;
+  }
   return db.transaction(async (tx) => {
     const [locked] = await tx
       .select()
       .from(cmsSiteStaff)
       .where(eq(cmsSiteStaff.id, staff.id))
       .for("update");
-    if (!locked?.active || locked.passwordHash !== staff.passwordHash)
+    if (!locked?.active || locked.passwordHash !== staff.passwordHash || locked.login !== staff.login || locked.role !== staff.role)
       return null;
     await tx
       .delete(cmsSiteSessions)
@@ -95,12 +107,22 @@ export async function startSiteLogin(rawLogin: string, password: string) {
   });
 }
 
+let verifiedBlogOwner: { password: string; hash: string; matches: Promise<boolean> } | undefined;
+
+function matchesBlogPassword(password: string, passwordHash: string) {
+  if (verifiedBlogOwner?.password !== password || verifiedBlogOwner.hash !== passwordHash) {
+    verifiedBlogOwner = { password, hash: passwordHash, matches: compare(password, passwordHash) };
+  }
+  return verifiedBlogOwner.matches;
+}
+
 export async function findSiteUser(sessionId: string) {
   const [staff] = await db
     .select({
       id: cmsSiteStaff.id,
       login: cmsSiteStaff.login,
       role: cmsSiteStaff.role,
+      passwordHash: cmsSiteStaff.passwordHash,
     })
     .from(cmsSiteSessions)
     .innerJoin(cmsSiteStaff, eq(cmsSiteStaff.id, cmsSiteSessions.staffId))
@@ -111,7 +133,12 @@ export async function findSiteUser(sessionId: string) {
         gt(cmsSiteSessions.expiresAt, new Date()),
       ),
     );
-  return staff ?? null;
+  if (!staff) return null;
+  if (staff.role === "blog_author") {
+    const config = configuredBlogOwner();
+    if (!config || staff.login !== config.login || !(await matchesBlogPassword(config.password, staff.passwordHash))) return null;
+  }
+  return { id: staff.id, login: staff.login, role: staff.role };
 }
 
 export async function endSiteLogin(sessionId: string) {
@@ -200,6 +227,7 @@ export async function updateSiteStaff(
       .where(eq(cmsSiteStaff.id, staffId))
       .for("update");
     if (!staff) throw new SiteAccessError("Учётная запись не найдена.");
+    if (staff.role === "blog_author") throw new SiteAccessError("Доступ автора меняется через конфигурацию блога.");
     if (actorId === staffId && (changes.role !== staff.role || !changes.active))
       throw new SiteAccessError(
         "Изменение собственной роли и доступа выполняет другой администратор.",
@@ -226,6 +254,42 @@ export async function updateSiteStaff(
       targetId: staffId,
       action: passwordHash ? "staff.update_password" : "staff.update_access",
     });
+  });
+}
+
+export async function syncBlogOwner() {
+  const configured = configuredBlogOwner();
+  if (!configured && (process.env.BLOG_OWNER_LOGIN || process.env.BLOG_OWNER_PASSWORD)) {
+    throw new SiteAccessError("Укажите действительные BLOG_OWNER_LOGIN и BLOG_OWNER_PASSWORD или уберите обе переменные.");
+  }
+  return db.transaction(async (tx) => {
+    await tx.execute(sql`select pg_advisory_xact_lock(hashtext('rublevka.cms.staff.management'))`);
+    const [current] = await tx.select().from(cmsSiteStaff)
+      .where(eq(cmsSiteStaff.role, "blog_author")).for("update");
+    if (!configured) {
+      if (!current?.active) return "disabled";
+      await tx.update(cmsSiteStaff).set({ active: false }).where(eq(cmsSiteStaff.id, current.id));
+      await tx.delete(cmsSiteSessions).where(eq(cmsSiteSessions.staffId, current.id));
+      await tx.insert(cmsSiteStaffAudit).values({ actorId: current.id, targetId: current.id, action: "blog.disable" });
+      return "disabled";
+    }
+    const [collision] = await tx.select({ id: cmsSiteStaff.id }).from(cmsSiteStaff)
+      .where(eq(cmsSiteStaff.login, configured.login));
+    if (collision && collision.id !== current?.id) throw new SiteAccessError("Логин автора уже занят другой учётной записью.");
+    if (current?.active && current.login === configured.login && await compare(configured.password, current.passwordHash)) {
+      return "unchanged";
+    }
+    const values = { login: configured.login, passwordHash: await hash(configured.password, 12), active: true };
+    const [updated] = current
+      ? await tx.update(cmsSiteStaff).set(values).where(eq(cmsSiteStaff.id, current.id)).returning({ id: cmsSiteStaff.id })
+      : await tx.insert(cmsSiteStaff).values({ ...values, role: "blog_author" }).onConflictDoNothing().returning({ id: cmsSiteStaff.id });
+    if (!updated) throw new SiteAccessError("Логин автора уже занят другой учётной записью.");
+    await tx.delete(cmsSiteSessions).where(eq(cmsSiteSessions.staffId, updated.id));
+    await tx.insert(cmsSiteStaffAudit).values({ actorId: updated.id, targetId: updated.id, action: "blog.sync" });
+    return "synced";
+  }).catch((error: unknown) => {
+    if (error instanceof SiteAccessError) throw error;
+    throw new SiteAccessError("Не удалось обновить учётную запись автора. Проверьте миграции, подключение и уникальность логина.");
   });
 }
 

@@ -1,6 +1,6 @@
-﻿import assert from "node:assert/strict";
+import assert from "node:assert/strict";
 import test from "node:test";
-import {
+import { siteRoleAllowsBlog,
   normalizeSiteLogin,
   acceptsSitePassword,
   siteRoleAllows,
@@ -26,4 +26,12 @@ test("site editors can edit but only admins can publish and manage staff", () =>
   assert.equal(siteRoleAllows("editor", true), false);
   assert.equal(siteRoleAllows("admin", true), true);
   assert.equal(siteRoleAllows("manager", false), false);
+});
+
+test("blog author has no general CMS permissions", () => {
+  assert.equal(siteRoleAllows("blog_author", false), false);
+  assert.equal(siteRoleAllows("blog_author", true), false);
+  assert.equal(siteRoleAllowsBlog("blog_author"), true);
+  assert.equal(siteRoleAllowsBlog("admin"), true);
+  assert.equal(siteRoleAllowsBlog("editor"), false);
 });

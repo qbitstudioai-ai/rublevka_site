@@ -74,6 +74,18 @@ export function ContentPreview({
       </section>
     );
   }
+  if (document === "blog") {
+    const value = data as SiteData["blog"];
+    return <section className="sa-panel sa-preview sa-stack">
+      <h2>Предпросмотр страницы</h2>
+      {photo(value.photo)}
+      <h3>{value.heading}</h3>
+      <p>{value.subtitle}</p>
+      <p>{value.intro}</p>
+      <p>{value.empty}</p>
+      <p>{value.signature}</p>
+    </section>;
+  }
   if (document === "partnery") {
     const value = data as SiteData["partnery"];
     const directions = visibleDirections(value);

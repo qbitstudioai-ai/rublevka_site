@@ -48,7 +48,7 @@ export async function updateSiteContent(
   | { error: string }
 > {
   try {
-    const user = await requireSiteMutation(command === "publish" || command === "restore");
+    const user = await requireSiteMutation(key === "blog" || command === "publish" || command === "restore");
     if ((command === "publish" || command === "restore") && !cmsEnabled()) {
       return { error: "Публикация отключена. Включите CMS_ENABLED=true и перезапустите сайт. Черновик сохранён." };
     }
@@ -104,6 +104,11 @@ export async function updateSiteContent(
       }
       if (key === "media" || key === "contacts" || relatedMedia || mediaChanged) {
         revalidatePath("/", "layout");
+      }
+      if (key === "blog") {
+        revalidatePath("/blog/[slug]", "page");
+        revalidatePath("/miniapp/blog");
+        revalidatePath("/miniapp/blog/[slug]", "page");
       }
       if (key === "partnery") revalidatePath("/miniapp/partnery");
       revalidatePath("/sitemap.xml");

@@ -8,7 +8,7 @@ DECLARE
 BEGIN
     FOR item IN
         SELECT tablename FROM pg_tables WHERE schemaname = 'public'
-        AND (left(tablename, 9) = 'cms_site_' OR left(tablename, 10) = 'assistant_')
+        AND (left(tablename, 9) = 'cms_site_' OR left(tablename, 9) = 'cms_blog_' OR left(tablename, 10) = 'assistant_')
     LOOP
         EXECUTE format(
             'GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.%I TO rublevka_app', item.tablename

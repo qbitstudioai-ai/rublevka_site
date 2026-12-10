@@ -10,7 +10,8 @@
 
 .guest-guide.storybook.guide-blog .guide-heading h1 {
   font-size: var(--blog-banner-title);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  hyphens: manual;
 }
 
 .guide-blog .blog-feed { max-inline-size: var(--blog-page-width); }
@@ -33,8 +34,8 @@
   color: var(--wine);
   font-family: var(--title);
   line-height: 1.06;
-  overflow-wrap: anywhere;
-  hyphens: auto;
+  overflow-wrap: break-word;
+  hyphens: manual;
 }
 .guide-blog .blog-card h2 { font-size: var(--blog-card-title); }
 .guide-blog .blog-card p { margin-block-end: 0; font-size: 1.08rem; }
@@ -48,7 +49,19 @@
 .guide-blog .blog-empty { width: 100%; max-width: none; margin: 0; }
 
 .guide-blog .blog-reading { max-inline-size: var(--blog-reading-width); margin-inline: auto; }
-.guide-blog .blog-reading > .back-to-book { margin-block-end: var(--blog-gap); color: var(--paper-light); }
+.guest-guide.guide-blog .blog-reading > .back-to-book {
+  margin-block-end: var(--blog-gap);
+  color: var(--gold-light) !important;
+}
+.guest-guide.guide-blog .blog-reading > .back-to-book:is(:hover, :focus-visible) {
+  color: var(--paper-light) !important;
+  text-decoration: underline;
+}
+.guide-blog .blog-prose :is(h2, p, ol, ul, figure) + :is(h2, p, ol, ul, figure) { margin-block-start: 0.9em; }
+.guide-blog .blog-prose :is(ol, ul) { padding-inline-start: 1.5em; }
+.guide-blog .blog-prose p, .guide-blog .blog-prose li { white-space: pre-wrap; }
+.guide-blog .blog-prose a { color: var(--wine); text-decoration: underline; }
+.guide-blog .blog-picture figcaption { margin-block-start: 0.4em; text-align: center; }
 .guide-blog .blog-article {
   width: 100%;
   max-width: var(--blog-reading-width);

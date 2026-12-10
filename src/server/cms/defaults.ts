@@ -1,3 +1,4 @@
+import { blogDefaults } from "@/content/blog";
 import { guide, reception } from "@/content/guest-guide";
 import { chapters } from "@/content/home";
 import { mediaCatalog } from "@/content/media";
@@ -30,6 +31,7 @@ import partnersDefaults from "./partners-defaults.json";
 
 export const siteDefaults: SiteData = {
   partnery: partnersDefaults,
+  blog: blogDefaults,
   ...guides,
   prozhivanie: parseSiteData("prozhivanie", guides.prozhivanie),
   book: {

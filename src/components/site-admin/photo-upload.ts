@@ -45,13 +45,13 @@ async function preparePhoto(file: File): Promise<Blob> {
   }
 }
 
-export async function requestPhotoUpload(file: File): Promise<CmsMedia> {
+export async function requestPhotoUpload(file: File, endpoint = "/admin/site/media/upload"): Promise<CmsMedia> {
   const body = await preparePhoto(file);
   const signal = AbortSignal.timeout(uploadTimeoutMs);
   let response: Response;
   let payload: { asset?: CmsMedia; error?: string } | null;
   try {
-    response = await fetch("/admin/site/media/upload", { method: "POST", body, signal });
+    response = await fetch(endpoint, { method: "POST", body, signal });
     payload = response.status === 413 ? null : await response.json();
   } catch {
     throw new Error(signal.aborted

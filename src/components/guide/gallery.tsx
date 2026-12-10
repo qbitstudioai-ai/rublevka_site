@@ -3,7 +3,9 @@ import { useRef, useState, type CSSProperties } from "react";
 import type { MediaAsset } from "@/content/media";
 import { MediaFrame } from "../ui/media-frame";
 
-export function PhotoGallery({ photos, cover = false }: { photos: readonly MediaAsset[]; cover?: boolean }) {
+export function PhotoGallery({ photos, cover = false, captions }: {
+  photos: readonly MediaAsset[]; cover?: boolean; captions?: Readonly<Record<string, string>>;
+}) {
   const dialog = useRef<HTMLDialogElement>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const [index, setIndex] = useState<number | null>(null);
@@ -46,7 +48,7 @@ export function PhotoGallery({ photos, cover = false }: { photos: readonly Media
                   eager={cover}
                 />
                 {!cover && <span>
-                  {photo.alt}
+                  {captions?.[photo.id] || photo.alt}
                   <b aria-hidden="true">↗</b>
                 </span>}
               </a>

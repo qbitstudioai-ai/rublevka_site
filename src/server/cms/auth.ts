@@ -1,8 +1,9 @@
-﻿import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
+import { cookies } from "next/headers";
+import { notFound, redirect } from "next/navigation";
 import { getIronSession } from "iron-session";
+import { blogLoginPath } from "@/content/blog";
 import { sameOrigin } from "../admin/session";
-import { siteRoleAllows } from "./access";
+import { siteRoleAllows, siteRoleAllowsBlog } from "./access";
 import { findSiteUser, siteSessionTTL, SiteAccessError } from "./staff";
 
 export { SiteAccessError };
@@ -47,6 +48,21 @@ export async function currentSiteUser() {
 export async function requireSiteUser() {
   const user = await currentSiteUser();
   if (!user) redirect("/admin/site/login");
+  if (!siteRoleAllows(user.role, false)) notFound();
+  return user;
+}
+
+export async function requireBlogUser() {
+  const user = await currentSiteUser();
+  if (!user) redirect(blogLoginPath);
+  if (!siteRoleAllowsBlog(user.role)) notFound();
+  return user;
+}
+
+export async function requireBlogMutation() {
+  if (!(await sameOrigin())) throw new SiteAccessError("Запрос должен выполняться из панели сайта.");
+  const user = await currentSiteUser();
+  if (!user || !siteRoleAllowsBlog(user.role)) throw new SiteAccessError("Доступ запрещён.");
   return user;
 }
 

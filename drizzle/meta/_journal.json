@@ -92,6 +92,13 @@
       "when": 1796904000000,
       "tag": "0012_partners_document",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1796919453029,
+      "tag": "0013_blog_notes",
+      "breakpoints": true
     }
   ]
 }

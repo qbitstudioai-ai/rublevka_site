@@ -2,7 +2,9 @@ import type { MetadataRoute } from "next";
 
 import { getSiteUrl, isIndexingEnabled } from "@/server/site-url";
 import { guestRulesHref, hasGuestRules } from "@/content/guest-rules";
-import { publicContent } from "@/server/cms/public";
+import { indexableBlogNotes } from "@/server/cms/blog";
+import { blogPath } from "@/content/blog";
+import { cmsEnabled, publicContent } from "@/server/cms/public";
 import { guideObjectHref, isObjectGuideSection, sectionIds } from "@/content/sections";
 import { accommodationHref } from "@/content/stay-request";
 import { partnersPath } from "@/server/cms/partners";
@@ -22,9 +24,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     publicContent("partnery"),
     ...sectionIds.map((id) => publicContent(id)),
   ]);
+  const [blog, notes] = cmsEnabled()
+    ? await Promise.all([publicContent("blog"), indexableBlogNotes()])
+    : [null, []] as const;
   const lodging = pages[sectionIds.indexOf("prozhivanie")];
   return [
     { url: new URL("/karta", getSiteUrl()).href },
+    ...(blog?.indexable ? [{ url: new URL(blogPath, getSiteUrl()).href }] : []),
+    ...notes.map(({ slug, publishedAt }) => ({
+      url: new URL(blogPath + "/" + slug, getSiteUrl()).href,
+      ...(publishedAt ? { lastModified: publishedAt } : {}),
+    })),
     ...(partners.indexable ? [{ url: new URL(partnersPath, getSiteUrl()).href }] : []),
     ...(hasGuestRules(contacts.guestInformation) ? [{ url: new URL(guestRulesHref, getSiteUrl()).href }] : []),
     ...privacyLinks.map(({ href }) => ({ url: new URL(href, getSiteUrl()).href })),

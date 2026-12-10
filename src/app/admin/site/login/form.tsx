@@ -1,12 +1,13 @@
-﻿"use client";
+"use client";
 
 import { useActionState } from "react";
 import { signInSite } from "../session-actions";
 
-export function LoginForm() {
+export function LoginForm({ blog = false }: { blog?: boolean }) {
   const [state, action, pending] = useActionState(signInSite, {});
   return (
     <form action={action} aria-busy={pending} className="sa-stack">
+      {blog && <input type="hidden" name="next" value="blog" />}
       <label className="sa-field">
         Логин
         <input name="login" autoComplete="username" maxLength={64} required />

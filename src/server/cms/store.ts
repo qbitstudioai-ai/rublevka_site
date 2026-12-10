@@ -211,7 +211,7 @@ function assertStableItems(
     assertPartnerDirections(before as SiteData["partnery"], after as SiteData["partnery"]);
     return;
   }
-  if (key === "book" || key === "media" || key === "contacts") return;
+  if (key === "book" || key === "media" || key === "contacts" || key === "blog") return;
   const existing = new Set(
     (before as SiteData[typeof key]).items.map((item) => item.id),
   );
