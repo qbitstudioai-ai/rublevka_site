@@ -27,6 +27,7 @@ export function GuestAssistant({ connected = true, defaultOpen = true }: { conne
   const history = useRef<HTMLDivElement>(null);
   const current = useRef(initial);
   const photo = useRef<HTMLDialogElement>(null);
+  const widget = useRef<HTMLElement>(null);
   const [photoLoaded, setPhotoLoaded] = useState(false);
   function openPhoto() {
     setPhotoLoaded(true);
@@ -39,6 +40,47 @@ export function GuestAssistant({ connected = true, defaultOpen = true }: { conne
   useEffect(() => {
     current.current = restore();
     setChat(current.current);
+  }, []);
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    function resize() {
+      const height = viewport?.height ?? window.innerHeight;
+      const bottom = Math.max(0, window.innerHeight - height - (viewport?.offsetTop ?? 0));
+      widget.current?.style.setProperty("--visible-height", `${height}px`);
+      widget.current?.style.setProperty("--keyboard-bottom", `${bottom}px`);
+    }
+    resize();
+    viewport?.addEventListener("resize", resize);
+    viewport?.addEventListener("scroll", resize);
+    window.addEventListener("resize", resize);
+    return () => {
+      viewport?.removeEventListener("resize", resize);
+      viewport?.removeEventListener("scroll", resize);
+      window.removeEventListener("resize", resize);
+    };
+  }, []);
+  useEffect(() => {
+    const element = widget.current;
+    if (!element) return;
+    const root = document.documentElement;
+    function reserveSpace() {
+      root.style.setProperty("--assistant-occupied-height", `${element!.getBoundingClientRect().height}px`);
+    }
+    const observer = new ResizeObserver(reserveSpace);
+    observer.observe(element);
+    reserveSpace();
+    function revealFocus(event: FocusEvent) {
+      const target = event.target;
+      if (!(target instanceof HTMLElement) || element!.contains(target) || target.closest("dialog")) return;
+      const rect = target.getBoundingClientRect();
+      if (rect.bottom > element!.getBoundingClientRect().top) target.scrollIntoView({ block: "center" });
+    }
+    document.addEventListener("focusin", revealFocus);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty("--assistant-occupied-height");
+      document.removeEventListener("focusin", revealFocus);
+    };
   }, []);
   useEffect(() => {
     if (history.current && lastMessageId) history.current.scrollTop = history.current.scrollHeight;
@@ -57,7 +99,7 @@ export function GuestAssistant({ connected = true, defaultOpen = true }: { conne
     if (message && await transport.send(message) && current.current.draft.trim() === message) update({ draft: "" });
   }
   return (
-    <aside className={styles.widget} data-assistant="" data-size={view.size} aria-label="Ассистент Рублевки">
+    <aside ref={widget} className={styles.widget} data-assistant="" data-open={open} data-size={view.size} aria-label="Ассистент Рублевки">
       {open ? (
         <section className={styles.panel}>
           <header className={styles.header}>

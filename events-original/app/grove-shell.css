@@ -19,6 +19,7 @@
 }
 
 :is(.guide-bar, .public-site-header) {
+  container-type: inline-size;
   position: sticky;
   z-index: 30;
   top: 0;
@@ -132,11 +133,12 @@
 }
 .grove-footer-inner {
   display: grid;
-  grid-template-columns: 1.2fr 1fr 1fr;
+  grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr));
   gap: clamp(1rem, 4vw, 4rem);
   width: min(100%, 90rem);
   margin-inline: auto;
 }
+.grove-footer-inner > * { min-width: 0; overflow-wrap: anywhere; }
 .grove-footer-brand {
   display: inline-block;
   color: var(--grove-pale);
@@ -177,7 +179,7 @@
   gap: inherit;
 }
 
-@media (max-width: 82rem) {
+@container (max-width: 82rem) {
   :is(.wide-nav, .public-site-nav) { display: none; }
   :is(.small-nav, .public-site-menu) { display: block; }
   :is(.guide-date, .public-site-booking) { margin-inline-start: auto; }
@@ -200,6 +202,16 @@
   :is(.small-nav, .public-site-menu) a { padding-inline: 0.35rem; border-bottom: 1px solid #a76c3244; }
   :is(.small-nav-date, .public-site-menu-booking) { font-weight: 700 !important; }
 }
+/* Container rem units follow text enlargement; media-query rem units do not. */
+@container (max-width: 28rem) {
+  :is(.guide-bar-inner, .public-site-header-inner) { flex-wrap: wrap; padding-block: 0.3rem; }
+  :is(.guide-brand, .public-site-brand) { max-width: calc(100% - 54px); }
+  :is(.small-nav, .public-site-menu) { margin-inline-start: auto; }
+  :is(.guide-date, .public-site-booking) { white-space: normal; min-width: 0; }
+}
+@container (max-width: 18rem) {
+  :is(.guide-date, .public-site-booking) { order: 3; flex-basis: 100%; margin: 0; }
+}
 @media (max-width: 760px) {
   :is(.guest-guide, .public-site-shell) { --grove-header-gutter: 0rem; }
   :is(.guide-bar-inner, .public-site-header-inner) {
@@ -207,7 +219,7 @@
     gap: 0.45rem;
     padding-inline: 0.7rem;
   }
-  :is(.guide-brand, .public-site-brand) { font-size: clamp(1.55rem, 9.2vw, 2.3rem); }
+  :is(.guide-brand, .public-site-brand) { font-size: clamp(1.45rem, 8vw, 2.3rem); }
   :is(.guide-date, .public-site-booking) {
     min-height: 44px;
     padding: 0.55rem 0.65rem;
@@ -221,7 +233,9 @@
     height: 1px;
     overflow: hidden;
   }
-  .grove-footer-inner { grid-template-columns: 1fr 1fr; }
+  .grove-footer-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grove-footer-inner > * { min-width: 0; overflow-wrap: anywhere; }
+  .grove-footer-brand { font-size: min(3rem, 10vw); }
   .grove-footer-inner > :first-child { grid-column: 1 / -1; }
 }
 @media (max-width: 374px) {

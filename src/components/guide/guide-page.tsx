@@ -141,6 +141,7 @@ function PageHeading({
               : banner ? "100vw" : "(max-width: 760px) 94vw, 100vw"
           }
           eager
+          fetchPriority="high"
         />
         {!banner && <p className={lodging ? "visually-hidden" : undefined}>{page.caption}</p>}
       </div>

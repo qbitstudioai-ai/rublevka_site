@@ -6,6 +6,7 @@ type MediaFrameProps = {
   sizes: string;
   className?: string;
   eager?: boolean;
+  fetchPriority?: "high";
 } & (
   { asset: MediaAsset; mediaId?: never } | { mediaId: MediaId; asset?: never }
 );
@@ -16,6 +17,7 @@ export function MediaFrame({
   sizes,
   className = "",
   eager = false,
+  fetchPriority,
 }: MediaFrameProps) {
   const asset = supplied ?? resolveMedia(mediaId!);
 
@@ -33,6 +35,7 @@ export function MediaFrame({
         sizes={sizes}
         unoptimized={asset.src.startsWith("/cms-media/")}
         loading={eager ? "eager" : "lazy"}
+        fetchPriority={fetchPriority}
         style={{ objectPosition: asset.focalPoint }}
       />
     </figure>

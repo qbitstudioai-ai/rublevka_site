@@ -134,6 +134,14 @@
   content: "";
   background: linear-gradient(#1a27114d, #172013a6), var(--map-grove) center / cover;
 }
+@media (max-width: 1199px) {
+  /* The fixed public card must sit above the sticky header. */
+  .storybook .territory-stage {
+    isolation: auto;
+    background: linear-gradient(#1a27114d, #172013a6), var(--map-grove) center / cover;
+  }
+  .storybook .territory-stage::before { content: none; }
+}
 .territory-svg {
   display: block;
   width: 100%;
@@ -224,7 +232,7 @@
   background: var(--map-forest);
   border-radius: 0.45rem;
 }
-.territory-zoom { display: flex; gap: 0.3rem; }
+.territory-zoom { display: flex; flex-wrap: wrap; gap: 0.3rem; }
 .territory-zoom button,
 .territory-close {
   display: grid;
@@ -242,16 +250,16 @@
 .territory-zoom button:hover,
 .territory-close:hover { background: var(--map-pale); }
 .territory-card {
-  z-index: 9;
+  z-index: 40;
   position: fixed;
-  inset: auto var(--map-gutter) max(0.55rem, env(safe-area-inset-bottom)) var(--map-gutter);
+  inset: auto var(--map-gutter) calc(var(--assistant-occupied-height, 0px) + max(0.55rem, env(safe-area-inset-bottom))) var(--map-gutter);
   display: flex;
   flex-wrap: wrap;
   align-items: start;
   gap: 0.65rem;
-  max-height: 62dvh;
+  max-height: min(62dvh, calc(100dvh - var(--assistant-occupied-height, 0px) - 1.5rem));
   overflow: auto;
-  padding: 0.85rem;
+  padding: 3.5rem 0.85rem 0.85rem;
 }
 .territory-close {
   position: absolute;
@@ -274,7 +282,7 @@
   font: 600 0.78rem/1.25 var(--utility);
 }
 .territory-card-number { color: var(--map-wine); margin-right: 0.15rem; }
-.territory-card h2 { font-size: clamp(1.38rem, 2.25vw, 1.95rem); }
+.territory-card h2 { font-size: clamp(1.38rem, 2.25vw, 1.95rem); hyphens: auto; overflow-wrap: break-word; }
 .territory-card-copy,
 .territory-capacity { margin: 0.65rem 0; font: 500 0.95rem/1.36 var(--map-reading); }
 .territory-cta {
@@ -340,7 +348,7 @@
     inset: 1.15rem var(--map-gutter) auto auto;
     display: block;
     width: var(--map-panel);
-    max-height: calc(100% - 6rem);
+    max-height: min(calc(100% - 6rem), calc(100dvh - var(--assistant-occupied-height, 0px) - 8rem));
   }
   .territory-portrait { width: 100%; margin-bottom: 0.8rem; }
   .territory-card:has(.territory-portrait) .territory-card-meta { margin-right: 0; }

@@ -19,12 +19,22 @@
   --width: 25rem;
   --height: min(33rem, 64dvh);
   position: fixed;
-  right: max(var(--pad), env(safe-area-inset-right));
-  bottom: max(var(--pad), env(safe-area-inset-bottom));
+  right: 0;
+  left: 0;
+  bottom: var(--keyboard-bottom, 0px);
   z-index: 100;
   color: var(--ink);
   font: 1rem/1.4 Georgia, serif;
+  pointer-events: none;
 }
+.widget > * { pointer-events: auto; }
+:global(html):has(.widget) {
+  --assistant-dock-height: calc(max(60px, 3.5rem) + env(safe-area-inset-bottom));
+  scroll-padding-bottom: calc(var(--assistant-occupied-height, var(--assistant-dock-height)) + 1rem);
+  scroll-padding-top: 9rem;
+}
+:global(body):has(.widget) { padding-bottom: var(--assistant-occupied-height, var(--assistant-dock-height)); }
+:global(body):has(.widget) :is(a, button, input, select, textarea) { scroll-margin-block: 1rem; }
 .widget[data-size="0"] { --width: 21rem; --height: min(24rem, 46dvh); }
 .widget[data-size="2"] { --width: 32rem; --height: min(43rem, 82dvh); }
 .panel, .launcher, .message {
@@ -36,16 +46,19 @@
   display: grid;
   grid-template-rows: auto minmax(0,1fr) auto;
   width: min(var(--width), calc(100vw - 2 * var(--pad) - env(safe-area-inset-right)));
-  height: var(--height);
+  height: min(var(--height), calc(var(--visible-height, 100dvh) - max(var(--pad), env(safe-area-inset-bottom)) - var(--pad)));
+  max-height: calc(var(--visible-height, 100dvh) - max(var(--pad), env(safe-area-inset-bottom)) - var(--pad));
+  margin: 0 var(--pad) max(var(--pad), env(safe-area-inset-bottom)) auto;
+  overflow: auto;
   border-width: 16px 10px 13px;
   background: var(--wood);
   box-shadow: var(--shadow);
 }
 .header, .form { padding: var(--pad); background: var(--paper); }
-.header { display: flex; align-items: center; gap: .4rem; color: var(--paper); background: var(--wood); }
+.header { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; color: var(--paper); background: var(--wood); }
 .portrait, .launcher { background: var(--portrait) center / cover; }
 .portrait { flex: 0 0 2.9rem; height: 2.9rem; border-radius: 50%; border: 2px solid var(--edge); }
-.header strong { flex: 1; line-height: 1.15; }
+.header strong { flex: 1; min-width: 0; overflow-wrap: anywhere; line-height: 1.15; }
 .controls { display: flex; }
 .widget button { cursor: pointer; font: inherit; }
 .controls button, .form button { min-width: 2rem; min-height: 2.2rem; color: var(--paper); border: 1px solid var(--edge); border-radius: .3rem; background: var(--wood); }
@@ -66,14 +79,24 @@
 .form { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .35rem; }
 .form small { grid-column: 1/-1; font-size: .75rem; }
 .form input { width: 100%; box-sizing: border-box; min-height: 2.4rem; padding-inline: var(--pad); color: var(--ink); background: var(--paper); border: 1px solid var(--edge); font: inherit; font-size: var(--input-font); }
-.launcher { width: 4.6rem; height: 4.6rem; border-width: 7px; box-shadow: var(--shadow); }
-.collapsed { display: grid; }
+.launcher { width: 44px; height: 44px; border-width: 4px; box-shadow: var(--shadow); }
+.collapsed {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .5rem;
+  min-height: var(--assistant-dock-height);
+  padding: 6px max(.65rem, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom));
+  background: var(--wood);
+  border-top: 1px solid var(--edge);
+}
 .chatButton, .closePhoto {
   background: var(--wood);
   color: var(--paper);
   border: 1px solid var(--edge);
 }
-.chatButton { min-height: 2rem; }
+.chatButton { min-height: 44px; padding-inline: 1rem; }
 .photoDialog {
   position: fixed;
   inset: 0;

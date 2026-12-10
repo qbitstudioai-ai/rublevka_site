@@ -19,7 +19,7 @@
   box-shadow: none;
 }
 
-.guest-guide.storybook :is(.guide-heading, .lodging-profile-title, .territory-intro) {
+.guest-guide.storybook :is(.guide-heading, .lodging-profile-title) {
   --book-leaf-art: url("/art/book/leaves/banner.webp");
   --book-leaf-slice: 84 152 94 fill;
   --book-leaf-margin: clamp(1.35rem, 4vw, 3.9rem);
@@ -159,10 +159,40 @@
 .guest-guide.storybook :is(.guide-heading, .lodging-profile-title, .territory-intro) {
   padding: var(--book-leaf-margin) calc(var(--book-leaf-margin) + 0.45rem);
   min-inline-size: 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
 }
 .guest-guide.storybook .guide-heading {
+  container-type: inline-size;
+  --book-leaf-margin: clamp(18px, 4vw, 62px);
+  padding-inline: calc(var(--book-leaf-margin) + min(0.45rem, 2vw));
   padding-bottom: calc(var(--book-leaf-margin) + 1.15rem);
+}
+.guest-guide.storybook .guide-hero--standard { --guide-plaque-width: clamp(24rem, 42vw, 46rem); }
+.guest-guide.storybook .guide-heading h1 {
+  font-size: min(var(--guide-plaque-title-size, 3rem), 12cqi);
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: manual;
+}
+.guest-guide.storybook .guide-heading > p { overflow-wrap: break-word; hyphens: auto; }
+.guest-guide.storybook .lodging-facts dl { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
+.guest-guide.storybook .lodging-profile-title {
+  container-type: inline-size;
+  --book-leaf-margin: clamp(18px, 4vw, 62px);
+  padding-inline: calc(var(--book-leaf-margin) + min(0.45rem, 2vw));
+}
+.guest-guide.storybook .lodging-profile-title h1 { font-size: min(4.5rem, 11cqi); }
+.guest-guide.storybook .territory-intro {
+  --book-leaf-art: url("/art/book/leaves/reading.webp");
+  --book-leaf-slice: 51 72 61 fill;
+  --book-leaf-margin: 0.8rem;
+  container-type: inline-size;
+}
+.guest-guide.storybook .territory-intro h1 { font-size: min(2.2rem, 17cqi); }
+.guest-guide.storybook :is(.territory-intro h1, .territory-card h2, .lodging-profile-title h1) {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: auto;
 }
 .guest-guide.storybook .guide-heading::after {
   inset: auto 0 -0.5rem auto;
@@ -184,7 +214,7 @@
 .guest-guide.storybook .stay-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .guest-guide.storybook .legal-document { grid-template-columns: minmax(0, 1fr); }
 
-.guest-guide.storybook :is(.guide-object, .stay-main, .territory-directory, .guide-heading) {
+.guest-guide.storybook :is(.guide-object, .stay-main, .territory-directory) {
   overflow-wrap: anywhere;
 }
 .guest-guide.storybook .stay-aside :is(a, button) { max-inline-size: 100%; }
