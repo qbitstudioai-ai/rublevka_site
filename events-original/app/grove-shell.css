@@ -4,7 +4,7 @@
   --grove-ink: #2c190f;
   --grove-wine: var(--season-accent, #6f2025);
   --grove-wine-hover: var(--season-accent-hover, #862b2d);
-  --grove-gold: #e6ab57;
+  --grove-gold: var(--season-gold, #e6ab57);
   --grove-pale: #fff0c9;
   --grove-focus: #32758c;
   --grove-type: Georgia, "Times New Roman", serif;
@@ -199,7 +199,7 @@
   --grove-footer-muted: #d5be91;
   padding: clamp(2rem, 4vw, 4rem) var(--grove-gutter) 0;
   color: var(--grove-pale);
-  background: #172719;
+  background: var(--season-deep, #172719);
   border-top: 4px double var(--grove-gold);
   font: 1rem/1.5 var(--grove-type);
 }

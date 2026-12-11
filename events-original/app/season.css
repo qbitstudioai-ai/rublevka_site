@@ -1,11 +1,51 @@
 .season-scope {
   display: contents;
+  --season-accent: #6f2025;
+  --season-accent-hover: #862b2d;
+  --season-gold: #e5bd76;
+  --season-book-background: radial-gradient(ellipse at 50% 42%, var(--season-light) 0%, var(--season-section-ground) 55%, var(--season-deep) 100%);
+  --season-texture-height: clamp(32rem, 55vw, 58rem);
 }
 
-.season-scope[data-season="winter"][data-season-mode="preview"] {
-  --season-book-background: radial-gradient(ellipse, #43647a, #101c2a 85%);
-  --season-section-ground: #192e3b;
-  --season-accent: #284d62;
-  --season-accent-hover: #356175;
-  --season-map-layer: linear-gradient(#234e6526, #18314448);
+.season-scope[data-season="winter"] {
+  --season-section-ground: #243746;
+  --season-light: #405c70;
+  --season-deep: #14232d;
+}
+
+.season-scope[data-season="spring"] {
+  --season-section-ground: #2d4433;
+  --season-light: #59704e;
+  --season-deep: #1b2d23;
+}
+
+.season-scope[data-season="summer"] {
+  --season-section-ground: #183d2b;
+  --season-light: #46663d;
+  --season-deep: #10291d;
+}
+
+.season-scope[data-season="autumn"] {
+  --season-section-ground: #50311f;
+  --season-light: #805435;
+  --season-deep: #2d1c13;
+}
+
+:is(.guest-guide, .public-site-shell) {
+  position: relative;
+}
+
+:is(.guest-guide, .public-site-shell)::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(100%, var(--season-texture-height, 0px));
+  pointer-events: none;
+  background: var(--season-section-background, none) center top / cover no-repeat;
+  mask-image: linear-gradient(black 10%, transparent);
+}
+
+/* Keep content above the texture without trapping navigation in a stacking context. */
+:where(.season-scope :is(.guest-guide, .public-site-shell) > *) {
+  position: relative;
 }

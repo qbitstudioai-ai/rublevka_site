@@ -6,6 +6,9 @@ import { after, before, test } from "node:test";
 import { and, eq } from "drizzle-orm";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 import sharp from "sharp";
+import { emptyBlogContent } from "@/content/blog";
+import { blogIndexMetadata, blogNoteMetadata } from "./blog-public";
+import { changeBlogNote } from "./blog";
 import { db, pool } from "../events/db";
 import { cmsSiteStaff } from "./auth-schema";
 import { siteDefaults } from "./defaults";
@@ -729,4 +732,47 @@ test("guest rules, FAQ and restaurant reach the API only after contacts publicat
     if (previous === undefined) delete process.env.CMS_ENABLED;
     else process.env.CMS_ENABLED = previous;
   }
+});
+
+test("blog Open Graph follows published banner changes on web and Mini App", async (t) => {
+  const previous = { CMS_ENABLED: process.env.CMS_ENABLED, SITE_SEASON_MODE: process.env.SITE_SEASON_MODE, SITE_SEASON: process.env.SITE_SEASON };
+  t.after(() => {
+    for (const [key, value] of Object.entries(previous)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  });
+  Object.assign(process.env, { CMS_ENABLED: "true", SITE_SEASON_MODE: "manual", SITE_SEASON: "spring" });
+
+  const content = {
+    ...emptyBlogContent,
+    title: "Spring diary",
+    blocks: [{ kind: "paragraph" as const, text: [{ text: "A note without a cover." }] }],
+  };
+  const note = await changeBlogNote({ command: "publish", content }, admin);
+  assert.ok(note.slug);
+  const slug = note.slug;
+  async function expectImages(expected: string) {
+    for (const mini of [false, true]) {
+      for (const metadata of [await blogIndexMetadata(undefined, mini), await blogNoteMetadata(slug, mini)]) {
+        const images = metadata.openGraph?.images;
+        assert.ok(Array.isArray(images));
+        const first = images[0];
+        assert.ok(first && typeof first === "object" && "url" in first);
+        assert.equal(first.url, expected);
+      }
+    }
+  }
+
+  const seasonal = "/art/seasons/spring/blog-banner.webp";
+  await expectImages(seasonal);
+  const settings = await readDocument("blog");
+  const chosen = await saveDraft("blog", { ...settings.draft, photo: "gazebo-oaks" }, settings.revision, admin);
+  await expectImages(seasonal);
+  const published = await publishDraft("blog", chosen.revision, admin);
+  await expectImages("/images/rublevka/gazebo-oaks.jpg");
+  const cleared = await saveDraft("blog", { ...settings.draft, photo: "" }, published.revision, admin);
+  await expectImages("/images/rublevka/gazebo-oaks.jpg");
+  await publishDraft("blog", cleared.revision, admin);
+  await expectImages(seasonal);
 });

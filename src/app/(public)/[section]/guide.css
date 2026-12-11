@@ -32,7 +32,7 @@
   --guest-rules-link-spacing: 1.125rem;
   min-height: 100dvh;
   color: var(--paper-light);
-  background: var(--grove-ground) var(--season-section-background, none) center top / cover no-repeat;
+  background: var(--grove-ground);
 }
 
 .guest-guide *,

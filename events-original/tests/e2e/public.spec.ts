@@ -14,13 +14,14 @@ const activity = (page: Page, title: string) => page.getByRole("checkbox", { nam
 test.describe("публичная анкета", () => {
   test("общая навигация ведёт из приложения мероприятий на основной сайт", async ({ page }) => {
     await page.goto("/meropriyatiya");
-    const toggle = page.locator(".public-site-menu summary");
+    const toggle = page.getByRole("button", { name: "Меню", exact: true });
     if (await toggle.isVisible()) await toggle.click();
     const navigation = page.getByRole("navigation", { name: "Разделы комплекса" });
     await expect(navigation).toBeVisible();
     await expect(navigation.getByRole("link", { name: "Проживание" })).toHaveAttribute("href", "/prozhivanie");
+    await navigation.getByRole("button", { name: "Инфраструктура комплекса" }).click();
     await expect(navigation.getByRole("link", { name: "Карта комплекса" })).toHaveAttribute("href", "/karta");
-    await expect(page.getByRole("link", { name: "Выбрать даты" }).first()).toHaveAttribute("href", "/bronirovanie");
+    await expect(page.getByRole("link", { name: /^выбрать даты$/iu }).first()).toHaveAttribute("href", "/bronirovanie");
   });
 
   test("назначение страницы и данные мероприятия из БД", async ({ page }) => {

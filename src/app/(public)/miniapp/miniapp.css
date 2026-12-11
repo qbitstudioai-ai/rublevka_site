@@ -5,6 +5,7 @@
   --mini-content: 46rem;
   --mini-wide: 72rem;
   --mini-contrast: var(--season-accent, var(--wine));
+  --mini-season-deep: var(--season-deep, var(--table));
   --mini-line: color-mix(in srgb, var(--ink) 35%, var(--paper));
   --mini-surface: color-mix(in srgb, var(--paper) 85%, white);
   --mini-bottom-pad: max(var(--mini-gap), env(safe-area-inset-bottom), var(--mini-safe-bottom, 0px));
@@ -23,10 +24,9 @@
   --season-section-ground: initial;
   --season-section-background: initial;
   --season-section-decoration: initial;
-  --season-accent: initial;
-  --season-accent-hover: initial;
-  --season-map-layer: initial;
+  --season-deep: initial;
 }
+.mini-app .guest-guide::before { content: none; }
 .mini-scroll {
   min-width: 0;
   overflow: auto;
@@ -71,7 +71,7 @@
 .mini-cover::before {
   content: "";
   z-index: -1;
-  background: linear-gradient(transparent, var(--table));
+  background: linear-gradient(transparent, var(--mini-season-deep));
 }
 .mini-cover > div {
   display: grid;
@@ -128,7 +128,7 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: calc(var(--mini-gap) / 2);
   padding: var(--mini-gap) var(--mini-gap) var(--mini-bottom-pad);
-  border-top: 1px solid var(--mini-line);
+  border-top: 1px solid var(--mini-season-deep);
   background: var(--mini-surface);
 }
 .mini-tabs a {
@@ -138,7 +138,11 @@
   text-align: center;
   overflow-wrap: anywhere;
 }
-.mini-tabs a[aria-current] { background: var(--mini-contrast); color: var(--paper); }
+.mini-tabs a[aria-current] {
+  background: var(--mini-contrast);
+  color: var(--paper);
+  box-shadow: inset 0 -3px var(--season-gold, var(--gold));
+}
 .mini-privacy-back { display: inline-flex; align-items: center; min-height: var(--tap); margin: var(--mini-space); }
 .mini-app :is(.guide-body, .legal-page, .territory-frame) {
   width: min(100%, var(--mini-wide));

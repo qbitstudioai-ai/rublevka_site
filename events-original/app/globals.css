@@ -57,7 +57,7 @@
   --container: 1320px;
   min-height: 100dvh;
   color: var(--gold-light);
-  background: var(--grove-ground) var(--season-section-background, none) center top / cover no-repeat;
+  background: var(--grove-ground);
 }
 
 * { box-sizing: border-box; }

@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { cache, type CSSProperties } from "react";
 import { getSeasonSelection, readSeasonSettings, type Season } from "./season";
 
@@ -14,12 +15,29 @@ type SeasonArtwork = {
 };
 
 const blogBannerSize = { width: 1599, height: 900 };
+const decoratedSection = ["section-background", "section-decoration"] as const;
+const coveredBook = ["book-cover", ...decoratedSection] as const;
+const previewBookSlots = ["book-spread", "book-folio"] as const;
+
 const artwork: Record<Season, SeasonArtwork> = {
-  spring: { blogBanner: { ...blogBannerSize, alt: "Книга «Рублевка» среди весенних цветов и дубов" } },
-  summer: { blogBanner: { ...blogBannerSize, alt: "Книга «Рублевка» в летнем саду среди дубов" } },
-  autumn: { blogBanner: { ...blogBannerSize, alt: "Книга «Рублевка» среди золотых осенних листьев" } },
+  spring: {
+    site: coveredBook,
+    events: decoratedSection,
+    blogBanner: { ...blogBannerSize, alt: "Книга «Рублевка» среди весенних цветов и дубов" },
+  },
+  summer: {
+    site: coveredBook,
+    events: decoratedSection,
+    blogBanner: { ...blogBannerSize, alt: "Книга «Рублевка» в летнем саду среди дубов" },
+  },
+  autumn: {
+    site: ["section-background"],
+    events: ["section-background"],
+    blogBanner: { ...blogBannerSize, alt: "Книга «Рублевка» среди золотых осенних листьев" },
+  },
   winter: {
-    site: ["book-cover"],
+    site: coveredBook,
+    events: decoratedSection,
     blogBanner: { ...blogBannerSize, alt: "Книга «Рублевка» среди заснеженных дубов" },
   },
 };
@@ -57,10 +75,18 @@ export function seasonArtworkVariables(
 
 export function getSeasonAttributes(surface: ArtworkSurface) {
   const { mode, season } = getCurrentSeason();
+  const entry = artwork[season];
+  const previewSlots = mode === "preview" && surface === "site" && season !== "autumn"
+    ? previewBookSlots.filter((slot) => existsSync(`public/art/seasons/${season}/${slot}.webp`))
+    : [];
+  const style = seasonArtworkVariables(season, surface, {
+    ...entry,
+    site: [...(entry.site ?? []), ...previewSlots],
+  });
   return {
     className: "season-scope",
     "data-season": season,
     "data-season-mode": mode,
-    style: seasonArtworkVariables(season, surface),
+    style,
   };
 }
