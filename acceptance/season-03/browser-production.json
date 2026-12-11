@@ -1,0 +1,678 @@
+{
+  "winter": {
+    "checks": 103,
+    "overflow": [],
+    "errors": [],
+    "photos": {
+      "/": [
+        "/images/rublevka/book-opening-house.webp"
+      ],
+      "/prozhivanie": [
+        "/images/rublevka/house-oaks.jpg",
+        "/images/rublevka/house-oaks.jpg",
+        "/images/rublevka/cottage.webp",
+        "/images/rublevka/bedrooms.webp",
+        "/images/rublevka/family.webp"
+      ],
+      "/besedki": [
+        "/images/rublevka/gazebo-oaks.jpg"
+      ],
+      "/banya": [
+        "/images/rublevka/bath-complex.jpg"
+      ],
+      "/banketnye-zaly": [
+        "/images/rublevka/banquet-hall.avif"
+      ],
+      "/blog": [
+        "/art/seasons/winter/blog-banner.webp"
+      ],
+      "/meropriyatiya": [
+        "/meropriyatiya/brand/rublevka-logo.webp",
+        "/meropriyatiya/catalog/74eeb30a-9d19-4632-9a98-f9b135a45adc.webp",
+        "/meropriyatiya/catalog/782e9147-4c66-48b2-a8fd-c88248b19b2d.webp",
+        "/meropriyatiya/catalog/203b715d-3780-4b50-83e4-6a0b736e7e6b.webp"
+      ],
+      "/karta": [
+        "/art/territory/grove-1254.avif"
+      ],
+      "/bronirovanie": [
+        "/images/rublevka/house-oaks.jpg"
+      ],
+      "/uslugi": [
+        "/images/rublevka/oak-forest.avif"
+      ],
+      "/galereya": [
+        "/images/rublevka/woodland-path.jpg",
+        "/images/rublevka/house-oaks.jpg",
+        "/images/rublevka/gazebo-oaks.jpg",
+        "/images/rublevka/banquet-hall.avif",
+        "/images/rublevka/bath-complex.jpg",
+        "/images/rublevka/oak-forest.avif",
+        "/images/rublevka/woodland-path.jpg"
+      ],
+      "/partnery": [
+        "/images/rublevka/banquet-hall.avif"
+      ],
+      "/kontakty": [
+        "/images/rublevka/woodland-path.jpg"
+      ],
+      "/pravila": [],
+      "/privacy-policy": [],
+      "/soglashenie-ob-obrabotke-personalnyh-dannyh": [],
+      "/miniapp": [
+        "/images/rublevka/book-opening-house.webp"
+      ],
+      "/miniapp/prozhivanie": [
+        "/images/rublevka/house-oaks.jpg",
+        "/images/rublevka/house-oaks.jpg",
+        "/images/rublevka/cottage.webp",
+        "/images/rublevka/bedrooms.webp",
+        "/images/rublevka/family.webp"
+      ],
+      "/miniapp/blog": [
+        "/art/seasons/winter/blog-banner.webp"
+      ],
+      "/miniapp/karta": [
+        "/art/territory/grove-1254.avif"
+      ],
+      "/miniapp/meropriyatiya": [],
+      "/miniapp/assistant": [],
+      "/miniapp/bronirovanie": [
+        "/images/rublevka/house-oaks.jpg"
+      ],
+      "/meropriyatiya/event/novogodnyaya-noch": [
+        "/meropriyatiya/catalog/203b715d-3780-4b50-83e4-6a0b736e7e6b.webp",
+        "/meropriyatiya/catalog/203b715d-3780-4b50-83e4-6a0b736e7e6b.webp"
+      ]
+    },
+    "book": [
+      {
+        "mobile": false,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      },
+      {
+        "mobile": false,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      },
+      {
+        "mobile": true,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      },
+      {
+        "mobile": true,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      }
+    ],
+    "eventForms": [
+      3,
+      3
+    ],
+    "reducedMotion": [
+      true,
+      true
+    ]
+  },
+  "spring": {
+    "checks": 103,
+    "overflow": [],
+    "errors": [],
+    "photos": {
+      "/": [
+        "/images/rublevka/book-opening-house.webp"
+      ],
+      "/prozhivanie": [
+        "/images/rublevka/house-oaks.jpg",
+        "/images/rublevka/house-oaks.jpg",
+        "/images/rublevka/cottage.webp",
+        "/images/rublevka/bedrooms.webp",
+        "/images/rublevka/family.webp"
+      ],
+      "/besedki": [
+        "/images/rublevka/gazebo-oaks.jpg"
+      ],
+      "/banya": [
+        "/images/rublevka/bath-complex.jpg"
+      ],
+      "/banketnye-zaly": [
+        "/images/rublevka/banquet-hall.avif"
+      ],
+      "/blog": [
+        "/art/seasons/spring/blog-banner.webp"
+      ],
+      "/meropriyatiya": [
+        "/meropriyatiya/brand/rublevka-logo.webp",
+        "/meropriyatiya/catalog/74eeb30a-9d19-4632-9a98-f9b135a45adc.webp",
+        "/meropriyatiya/catalog/782e9147-4c66-48b2-a8fd-c88248b19b2d.webp",
+        "/meropriyatiya/catalog/203b715d-3780-4b50-83e4-6a0b736e7e6b.webp"
+      ],
+      "/karta": [
+        "/art/territory/grove-1254.avif"
+      ],
+      "/bronirovanie": [
+        "/images/rublevka/house-oaks.jpg"
+      ],
+      "/uslugi": [
+        "/images/rublevka/oak-forest.avif"
+      ],
+      "/galereya": [
+        "/images/rublevka/woodland-path.jpg",
+        "/images/rublevka/house-oaks.jpg",
+        "/images/rublevka/gazebo-oaks.jpg",
+        "/images/rublevka/banquet-hall.avif",
+        "/images/rublevka/bath-complex.jpg",
+        "/images/rublevka/oak-forest.avif",
+        "/images/rublevka/woodland-path.jpg"
+      ],
+      "/partnery": [
+        "/images/rublevka/banquet-hall.avif"
+      ],
+      "/kontakty": [
+        "/images/rublevka/woodland-path.jpg"
+      ],
+      "/pravila": [],
+      "/privacy-policy": [],
+      "/soglashenie-ob-obrabotke-personalnyh-dannyh": [],
+      "/miniapp": [
+        "/images/rublevka/book-opening-house.webp"
+      ],
+      "/miniapp/prozhivanie": [
+        "/images/rublevka/house-oaks.jpg",
+        "/images/rublevka/house-oaks.jpg",
+        "/images/rublevka/cottage.webp",
+        "/images/rublevka/bedrooms.webp",
+        "/images/rublevka/family.webp"
+      ],
+      "/miniapp/blog": [
+        "/art/seasons/spring/blog-banner.webp"
+      ],
+      "/miniapp/karta": [
+        "/art/territory/grove-1254.avif"
+      ],
+      "/miniapp/meropriyatiya": [],
+      "/miniapp/assistant": [],
+      "/miniapp/bronirovanie": [
+        "/images/rublevka/house-oaks.jpg"
+      ],
+      "/meropriyatiya/event/novogodnyaya-noch": [
+        "/meropriyatiya/catalog/203b715d-3780-4b50-83e4-6a0b736e7e6b.webp",
+        "/meropriyatiya/catalog/203b715d-3780-4b50-83e4-6a0b736e7e6b.webp"
+      ]
+    },
+    "book": [
+      {
+        "mobile": false,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      },
+      {
+        "mobile": false,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      },
+      {
+        "mobile": true,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      },
+      {
+        "mobile": true,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      }
+    ],
+    "eventForms": [
+      3,
+      3
+    ],
+    "reducedMotion": [
+      true,
+      true
+    ]
+  },
+  "summer": {
+    "checks": 103,
+    "overflow": [],
+    "errors": [],
+    "photos": {
+      "/": [
+        "/images/rublevka/book-opening-house.webp"
+      ],
+      "/prozhivanie": [
+        "/images/rublevka/house-oaks.jpg",
+        "/images/rublevka/house-oaks.jpg",
+        "/images/rublevka/cottage.webp",
+        "/images/rublevka/bedrooms.webp",
+        "/images/rublevka/family.webp"
+      ],
+      "/besedki": [
+        "/images/rublevka/gazebo-oaks.jpg"
+      ],
+      "/banya": [
+        "/images/rublevka/bath-complex.jpg"
+      ],
+      "/banketnye-zaly": [
+        "/images/rublevka/banquet-hall.avif"
+      ],
+      "/blog": [
+        "/art/seasons/summer/blog-banner.webp"
+      ],
+      "/meropriyatiya": [
+        "/meropriyatiya/brand/rublevka-logo.webp",
+        "/meropriyatiya/catalog/74eeb30a-9d19-4632-9a98-f9b135a45adc.webp",
+        "/meropriyatiya/catalog/782e9147-4c66-48b2-a8fd-c88248b19b2d.webp",
+        "/meropriyatiya/catalog/203b715d-3780-4b50-83e4-6a0b736e7e6b.webp"
+      ],
+      "/karta": [
+        "/art/territory/grove-1254.avif"
+      ],
+      "/bronirovanie": [
+        "/images/rublevka/house-oaks.jpg"
+      ],
+      "/uslugi": [
+        "/images/rublevka/oak-forest.avif"
+      ],
+      "/galereya": [
+        "/images/rublevka/woodland-path.jpg",
+        "/images/rublevka/house-oaks.jpg",
+        "/images/rublevka/gazebo-oaks.jpg",
+        "/images/rublevka/banquet-hall.avif",
+        "/images/rublevka/bath-complex.jpg",
+        "/images/rublevka/oak-forest.avif",
+        "/images/rublevka/woodland-path.jpg"
+      ],
+      "/partnery": [
+        "/images/rublevka/banquet-hall.avif"
+      ],
+      "/kontakty": [
+        "/images/rublevka/woodland-path.jpg"
+      ],
+      "/pravila": [],
+      "/privacy-policy": [],
+      "/soglashenie-ob-obrabotke-personalnyh-dannyh": [],
+      "/miniapp": [
+        "/images/rublevka/book-opening-house.webp"
+      ],
+      "/miniapp/prozhivanie": [
+        "/images/rublevka/house-oaks.jpg",
+        "/images/rublevka/house-oaks.jpg",
+        "/images/rublevka/cottage.webp",
+        "/images/rublevka/bedrooms.webp",
+        "/images/rublevka/family.webp"
+      ],
+      "/miniapp/blog": [
+        "/art/seasons/summer/blog-banner.webp"
+      ],
+      "/miniapp/karta": [
+        "/art/territory/grove-1254.avif"
+      ],
+      "/miniapp/meropriyatiya": [],
+      "/miniapp/assistant": [],
+      "/miniapp/bronirovanie": [
+        "/images/rublevka/house-oaks.jpg"
+      ],
+      "/meropriyatiya/event/novogodnyaya-noch": [
+        "/meropriyatiya/catalog/203b715d-3780-4b50-83e4-6a0b736e7e6b.webp",
+        "/meropriyatiya/catalog/203b715d-3780-4b50-83e4-6a0b736e7e6b.webp"
+      ]
+    },
+    "book": [
+      {
+        "mobile": false,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      },
+      {
+        "mobile": false,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      },
+      {
+        "mobile": true,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      },
+      {
+        "mobile": true,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      }
+    ],
+    "eventForms": [
+      3,
+      3
+    ],
+    "reducedMotion": [
+      true,
+      true
+    ]
+  },
+  "autumn": {
+    "checks": 103,
+    "overflow": [],
+    "errors": [],
+    "photos": {
+      "/": [
+        "/images/rublevka/book-opening-house.webp"
+      ],
+      "/prozhivanie": [
+        "/images/rublevka/house-oaks.jpg",
+        "/images/rublevka/house-oaks.jpg",
+        "/images/rublevka/cottage.webp",
+        "/images/rublevka/bedrooms.webp",
+        "/images/rublevka/family.webp"
+      ],
+      "/besedki": [
+        "/images/rublevka/gazebo-oaks.jpg"
+      ],
+      "/banya": [
+        "/images/rublevka/bath-complex.jpg"
+      ],
+      "/banketnye-zaly": [
+        "/images/rublevka/banquet-hall.avif"
+      ],
+      "/blog": [
+        "/art/seasons/autumn/blog-banner.webp"
+      ],
+      "/meropriyatiya": [
+        "/meropriyatiya/brand/rublevka-logo.webp",
+        "/meropriyatiya/catalog/74eeb30a-9d19-4632-9a98-f9b135a45adc.webp",
+        "/meropriyatiya/catalog/782e9147-4c66-48b2-a8fd-c88248b19b2d.webp",
+        "/meropriyatiya/catalog/203b715d-3780-4b50-83e4-6a0b736e7e6b.webp"
+      ],
+      "/karta": [
+        "/art/territory/grove-1254.avif"
+      ],
+      "/bronirovanie": [
+        "/images/rublevka/house-oaks.jpg"
+      ],
+      "/uslugi": [
+        "/images/rublevka/oak-forest.avif"
+      ],
+      "/galereya": [
+        "/images/rublevka/woodland-path.jpg",
+        "/images/rublevka/house-oaks.jpg",
+        "/images/rublevka/gazebo-oaks.jpg",
+        "/images/rublevka/banquet-hall.avif",
+        "/images/rublevka/bath-complex.jpg",
+        "/images/rublevka/oak-forest.avif",
+        "/images/rublevka/woodland-path.jpg"
+      ],
+      "/partnery": [
+        "/images/rublevka/banquet-hall.avif"
+      ],
+      "/kontakty": [
+        "/images/rublevka/woodland-path.jpg"
+      ],
+      "/pravila": [],
+      "/privacy-policy": [],
+      "/soglashenie-ob-obrabotke-personalnyh-dannyh": [],
+      "/miniapp": [
+        "/images/rublevka/book-opening-house.webp"
+      ],
+      "/miniapp/prozhivanie": [
+        "/images/rublevka/house-oaks.jpg",
+        "/images/rublevka/house-oaks.jpg",
+        "/images/rublevka/cottage.webp",
+        "/images/rublevka/bedrooms.webp",
+        "/images/rublevka/family.webp"
+      ],
+      "/miniapp/blog": [
+        "/art/seasons/autumn/blog-banner.webp"
+      ],
+      "/miniapp/karta": [
+        "/art/territory/grove-1254.avif"
+      ],
+      "/miniapp/meropriyatiya": [],
+      "/miniapp/assistant": [],
+      "/miniapp/bronirovanie": [
+        "/images/rublevka/house-oaks.jpg"
+      ],
+      "/meropriyatiya/event/novogodnyaya-noch": [
+        "/meropriyatiya/catalog/203b715d-3780-4b50-83e4-6a0b736e7e6b.webp",
+        "/meropriyatiya/catalog/203b715d-3780-4b50-83e4-6a0b736e7e6b.webp"
+      ]
+    },
+    "book": [
+      {
+        "mobile": false,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      },
+      {
+        "mobile": false,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      },
+      {
+        "mobile": true,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      },
+      {
+        "mobile": true,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      }
+    ],
+    "eventForms": [
+      3,
+      3
+    ],
+    "reducedMotion": [
+      true,
+      true
+    ]
+  }
+}

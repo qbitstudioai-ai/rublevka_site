@@ -1,0 +1,22 @@
+{
+    "checks":  20,
+    "fixture":  "Isolated PostgreSQL",
+    "platforms":  [
+                      "Web",
+                      "Mini App"
+                  ],
+    "pages":  [
+                  "blog index",
+                  "published article"
+              ],
+    "phases":  [
+                   "initial seasonal banner",
+                   "draft selection",
+                   "published choice",
+                   "draft removal",
+                   "published removal"
+               ],
+    "pageErrors":  [
+
+                   ]
+}

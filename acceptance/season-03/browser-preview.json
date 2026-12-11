@@ -1,0 +1,662 @@
+{
+  "winter": {
+    "checks": 6,
+    "overflow": [],
+    "errors": [],
+    "photos": {
+      "/": [
+        "/images/rublevka/book-opening-house.webp"
+      ]
+    },
+    "book": [
+      {
+        "mobile": false,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      },
+      {
+        "mobile": false,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      },
+      {
+        "mobile": true,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      },
+      {
+        "mobile": true,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      },
+      {
+        "mobile": true,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      },
+      {
+        "mobile": true,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      },
+      {
+        "mobile": false,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      },
+      {
+        "mobile": false,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      }
+    ],
+    "eventForms": [],
+    "reducedMotion": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "spring": {
+    "checks": 6,
+    "overflow": [],
+    "errors": [],
+    "photos": {
+      "/": [
+        "/images/rublevka/book-opening-house.webp"
+      ]
+    },
+    "book": [
+      {
+        "mobile": false,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      },
+      {
+        "mobile": false,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      },
+      {
+        "mobile": true,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      },
+      {
+        "mobile": true,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      },
+      {
+        "mobile": true,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      },
+      {
+        "mobile": true,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      },
+      {
+        "mobile": false,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      },
+      {
+        "mobile": false,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      }
+    ],
+    "eventForms": [],
+    "reducedMotion": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "summer": {
+    "checks": 6,
+    "overflow": [],
+    "errors": [],
+    "photos": {
+      "/": [
+        "/images/rublevka/book-opening-house.webp"
+      ]
+    },
+    "book": [
+      {
+        "mobile": false,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      },
+      {
+        "mobile": false,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      },
+      {
+        "mobile": true,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      },
+      {
+        "mobile": true,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      },
+      {
+        "mobile": true,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      },
+      {
+        "mobile": true,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      },
+      {
+        "mobile": false,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      },
+      {
+        "mobile": false,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      }
+    ],
+    "eventForms": [],
+    "reducedMotion": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "autumn": {
+    "checks": 6,
+    "overflow": [],
+    "errors": [],
+    "photos": {
+      "/": [
+        "/images/rublevka/book-opening-house.webp"
+      ]
+    },
+    "book": [
+      {
+        "mobile": false,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      },
+      {
+        "mobile": false,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      },
+      {
+        "mobile": true,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      },
+      {
+        "mobile": true,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      },
+      {
+        "mobile": true,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      },
+      {
+        "mobile": true,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      },
+      {
+        "mobile": false,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      },
+      {
+        "mobile": false,
+        "links": [
+          "/bronirovanie",
+          "/meropriyatiya",
+          "/prozhivanie",
+          "/besedki",
+          "/banketnye-zaly",
+          "/banya",
+          "/",
+          "/uslugi",
+          "/karta",
+          "/galereya",
+          "/blog",
+          "/partnery",
+          "/kontakty"
+        ]
+      }
+    ],
+    "eventForms": [],
+    "reducedMotion": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  }
+}

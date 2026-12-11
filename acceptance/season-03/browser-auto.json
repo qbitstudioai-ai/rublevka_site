@@ -1,0 +1,43 @@
+{
+  "winter": {
+    "checks": 6,
+    "overflow": [],
+    "errors": [],
+    "photos": {
+      "/prozhivanie": [
+        "/images/rublevka/house-oaks.jpg",
+        "/images/rublevka/house-oaks.jpg",
+        "/images/rublevka/cottage.webp",
+        "/images/rublevka/bedrooms.webp",
+        "/images/rublevka/family.webp"
+      ],
+      "/meropriyatiya": [
+        "/meropriyatiya/brand/rublevka-logo.webp",
+        "/meropriyatiya/catalog/74eeb30a-9d19-4632-9a98-f9b135a45adc.webp",
+        "/meropriyatiya/catalog/782e9147-4c66-48b2-a8fd-c88248b19b2d.webp",
+        "/meropriyatiya/catalog/203b715d-3780-4b50-83e4-6a0b736e7e6b.webp"
+      ],
+      "/miniapp/assistant": []
+    },
+    "book": [],
+    "eventForms": [],
+    "reducedMotion": [
+      {
+        "route": "/prozhivanie",
+        "hover": "rgb(134, 43, 45)",
+        "focus": {
+          "active": true,
+          "width": "3px"
+        }
+      },
+      {
+        "route": "/meropriyatiya",
+        "hover": "rgb(134, 43, 45)",
+        "focus": {
+          "active": true,
+          "width": "3px"
+        }
+      }
+    ]
+  }
+}
