@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { boolean, check, index, integer, jsonb, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
+import { bigint, boolean, check, index, integer, jsonb, pgTable, primaryKey, text, timestamp, uuid } from "drizzle-orm/pg-core";
 import type { BlogContent } from "@/content/blog";
 import type { MediaAsset } from "@/content/media";
 import { cmsSiteStaff } from "./auth-schema";
@@ -14,13 +14,20 @@ export const cmsBlogNotes = pgTable("cms_blog_notes", {
   visible: boolean().notNull().default(false),
   deleted: boolean().notNull().default(false),
   revision: integer().notNull().default(1),
+  readCount: bigint("read_count", { mode: "number" }).notNull().default(0),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 }, (table) => [
   index("cms_blog_public_order").on(table.publishedAt.desc(), table.id.desc()).where(sql`${table.visible} and not ${table.deleted}`),
   index("cms_blog_published_media").using("gin", table.publishedMedia),
+  check("cms_blog_read_count_nonnegative", sql`${table.readCount} >= 0`),
   check("cms_blog_revision_positive", sql`${table.revision} > 0`),
   check("cms_blog_visible_snapshot", sql`not ${table.visible} or (not ${table.deleted} and ${table.published} is not null and ${table.slug} is not null and ${table.publishedAt} is not null)`),
 ]);
+
+export const cmsBlogReadReceipts = pgTable("cms_blog_read_receipts", {
+  noteId: uuid("note_id").notNull().references(() => cmsBlogNotes.id, { onDelete: "cascade" }),
+  visitId: uuid("visit_id").notNull(),
+}, (table) => [primaryKey({ columns: [table.noteId, table.visitId] })]);
 
 export const cmsBlogHistory = pgTable("cms_blog_history", {
   id: uuid().primaryKey().defaultRandom(),

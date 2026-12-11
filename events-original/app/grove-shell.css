@@ -252,10 +252,10 @@
 }
 
 /* Container rem units follow text enlargement. */
-@container (width > 82rem) {
+@container (width > 76rem) {
   .guide-bar .public-nav-links { white-space: nowrap; }
 }
-@container (width <= 82rem) {
+@container (width <= 76rem) {
   .guide-bar-inner { flex-wrap: wrap; }
   .public-nav-toggle {
     display: inline-flex;
