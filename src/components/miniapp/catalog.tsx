@@ -21,7 +21,7 @@ export async function MiniAppHome() {
         </div>
       </header>
       <nav className="mini-directory" aria-label="Разделы комплекса">
-        {publicNavigation.filter(({ href }) => href !== "/karta" && href !== "/meropriyatiya").map(({ href, label }) => (
+        {publicNavigation.filter(({ href }) => href !== "/karta" && href !== "/meropriyatiya" && href !== partnersPath).map(({ href, label }) => (
           <Link key={href} href={miniAppHref(href)} prefetch={false}>{label}<span aria-hidden="true">→</span></Link>
         ))}
         <Link href={miniAppHref(partnersPath)}>{partnersTitle}<span aria-hidden="true">→</span></Link>

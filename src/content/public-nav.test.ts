@@ -20,6 +20,7 @@ test("public menu has the approved order, labels and destinations", () => {
     { label: "Мероприятия", href: "/meropriyatiya" },
     { label: "Галерея", href: "/galereya" },
     { label: "Блог Рублевки", href: "/blog" },
+    { label: "Партнёры", href: "/partnery" },
     { label: "Контакты", href: "/kontakty" },
     { label: "ВЫБРАТЬ ДАТЫ", href: "/bronirovanie" },
   ]);
