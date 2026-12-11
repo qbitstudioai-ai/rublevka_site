@@ -1,9 +1,9 @@
 # SEASON-02.1 · Зимняя обложка книги
 
-**Статус** — художественный предпросмотр · ожидает согласования.
+**Статус** — художественно согласовано · развёрнуто на staging 11 декабря 2026 года.
 
 - Код и исходный WebP опубликованы в `feat/season-02-1-winter-cover`, SHA [`da14055e0e9dc5369941af7a2a87064121cb8c2e`](https://github.com/qbitstudioai-ai/rublevka_site/commit/da14055e0e9dc5369941af7a2a87064121cb8c2e).
-- На staging работает архитектурный SHA [`74c4c59a0416913b70fe77f0eb3a4c2d6091a104`](https://github.com/qbitstudioai-ai/rublevka_site/commit/74c4c59a0416913b70fe77f0eb3a4c2d6091a104) с исходной обложкой.
+- На staging работает художественно согласованный SHA `da14055e0e9dc5369941af7a2a87064121cb8c2e`. Предыдущий выпуск SEASON-01 с исходной обложкой — [`74c4c59a0416913b70fe77f0eb3a4c2d6091a104`](https://github.com/qbitstudioai-ai/rublevka_site/commit/74c4c59a0416913b70fe77f0eb3a4c2d6091a104).
 - Переданный WebP размером 1140 × 750 px подключён в `public/art/seasons/winter/book-cover.webp` и зарегистрирован для зимы на основном сайте.
 
 ## Зимний предпросмотр
@@ -27,3 +27,5 @@
 $env:SITE_SEASON_PREVIEW = "winter"
 npm run dev
 ```
+
+[SEASON-02.2 · Сезонные баннеры блога](blog-banners/README.md)
