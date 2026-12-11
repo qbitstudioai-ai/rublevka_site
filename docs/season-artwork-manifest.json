@@ -161,6 +161,21 @@
       "original_git_blob_sha": "c98ae5fee6b265de40651c6ddf6dcc4431312acd",
       "git_blob_sha": "0ec097a83e4d9b9b236cb16a4ab24aa35b9d9a28",
       "integration_status": "candidate_pending_artistic_review"
+    },
+    {
+      "path": "public/art/seasons/spring/book-spread.webp",
+      "width": 1586,
+      "height": 992,
+      "bytes": 394188,
+      "sha256": "13a66a7b3e4999c9f9209a5b21f00043fc1f9d532bd2fd803d38a0f7ec7bbe6d",
+      "alpha": false,
+      "role": "Весенний разворот с речным пейзажем, молодой листвой и первоцветами; правая страница свободна. Изображение сохранено как кандидат, ветви слева выше оригинала.",
+      "kind": "site_css_slot",
+      "slot": "book-spread",
+      "original_path": "public/art/book/spread.webp",
+      "original_git_blob_sha": "189ba8b23fa507aa07bb9f43a682b5e8ebc8cf7a",
+      "git_blob_sha": "ba0dfbf1e50be3fcdeb5a78be933e7a6d31dc01c",
+      "integration_status": "hold_layout_review"
     }
   ],
   "existing_assets_do_not_overwrite": [
@@ -221,6 +236,24 @@
       "--season-book-background": "radial-gradient(ellipse at 50% 42%, #405C70 0%, #243746 55%, #14232D 100%)",
       "--season-accent": "#6F2025",
       "--season-accent-hover": "#862B2D"
+    },
+    "spring": {
+      "--season-section-ground": "#2D4433",
+      "--season-book-background": "radial-gradient(ellipse at 50% 42%, #59704E 0%, #2D4433 55%, #1B2D23 100%)",
+      "--season-accent": "#6F2025",
+      "--season-accent-hover": "#862B2D"
+    },
+    "summer": {
+      "--season-section-ground": "#183D2B",
+      "--season-book-background": "radial-gradient(ellipse at 50% 42%, #46663D 0%, #183D2B 55%, #10291D 100%)",
+      "--season-accent": "#6F2025",
+      "--season-accent-hover": "#862B2D"
+    },
+    "autumn": {
+      "--season-section-ground": "#50311F",
+      "--season-book-background": "radial-gradient(ellipse at 50% 42%, #805435 0%, #50311F 55%, #2D1C13 100%)",
+      "--season-accent": "#6F2025",
+      "--season-accent-hover": "#862B2D"
     }
   },
   "notes": [
@@ -231,7 +264,9 @@
     "Ветка artwork/seasons — хранилище проверенных кандидатов художественных ресурсов. Базовый коммит содержит SEASON-02.2; не считать его текущим staging. Интеграция и развёртывание не выполнены.",
     "Инструкцию и предложенный CSS см. docs/SEASON-01.md. Не сливать ветку целиком без сверки актуального кода.",
     "Уточнение владельца: существующие баннеры основаны на реальных фотографиях Рублевки. Не заменять их новыми сюжетами и не редактировать без отдельного согласования; возможны только сезонные варианты на основе точного исходника с сохранением архитектуры и композиции. Синтетические кандидаты сохранены в архиве, но не разрешены к подключению.",
-    "Весенняя обложка сохранена отдельно; исходная геометрия приближённо воспроизведена, не пиксельно идентична. Не активировать до художественной проверки. Попытка весеннего разворота выдала посторонний пейзаж, исключён."
+    "Весенняя обложка сохранена отдельно; исходная геометрия приближённо воспроизведена, не пиксельно идентична. Не активировать до художественной проверки. Попытка весеннего разворота выдала посторонний пейзаж, исключён.",
+    "Весенний разворот сохранён с hold_layout_review: проверка читаемости на всех главах и при 200% тексте обязательна, до неё не включать в registry. Мобильный лист и летняя обложка не готовы; неподходящие широкие генерации исключены.",
+    "Палитры четырёх сезонов — предложения. Проверено только числовое отношение контраста золота #E5BD76 к сплошному фону, не фактический контраст всего интерфейса."
   ],
   "remaining": [
     "Проверить точные исходники действующих баннеров и иллюстраций; новые сюжеты не генерировать. Сезонные копии исходников — только после согласования.",
@@ -349,7 +384,10 @@
       "site_add": [
         "book-cover"
       ],
-      "status": "candidate_pending_artistic_review"
+      "status": "candidate_pending_artistic_review",
+      "pending_review": [
+        "book-spread"
+      ]
     }
   },
   "storage_branch": "artwork/seasons",
