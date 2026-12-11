@@ -26,6 +26,8 @@
 .guide-blog .blog-card[data-photo="true"] { grid-template-columns: minmax(0, 37fr) minmax(0, 63fr); }
 .guide-blog .blog-card > .media-frame { aspect-ratio: 3 / 2; }
 .guide-blog .blog-card .guide-object-copy { padding: 0; }
+.guide-blog .blog-card-meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 var(--blog-gap); }
+.guide-blog .blog-read-count { color: var(--wine); font: 1rem/1.4 var(--reading); }
 .guide-blog .blog-date { display: block; color: var(--wine); font: italic 1rem/1.4 var(--reading); }
 .guide-blog .blog-card h2,
 .guide-blog .blog-article h1 {
