@@ -1,0 +1,330 @@
+{
+  "status": "artwork_candidates_saved_not_integrated",
+  "base_candidate": "7869a3686f34c77a71ea32e1a7bd2425ad73f0cb",
+  "assets": [
+    {
+      "path": "events-original/public/art/seasons/winter/section-decoration.webp",
+      "width": 257,
+      "height": 72,
+      "bytes": 10980,
+      "sha256": "be14d6ba4ccfc7af996b03fddc633235b1577f3cdc3bc84d00f4362716941fcb",
+      "alpha": true,
+      "role": "Зимняя эмблема разделителя (малый размер)",
+      "kind": "events_css_slot",
+      "slot": "section-decoration",
+      "git_blob_sha": "8e0a895f5d29e53b118b2715d003e8f816fef5b7"
+    },
+    {
+      "path": "public/art/seasons/winter/book-folio.webp",
+      "width": 780,
+      "height": 1686,
+      "bytes": 217104,
+      "sha256": "b4bd27b0a6f6eb7eba99de3f7ca39628a6d9ec64919584bcffcab52bfc095cb6",
+      "alpha": false,
+      "role": "Мобильный лист",
+      "kind": "site_css_slot",
+      "slot": "book-folio",
+      "git_blob_sha": "86ac171034006bdcf483e30c005f8c01b81b1b3b"
+    },
+    {
+      "path": "public/art/seasons/winter/book-gazebo.webp",
+      "width": 1488,
+      "height": 1057,
+      "bytes": 593564,
+      "sha256": "d7f2e0ead17ade27112b8cef4848d41162bdc2d305ae2ffe823aed5649d13e06",
+      "alpha": false,
+      "role": "Художественная зимняя иллюстрация главы III, заменяет только встроенную иллюстрацию book-autumn-gazebo",
+      "kind": "chapter_media",
+      "original_id": "book-autumn-gazebo",
+      "alt": "Художественная иллюстрация деревянной беседки в зимней дубовой роще",
+      "focalPoint": "56% 50%",
+      "git_blob_sha": "b5271750e353e7f6da2540e347fee46c2147d529"
+    },
+    {
+      "path": "public/art/seasons/winter/book-golden-grove.webp",
+      "width": 1488,
+      "height": 1057,
+      "bytes": 625078,
+      "sha256": "e0133c2892dfbecc8470d04c064c36d321b94bce9541115a4a2810f5fb5f92b6",
+      "alpha": false,
+      "role": "Художественная иллюстрация главы IV: зимняя дубовая роща с беседками",
+      "kind": "chapter_media",
+      "alt": "Художественная иллюстрация заснеженной дубовой рощи с деревянными беседками",
+      "focalPoint": "38% 58%",
+      "original_id": "book-golden-grove",
+      "git_blob_sha": "4bdc6b64195c8ce2880ba0ea04e58e793b046e7b"
+    },
+    {
+      "path": "public/art/seasons/winter/book-opening-house.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 546224,
+      "sha256": "e17ad96adea8540f86b12422beb5db67fc8f6a53384bd21f281b9a51dd907e20",
+      "alpha": false,
+      "role": "Иллюстрация главы I (художественная, не документальное фото)",
+      "kind": "chapter_media",
+      "original_id": "book-opening-house",
+      "alt": "Художественная иллюстрация деревянного дома среди заснеженных дубов",
+      "focalPoint": "60% 50%",
+      "git_blob_sha": "847eb2501242c0514b6f8dce5f46d9b1b0f741b7"
+    },
+    {
+      "path": "public/art/seasons/winter/book-spread.webp",
+      "width": 1586,
+      "height": 992,
+      "bytes": 247860,
+      "sha256": "b6059234787b10eb997085268a5b236f79fc3591edbd15bb3980b4e74d5c7e06",
+      "alpha": false,
+      "role": "Разворот книги",
+      "kind": "site_css_slot",
+      "slot": "book-spread",
+      "git_blob_sha": "cadb3672e154e0da7cbe6f48e8023f4ee264caa2"
+    },
+    {
+      "path": "public/art/seasons/winter/estate-path.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 613006,
+      "sha256": "4023654b9157f073378c1c89d36037b02c984a5cb760bbb9c59802407e2e9554",
+      "alpha": false,
+      "role": "Декоративный пейзаж для контактов или галереи, не реальный маршрут",
+      "kind": "section_artwork_candidate",
+      "alt": "Художественный зимний пейзаж с дубом и прогулочной дорожкой",
+      "focalPoint": "50% 52%",
+      "git_blob_sha": "7245a45c3e491add31a79805f902d8cb1f9c7397"
+    },
+    {
+      "path": "public/art/seasons/winter/section-decoration.webp",
+      "width": 257,
+      "height": 72,
+      "bytes": 10980,
+      "sha256": "be14d6ba4ccfc7af996b03fddc633235b1577f3cdc3bc84d00f4362716941fcb",
+      "alpha": true,
+      "role": "Зимняя эмблема разделителя (малый размер)",
+      "kind": "site_css_slot",
+      "slot": "section-decoration",
+      "git_blob_sha": "8e0a895f5d29e53b118b2715d003e8f816fef5b7"
+    },
+    {
+      "path": "public/art/seasons/winter/woodland-path.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 648480,
+      "sha256": "3354569e0ef27d449574e0e9607f43d49e15b5efb12d2ab9c3c9d80d3493e7de",
+      "alpha": false,
+      "role": "Декоративный пейзаж для услуг или галереи, не фотография территории",
+      "kind": "section_artwork_candidate",
+      "alt": "Художественная иллюстрация зимней прогулочной дорожки среди дубов",
+      "focalPoint": "50% 52%",
+      "git_blob_sha": "a1f82337566bf91ccb178ab042a25d1453d8ab7e"
+    },
+    {
+      "path": "public/art/seasons/winter/section-background.webp",
+      "width": 1200,
+      "height": 800,
+      "bytes": 310564,
+      "sha256": "349cf691edda4fc87cf7f5f55d50f194816057d54e4b9b3eb5a7c4c158b8ff71",
+      "alpha": false,
+      "role": "Общий декоративный зимний фон; оптимизированная версия woodland-path.webp",
+      "kind": "site_css_slot",
+      "slot": "section-background",
+      "git_blob_sha": "583625057acc48e709997cb7ff502de79df9acab"
+    },
+    {
+      "path": "events-original/public/art/seasons/winter/section-background.webp",
+      "width": 1200,
+      "height": 800,
+      "bytes": 310564,
+      "sha256": "349cf691edda4fc87cf7f5f55d50f194816057d54e4b9b3eb5a7c4c158b8ff71",
+      "alpha": false,
+      "role": "Общий декоративный зимний фон; оптимизированная версия woodland-path.webp",
+      "kind": "events_css_slot",
+      "slot": "section-background",
+      "git_blob_sha": "583625057acc48e709997cb7ff502de79df9acab"
+    }
+  ],
+  "existing_assets_do_not_overwrite": [
+    {
+      "path": "public/art/seasons/autumn/blog-banner.webp",
+      "width": 1599,
+      "height": 900,
+      "bytes": 638624,
+      "sha256": "866b5e00dd266c347366765b49d39c838deacfeef4f8dcffcf8d505409419e57",
+      "role": "Баннер блога",
+      "alpha": false,
+      "git_blob_sha": "10ee3e1488830e034ba2f22fe4b617496e793e44"
+    },
+    {
+      "path": "public/art/seasons/spring/blog-banner.webp",
+      "width": 1599,
+      "height": 900,
+      "bytes": 650938,
+      "sha256": "585f7b834b210987e25a5d4f76b56076ff9874023f14bbbec0aa0cb7604d33be",
+      "role": "Баннер блога",
+      "alpha": false,
+      "git_blob_sha": "026b37df6c904226df2e62eb07ec9367fa8cbaf5"
+    },
+    {
+      "path": "public/art/seasons/summer/blog-banner.webp",
+      "width": 1599,
+      "height": 900,
+      "bytes": 662178,
+      "sha256": "455d11a5a3c10b7fd9724df9eba92929de2f5bcdd232807f03f1514b7d1e93c2",
+      "role": "Баннер блога",
+      "alpha": false,
+      "git_blob_sha": "0816dfa3adad44ce9aa22038c09582b68e63cc08"
+    },
+    {
+      "path": "public/art/seasons/winter/blog-banner.webp",
+      "width": 1599,
+      "height": 900,
+      "bytes": 619792,
+      "sha256": "1303d22d2930b9ff875054a65f65925db4ad7157f5133546b24f3dae60f16d4e",
+      "role": "Баннер блога",
+      "alpha": false,
+      "git_blob_sha": "c98fdfbfe98e8cea29b230b11fddaa9d125bd3c5"
+    },
+    {
+      "path": "public/art/seasons/winter/book-cover.webp",
+      "width": 1140,
+      "height": 750,
+      "bytes": 358872,
+      "sha256": "dc8974978ac56777e978cfdaa9ea2b25e97d852556f01d717d7197f1f274d06b",
+      "role": "Обложка книги",
+      "alpha": false,
+      "git_blob_sha": "a42871202c06e0093a79d0cd9eb7cddc1915e323"
+    }
+  ],
+  "palette_proposal": {
+    "winter": {
+      "--season-section-ground": "#243746",
+      "--season-book-background": "radial-gradient(ellipse at 50% 42%, #405C70 0%, #243746 55%, #14232D 100%)",
+      "--season-accent": "#6F2025",
+      "--season-accent-hover": "#862B2D"
+    }
+  },
+  "notes": [
+    "This archive supersedes rublevka-winter-book-shell.zip. It retains all nine checked resources and adds two optimized section-background files for the two separately built applications.",
+    "Use chapter replacements only when the exact original default media asset is still in use, including its original src and relevant metadata. Never overwrite CMS data or a custom owner-selected image.",
+    "Section hero choices are proposed illustrations, not real object photographs. If used, show a visible label «Художественная иллюстрация» and preserve the corresponding genuine photo within the section. Manual CMS selections have priority.",
+    "The seasonal map overlay is a CSS tint only. Keep original map and coordinates.",
+    "Preserve Mini App performance and original layout; the existing separate blog image continues to switch by season.",
+    "No distinct new bath/banquet/partners art passed quality review in this turn. The bath candidate had a fictional outdoor hot tub and architecture. Collages are excluded.",
+    "Ветка artwork/seasons — хранилище проверенных кандидатов художественных ресурсов. Базовый коммит содержит SEASON-02.2; не считать его текущим staging. Интеграция и развёртывание не выполнены.",
+    "Инструкцию и предложенный CSS см. docs/SEASON-01.md. Не сливать ветку целиком без сверки актуального кода."
+  ],
+  "remaining": [
+    "Уникальные зимние баннеры бани, банкетных залов, партнёров и мероприятий, если будут утверждены корректные исходники.",
+    "Весенний и летний комплекты книги и фонов, осеннее оформление разделов.",
+    "CMS-настройка сезона, интеграция и проверка на staging."
+  ],
+  "routes": [
+    {
+      "route": "/",
+      "name": "Главная книга",
+      "mode": "book",
+      "resource": "book-spread.webp; book-folio.webp; три иллюстрации глав",
+      "notes": "Обложка уже в проекте; исходная фотография банкета и символ дуба остаются."
+    },
+    {
+      "route": "/prozhivanie",
+      "name": "Проживание",
+      "mode": "art",
+      "resource": "book-opening-house.webp",
+      "notes": "Кандидат художественного баннера. Настоящий house-oaks и фотографии номеров не удалять."
+    },
+    {
+      "route": "/besedki",
+      "name": "Беседки",
+      "mode": "art",
+      "resource": "book-gazebo.webp",
+      "notes": "Кандидат художественного баннера. Реальные фотографии беседок сохранять."
+    },
+    {
+      "route": "/banketnye-zaly",
+      "name": "Банкетные залы",
+      "mode": "original",
+      "resource": "banquet-hall",
+      "notes": "Сохранить реальную фотографию интерьера, сезонный фон и разделитель."
+    },
+    {
+      "route": "/banya",
+      "name": "Баня",
+      "mode": "original",
+      "resource": "bath-complex",
+      "notes": "Сохранить реальную фотографию фасада. Новая генерация не соответствует устройству объекта."
+    },
+    {
+      "route": "/uslugi",
+      "name": "Услуги",
+      "mode": "art",
+      "resource": "book-golden-grove.webp",
+      "notes": "Художественная роща; без обещания зимней доступности услуг."
+    },
+    {
+      "route": "/karta",
+      "name": "Карта комплекса",
+      "mode": "map",
+      "resource": "исходная карта",
+      "notes": "Сезонный цветовой слой; никакого изменения географии, маркеров и маршрутов."
+    },
+    {
+      "route": "/meropriyatiya",
+      "name": "Мероприятия",
+      "mode": "original",
+      "resource": "исходная афиша",
+      "notes": "Общий зимний фон отдельного приложения; оригинальные постеры и интерфейсы регистрации."
+    },
+    {
+      "route": "/galereya",
+      "name": "Галерея",
+      "mode": "art",
+      "resource": "woodland-path.webp",
+      "notes": "Декоративный баннер; оригинальная фотогалерея остаётся документальной."
+    },
+    {
+      "route": "/blog",
+      "name": "Блог Рублевки",
+      "mode": "existing",
+      "resource": "blog-banner.webp",
+      "notes": "Уже согласованный сезонный баннер; ручная настройка CMS имеет приоритет."
+    },
+    {
+      "route": "/partnery",
+      "name": "Партнёры",
+      "mode": "original",
+      "resource": "banquet-hall",
+      "notes": "Сохранить фото, оформить общей зимней оболочкой."
+    },
+    {
+      "route": "/kontakty",
+      "name": "Контакты",
+      "mode": "art",
+      "resource": "estate-path.webp",
+      "notes": "Декоративный пейзаж, не карта и не фотография фактического подъезда."
+    },
+    {
+      "route": "/bronirovanie",
+      "name": "Выбрать даты",
+      "mode": "original",
+      "resource": "исходная форма",
+      "notes": "Общий фон и акценты; не добавлять новый баннер, мешающий выбору дат."
+    }
+  ],
+  "registry_proposal": {
+    "winter": {
+      "site_add": [
+        "book-spread",
+        "book-folio",
+        "section-background",
+        "section-decoration"
+      ],
+      "events_add": [
+        "section-background",
+        "section-decoration"
+      ]
+    },
+    "note": "Merge with current registry; preserve book-cover and blogBanner for all seasons. Chapter media and dedicated section artwork require a separate presentation-only resolver."
+  },
+  "storage_branch": "artwork/seasons"
+}
