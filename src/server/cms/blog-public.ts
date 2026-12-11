@@ -1,15 +1,17 @@
 import { cache } from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { blogBanner, blogExcerpt, blogPath, blogPhotos } from "@/content/blog";
+import { blogBanner, blogExcerpt, blogPath, blogPhotos, blogTitle, resolveBlogBanner } from "@/content/blog";
+import { getCurrentSeason, getSeasonBlogBanner } from "../../../events-original/lib/shared/season-assets";
 import { isIndexingEnabled } from "@/server/site-url";
 import { blogMediaCatalog, blogNeighbours, publicBlogNote, publicBlogPage } from "./blog";
-import { catalogAsset, catalogFor, cmsEnabled, publicContent } from "./public";
+import { catalogFor, cmsEnabled, publicContent } from "./public";
 
 export const blogPageData = cache(async () => {
   const [settings, media] = await Promise.all([publicContent("blog"), publicContent("media")]);
   const catalog = { ...catalogFor(media.items), [blogBanner.id]: blogBanner };
-  return { settings, catalog, banner: catalogAsset(catalog, settings.photo || blogBanner.id) };
+  const seasonalBanner = getSeasonBlogBanner(getCurrentSeason().season);
+  return { settings, catalog, ...resolveBlogBanner(settings.photo, catalog, seasonalBanner) };
 });
 
 export async function blogListData(query: unknown) {
@@ -33,8 +35,10 @@ export async function blogArticleData(slug: string) {
   return { note, assets, signature: settings.signature, ...await blogNeighbours(note) };
 }
 
-export async function blogIndexMetadata(query?: string): Promise<Metadata> {
+export async function blogIndexMetadata(query?: string, mini = false): Promise<Metadata> {
   const { settings, banner } = await blogPageData();
+  const images = [{ url: banner.src, width: banner.width, height: banner.height, alt: banner.alt }];
+  if (mini) return { title: blogTitle, openGraph: { images } };
   const page = query && Number(query) > 1 ? Number(query) : 1;
   const canonical = page > 1 ? blogPath + "?page=" + page : blogPath;
   const title = page > 1 ? settings.title + " · страница " + page : settings.title;
@@ -42,15 +46,15 @@ export async function blogIndexMetadata(query?: string): Promise<Metadata> {
     title, description: settings.description, alternates: { canonical },
     robots: { index: cmsEnabled() && isIndexingEnabled && settings.indexable && page === 1, follow: isIndexingEnabled },
     openGraph: { type: "website", title, description: settings.description, url: canonical,
-      images: [{ url: banner.src, width: banner.width, height: banner.height, alt: banner.alt }] },
+      images },
   };
 }
 
 export async function blogNoteMetadata(slug: string, mini = false): Promise<Metadata> {
   const { note, assets } = await liveNote(slug);
   const { content } = note;
-  const { banner } = await blogPageData();
-  const image = (content.cover && assets[content.cover.id]) || banner;
+  const { settings, catalog } = await blogPageData();
+  const image = (content.cover && assets[content.cover.id]) || resolveBlogBanner(settings.photo, catalog).banner;
   const title = content.seoTitle || content.title;
   const description = content.seoDescription || blogExcerpt(content);
   const canonical = blogPath + "/" + note.slug;

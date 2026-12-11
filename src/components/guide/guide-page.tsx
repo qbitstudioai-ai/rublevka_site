@@ -60,6 +60,7 @@ export function GuidePageHeading({
   banner,
   intro,
   displayTitle,
+  photoSizes,
   children,
   actions,
 }: {
@@ -69,6 +70,7 @@ export function GuidePageHeading({
   banner: ReturnType<typeof getGuideBanner>;
   intro: string;
   displayTitle?: string;
+  photoSizes?: string;
   children?: ReactNode;
   actions?: ReactNode;
 }) {
@@ -93,9 +95,9 @@ export function GuidePageHeading({
           asset={photo}
           className={defaultLodgingCrop ? "lodging-default-crop" : undefined}
           sizes={
-            lodging
+            photoSizes ?? (lodging
               ? "(max-width: 760px) 100vw, 73vw"
-              : banner ? "100vw" : "(max-width: 760px) 94vw, 100vw"
+              : banner ? "100vw" : "(max-width: 760px) 94vw, 100vw")
           }
           eager
           fetchPriority="high"

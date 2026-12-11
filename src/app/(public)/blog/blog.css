@@ -14,6 +14,31 @@
   hyphens: manual;
 }
 
+.guide-blog[data-seasonal-banner] .guide-plate {
+  align-self: center;
+  width: 100%;
+  min-height: 0;
+}
+
+.guide-blog[data-seasonal-banner] .guide-plate figure { position: static; height: auto; }
+.guide-blog[data-seasonal-banner] .guide-plate img {
+  display: block;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (min-width: 761px) {
+  .guide-blog[data-seasonal-banner] .guide-hero {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+
+  .guide-blog[data-seasonal-banner] .guide-plate { grid-area: 1 / 2; }
+}
+
+@media (max-width: 760px) {
+  .guide-blog[data-seasonal-banner] .guide-heading { margin-block-start: 0; }
+}
+
 .guide-blog .blog-feed { max-inline-size: var(--blog-page-width); }
 .guide-blog .blog-toolbar { display: flex; justify-content: flex-end; margin-block-end: var(--blog-gap); }
 .guide-blog .blog-notes { grid-template-columns: minmax(0, 1fr); }

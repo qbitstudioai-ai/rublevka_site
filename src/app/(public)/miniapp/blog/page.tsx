@@ -1,8 +1,10 @@
 import { BlogIndex } from "@/components/blog/blog-page";
-import { blogTitle } from "@/content/blog";
+import { blogIndexMetadata } from "@/server/cms/blog-public";
 import "../../blog/blog.css";
 
-export const metadata = { title: blogTitle };
+export function generateMetadata() {
+  return blogIndexMetadata(undefined, true);
+}
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
   return <BlogIndex query={(await searchParams).page} mini />;

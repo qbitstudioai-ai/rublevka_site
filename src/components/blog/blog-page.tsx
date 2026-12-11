@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { GuideFooter, GuideHeader, GuidePageHeading } from "@/components/guide/guide-page";
 import { MediaFrame } from "@/components/ui/media-frame";
-import { blogAdminPath, blogBanner, blogExcerpt, blogPath, formatBlogReads } from "@/content/blog";
+import { blogAdminPath, blogExcerpt, blogPath, formatBlogReads } from "@/content/blog";
 import { formattedBlogHeading } from "@/content/blog-headings";
 import { miniAppHref } from "@/content/miniapp";
 import { blogArticleData, blogListData, blogPageData } from "@/server/cms/blog-public";
@@ -11,10 +11,13 @@ import { getSiteUrl, isIndexingEnabled } from "@/server/site-url";
 import { BlogArticle, NoteDate } from "./note";
 import { TrackBlogRead } from "./track-read";
 
-async function BlogPage({ children, index = false, mini = false }: { children: ReactNode; index?: boolean; mini?: boolean }) {
+async function BlogPage({
+  children, index = false, mini = false, seasonalBanner = false,
+}: { children: ReactNode; index?: boolean; mini?: boolean; seasonalBanner?: boolean }) {
   const contact = mini ? undefined : contactLinks(await publicContent("contacts"));
   return (
-    <div className="guest-guide storybook guide-blog" data-section={index ? "blog" : undefined}>
+    <div className="guest-guide storybook guide-blog" data-section={index ? "blog" : undefined}
+      data-seasonal-banner={seasonalBanner || undefined}>
       <a className="guide-skip" href="#guest-content">К содержанию</a>
       {!mini && <GuideHeader />}
       <main className="guide-body" id="guest-content">{children}</main>
@@ -28,12 +31,13 @@ function structured(data: object) {
 }
 
 export async function BlogIndex({ query, mini = false }: { query?: string; mini?: boolean }) {
-  const [{ settings, catalog, banner }, { notes, assets, more, page }] = await Promise.all([blogPageData(), blogListData(query)]);
+  const [{ settings, banner, seasonal }, { notes, assets, more, page }] = await Promise.all([blogPageData(), blogListData(query)]);
   const base = mini ? miniAppHref(blogPath) : blogPath;
   return (
-    <BlogPage index mini={mini}>
-      <GuidePageHeading page={{ photo: settings.photo || blogBanner.id, heading: settings.heading, caption: "" }}
-        catalog={catalog} lodging={false} intro={settings.subtitle} displayTitle={formattedBlogHeading(settings.heading)}
+    <BlogPage index mini={mini} seasonalBanner={seasonal}>
+      <GuidePageHeading page={{ photo: banner.id, heading: settings.heading, caption: "" }}
+        catalog={{ [banner.id]: banner }} lodging={false} intro={settings.subtitle} displayTitle={formattedBlogHeading(settings.heading)}
+        photoSizes={seasonal ? "(max-width: 760px) 100vw, 60vw" : undefined}
         banner={{ heading: settings.heading, subtitle: settings.subtitle }} />
       <div className="guide-divider" aria-hidden="true" />
       <div className="guide-editorial guide-section-intro">

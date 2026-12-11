@@ -24,6 +24,15 @@ export const blogBanner = {
   description: "Иллюстрация для баннера дневника.", width: 1920, height: 640, focalPoint: "50% 58%",
 } satisfies MediaAsset;
 
+export function resolveBlogBanner(
+  photo: string,
+  catalog: Readonly<Record<string, MediaAsset>>,
+  seasonal?: MediaAsset,
+) {
+  if (photo && Object.hasOwn(catalog, photo)) return { banner: catalog[photo], seasonal: false };
+  return { banner: seasonal ?? blogBanner, seasonal: Boolean(seasonal) };
+}
+
 export type BlogInline = { text: string; bold?: boolean; italic?: boolean; href?: string };
 export type BlogPhoto = { id: string; alt: string; caption: string };
 export type BlogBlock =
