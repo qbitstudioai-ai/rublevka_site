@@ -2,13 +2,14 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { GuideFooter, GuideHeader, GuidePageHeading } from "@/components/guide/guide-page";
 import { MediaFrame } from "@/components/ui/media-frame";
-import { blogAdminPath, blogBanner, blogExcerpt, blogPath } from "@/content/blog";
+import { blogAdminPath, blogBanner, blogExcerpt, blogPath, formatBlogReads } from "@/content/blog";
 import { formattedBlogHeading } from "@/content/blog-headings";
 import { miniAppHref } from "@/content/miniapp";
 import { blogArticleData, blogListData, blogPageData } from "@/server/cms/blog-public";
 import { contactLinks, publicContent } from "@/server/cms/public";
 import { getSiteUrl, isIndexingEnabled } from "@/server/site-url";
 import { BlogArticle, NoteDate } from "./note";
+import { TrackBlogRead } from "./track-read";
 
 async function BlogPage({ children, index = false, mini = false }: { children: ReactNode; index?: boolean; mini?: boolean }) {
   const contact = mini ? undefined : contactLinks(await publicContent("contacts"));
@@ -42,12 +43,15 @@ export async function BlogIndex({ query, mini = false }: { query?: string; mini?
         {!mini && <div className="blog-toolbar">
           <Link className="guide-action" href={blogAdminPath + "/new"}>Новая запись</Link>
         </div>}
-        {notes.length > 0 ? <div className="guide-objects blog-notes">{notes.map(({ id, slug, content, publishedAt }) => {
+        {notes.length > 0 ? <div className="guide-objects blog-notes">{notes.map(({ id, slug, content, publishedAt, readCount }) => {
           const cover = content.cover && assets[content.cover.id];
           return <article className="guide-object blog-card" data-photo={Boolean(cover)} key={id}>
             {cover && <MediaFrame asset={{ ...cover, alt: content.cover!.alt }} sizes="(max-width: 760px) 90vw, (max-width: 1200px) 35vw, 25rem" />}
             <div className="guide-object-copy">
-              {publishedAt && <NoteDate date={publishedAt} />}
+              <div className="blog-card-meta">
+                {publishedAt && <NoteDate date={publishedAt} />}
+                <span className="blog-read-count">{formatBlogReads(readCount)}</span>
+              </div>
               <h2 aria-label={content.title}>{formattedBlogHeading(content.title)}</h2>
               <p>{blogExcerpt(content)}</p>
               <div className="guide-divider" aria-hidden="true" />
@@ -75,6 +79,7 @@ export async function BlogDetail({ slug, mini = false }: { slug: string; mini?: 
   const base = mini ? miniAppHref(blogPath) : blogPath;
   return (
     <BlogPage mini={mini}>
+      <TrackBlogRead slug={note.slug} />
       <div className="blog-reading">
         <Link className="back-to-book" href={base}>← Все записки</Link>
         <BlogArticle content={note.content} displayTitle={formattedBlogHeading(note.content.title)} date={note.publishedAt} signature={signature} assets={assets} mini={mini} />

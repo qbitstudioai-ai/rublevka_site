@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
+import { randomUUID } from "node:crypto";
 import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -12,7 +13,7 @@ import { provisionSiteStaff, findSiteUser, startSiteLogin, syncBlogOwner } from 
 import { readDocument } from "./store";
 import { siteDefaults } from "./defaults";
 import { cmsSiteDocuments } from "./schema";
-import { changeBlogNote, publicBlogNote, publicBlogPage, readBlogNote } from "./blog";
+import { changeBlogNote, publicBlogNote, publicBlogPage, readBlogNote, recordBlogRead } from "./blog";
 
 let actor: string;
 before(async () => {
@@ -78,6 +79,29 @@ test("migrates settings and publishes an independent, stable note with revision 
   await changeBlogNote({ ...removed, command: "restore", historyId: first.id }, actor);
   assert.equal((await readBlogNote(removed.id))?.draft.title, body.title);
   assert.equal(await publicBlogNote(published.slug), null);
+});
+
+test("public read counts start at zero, count repeat visits and deduplicate delivery", async () => {
+  const content = { ...emptyBlogContent, title: "Прочтения", blocks: [{ kind: "paragraph" as const, text: [{ text: "Содержимое записки." }] }] };
+  const draft = await changeBlogNote({ command: "save", content }, actor);
+  const note = await changeBlogNote({ ...draft, command: "publish", content }, actor);
+  assert.ok(note.slug);
+  const slug = note.slug;
+
+  assert.equal((await publicBlogPage(1)).notes.find((row) => row.id === note.id)?.readCount, 0);
+  const firstVisit = randomUUID();
+  await Promise.all([recordBlogRead(slug, firstVisit), recordBlogRead(slug, firstVisit)]);
+  assert.equal((await publicBlogNote(slug))?.readCount, 1);
+  await Promise.all([recordBlogRead(slug, randomUUID()), recordBlogRead(slug, randomUUID())]);
+  assert.equal((await publicBlogPage(1)).notes.find((row) => row.id === note.id)?.readCount, 3);
+  assert.equal((await recordBlogRead("unpublished-note", randomUUID())), false);
+
+  const hidden = await changeBlogNote({ ...note, command: "unpublish" }, actor);
+  assert.equal(await recordBlogRead(slug, randomUUID()), false);
+  const publishedAgain = await changeBlogNote({ ...hidden, command: "publish", content }, actor);
+  assert.equal((await publicBlogNote(slug))?.readCount, 3);
+  await changeBlogNote({ ...publishedAgain, command: "delete" }, actor);
+  assert.equal(await recordBlogRead(slug, randomUUID()), false);
 });
 
 test("env credentials retain author identity, revoke old sessions and reject conflicts with staff", async () => {

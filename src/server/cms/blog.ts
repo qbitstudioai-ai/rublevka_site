@@ -3,7 +3,7 @@ import { z } from "zod";
 import { blogExcerpt, blogPhotos, blogSlug, safeBlogLink, type BlogContent } from "@/content/blog";
 import type { MediaAsset } from "@/content/media";
 import { db } from "../events/db";
-import { cmsBlogHistory, cmsBlogMedia, cmsBlogNotes } from "./blog-schema";
+import { cmsBlogHistory, cmsBlogMedia, cmsBlogNotes, cmsBlogReadReceipts } from "./blog-schema";
 import { CmsError } from "./model";
 import { cmsImageName } from "./image";
 
@@ -50,6 +50,7 @@ const publicFields = {
   slug: sql<string>`${cmsBlogNotes.slug}`,
   content: sql<BlogContent>`${cmsBlogNotes.published}`,
   publishedAt: cmsBlogNotes.publishedAt,
+  readCount: cmsBlogNotes.readCount,
 };
 const publicOnly = and(eq(cmsBlogNotes.visible, true), eq(cmsBlogNotes.deleted, false), isNotNull(cmsBlogNotes.published));
 const order = [desc(cmsBlogNotes.publishedAt), desc(cmsBlogNotes.id)] as const;
@@ -161,6 +162,22 @@ export async function readBlogNote(id: string) {
     action: cmsBlogHistory.action, title: sql<string>`${cmsBlogHistory.snapshot}->>'title'`,
   }).from(cmsBlogHistory).where(eq(cmsBlogHistory.noteId, id)).orderBy(desc(cmsBlogHistory.revision));
   return { ...noteMutationResult(record), draft: record.draft, history };
+}
+
+export async function recordBlogRead(slug: string, visitId: string) {
+  return db.transaction(async (tx) => {
+    const [note] = await tx.select({ id: cmsBlogNotes.id }).from(cmsBlogNotes)
+      .where(and(publicOnly, eq(cmsBlogNotes.slug, slug))).for("update");
+    if (!note) return false;
+
+    const [receipt] = await tx.insert(cmsBlogReadReceipts).values({ noteId: note.id, visitId })
+      .onConflictDoNothing().returning({ visitId: cmsBlogReadReceipts.visitId });
+    if (!receipt) return false;
+
+    await tx.update(cmsBlogNotes).set({ readCount: sql`${cmsBlogNotes.readCount} + 1` })
+      .where(eq(cmsBlogNotes.id, note.id));
+    return true;
+  });
 }
 
 export async function publicBlogPage(page: number) {

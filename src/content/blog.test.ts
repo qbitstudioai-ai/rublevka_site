@@ -1,7 +1,15 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { blogExcerpt, blogSlug, safeBlogLink } from "./blog";
+import { blogExcerpt, blogSlug, formatBlogReads, safeBlogLink } from "./blog";
 import { formattedBlogHeading } from "./blog-headings";
+
+test("read counters use the Russian plural for each count", () => {
+  assert.equal(formatBlogReads(0), "0 прочтений");
+  assert.equal(formatBlogReads(1), "1 прочтение");
+  assert.equal(formatBlogReads(2), "2 прочтения");
+  assert.equal(formatBlogReads(11), "11 прочтений");
+  assert.equal(formatBlogReads(21), "21 прочтение");
+});
 
 test("blog links accept relative site paths and web URLs", () => {
   assert.equal(safeBlogLink("/blog"), "/blog");

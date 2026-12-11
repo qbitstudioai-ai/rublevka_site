@@ -80,5 +80,13 @@ export function blogPhotos({ cover, gallery, blocks }: BlogContent) {
   return [...(cover ? [cover] : []), ...gallery, ...blocks.flatMap((block) => block.kind === "photo" ? [block.photo] : [])];
 }
 
+const readNumber = new Intl.NumberFormat("ru-RU");
+const readPlural = new Intl.PluralRules("ru-RU");
+const readLabels: Record<string, string> = { one: "прочтение", few: "прочтения", many: "прочтений" };
+
+export function formatBlogReads(count: number) {
+  return readNumber.format(count) + " " + (readLabels[readPlural.select(count)] ?? "прочтений");
+}
+
 const dateFormat = new Intl.DateTimeFormat("ru-RU", { dateStyle: "long", timeZone: "Europe/Moscow" });
 export function formatBlogDate(date: string | Date) { return dateFormat.format(new Date(date)); }
