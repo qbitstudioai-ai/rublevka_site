@@ -146,6 +146,21 @@
       "kind": "events_css_slot",
       "slot": "section-background",
       "git_blob_sha": "583625057acc48e709997cb7ff502de79df9acab"
+    },
+    {
+      "path": "public/art/seasons/spring/book-cover.webp",
+      "width": 1140,
+      "height": 750,
+      "bytes": 301178,
+      "sha256": "f16bbdd8bb673080687ecd881bfa0fcf2566500ac087dc622cafce9a77053efb",
+      "alpha": false,
+      "role": "Весенняя декоративная обложка: молодая листва, первоцветы, бордовый переплёт. Художественный кандидат; требуется проверка на настоящем сайте.",
+      "kind": "site_css_slot",
+      "slot": "book-cover",
+      "original_path": "public/art/book/cover-oak.webp",
+      "original_git_blob_sha": "c98ae5fee6b265de40651c6ddf6dcc4431312acd",
+      "git_blob_sha": "0ec097a83e4d9b9b236cb16a4ab24aa35b9d9a28",
+      "integration_status": "candidate_pending_artistic_review"
     }
   ],
   "existing_assets_do_not_overwrite": [
@@ -215,7 +230,8 @@
     "No distinct new bath/banquet/partners art passed quality review in this turn. The bath candidate had a fictional outdoor hot tub and architecture. Collages are excluded.",
     "Ветка artwork/seasons — хранилище проверенных кандидатов художественных ресурсов. Базовый коммит содержит SEASON-02.2; не считать его текущим staging. Интеграция и развёртывание не выполнены.",
     "Инструкцию и предложенный CSS см. docs/SEASON-01.md. Не сливать ветку целиком без сверки актуального кода.",
-    "Уточнение владельца: существующие баннеры основаны на реальных фотографиях Рублевки. Не заменять их новыми сюжетами и не редактировать без отдельного согласования; возможны только сезонные варианты на основе точного исходника с сохранением архитектуры и композиции. Синтетические кандидаты сохранены в архиве, но не разрешены к подключению."
+    "Уточнение владельца: существующие баннеры основаны на реальных фотографиях Рублевки. Не заменять их новыми сюжетами и не редактировать без отдельного согласования; возможны только сезонные варианты на основе точного исходника с сохранением архитектуры и композиции. Синтетические кандидаты сохранены в архиве, но не разрешены к подключению.",
+    "Весенняя обложка сохранена отдельно; исходная геометрия приближённо воспроизведена, не пиксельно идентична. Не активировать до художественной проверки. Попытка весеннего разворота выдала посторонний пейзаж, исключён."
   ],
   "remaining": [
     "Проверить точные исходники действующих баннеров и иллюстраций; новые сюжеты не генерировать. Сезонные копии исходников — только после согласования.",
@@ -328,7 +344,13 @@
         "section-decoration"
       ]
     },
-    "note": "Merge with current registry; preserve book-cover and blogBanner for all seasons. Chapter media and dedicated section artwork require a separate presentation-only resolver."
+    "note": "Merge with current registry; preserve book-cover and blogBanner for all seasons. Chapter media and dedicated section artwork require a separate presentation-only resolver.",
+    "spring": {
+      "site_add": [
+        "book-cover"
+      ],
+      "status": "candidate_pending_artistic_review"
+    }
   },
   "storage_branch": "artwork/seasons",
   "banner_policy": {
@@ -338,5 +360,81 @@
     "exceptions": "Previously approved blog-specific seasonal illustrations remain unchanged. Existing CMS selections retain priority.",
     "chapter_policy": "Generated chapter candidates remain archived, not approved for replacement. Preserve current chapter images until verified against original and explicitly approved.",
     "new_synthetic_hero_images": "prohibited"
+  },
+  "source_inventory": {
+    "scope": "Repository default media catalog and guest-guide; actual published CMS selections not verified",
+    "commit": "24ef953a7e24343485ae0818316419d5f630d286",
+    "sections": [
+      {
+        "route": "/prozhivanie",
+        "id": "house-oaks",
+        "path": "public/images/rublevka/house-oaks.jpg",
+        "width": 1152,
+        "height": 768,
+        "git_blob_sha": "e9e5faeefad59c1cb3557ab2fa9f03663504a981",
+        "present": true,
+        "policy": "preserve_unchanged_pending_owner_approval"
+      },
+      {
+        "route": "/besedki",
+        "id": "gazebo-oaks",
+        "path": "public/images/rublevka/gazebo-oaks.jpg",
+        "width": 1152,
+        "height": 768,
+        "git_blob_sha": "1e91892c9528d0bfae49625f857adbcc1f9a2dcc",
+        "present": true,
+        "policy": "preserve_unchanged_pending_owner_approval"
+      },
+      {
+        "route": "/banketnye-zaly",
+        "id": "banquet-hall",
+        "path": "public/images/rublevka/banquet-hall.avif",
+        "width": 2784,
+        "height": 1856,
+        "git_blob_sha": "5c03353633a030f5f3e293460782e1bd2c0eac6d",
+        "present": true,
+        "policy": "preserve_unchanged_pending_owner_approval"
+      },
+      {
+        "route": "/banya",
+        "id": "bath-complex",
+        "path": "public/images/rublevka/bath-complex.jpg",
+        "width": 1152,
+        "height": 768,
+        "git_blob_sha": "b241abcf49e965d0975e414d4c4672ca83abcf60",
+        "present": true,
+        "policy": "preserve_unchanged_pending_owner_approval"
+      },
+      {
+        "route": "/uslugi",
+        "id": "oak-forest",
+        "path": "public/images/rublevka/oak-forest.avif",
+        "width": 4272,
+        "height": 2848,
+        "git_blob_sha": "fd064696167792d9533c734ac7737c543a715fd2",
+        "present": true,
+        "policy": "preserve_unchanged_pending_owner_approval"
+      },
+      {
+        "route": "/galereya",
+        "id": "woodland-path",
+        "path": "public/images/rublevka/woodland-path.jpg",
+        "width": 959,
+        "height": 640,
+        "git_blob_sha": "d974aef331f6a642dd7a982361523c6bfe906631",
+        "present": true,
+        "policy": "preserve_unchanged_pending_owner_approval"
+      },
+      {
+        "route": "/kontakty",
+        "id": "woodland-path",
+        "path": "public/images/rublevka/woodland-path.jpg",
+        "width": 959,
+        "height": 640,
+        "git_blob_sha": "d974aef331f6a642dd7a982361523c6bfe906631",
+        "present": true,
+        "policy": "preserve_unchanged_pending_owner_approval"
+      }
+    ]
   }
 }
