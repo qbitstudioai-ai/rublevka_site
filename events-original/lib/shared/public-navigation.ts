@@ -16,6 +16,7 @@ export const navigationItems = [
   { label: "Мероприятия", href: "/meropriyatiya" },
   { label: "Галерея", href: "/galereya" },
   { label: "Блог Рублевки", href: "/blog" },
+  { label: "Партнёры", href: "/partnery" },
   { label: "Контакты", href: "/kontakty" },
 ] as const;
 
