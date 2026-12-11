@@ -33,12 +33,13 @@
       "bytes": 593564,
       "sha256": "d7f2e0ead17ade27112b8cef4848d41162bdc2d305ae2ffe823aed5649d13e06",
       "alpha": false,
-      "role": "Художественная зимняя иллюстрация главы III, заменяет только встроенную иллюстрацию book-autumn-gazebo",
+      "role": "Художественная зимняя иллюстрация главы III, заменяет только встроенную иллюстрацию book-autumn-gazebo. Архивный кандидат: не использовать как замену действующего изображения без отдельного согласования.",
       "kind": "chapter_media",
       "original_id": "book-autumn-gazebo",
       "alt": "Художественная иллюстрация деревянной беседки в зимней дубовой роще",
       "focalPoint": "56% 50%",
-      "git_blob_sha": "b5271750e353e7f6da2540e347fee46c2147d529"
+      "git_blob_sha": "b5271750e353e7f6da2540e347fee46c2147d529",
+      "integration_status": "hold_owner_provenance_review"
     },
     {
       "path": "public/art/seasons/winter/book-golden-grove.webp",
@@ -47,12 +48,13 @@
       "bytes": 625078,
       "sha256": "e0133c2892dfbecc8470d04c064c36d321b94bce9541115a4a2810f5fb5f92b6",
       "alpha": false,
-      "role": "Художественная иллюстрация главы IV: зимняя дубовая роща с беседками",
+      "role": "Художественная иллюстрация главы IV: зимняя дубовая роща с беседками. Архивный кандидат: не использовать как замену действующего изображения без отдельного согласования.",
       "kind": "chapter_media",
       "alt": "Художественная иллюстрация заснеженной дубовой рощи с деревянными беседками",
       "focalPoint": "38% 58%",
       "original_id": "book-golden-grove",
-      "git_blob_sha": "4bdc6b64195c8ce2880ba0ea04e58e793b046e7b"
+      "git_blob_sha": "4bdc6b64195c8ce2880ba0ea04e58e793b046e7b",
+      "integration_status": "hold_owner_provenance_review"
     },
     {
       "path": "public/art/seasons/winter/book-opening-house.webp",
@@ -61,12 +63,13 @@
       "bytes": 546224,
       "sha256": "e17ad96adea8540f86b12422beb5db67fc8f6a53384bd21f281b9a51dd907e20",
       "alpha": false,
-      "role": "Иллюстрация главы I (художественная, не документальное фото)",
+      "role": "Иллюстрация главы I (художественная, не документальное фото). Архивный кандидат: не использовать как замену действующего изображения без отдельного согласования.",
       "kind": "chapter_media",
       "original_id": "book-opening-house",
       "alt": "Художественная иллюстрация деревянного дома среди заснеженных дубов",
       "focalPoint": "60% 50%",
-      "git_blob_sha": "847eb2501242c0514b6f8dce5f46d9b1b0f741b7"
+      "git_blob_sha": "847eb2501242c0514b6f8dce5f46d9b1b0f741b7",
+      "integration_status": "hold_owner_provenance_review"
     },
     {
       "path": "public/art/seasons/winter/book-spread.webp",
@@ -87,11 +90,12 @@
       "bytes": 613006,
       "sha256": "4023654b9157f073378c1c89d36037b02c984a5cb760bbb9c59802407e2e9554",
       "alpha": false,
-      "role": "Декоративный пейзаж для контактов или галереи, не реальный маршрут",
+      "role": "Декоративный пейзаж для контактов или галереи, не реальный маршрут. Архивный кандидат: не использовать как замену действующего изображения без отдельного согласования.",
       "kind": "section_artwork_candidate",
       "alt": "Художественный зимний пейзаж с дубом и прогулочной дорожкой",
       "focalPoint": "50% 52%",
-      "git_blob_sha": "7245a45c3e491add31a79805f902d8cb1f9c7397"
+      "git_blob_sha": "7245a45c3e491add31a79805f902d8cb1f9c7397",
+      "integration_status": "hold_owner_provenance_review"
     },
     {
       "path": "public/art/seasons/winter/section-decoration.webp",
@@ -112,11 +116,12 @@
       "bytes": 648480,
       "sha256": "3354569e0ef27d449574e0e9607f43d49e15b5efb12d2ab9c3c9d80d3493e7de",
       "alpha": false,
-      "role": "Декоративный пейзаж для услуг или галереи, не фотография территории",
+      "role": "Декоративный пейзаж для услуг или галереи, не фотография территории. Архивный кандидат: не использовать как замену действующего изображения без отдельного согласования.",
       "kind": "section_artwork_candidate",
       "alt": "Художественная иллюстрация зимней прогулочной дорожки среди дубов",
       "focalPoint": "50% 52%",
-      "git_blob_sha": "a1f82337566bf91ccb178ab042a25d1453d8ab7e"
+      "git_blob_sha": "a1f82337566bf91ccb178ab042a25d1453d8ab7e",
+      "integration_status": "hold_owner_provenance_review"
     },
     {
       "path": "public/art/seasons/winter/section-background.webp",
@@ -205,16 +210,15 @@
   },
   "notes": [
     "This archive supersedes rublevka-winter-book-shell.zip. It retains all nine checked resources and adds two optimized section-background files for the two separately built applications.",
-    "Use chapter replacements only when the exact original default media asset is still in use, including its original src and relevant metadata. Never overwrite CMS data or a custom owner-selected image.",
-    "Section hero choices are proposed illustrations, not real object photographs. If used, show a visible label «Художественная иллюстрация» and preserve the corresponding genuine photo within the section. Manual CMS selections have priority.",
     "The seasonal map overlay is a CSS tint only. Keep original map and coordinates.",
     "Preserve Mini App performance and original layout; the existing separate blog image continues to switch by season.",
     "No distinct new bath/banquet/partners art passed quality review in this turn. The bath candidate had a fictional outdoor hot tub and architecture. Collages are excluded.",
     "Ветка artwork/seasons — хранилище проверенных кандидатов художественных ресурсов. Базовый коммит содержит SEASON-02.2; не считать его текущим staging. Интеграция и развёртывание не выполнены.",
-    "Инструкцию и предложенный CSS см. docs/SEASON-01.md. Не сливать ветку целиком без сверки актуального кода."
+    "Инструкцию и предложенный CSS см. docs/SEASON-01.md. Не сливать ветку целиком без сверки актуального кода.",
+    "Уточнение владельца: существующие баннеры основаны на реальных фотографиях Рублевки. Не заменять их новыми сюжетами и не редактировать без отдельного согласования; возможны только сезонные варианты на основе точного исходника с сохранением архитектуры и композиции. Синтетические кандидаты сохранены в архиве, но не разрешены к подключению."
   ],
   "remaining": [
-    "Уникальные зимние баннеры бани, банкетных залов, партнёров и мероприятий, если будут утверждены корректные исходники.",
+    "Проверить точные исходники действующих баннеров и иллюстраций; новые сюжеты не генерировать. Сезонные копии исходников — только после согласования.",
     "Весенний и летний комплекты книги и фонов, осеннее оформление разделов.",
     "CMS-настройка сезона, интеграция и проверка на staging."
   ],
@@ -223,22 +227,22 @@
       "route": "/",
       "name": "Главная книга",
       "mode": "book",
-      "resource": "book-spread.webp; book-folio.webp; три иллюстрации глав",
-      "notes": "Обложка уже в проекте; исходная фотография банкета и символ дуба остаются."
+      "resource": "book-spread.webp; book-folio.webp",
+      "notes": "Фоны книги — кандидаты. Иллюстрации глав сохранить исходными до проверки соответствия реальной архитектуре и отдельного согласования."
     },
     {
       "route": "/prozhivanie",
       "name": "Проживание",
-      "mode": "art",
-      "resource": "book-opening-house.webp",
-      "notes": "Кандидат художественного баннера. Настоящий house-oaks и фотографии номеров не удалять."
+      "mode": "original",
+      "resource": "Текущее утверждённое изображение раздела (CMS/исходный ресурс)",
+      "notes": "Сохранить без изменений. Только сезонная оболочка; новая версия возможна исключительно на основе точного исходника после художественного согласования."
     },
     {
       "route": "/besedki",
       "name": "Беседки",
-      "mode": "art",
-      "resource": "book-gazebo.webp",
-      "notes": "Кандидат художественного баннера. Реальные фотографии беседок сохранять."
+      "mode": "original",
+      "resource": "Текущее утверждённое изображение раздела (CMS/исходный ресурс)",
+      "notes": "Сохранить без изменений. Только сезонная оболочка; новая версия возможна исключительно на основе точного исходника после художественного согласования."
     },
     {
       "route": "/banketnye-zaly",
@@ -257,9 +261,9 @@
     {
       "route": "/uslugi",
       "name": "Услуги",
-      "mode": "art",
-      "resource": "book-golden-grove.webp",
-      "notes": "Художественная роща; без обещания зимней доступности услуг."
+      "mode": "original",
+      "resource": "Текущее утверждённое изображение раздела (CMS/исходный ресурс)",
+      "notes": "Сохранить без изменений. Только сезонная оболочка; новая версия возможна исключительно на основе точного исходника после художественного согласования."
     },
     {
       "route": "/karta",
@@ -278,9 +282,9 @@
     {
       "route": "/galereya",
       "name": "Галерея",
-      "mode": "art",
-      "resource": "woodland-path.webp",
-      "notes": "Декоративный баннер; оригинальная фотогалерея остаётся документальной."
+      "mode": "original",
+      "resource": "Текущее утверждённое изображение раздела (CMS/исходный ресурс)",
+      "notes": "Сохранить без изменений. Только сезонная оболочка; новая версия возможна исключительно на основе точного исходника после художественного согласования."
     },
     {
       "route": "/blog",
@@ -299,9 +303,9 @@
     {
       "route": "/kontakty",
       "name": "Контакты",
-      "mode": "art",
-      "resource": "estate-path.webp",
-      "notes": "Декоративный пейзаж, не карта и не фотография фактического подъезда."
+      "mode": "original",
+      "resource": "Текущее утверждённое изображение раздела (CMS/исходный ресурс)",
+      "notes": "Сохранить без изменений. Только сезонная оболочка; новая версия возможна исключительно на основе точного исходника после художественного согласования."
     },
     {
       "route": "/bronirovanie",
@@ -326,5 +330,13 @@
     },
     "note": "Merge with current registry; preserve book-cover and blogBanner for all seasons. Chapter media and dedicated section artwork require a separate presentation-only resolver."
   },
-  "storage_branch": "artwork/seasons"
+  "storage_branch": "artwork/seasons",
+  "banner_policy": {
+    "status": "owner_instruction_2026-12-11",
+    "existing_section_banners": "preserve_unchanged",
+    "seasonal_variants": "Only source-based edits of the exact approved image may be proposed, after verifying provenance and composition; no activation without explicit artistic approval.",
+    "exceptions": "Previously approved blog-specific seasonal illustrations remain unchanged. Existing CMS selections retain priority.",
+    "chapter_policy": "Generated chapter candidates remain archived, not approved for replacement. Preserve current chapter images until verified against original and explicitly approved.",
+    "new_synthetic_hero_images": "prohibited"
+  }
 }
