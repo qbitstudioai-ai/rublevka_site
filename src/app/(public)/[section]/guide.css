@@ -10,7 +10,7 @@
   --title: "Grove Balkara", Georgia, serif;
   --grove-display: var(--title);
   --grove-paper-image: url("/art/territory/paper.webp");
-  --grove-crest: url("/art/territory/lodging-oak-crest.webp");
+  --grove-crest: var(--season-section-decoration, url("/art/territory/lodging-oak-crest.webp"));
   --forest-night: #132419;
   --forest: #1d3422;
   --forest-soft: #304b31;
@@ -32,7 +32,7 @@
   --guest-rules-link-spacing: 1.125rem;
   min-height: 100dvh;
   color: var(--paper-light);
-  background: var(--grove-ground);
+  background: var(--grove-ground) var(--season-section-background, none) center top / cover no-repeat;
 }
 
 .guest-guide *,

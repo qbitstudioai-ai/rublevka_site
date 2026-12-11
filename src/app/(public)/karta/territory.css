@@ -15,7 +15,7 @@
   --map-focus: #32758c;
   --map-reading: Georgia, "Times New Roman", serif;
   color: var(--map-ink);
-  background: var(--map-forest);
+  background-color: var(--map-forest);
 }
 
 .territory-intro,
@@ -132,13 +132,17 @@
   z-index: -1;
   inset: 0;
   content: "";
-  background: linear-gradient(#1a27114d, #172013a6), var(--map-grove) center / cover;
+  background:
+    var(--season-map-layer, none) center / cover no-repeat,
+    linear-gradient(#1a27114d, #172013a6), var(--map-grove) center / cover;
 }
 @media (max-width: 1199px) {
   /* The fixed public card must sit above the sticky header. */
   .storybook .territory-stage {
     isolation: auto;
-    background: linear-gradient(#1a27114d, #172013a6), var(--map-grove) center / cover;
+    background:
+      var(--season-map-layer, none) center / cover no-repeat,
+      linear-gradient(#1a27114d, #172013a6), var(--map-grove) center / cover;
   }
   .storybook .territory-stage::before { content: none; }
 }

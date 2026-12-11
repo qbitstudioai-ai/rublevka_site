@@ -1,9 +1,9 @@
 /* Shared by both Next.js applications. Each shell provides its own asset URLs. */
 :is(.guest-guide, .public-site-shell, .public-nav-book) {
-  --grove-ground: #192a1b;
+  --grove-ground: var(--season-section-ground, #192a1b);
   --grove-ink: #2c190f;
-  --grove-wine: #6f2025;
-  --grove-wine-hover: #862b2d;
+  --grove-wine: var(--season-accent, #6f2025);
+  --grove-wine-hover: var(--season-accent-hover, #862b2d);
   --grove-gold: #e6ab57;
   --grove-pale: #fff0c9;
   --grove-focus: #32758c;

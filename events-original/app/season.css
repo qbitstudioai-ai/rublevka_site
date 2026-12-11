@@ -1,0 +1,11 @@
+.season-scope {
+  display: contents;
+}
+
+.season-scope[data-season="winter"][data-season-mode="preview"] {
+  --season-book-background: radial-gradient(ellipse, #43647a, #101c2a 85%);
+  --season-section-ground: #192e3b;
+  --season-accent: #284d62;
+  --season-accent-hover: #356175;
+  --season-map-layer: linear-gradient(#234e6526, #18314448);
+}

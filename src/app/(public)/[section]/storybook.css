@@ -20,7 +20,7 @@
 }
 
 .guest-guide.storybook :is(.guide-heading, .lodging-profile-title) {
-  --book-leaf-art: url("/art/book/leaves/banner.webp");
+  --book-leaf-art: var(--season-section-banner, url("/art/book/leaves/banner.webp"));
   --book-leaf-slice: 84 152 94 fill;
   --book-leaf-margin: clamp(1.35rem, 4vw, 3.9rem);
 }

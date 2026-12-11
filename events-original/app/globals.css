@@ -57,7 +57,7 @@
   --container: 1320px;
   min-height: 100dvh;
   color: var(--gold-light);
-  background: var(--grove-ground);
+  background: var(--grove-ground) var(--season-section-background, none) center top / cover no-repeat;
 }
 
 * { box-sizing: border-box; }
@@ -958,7 +958,7 @@ h1 { margin: 0; font-weight: 400; }
   margin-block: 0.6rem 0.75rem;
   content: "";
   background:
-    url("/meropriyatiya/art/grove-crest.webp") center / var(--crest-width) auto no-repeat,
+    var(--season-section-decoration, url("/meropriyatiya/art/grove-crest.webp")) center / var(--crest-width) auto no-repeat,
     linear-gradient(90deg, transparent, var(--grove-gold) 60%) left center / var(--line-width) 2px no-repeat,
     linear-gradient(270deg, transparent, var(--grove-gold) 60%) right center / var(--line-width) 2px no-repeat;
 }
@@ -1022,7 +1022,7 @@ h1 { margin: 0; font-weight: 400; }
 /* The public mount shares these assets with the main site's guide. */
 .public-site-shell {
   --event-leaf: url("/art/book/leaves/reading.webp");
-  --event-banner: url("/art/book/leaves/banner.webp");
+  --event-banner: var(--season-section-banner, url("/art/book/leaves/banner.webp"));
   --event-joints: url("/art/book/leaves/joints.webp");
   --event-page-edge: clamp(0.75rem, 2vw, 1.5rem);
 }

@@ -4,7 +4,7 @@
   --mini-radius: var(--mini-gap);
   --mini-content: 46rem;
   --mini-wide: 72rem;
-  --mini-contrast: var(--wine);
+  --mini-contrast: var(--season-accent, var(--wine));
   --mini-line: color-mix(in srgb, var(--ink) 35%, var(--paper));
   --mini-surface: color-mix(in srgb, var(--paper) 85%, white);
   --mini-bottom-pad: max(var(--mini-gap), env(safe-area-inset-bottom), var(--mini-safe-bottom, 0px));
@@ -18,6 +18,14 @@
   padding-left: max(env(safe-area-inset-left), var(--mini-safe-left, 0px));
   background: var(--paper);
   color: var(--ink);
+}
+.mini-app .guest-guide {
+  --season-section-ground: initial;
+  --season-section-background: initial;
+  --season-section-decoration: initial;
+  --season-accent: initial;
+  --season-accent-hover: initial;
+  --season-map-layer: initial;
 }
 .mini-scroll {
   min-width: 0;

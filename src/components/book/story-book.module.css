@@ -81,8 +81,8 @@
   place-items: center;
   overflow: hidden;
   border-radius: 1.2% 1.8% 1.8% 1.2%;
-  background: var(--cover-deep) url("/art/book/cover-oak.webp") center / 100% 100%
-    no-repeat;
+  background: var(--cover-deep) var(--season-book-cover, url("/art/book/cover-oak.webp"))
+    center / 100% 100% no-repeat;
   box-shadow:
     inset 0 0 1.2rem color-mix(in srgb, var(--table) 45%, transparent),
     0 0.2rem 0.4rem color-mix(in srgb, var(--table) 72%, transparent);

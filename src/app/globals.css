@@ -13,9 +13,6 @@
   --table: #301a13;
   --type: Georgia, "Times New Roman", serif;
   --title: Balkara, Georgia, serif;
-  --binding: url("/art/book/spread.webp");
-  --folio: url("/art/book/folio.webp");
-  --carving: url("/art/book/carving.webp");
   --ink-shadow: 0 1px 0 #fff1cc;
   --cast: 0 3px 5px #47170780;
   --turn: 0.8s;
@@ -56,11 +53,14 @@ button {
   touch-action: manipulation;
 }
 .library {
+  --binding: var(--season-book-spread, url("/art/book/spread.webp"));
+  --folio: var(--season-book-folio, url("/art/book/folio.webp"));
+  --carving: var(--season-book-carving, url("/art/book/carving.webp"));
   height: 100vh;
   height: 100dvh;
   display: grid;
   place-items: center;
-  background: radial-gradient(ellipse, #73452c, var(--table) 85%);
+  background: var(--season-book-background, radial-gradient(ellipse, #73452c, var(--table) 85%)) center / cover no-repeat;
   overflow: auto;
 }
 .binding {
@@ -133,7 +133,7 @@ button {
   background: center/contain no-repeat;
 }
 .birds {
-  background-image: url("/art/book/birds.webp");
+  background-image: var(--season-book-decoration, url("/art/book/birds.webp"));
   width: 50%;
   height: 9.2cqh;
 }
