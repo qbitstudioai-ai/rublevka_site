@@ -64,6 +64,8 @@ button {
   overflow: auto;
 }
 .binding {
+  --bookmark-top: 4.6cqh;
+  --bookmark-height: 4rem;
   position: relative;
   width: min(100%, 172dvh);
   height: 100%;
@@ -216,10 +218,10 @@ h2 {
 .bookmark {
   position: absolute;
   z-index: 12;
-  top: 4.6%;
-  right: 6%;
+  top: var(--bookmark-top);
+  right: var(--gutter);
   width: clamp(7.5rem, 10cqw, 10rem);
-  height: 4rem;
+  height: var(--bookmark-height);
   display: grid;
   place-items: center;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%);
@@ -441,7 +443,7 @@ h2 {
 }
 .manifesto .recto-photo {
   align-items: center;
-  padding: 9cqh 6.6cqw 10cqh 2cqw;
+  padding: max(9cqh, var(--bookmark-top) + var(--bookmark-height)) 6.6cqw 10cqh 2cqw;
 }
 .manifesto-engraving {
   display: grid;
@@ -638,17 +640,22 @@ h2 {
     width: min(100%, 67dvh);
     height: 100%;
     max-height: none;
+    display: grid;
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
     background-image: var(--folio);
   }
   .spread {
-    position: absolute;
-    inset: 0;
+    /* The bookmark occupies its own row above the scrolling leaf. */
+    position: relative;
+    inset: auto;
+    grid-area: 2 / 1;
+    min-inline-size: 0;
     overflow-y: auto;
-    background: var(--folio) center/100% 100%;
+    background: var(--folio) center bottom / 100% 100cqh no-repeat;
     display: flex;
     align-items: center;
     flex-direction: column;
-    padding: max(env(safe-area-inset-top), 3.7cqh)
+    padding: var(--rhythm)
       max(env(safe-area-inset-right), 5.5cqw)
       max(env(safe-area-inset-bottom), 2cqh)
       max(env(safe-area-inset-left), 5.5cqw);
@@ -734,12 +741,21 @@ h2 {
     height: 40cqh;
   }
   .bookmark {
-    top: max(env(safe-area-inset-top), 1.1%);
-    right: max(env(safe-area-inset-right), 6%);
-    width: min(36cqw, 8.75rem);
-    height: 3.4rem;
+    --bookmark-end: max(env(safe-area-inset-right), var(--gutter));
+    position: relative;
+    inset: auto;
+    grid-area: 1 / 1;
+    place-self: start end;
+    margin-block-start: max(env(safe-area-inset-top), 1.1cqh);
+    margin-inline-end: var(--bookmark-end);
+    inline-size: max-content;
+    min-inline-size: min(36cqw, 8.75rem);
+    max-inline-size: calc(100% - var(--bookmark-end) - max(env(safe-area-inset-left), var(--gutter)));
+    block-size: auto;
+    min-block-size: 3.4rem;
     padding: 0 0.65rem 0.55rem;
     font-size: clamp(0.9rem, 4cqw, 1.05rem);
+    overflow-wrap: anywhere;
   }
   [data-turn] .leaf {
     animation: none !important;
