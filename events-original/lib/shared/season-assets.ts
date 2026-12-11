@@ -14,7 +14,7 @@ const artwork: Record<Season, SeasonArtwork> = {
   spring: {},
   summer: {},
   autumn: {},
-  winter: {},
+  winter: { site: ["book-cover"] },
 };
 
 type ArtworkStyle = CSSProperties & Partial<Record<`--season-${SiteArtworkSlot}`, string>>;

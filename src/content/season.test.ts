@@ -62,3 +62,11 @@ test("styles include only declared artwork for the requested surface", () => {
   });
   assert.deepEqual(seasonArtworkVariables("autumn", "site"), {});
 });
+
+test("only winter registers the book-cover artwork slot", () => {
+  for (const season of seasons) {
+    const expected = season === "winter" ? 'url("/art/seasons/winter/book-cover.webp")' : undefined;
+    assert.equal(seasonArtworkVariables(season, "site")["--season-book-cover"], expected);
+    assert.equal(seasonArtworkVariables(season, "events")["--season-book-cover"], undefined);
+  }
+});
