@@ -243,6 +243,70 @@
       "composition_base_git_blob_sha": "1c8c5ea556f3b93f9cc8c5eba8e081ec49b8f1c9",
       "git_blob_sha": "150d9cbb6920c549b9f44b459041d092dd4f3305",
       "integration_status": "hold_layout_review"
+    },
+    {
+      "path": "public/art/seasons/spring/section-decoration.webp",
+      "width": 360,
+      "height": 118,
+      "bytes": 21848,
+      "sha256": "13b1adf75d98405a5ef6d9e18865208c58871369bdd934c5ca7f331a6318b2bb",
+      "alpha": true,
+      "role": "Весенний дубовый разделитель: молодые листья, почки и золотой орнамент; декоративный кандидат.",
+      "kind": "site_css_slot",
+      "slot": "section-decoration",
+      "original_path": "public/art/territory/lodging-oak-crest.webp",
+      "original_git_blob_sha": "0b5687d6b07a8112830251cdc89fe0e035053ad8",
+      "git_blob_sha": "b8fd77b329a0b00bb8255265a436b421cf6b4f6e",
+      "integration_status": "candidate_pending_artistic_review"
+    },
+    {
+      "path": "events-original/public/art/seasons/spring/section-decoration.webp",
+      "width": 360,
+      "height": 118,
+      "bytes": 21848,
+      "sha256": "13b1adf75d98405a5ef6d9e18865208c58871369bdd934c5ca7f331a6318b2bb",
+      "alpha": true,
+      "role": "Весенний дубовый разделитель: молодые листья, почки и золотой орнамент; декоративный кандидат.",
+      "kind": "events_css_slot",
+      "slot": "section-decoration",
+      "original_path": "events-original/public/art/grove-crest.webp",
+      "original_git_blob_sha": "0b5687d6b07a8112830251cdc89fe0e035053ad8",
+      "git_blob_sha": "b8fd77b329a0b00bb8255265a436b421cf6b4f6e",
+      "integration_status": "candidate_pending_artistic_review"
+    },
+    {
+      "path": "public/art/seasons/summer/section-decoration.webp",
+      "width": 360,
+      "height": 118,
+      "bytes": 21384,
+      "sha256": "2248aa0778b3f5543984ffc84158e1e145af564a4aa4a65baff391b755727dae",
+      "alpha": true,
+      "role": "Летний дубовый разделитель: цветовая адаптация весенней эмблемы со зрелым зелёным оттенком; одинаковая геометрия и золотой орнамент. Почки сохранены.",
+      "kind": "site_css_slot",
+      "slot": "section-decoration",
+      "original_path": "public/art/territory/lodging-oak-crest.webp",
+      "original_git_blob_sha": "0b5687d6b07a8112830251cdc89fe0e035053ad8",
+      "git_blob_sha": "cfcec79e797462a1d641bf888df07c7ff79c6228",
+      "integration_status": "candidate_pending_artistic_review",
+      "composition_base": "public/art/seasons/spring/section-decoration.webp",
+      "composition_base_git_blob_sha": "b8fd77b329a0b00bb8255265a436b421cf6b4f6e"
+    },
+    {
+      "path": "events-original/public/art/seasons/summer/section-decoration.webp",
+      "width": 360,
+      "height": 118,
+      "bytes": 21384,
+      "sha256": "2248aa0778b3f5543984ffc84158e1e145af564a4aa4a65baff391b755727dae",
+      "alpha": true,
+      "role": "Летний дубовый разделитель: цветовая адаптация весенней эмблемы со зрелым зелёным оттенком; одинаковая геометрия и золотой орнамент. Почки сохранены.",
+      "kind": "events_css_slot",
+      "slot": "section-decoration",
+      "original_path": "events-original/public/art/grove-crest.webp",
+      "original_git_blob_sha": "0b5687d6b07a8112830251cdc89fe0e035053ad8",
+      "git_blob_sha": "cfcec79e797462a1d641bf888df07c7ff79c6228",
+      "integration_status": "candidate_pending_artistic_review",
+      "composition_base": "public/art/seasons/spring/section-decoration.webp",
+      "composition_base_git_blob_sha": "b8fd77b329a0b00bb8255265a436b421cf6b4f6e"
     }
   ],
   "existing_assets_do_not_overwrite": [
@@ -336,7 +400,8 @@
     "Палитры четырёх сезонов — предложения. Проверено только числовое отношение контраста золота #E5BD76 к сплошному фону, не фактический контраст всего интерфейса.",
     "Весенний мобильный лист подготовлен, весенний разворот обновлён. Оба проверены визуально как отдельные изображения и по геометрии; не проверены в приложении, статус hold_layout_review. Для листа использован зимний декоративный кандидат как основа пергамента и рамки с заменой нижнего пейзажа; это не редактирование реального баннера. Предыдущая версия разворота доступна в истории Git. Летняя обложка не готова, неподходящая генерация отклонена.",
     "Летняя обложка подготовлена и сохранена. Геометрия орнамента приближена к оригиналу; визуальная приёмка в приложении обязательна. Летние разворот и мобильный лист не готовы: генерации содержали весенние первоцветы и не соблюдали свободные области, исключены.",
-    "Летние разворот и мобильный лист подготовлены на основе весенних декоративных кандидатов: сохранены рамки, текстовые поля и речная композиция, локальная цветокоррекция листвы и композит летней травы/цветов. Отдельные изображения визуально проверены, необходима проверка в приложении. Не зарегистрированы и не активированы. Неподходящие широкие генерации не включены."
+    "Летние разворот и мобильный лист подготовлены на основе весенних декоративных кандидатов: сохранены рамки, текстовые поля и речная композиция, локальная цветокоррекция листвы и композит летней травы/цветов. Отдельные изображения визуально проверены, необходима проверка в приложении. Не зарегистрированы и не активированы. Неподходящие широкие генерации не включены.",
+    "Весенний и летний разделители подготовлены с прозрачностью, 360×118, одинаковая композиция; лето — селективная цветокоррекция весенней эмблемы, без изменения геометрии. Проверены на тёмной подложке и пергаменте. Копии для афиши идентичны, используются отдельной сборкой. Не активированы. Неудачная летняя генерация/вырезка из концепта исключена. Исходные резные рамки, уголки, гравюры и реальное фото неизменны. section-banner — девятисегментная рамка, а не фото; сохранять исходник 720×374 и slices 84 152 94 до получения точной совместимой версии. Осенью сохранять исходный золотой crest."
   ],
   "remaining": [
     "Проверить точные исходники действующих баннеров и иллюстраций; новые сюжеты не генерировать. Сезонные копии исходников — только после согласования.",
@@ -457,7 +522,11 @@
       "status": "candidate_pending_artistic_review",
       "pending_review": [
         "book-spread",
-        "book-folio"
+        "book-folio",
+        "section-decoration"
+      ],
+      "events_pending_review": [
+        "section-decoration"
       ]
     },
     "summer": {
@@ -467,7 +536,11 @@
       "status": "candidate_pending_artistic_review",
       "pending_review": [
         "book-spread",
-        "book-folio"
+        "book-folio",
+        "section-decoration"
+      ],
+      "events_pending_review": [
+        "section-decoration"
       ]
     }
   },
