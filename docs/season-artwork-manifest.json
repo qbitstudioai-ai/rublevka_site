@@ -1,5 +1,5 @@
 {
-  "status": "artwork_candidates_saved_not_integrated",
+  "status": "decorative_set_complete_as_candidates_not_integrated",
   "base_candidate": "7869a3686f34c77a71ea32e1a7bd2425ad73f0cb",
   "assets": [
     {
@@ -12,7 +12,8 @@
       "role": "Зимняя эмблема разделителя (малый размер)",
       "kind": "events_css_slot",
       "slot": "section-decoration",
-      "git_blob_sha": "8e0a895f5d29e53b118b2715d003e8f816fef5b7"
+      "git_blob_sha": "8e0a895f5d29e53b118b2715d003e8f816fef5b7",
+      "integration_status": "candidate_pending_artistic_review"
     },
     {
       "path": "public/art/seasons/winter/book-folio.webp",
@@ -24,7 +25,8 @@
       "role": "Мобильный лист",
       "kind": "site_css_slot",
       "slot": "book-folio",
-      "git_blob_sha": "86ac171034006bdcf483e30c005f8c01b81b1b3b"
+      "git_blob_sha": "86ac171034006bdcf483e30c005f8c01b81b1b3b",
+      "integration_status": "hold_layout_review"
     },
     {
       "path": "public/art/seasons/winter/book-gazebo.webp",
@@ -81,7 +83,8 @@
       "role": "Разворот книги",
       "kind": "site_css_slot",
       "slot": "book-spread",
-      "git_blob_sha": "cadb3672e154e0da7cbe6f48e8023f4ee264caa2"
+      "git_blob_sha": "cadb3672e154e0da7cbe6f48e8023f4ee264caa2",
+      "integration_status": "hold_layout_review"
     },
     {
       "path": "public/art/seasons/winter/estate-path.webp",
@@ -107,7 +110,8 @@
       "role": "Зимняя эмблема разделителя (малый размер)",
       "kind": "site_css_slot",
       "slot": "section-decoration",
-      "git_blob_sha": "8e0a895f5d29e53b118b2715d003e8f816fef5b7"
+      "git_blob_sha": "8e0a895f5d29e53b118b2715d003e8f816fef5b7",
+      "integration_status": "candidate_pending_artistic_review"
     },
     {
       "path": "public/art/seasons/winter/woodland-path.webp",
@@ -133,7 +137,8 @@
       "role": "Общий декоративный зимний фон; оптимизированная версия woodland-path.webp",
       "kind": "site_css_slot",
       "slot": "section-background",
-      "git_blob_sha": "583625057acc48e709997cb7ff502de79df9acab"
+      "git_blob_sha": "583625057acc48e709997cb7ff502de79df9acab",
+      "integration_status": "candidate_pending_artistic_review"
     },
     {
       "path": "events-original/public/art/seasons/winter/section-background.webp",
@@ -145,7 +150,8 @@
       "role": "Общий декоративный зимний фон; оптимизированная версия woodland-path.webp",
       "kind": "events_css_slot",
       "slot": "section-background",
-      "git_blob_sha": "583625057acc48e709997cb7ff502de79df9acab"
+      "git_blob_sha": "583625057acc48e709997cb7ff502de79df9acab",
+      "integration_status": "candidate_pending_artistic_review"
     },
     {
       "path": "public/art/seasons/spring/book-cover.webp",
@@ -402,7 +408,8 @@
       "sha256": "866b5e00dd266c347366765b49d39c838deacfeef4f8dcffcf8d505409419e57",
       "role": "Баннер блога",
       "alpha": false,
-      "git_blob_sha": "10ee3e1488830e034ba2f22fe4b617496e793e44"
+      "git_blob_sha": "10ee3e1488830e034ba2f22fe4b617496e793e44",
+      "integration_status": "previously_approved_release_candidate_live_unverified"
     },
     {
       "path": "public/art/seasons/spring/blog-banner.webp",
@@ -412,7 +419,8 @@
       "sha256": "585f7b834b210987e25a5d4f76b56076ff9874023f14bbbec0aa0cb7604d33be",
       "role": "Баннер блога",
       "alpha": false,
-      "git_blob_sha": "026b37df6c904226df2e62eb07ec9367fa8cbaf5"
+      "git_blob_sha": "026b37df6c904226df2e62eb07ec9367fa8cbaf5",
+      "integration_status": "previously_approved_release_candidate_live_unverified"
     },
     {
       "path": "public/art/seasons/summer/blog-banner.webp",
@@ -422,7 +430,8 @@
       "sha256": "455d11a5a3c10b7fd9724df9eba92929de2f5bcdd232807f03f1514b7d1e93c2",
       "role": "Баннер блога",
       "alpha": false,
-      "git_blob_sha": "0816dfa3adad44ce9aa22038c09582b68e63cc08"
+      "git_blob_sha": "0816dfa3adad44ce9aa22038c09582b68e63cc08",
+      "integration_status": "previously_approved_release_candidate_live_unverified"
     },
     {
       "path": "public/art/seasons/winter/blog-banner.webp",
@@ -432,7 +441,8 @@
       "sha256": "1303d22d2930b9ff875054a65f65925db4ad7157f5133546b24f3dae60f16d4e",
       "role": "Баннер блога",
       "alpha": false,
-      "git_blob_sha": "c98fdfbfe98e8cea29b230b11fddaa9d125bd3c5"
+      "git_blob_sha": "c98fdfbfe98e8cea29b230b11fddaa9d125bd3c5",
+      "integration_status": "previously_approved_release_candidate_live_unverified"
     },
     {
       "path": "public/art/seasons/winter/book-cover.webp",
@@ -442,7 +452,8 @@
       "sha256": "dc8974978ac56777e978cfdaa9ea2b25e97d852556f01d717d7197f1f274d06b",
       "role": "Обложка книги",
       "alpha": false,
-      "git_blob_sha": "a42871202c06e0093a79d0cd9eb7cddc1915e323"
+      "git_blob_sha": "a42871202c06e0093a79d0cd9eb7cddc1915e323",
+      "integration_status": "previously_approved_deployed_per_log"
     }
   ],
   "palette_proposal": {
@@ -472,69 +483,65 @@
     }
   },
   "notes": [
-    "This archive supersedes rublevka-winter-book-shell.zip. It retains all nine checked resources and adds two optimized section-background files for the two separately built applications.",
-    "The seasonal map overlay is a CSS tint only. Keep original map and coordinates.",
-    "Preserve Mini App performance and original layout; the existing separate blog image continues to switch by season.",
-    "No distinct new bath/banquet/partners art passed quality review in this turn. The bath candidate had a fictional outdoor hot tub and architecture. Collages are excluded.",
-    "Ветка artwork/seasons — хранилище проверенных кандидатов художественных ресурсов. Базовый коммит содержит SEASON-02.2; не считать его текущим staging. Интеграция и развёртывание не выполнены.",
-    "Инструкцию и предложенный CSS см. docs/SEASON-01.md. Не сливать ветку целиком без сверки актуального кода.",
-    "Уточнение владельца: существующие баннеры основаны на реальных фотографиях Рублевки. Не заменять их новыми сюжетами и не редактировать без отдельного согласования; возможны только сезонные варианты на основе точного исходника с сохранением архитектуры и композиции. Синтетические кандидаты сохранены в архиве, но не разрешены к подключению.",
-    "Весенняя обложка сохранена отдельно; исходная геометрия приближённо воспроизведена, не пиксельно идентична. Не активировать до художественной проверки. Попытка весеннего разворота выдала посторонний пейзаж, исключён.",
-    "Весенний разворот сохранён с hold_layout_review: проверка читаемости на всех главах и при 200% тексте обязательна, до неё не включать в registry. Мобильный лист и летняя обложка не готовы; неподходящие широкие генерации исключены.",
-    "Палитры четырёх сезонов — предложения. Проверено только числовое отношение контраста золота #E5BD76 к сплошному фону, не фактический контраст всего интерфейса.",
-    "Весенний мобильный лист подготовлен, весенний разворот обновлён. Оба проверены визуально как отдельные изображения и по геометрии; не проверены в приложении, статус hold_layout_review. Для листа использован зимний декоративный кандидат как основа пергамента и рамки с заменой нижнего пейзажа; это не редактирование реального баннера. Предыдущая версия разворота доступна в истории Git. Летняя обложка не готова, неподходящая генерация отклонена.",
-    "Летняя обложка подготовлена и сохранена. Геометрия орнамента приближена к оригиналу; визуальная приёмка в приложении обязательна. Летние разворот и мобильный лист не готовы: генерации содержали весенние первоцветы и не соблюдали свободные области, исключены.",
-    "Летние разворот и мобильный лист подготовлены на основе весенних декоративных кандидатов: сохранены рамки, текстовые поля и речная композиция, локальная цветокоррекция листвы и композит летней травы/цветов. Отдельные изображения визуально проверены, необходима проверка в приложении. Не зарегистрированы и не активированы. Неподходящие широкие генерации не включены.",
-    "Весенний и летний разделители подготовлены с прозрачностью, 360×118, одинаковая композиция; лето — селективная цветокоррекция весенней эмблемы, без изменения геометрии. Проверены на тёмной подложке и пергаменте. Копии для афиши идентичны, используются отдельной сборкой. Не активированы. Неудачная летняя генерация/вырезка из концепта исключена. Исходные резные рамки, уголки, гравюры и реальное фото неизменны. section-banner — девятисегментная рамка, а не фото; сохранять исходник 720×374 и slices 84 152 94 до получения точной совместимой версии. Осенью сохранять исходный золотой crest.",
-    "Весенний, летний и осенний декоративные фоны подготовлены для верхней части оболочки: 1200×800, WebP 18–30 КБ, плавный переход в сплошной цвет из palette_proposal. Дубликаты нужны для раздельной сборки афиши. Весна — отдельная генерация; лето/осень — увеличенные мягкие фактуры из небольших фрагментов эскиза (не полноразмерные исходники). Только декоративное применение, не фото объектов. Проверить фактический контраст, адаптивное положение и переход на длинных страницах. Зимний кандидат оставлен неизменным. Пергаментную рамку 720×374 с border-image-slice 84 152 94 fill сохранить оригинальной во всех сезонах до получения точного варианта; не перерисовывать резьбу и пергамент. Общие фоны для всех сезонов сохранены, но не приняты и не активированы."
+    "Ветка artwork/seasons — хранилище художественных ресурсов, не текущий staging и не ветка для полного слияния. Точная база кандидата SEASON-02.2: 7869a3686f34c77a71ea32e1a7bd2425ad73f0cb.",
+    "Все 32 сезонных пути проверены по размеру и Git blob SHA; 25 уникальных blob, 7 копий для раздельной сборки афиши. Пять иллюстраций глав/пейзажей имеют hold_owner_provenance_review: запрещено использовать вместо утверждённых изображений.",
+    "Осень использует оригинальные обложку, разворот, мобильный лист и золотой разделитель; дубликаты не создавать. Матрица season_matrix содержит точные пути и статусы.",
+    "Действующие фото-баннеры и изображения глав сохраняются. Текущий выбор опубликованной CMS не проверен; source_inventory — только штатные исходники. Явные CMS-выборы имеют приоритет.",
+    "Весенние и летние страницы книги собраны из декоративных кандидатов; геометрия рамок воспроизведена не пиксельно, текстовые поля требуют проверки. Летний разделитель — цветовая адаптация весеннего, почки сохранены.",
+    "Весенний фон — самостоятельная генерация; лето и осень — мягкие увеличенные фрагменты эскиза, только декоративное применение. Нижний край WebP может немного отличаться от базового цвета: применять завершающий CSS-градиент. Зимний фон — декоративный пейзаж, не фото объекта.",
+    "Резьба, пергамент, рамки и карта сохраняются. section-banner — рамка, не фото: исходник 720×374, border-image-slice 84 152 94 fill. Фон вокруг книги — CSS-градиент; карта — только необязательная мягкая цветовая подложка.",
+    "Предлагаемые палитры проверены лишь по отношению золота к сплошному фону; фактический контраст, компоновка, обе сборки и Mini App не проверены после интеграции.",
+    "Предыдущие попытки, промежуточные решения и редакции документации доступны в истории Git. Не добавлять коллажи и непригодные генерации."
   ],
   "remaining": [
-    "Проверить точные исходники действующих баннеров и иллюстраций; новые сюжеты не генерировать. Сезонные копии исходников — только после согласования.",
-    "Художественная приёмка декоративных комплектов книги, четырёх сезонных фонов и разделителей; сверка компоновки, доступности и совместимости с общей оболочкой. Оригинальная рамка заголовков остаётся общей для всех сезонов; отдельные орнаменты — только при необходимости и при сохранении геометрии.",
-    "CMS-настройка сезона, интеграция и проверка на staging."
+    "Получить отдельное разрешение на локальную интеграцию декоративных кандидатов; сверить актуальную ветку разработки, staging и CMS, не сливать artwork/seasons целиком.",
+    "Проверить все четыре сезона в локальном приложении: книгу, все маршруты, Mini App, афишу, карту, сохранность CMS и фото; провести художественную приёмку.",
+    "Отдельно согласовать настройку сезона в CMS; сейчас работают переменные окружения.",
+    "Сезонные версии настоящих фото-баннеров не созданы и не требуются в текущем объёме: сохранять утверждённые изображения. Если владелец позже отдельно согласует адаптации — только точный исходник, без изменения объектов и ракурса.",
+    "Развёртывание только после отдельного согласования точного SHA."
   ],
   "routes": [
     {
       "route": "/",
       "name": "Главная книга",
       "mode": "book",
-      "resource": "book-spread.webp; book-folio.webp",
-      "notes": "Фоны книги — кандидаты. Иллюстрации глав сохранить исходными до проверки соответствия реальной архитектуре и отдельного согласования."
+      "resource": "season_matrix: book_cover, book_spread, book_folio; CSS gradient",
+      "notes": "Главы, резьба и вековой дуб неизменны; кандидаты только после приёмки."
     },
     {
       "route": "/prozhivanie",
       "name": "Проживание",
       "mode": "original",
-      "resource": "Текущее утверждённое изображение раздела (CMS/исходный ресурс)",
-      "notes": "Сохранить без изменений. Только сезонная оболочка; новая версия возможна исключительно на основе точного исходника после художественного согласования."
+      "resource": "house-oaks (штатный исходник; опубликованный выбор CMS имеет приоритет)",
+      "notes": "Изображение сохранить без изменений; только сезонная оболочка."
     },
     {
       "route": "/besedki",
       "name": "Беседки",
       "mode": "original",
-      "resource": "Текущее утверждённое изображение раздела (CMS/исходный ресурс)",
-      "notes": "Сохранить без изменений. Только сезонная оболочка; новая версия возможна исключительно на основе точного исходника после художественного согласования."
+      "resource": "gazebo-oaks (штатный исходник; опубликованный выбор CMS имеет приоритет)",
+      "notes": "Изображение сохранить без изменений; только сезонная оболочка."
     },
     {
       "route": "/banketnye-zaly",
       "name": "Банкетные залы",
       "mode": "original",
-      "resource": "banquet-hall",
-      "notes": "Сохранить реальную фотографию интерьера, сезонный фон и разделитель."
+      "resource": "banquet-hall (штатный исходник; опубликованный выбор CMS имеет приоритет)",
+      "notes": "Изображение сохранить без изменений; только сезонная оболочка."
     },
     {
       "route": "/banya",
       "name": "Баня",
       "mode": "original",
-      "resource": "bath-complex",
-      "notes": "Сохранить реальную фотографию фасада. Новая генерация не соответствует устройству объекта."
+      "resource": "bath-complex (штатный исходник; опубликованный выбор CMS имеет приоритет)",
+      "notes": "Изображение сохранить без изменений; только сезонная оболочка."
     },
     {
       "route": "/uslugi",
       "name": "Услуги",
       "mode": "original",
-      "resource": "Текущее утверждённое изображение раздела (CMS/исходный ресурс)",
-      "notes": "Сохранить без изменений. Только сезонная оболочка; новая версия возможна исключительно на основе точного исходника после художественного согласования."
+      "resource": "oak-forest (штатный исходник; опубликованный выбор CMS имеет приоритет)",
+      "notes": "Изображение сохранить без изменений; только сезонная оболочка."
     },
     {
       "route": "/karta",
@@ -548,14 +555,14 @@
       "name": "Мероприятия",
       "mode": "original",
       "resource": "исходная афиша",
-      "notes": "Общий зимний фон отдельного приложения; оригинальные постеры и интерфейсы регистрации."
+      "notes": "Сезонная оболочка отдельной сборки по season_matrix; исходные постеры, форма регистрации и данные без изменений."
     },
     {
       "route": "/galereya",
       "name": "Галерея",
       "mode": "original",
-      "resource": "Текущее утверждённое изображение раздела (CMS/исходный ресурс)",
-      "notes": "Сохранить без изменений. Только сезонная оболочка; новая версия возможна исключительно на основе точного исходника после художественного согласования."
+      "resource": "woodland-path (штатный исходник; опубликованный выбор CMS имеет приоритет)",
+      "notes": "Изображение сохранить без изменений; только сезонная оболочка."
     },
     {
       "route": "/blog",
@@ -568,15 +575,15 @@
       "route": "/partnery",
       "name": "Партнёры",
       "mode": "original",
-      "resource": "banquet-hall",
-      "notes": "Сохранить фото, оформить общей зимней оболочкой."
+      "resource": "Текущая опубликованная CMS-фотография; fallback по действующему коду",
+      "notes": "Сохранить утверждённое фото и фотографии направлений; сезонная оболочка."
     },
     {
       "route": "/kontakty",
       "name": "Контакты",
       "mode": "original",
-      "resource": "Текущее утверждённое изображение раздела (CMS/исходный ресурс)",
-      "notes": "Сохранить без изменений. Только сезонная оболочка; новая версия возможна исключительно на основе точного исходника после художественного согласования."
+      "resource": "woodland-path (штатный исходник; опубликованный выбор CMS имеет приоритет)",
+      "notes": "Изображение сохранить без изменений; только сезонная оболочка."
     },
     {
       "route": "/bronirovanie",
@@ -587,56 +594,50 @@
     }
   ],
   "registry_proposal": {
+    "note": "Planning only; not permission to activate. Preserve existing registry and CMS precedence; all additions require approval. Do not register provenance-held assets. Autumn uses existing fallback paths for book and crest.",
     "winter": {
-      "site_add": [
+      "site_add_after_review": [
         "book-spread",
         "book-folio",
         "section-background",
         "section-decoration"
       ],
-      "events_add": [
+      "events_add_after_review": [
         "section-background",
         "section-decoration"
       ]
     },
-    "note": "Merge with current registry; preserve book-cover and blogBanner for all seasons. Chapter media and dedicated section artwork require a separate presentation-only resolver.",
     "spring": {
-      "site_add": [
-        "book-cover"
-      ],
-      "status": "candidate_pending_artistic_review",
-      "pending_review": [
+      "site_add_after_review": [
+        "book-cover",
         "book-spread",
         "book-folio",
-        "section-decoration",
-        "section-background"
+        "section-background",
+        "section-decoration"
       ],
-      "events_pending_review": [
-        "section-decoration",
-        "section-background"
+      "events_add_after_review": [
+        "section-background",
+        "section-decoration"
       ]
     },
     "summer": {
-      "site_add": [
-        "book-cover"
-      ],
-      "status": "candidate_pending_artistic_review",
-      "pending_review": [
+      "site_add_after_review": [
+        "book-cover",
         "book-spread",
         "book-folio",
-        "section-decoration",
-        "section-background"
+        "section-background",
+        "section-decoration"
       ],
-      "events_pending_review": [
-        "section-decoration",
-        "section-background"
+      "events_add_after_review": [
+        "section-background",
+        "section-decoration"
       ]
     },
     "autumn": {
-      "pending_review": [
+      "site_add_after_review": [
         "section-background"
       ],
-      "events_pending_review": [
+      "events_add_after_review": [
         "section-background"
       ]
     }
@@ -725,5 +726,314 @@
         "policy": "preserve_unchanged_pending_owner_approval"
       }
     ]
+  },
+  "season_selection": {
+    "timezone": "Europe/Volgograd",
+    "mode_default": "auto",
+    "automatic_start": {
+      "spring": "03-01",
+      "summer": "06-01",
+      "autumn": "09-01",
+      "winter": "12-01"
+    },
+    "manual": {
+      "SITE_SEASON_MODE": "manual",
+      "SITE_SEASON": "spring|summer|autumn|winter"
+    },
+    "development_preview": "SITE_SEASON_PREVIEW (development only; precedence over manual/auto)",
+    "both_apps": true,
+    "cms_status": "not_implemented"
+  },
+  "season_matrix": {
+    "winter": {
+      "book_cover": {
+        "path": "public/art/seasons/winter/book-cover.webp",
+        "status": "previously_approved_deployed_per_log"
+      },
+      "book_spread": {
+        "path": "public/art/seasons/winter/book-spread.webp",
+        "status": "hold_layout_review"
+      },
+      "book_folio": {
+        "path": "public/art/seasons/winter/book-folio.webp",
+        "status": "hold_layout_review"
+      },
+      "blog_banner": {
+        "path": "public/art/seasons/winter/blog-banner.webp",
+        "status": "previously_approved_release_candidate_live_unverified"
+      },
+      "site_background": {
+        "path": "public/art/seasons/winter/section-background.webp",
+        "status": "candidate_pending_artistic_review"
+      },
+      "events_background": {
+        "path": "events-original/public/art/seasons/winter/section-background.webp",
+        "status": "candidate_pending_artistic_review"
+      },
+      "site_decoration": {
+        "path": "public/art/seasons/winter/section-decoration.webp",
+        "status": "candidate_pending_artistic_review"
+      },
+      "events_decoration": {
+        "path": "events-original/public/art/seasons/winter/section-decoration.webp",
+        "status": "candidate_pending_artistic_review"
+      },
+      "book_background": {
+        "type": "css_gradient",
+        "variable": "--season-book-background",
+        "status": "proposed"
+      },
+      "map_layer": {
+        "type": "css_tint_only",
+        "status": "optional_pending_review"
+      }
+    },
+    "spring": {
+      "book_cover": {
+        "path": "public/art/seasons/spring/book-cover.webp",
+        "status": "candidate_pending_artistic_review"
+      },
+      "book_spread": {
+        "path": "public/art/seasons/spring/book-spread.webp",
+        "status": "hold_layout_review"
+      },
+      "book_folio": {
+        "path": "public/art/seasons/spring/book-folio.webp",
+        "status": "hold_layout_review"
+      },
+      "blog_banner": {
+        "path": "public/art/seasons/spring/blog-banner.webp",
+        "status": "previously_approved_release_candidate_live_unverified"
+      },
+      "site_background": {
+        "path": "public/art/seasons/spring/section-background.webp",
+        "status": "candidate_pending_artistic_review"
+      },
+      "events_background": {
+        "path": "events-original/public/art/seasons/spring/section-background.webp",
+        "status": "candidate_pending_artistic_review"
+      },
+      "site_decoration": {
+        "path": "public/art/seasons/spring/section-decoration.webp",
+        "status": "candidate_pending_artistic_review"
+      },
+      "events_decoration": {
+        "path": "events-original/public/art/seasons/spring/section-decoration.webp",
+        "status": "candidate_pending_artistic_review"
+      },
+      "book_background": {
+        "type": "css_gradient",
+        "variable": "--season-book-background",
+        "status": "proposed"
+      },
+      "map_layer": {
+        "type": "css_tint_only",
+        "status": "optional_pending_review"
+      }
+    },
+    "summer": {
+      "book_cover": {
+        "path": "public/art/seasons/summer/book-cover.webp",
+        "status": "candidate_pending_artistic_review"
+      },
+      "book_spread": {
+        "path": "public/art/seasons/summer/book-spread.webp",
+        "status": "hold_layout_review"
+      },
+      "book_folio": {
+        "path": "public/art/seasons/summer/book-folio.webp",
+        "status": "hold_layout_review"
+      },
+      "blog_banner": {
+        "path": "public/art/seasons/summer/blog-banner.webp",
+        "status": "previously_approved_release_candidate_live_unverified"
+      },
+      "site_background": {
+        "path": "public/art/seasons/summer/section-background.webp",
+        "status": "candidate_pending_artistic_review"
+      },
+      "events_background": {
+        "path": "events-original/public/art/seasons/summer/section-background.webp",
+        "status": "candidate_pending_artistic_review"
+      },
+      "site_decoration": {
+        "path": "public/art/seasons/summer/section-decoration.webp",
+        "status": "candidate_pending_artistic_review"
+      },
+      "events_decoration": {
+        "path": "events-original/public/art/seasons/summer/section-decoration.webp",
+        "status": "candidate_pending_artistic_review"
+      },
+      "book_background": {
+        "type": "css_gradient",
+        "variable": "--season-book-background",
+        "status": "proposed"
+      },
+      "map_layer": {
+        "type": "css_tint_only",
+        "status": "optional_pending_review"
+      }
+    },
+    "autumn": {
+      "book_cover": {
+        "path": "public/art/book/cover-oak.webp",
+        "status": "original_fallback"
+      },
+      "book_spread": {
+        "path": "public/art/book/spread.webp",
+        "status": "original_fallback"
+      },
+      "book_folio": {
+        "path": "public/art/book/folio.webp",
+        "status": "original_fallback"
+      },
+      "blog_banner": {
+        "path": "public/art/seasons/autumn/blog-banner.webp",
+        "status": "previously_approved_release_candidate_live_unverified"
+      },
+      "site_background": {
+        "path": "public/art/seasons/autumn/section-background.webp",
+        "status": "candidate_pending_artistic_review"
+      },
+      "events_background": {
+        "path": "events-original/public/art/seasons/autumn/section-background.webp",
+        "status": "candidate_pending_artistic_review"
+      },
+      "site_decoration": {
+        "path": "public/art/territory/lodging-oak-crest.webp",
+        "status": "original_fallback"
+      },
+      "events_decoration": {
+        "path": "events-original/public/art/grove-crest.webp",
+        "status": "original_fallback"
+      },
+      "book_background": {
+        "type": "css_gradient",
+        "variable": "--season-book-background",
+        "status": "proposed"
+      },
+      "map_layer": {
+        "type": "css_tint_only",
+        "status": "optional_pending_review"
+      }
+    }
+  },
+  "original_fallbacks": {
+    "autumn": {
+      "book_cover": {
+        "path": "public/art/book/cover-oak.webp",
+        "git_blob_sha": "c98ae5fee6b265de40651c6ddf6dcc4431312acd",
+        "bytes": 407186
+      },
+      "book_spread": {
+        "path": "public/art/book/spread.webp",
+        "git_blob_sha": "189ba8b23fa507aa07bb9f43a682b5e8ebc8cf7a",
+        "bytes": 277190
+      },
+      "book_folio": {
+        "path": "public/art/book/folio.webp",
+        "git_blob_sha": "18fc5de8fb7daa4879d048d9cb980638ab90395d",
+        "bytes": 246318
+      },
+      "site_section_decoration": {
+        "path": "public/art/territory/lodging-oak-crest.webp",
+        "git_blob_sha": "0b5687d6b07a8112830251cdc89fe0e035053ad8",
+        "bytes": 18400
+      },
+      "events_section_decoration": {
+        "path": "events-original/public/art/grove-crest.webp",
+        "git_blob_sha": "0b5687d6b07a8112830251cdc89fe0e035053ad8",
+        "bytes": 18400
+      }
+    },
+    "common": {
+      "book_carving": {
+        "path": "public/art/book/carving.webp",
+        "git_blob_sha": "e1a7442b489a4146afbb6df4cb9d821f0f39d5ef",
+        "bytes": 68568
+      },
+      "book_decoration": {
+        "path": "public/art/book/birds.webp",
+        "git_blob_sha": "e1dbaf5ebe99eeb47d5a20673cd85af5188de33d",
+        "bytes": 10980
+      },
+      "ancient_oak": {
+        "path": "public/art/book/ancient-oak.webp",
+        "git_blob_sha": "12d215cb22f9a149459d7db6ab90eaffaf5c467c",
+        "bytes": 793666
+      },
+      "section_banner": {
+        "path": "public/art/book/leaves/banner.webp",
+        "git_blob_sha": "9a9c7a125373a76c1d9a24df3f047796ac0f5067",
+        "bytes": 63574
+      },
+      "reading_parchment": {
+        "path": "public/art/book/leaves/reading.webp",
+        "git_blob_sha": "17906e0c63cbbade8ddb42b17e70f8d480a9de98",
+        "bytes": 35748
+      },
+      "photo_frame": {
+        "path": "public/art/book/leaves/joints.webp",
+        "git_blob_sha": "f1b5785d0f5c9baa195ece4a6d1061ff4c6eb786",
+        "bytes": 13172
+      },
+      "photo_frame_crest": {
+        "path": "public/art/book/leaves/crest.webp",
+        "git_blob_sha": "0f86e18975d460014f23bd673f00aa61983d8044",
+        "bytes": 14794
+      },
+      "map": [
+        {
+          "path": "public/art/territory/grove-1254.avif",
+          "git_blob_sha": "d0619413f3b4f530cb70e595ec1ac77b7a1fb12d",
+          "bytes": 320415
+        },
+        {
+          "path": "public/art/territory/grove-960.avif",
+          "git_blob_sha": "c664a47a843f2fa8b72f4a8a2accc07a19f36e9c",
+          "bytes": 217289
+        },
+        {
+          "path": "public/art/territory/grove-640.avif",
+          "git_blob_sha": "7a9603856bc4b77cee58da0b76eb4d9409c0d42b",
+          "bytes": 104714
+        }
+      ],
+      "chapters": [
+        {
+          "path": "public/images/rublevka/book-opening-house.webp",
+          "git_blob_sha": "79b0cf3ed52290f9bc4300f82081b9d12038072e",
+          "bytes": 554748
+        },
+        {
+          "path": "public/images/rublevka/book-autumn-gazebo.webp",
+          "git_blob_sha": "5a4b2a7aa9395d3741b561bc1b97502a91569666",
+          "bytes": 612314
+        },
+        {
+          "path": "public/images/rublevka/book-golden-grove.webp",
+          "git_blob_sha": "b1fa700422d9cf1e34d21503f3f9a16ab73c1282",
+          "bytes": 655066
+        },
+        {
+          "path": "public/images/rublevka/book-events-banquet.png",
+          "git_blob_sha": "4a46e29741d8022414cbdd8eed1bf3bb0d74e480",
+          "bytes": 3706062
+        }
+      ]
+    }
+  },
+  "audit": {
+    "date": "2026-12-11",
+    "audited_commit": "a92c3d58d6a639a6ab5276a9b7335062fdf20311",
+    "original_comparison_base": "7869a3686f34c77a71ea32e1a7bd2425ad73f0cb",
+    "season_files": 32,
+    "unique_git_blobs": 25,
+    "blocked_provenance_count": 5,
+    "verified_by": "Git tree path, byte size and blob SHA matched for all 32; all seasonal paths listed; original files in protected directories and nonseasonal events art compared to base by path and blob SHA.",
+    "protected_original_files": 74,
+    "live_cms_verified": false,
+    "browser_integration_verified": false,
+    "sha256_note": "Stored SHA-256 values from earlier preparation; not all freshly recalculated in this audit."
   }
 }
