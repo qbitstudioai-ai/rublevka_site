@@ -1,3 +1,4 @@
+import "../../../events-original/app/grove-shell.css";
 import type { Metadata } from "next";
 
 import { HomeStory } from "@/components/home/home-story";

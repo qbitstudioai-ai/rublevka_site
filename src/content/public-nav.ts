@@ -1,19 +1,8 @@
-export const bookingHref = "/bronirovanie";
+import { bookingLink, navigationItems } from "../../events-original/lib/shared/public-navigation";
 
-export const publicNavigation = [
-  { label: "Проживание", href: "/prozhivanie", id: "prozhivanie" },
-  { label: "Беседки", href: "/besedki", id: "besedki" },
-  {
-    label: "Банкетные залы",
-    href: "/banketnye-zaly",
-    id: "banketnye-zaly",
-  },
-  { label: "Баня", href: "/banya", id: "banya" },
-  { label: "Услуги", href: "/uslugi", id: "uslugi" },
-  { label: "Мероприятия", href: "/meropriyatiya", id: "meropriyatiya" },
-  { label: "Карта комплекса", href: "/karta", id: "karta" },
-  { label: "Галерея", href: "/galereya", id: "galereya" },
-  { label: "Контакты", href: "/kontakty", id: "kontakty" },
-] as const;
+export { bookingLink, homeLink, navigationItems, navigationCurrent } from "../../events-original/lib/shared/public-navigation";
 
-export type PublicNavigationId = (typeof publicNavigation)[number]["id"];
+export const bookingHref = bookingLink.href;
+export const publicNavigation = navigationItems.flatMap<{ label: string; href: string }>(
+  (item) => "links" in item ? item.links : [item],
+);

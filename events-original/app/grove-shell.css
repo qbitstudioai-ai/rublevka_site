@@ -1,5 +1,5 @@
 /* Shared by both Next.js applications. Each shell provides its own asset URLs. */
-:is(.guest-guide, .public-site-shell) {
+:is(.guest-guide, .public-site-shell, .public-nav-book) {
   --grove-ground: #192a1b;
   --grove-ink: #2c190f;
   --grove-wine: #6f2025;
@@ -16,63 +16,122 @@
   --grove-shadow: 0 0.2rem 0.65rem #100a0659;
   --grove-gutter: clamp(0.75rem, 1.45vw, 1.75rem);
   --grove-header-gutter: clamp(0.35rem, 1.2vw, 1.2rem);
+  --grove-nav-height: 4.5rem;
+  --grove-nav-layer: 30;
+  --grove-nav-open-layer: 110;
+  --grove-nav-gap: clamp(0.65rem, 1.5vw, 1.35rem);
+  --grove-nav-padding: clamp(1rem, 2.1vw, 2.5rem);
+  --grove-nav-end: clamp(0.55rem, 0.7vw, 1rem);
+  --grove-nav-link-gap: clamp(0.25rem, 0.65vw, 0.8rem);
+  --grove-nav-inset: 0.7rem;
+  --grove-nav-target: 44px;
+  --grove-nav-radius: 1rem;
+  --grove-nav-panel-radius: 0.75rem;
+  --grove-nav-panel-padding: 0.35rem 0.7rem;
+  --grove-nav-stroke: 2px;
+  --grove-nav-focus: 3px solid var(--grove-focus);
+  --grove-nav-focus-offset: 3px;
+  --grove-nav-icon-width: 1.3rem;
+  --grove-nav-chevron-gap: 0.38rem;
+  --grove-nav-divider: 1px solid #a76c3266;
 }
 
-:is(.guide-bar, .public-site-header) {
+.guide-bar {
   container-type: inline-size;
   position: sticky;
-  z-index: 30;
+  z-index: var(--grove-nav-layer);
   top: 0;
   margin-inline: var(--grove-header-gutter);
   color: var(--grove-ink);
   background: var(--grove-paper);
   border: var(--grove-frame);
-  border-radius: 1rem;
+  border-radius: var(--grove-nav-radius);
   outline: var(--grove-rim);
   outline-offset: -1px;
   box-shadow: var(--grove-shadow);
 }
-:is(.guide-bar-inner, .public-site-header-inner) {
-  width: 100%;
-  min-height: 4.5rem;
+.guide-bar:has([aria-expanded="true"]) { z-index: var(--grove-nav-open-layer); }
+.guide-bar-inner {
+  min-height: var(--grove-nav-height);
   display: flex;
   align-items: center;
-  gap: clamp(0.65rem, 1.5vw, 1.35rem);
-  padding-inline: clamp(1rem, 2.1vw, 2.5rem) clamp(0.55rem, 0.7vw, 1rem);
+  gap: var(--grove-nav-gap);
+  padding-inline: var(--grove-nav-padding) var(--grove-nav-end);
 }
-:is(.guide-brand, .public-site-brand) {
+.guide-brand {
   flex: none;
-  padding-block: 0.7rem;
+  padding-block: var(--grove-nav-inset);
   color: var(--grove-wine) !important;
-  font: 400 clamp(2.2rem, 2.85vw, 3.375rem)/0.8 var(--grove-display);
+  font: 400 clamp(2.2rem, 2.85vw, 3.375rem)/0.95 var(--grove-display);
   letter-spacing: 0.015em;
   text-decoration: none;
 }
-:is(.wide-nav, .public-site-nav) {
+.public-nav-links {
   display: flex;
   flex: 1;
   align-items: center;
   justify-content: space-between;
-  min-width: 0;
-  gap: clamp(0.25rem, 0.65vw, 0.8rem);
+  gap: var(--grove-nav-link-gap);
 }
-:is(.wide-nav, .public-site-nav, .small-nav, .public-site-menu) a,
-:is(.small-nav, .public-site-menu) summary {
+.public-nav-links a,
+.public-nav-disclosure,
+.public-nav-toggle {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--grove-nav-target);
   color: var(--grove-ink);
   font: 500 clamp(0.95rem, 1.17vw, 1.2rem)/1.2 var(--grove-type);
   text-decoration: none;
 }
-:is(.wide-nav, .public-site-nav) a { white-space: nowrap; }
-:is(.wide-nav, .public-site-nav, .small-nav, .public-site-menu) a:is(:hover, [aria-current]) {
+.public-nav-links a:is(:hover, [aria-current]),
+.public-nav-disclosure:is(:hover, [data-current="true"]),
+.guide-brand[aria-current] {
   color: var(--grove-wine);
   text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.38em;
+  text-decoration-thickness: var(--grove-nav-stroke);
+  text-underline-offset: 0.32em;
 }
-:is(.guide-date, .public-site-booking),
+.public-nav-disclosure,
+.public-nav-toggle {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.public-nav-disclosure {
+  gap: var(--grove-nav-chevron-gap);
+  padding: 0;
+  text-align: start;
+}
+.public-nav-chevron {
+  flex: none;
+  width: 0.45em;
+  height: 0.45em;
+  margin-inline-end: 0.14em;
+  border: solid currentColor;
+  border-width: 0 var(--grove-nav-stroke) var(--grove-nav-stroke) 0;
+  transform: translateY(-0.14em) rotate(45deg);
+}
+.public-nav-disclosure[aria-expanded="true"] .public-nav-chevron {
+  transform: translateY(0.14em) rotate(225deg);
+}
+.public-nav-group { position: relative; }
+.public-nav-submenu {
+  display: grid;
+  gap: 0;
+}
+.public-nav-submenu[hidden] { display: none; }
+.guide-bar .public-nav-submenu {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: calc(-1 * var(--grove-nav-inset));
+  min-inline-size: max-content;
+  padding: var(--grove-nav-panel-padding);
+  background: var(--grove-paper);
+  border: var(--grove-frame);
+  border-radius: var(--grove-nav-panel-radius);
+  box-shadow: var(--grove-shadow);
+}
+.guide-date,
 .guest-guide .guide-action,
 .public-site-shell .button-primary {
   display: inline-flex;
@@ -90,38 +149,51 @@
   box-shadow: inset 0 0 0 1px #4f1118;
   transition: background-color 160ms ease;
 }
-:is(.guide-date, .public-site-booking) { flex: none; white-space: nowrap; }
-:is(.guide-date, .public-site-booking):hover,
+.guide-date { flex: none; white-space: nowrap; }
+.guide-date:hover,
 .guest-guide .guide-action:hover,
 .public-site-shell .button-primary:hover {
   background: var(--grove-wine-hover);
 }
-:is(.guide-bar, .public-site-header, .grove-footer) :focus-visible {
-  outline: 3px solid var(--grove-focus);
-  outline-offset: 3px;
+.guide-date[aria-current] {
+  outline: var(--grove-rim);
+  outline-offset: calc(-1 * var(--grove-nav-inset));
 }
-:is(.small-nav, .public-site-menu) { display: none; margin-inline-start: auto; }
-:is(.small-nav, .public-site-menu) summary {
-  gap: 0.55rem;
-  padding-inline: 0.35rem;
-  cursor: pointer;
-  list-style: none;
+:is(.guide-bar, .public-nav-book, .grove-footer) :focus-visible {
+  outline: var(--grove-nav-focus);
+  outline-offset: var(--grove-nav-focus-offset);
 }
-:is(.small-nav, .public-site-menu) summary::-webkit-details-marker { display: none; }
-:is(.guide-menu-icon, .public-site-menu-icon),
-:is(.guide-menu-icon, .public-site-menu-icon)::before,
-:is(.guide-menu-icon, .public-site-menu-icon)::after {
-  width: 1.3rem;
-  height: 2px;
+.public-nav-toggle { display: none; }
+.guide-menu-icon,
+.guide-menu-icon::before,
+.guide-menu-icon::after {
+  width: var(--grove-nav-icon-width);
+  height: var(--grove-nav-stroke);
   display: block;
   border-radius: 999px;
   background: currentColor;
 }
-:is(.guide-menu-icon, .public-site-menu-icon) { position: relative; }
-:is(.guide-menu-icon, .public-site-menu-icon)::before,
-:is(.guide-menu-icon, .public-site-menu-icon)::after { position: absolute; left: 0; content: ""; }
-:is(.guide-menu-icon, .public-site-menu-icon)::before { top: -0.38rem; }
-:is(.guide-menu-icon, .public-site-menu-icon)::after { top: 0.38rem; }
+.guide-menu-icon { position: relative; }
+.guide-menu-icon::before,
+.guide-menu-icon::after { position: absolute; left: 0; content: ""; }
+.guide-menu-icon::before { top: calc(-1 * var(--grove-nav-chevron-gap)); }
+.guide-menu-icon::after { top: var(--grove-nav-chevron-gap); }
+.public-nav-book { padding-block-start: var(--grove-nav-inset); }
+.public-nav-book .public-nav-links {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  column-gap: var(--grove-nav-inset);
+  align-items: start;
+}
+.public-nav-book :is(.public-nav-group, .public-nav-links > a) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.public-nav-book :is(a, .public-nav-disclosure) { overflow-wrap: anywhere; }
+.public-nav-book .public-nav-submenu {
+  padding-inline-start: var(--grove-nav-inset);
+  border-inline-start: var(--grove-nav-divider);
+}
 
 .grove-footer {
   --grove-footer-muted: #d5be91;
@@ -179,67 +251,77 @@
   gap: inherit;
 }
 
-@container (max-width: 82rem) {
-  :is(.wide-nav, .public-site-nav) { display: none; }
-  :is(.small-nav, .public-site-menu) { display: block; }
-  :is(.guide-date, .public-site-booking) { margin-inline-start: auto; }
-  :is(.small-nav, .public-site-menu) { margin-inline-start: 0; }
-  :is(.small-nav, .public-site-menu) nav {
+/* Container rem units follow text enlargement. */
+@container (width > 82rem) {
+  .guide-bar .public-nav-links { white-space: nowrap; }
+}
+@container (width <= 82rem) {
+  .guide-bar-inner { flex-wrap: wrap; }
+  .public-nav-toggle {
+    display: inline-flex;
+    justify-content: center;
+    min-width: var(--grove-nav-target);
+    margin-inline-start: auto;
+  }
+  .guide-bar-inner[data-menu-open="false"] .public-nav-links { display: none; }
+  .guide-bar .public-nav-links {
     position: absolute;
-    z-index: 4;
-    top: calc(100% - 0.45rem);
-    right: 0.45rem;
+    inset-block-start: 100%;
+    inset-inline-end: 0;
     display: grid;
-    width: min(23rem, calc(100vw - 1.4rem));
-    max-height: calc(100dvh - 5.5rem);
-    overflow-y: auto;
-    padding: 0.55rem 0.9rem 0.8rem;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 0;
+    width: min(23rem, 100cqw);
+    max-height: min(70dvh, 34rem, max(4rem, calc(100dvh - 2 * var(--grove-nav-height))));
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: var(--grove-nav-panel-padding);
     background: var(--grove-paper);
     border: var(--grove-frame);
-    border-radius: 0 0 0.75rem 0.75rem;
+    border-radius: 0 0 var(--grove-nav-panel-radius) var(--grove-nav-panel-radius);
     box-shadow: var(--grove-shadow);
   }
-  :is(.small-nav, .public-site-menu) a { padding-inline: 0.35rem; border-bottom: 1px solid #a76c3244; }
-  :is(.small-nav-date, .public-site-menu-booking) { font-weight: 700 !important; }
+  .guide-bar .public-nav-links a,
+  .guide-bar .public-nav-disclosure {
+    padding: 0.25rem var(--grove-nav-inset);
+    overflow-wrap: anywhere;
+    border-bottom: var(--grove-nav-divider);
+  }
+  .guide-bar .public-nav-disclosure { width: 100%; }
+  .guide-bar .public-nav-submenu {
+    position: static;
+    min-inline-size: 0;
+    padding: 0 0 0 var(--grove-nav-inset);
+    background: none;
+    border: 0;
+    border-inline-start: var(--grove-nav-divider);
+    border-radius: 0;
+    box-shadow: none;
+  }
 }
-/* Container rem units follow text enlargement; media-query rem units do not. */
-@container (max-width: 28rem) {
-  :is(.guide-bar-inner, .public-site-header-inner) { flex-wrap: wrap; padding-block: 0.3rem; }
-  :is(.guide-brand, .public-site-brand) { max-width: calc(100% - 54px); }
-  :is(.small-nav, .public-site-menu) { margin-inline-start: auto; }
-  :is(.guide-date, .public-site-booking) { white-space: normal; min-width: 0; }
+@container (width <= 33rem) {
+  .guide-bar-inner {
+    min-height: 4.1rem;
+    gap: 0.35rem;
+    padding: 0.25rem var(--grove-nav-inset);
+  }
+  .guide-brand { font-size: clamp(1.45rem, 7vw, 2.3rem); }
+  .guide-date {
+    min-height: var(--grove-nav-target);
+    padding: 0.45rem 0.55rem;
+    font-size: 0.84rem;
+    white-space: normal;
+  }
 }
-@container (max-width: 18rem) {
-  :is(.guide-date, .public-site-booking) { order: 3; flex-basis: 100%; margin: 0; }
+@container (width <= 18rem) {
+  .guide-brand { max-inline-size: calc(100% - var(--grove-nav-target) - 0.5rem); }
+  .guide-date { order: 3; flex: 1 0 100%; }
 }
 @media (max-width: 760px) {
   :is(.guest-guide, .public-site-shell) { --grove-header-gutter: 0rem; }
-  :is(.guide-bar-inner, .public-site-header-inner) {
-    min-height: 4.1rem;
-    gap: 0.45rem;
-    padding-inline: 0.7rem;
-  }
-  :is(.guide-brand, .public-site-brand) { font-size: clamp(1.45rem, 8vw, 2.3rem); }
-  :is(.guide-date, .public-site-booking) {
-    min-height: 44px;
-    padding: 0.55rem 0.65rem;
-    font-size: 0.84rem;
-  }
-  :is(.small-nav, .public-site-menu) summary { width: 44px; justify-content: center; padding: 0; }
-  :is(.small-nav, .public-site-menu) summary > span:not([aria-hidden]) {
-    position: absolute;
-    clip-path: inset(50%);
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-  }
   .grove-footer-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grove-footer-inner > * { min-width: 0; overflow-wrap: anywhere; }
   .grove-footer-brand { font-size: min(3rem, 10vw); }
   .grove-footer-inner > :first-child { grid-column: 1 / -1; }
-}
-@media (max-width: 374px) {
-  :is(.guide-brand, .public-site-brand) { font-size: clamp(1.45rem, 8vw, 1.85rem); }
-  :is(.guide-bar-inner, .public-site-header-inner) { gap: 0.3rem; }
-  :is(.guide-date, .public-site-booking) { padding-inline: 0.5rem; font-size: 0.8rem; }
 }

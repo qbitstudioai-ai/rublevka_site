@@ -16,11 +16,7 @@ import { guestRulesHref, guestRulesTitle, hasGuestRules } from "@/content/guest-
 import { mediaCatalog } from "@/content/media";
 import { miniAppHref } from "@/content/miniapp";
 import { accommodationHref } from "@/content/stay-request";
-import {
-  bookingHref,
-  publicNavigation,
-  type PublicNavigationId,
-} from "@/content/public-nav";
+import { bookingHref } from "@/content/public-nav";
 import { partnersPath, partnersTitle } from "@/server/cms/partners";
 import { MediaFrame } from "../ui/media-frame";
 import { BookReturn } from "./book-return";
@@ -29,55 +25,10 @@ import { accommodationSummary } from "./accommodation-facts";
 import { blogPath, blogTitle } from "@/content/blog";
 import { GroveFooter } from "../../../events-original/components/GroveFooter";
 
-type GuideLocation = PublicNavigationId;
+import { PublicNavigation as GuideHeader } from "../../../events-original/components/PublicNavigation";
 
-function SectionLinks({ current }: { current?: GuideLocation }) {
-  return (
-    <>
-      {publicNavigation.map((item) =>
-        item.id === "meropriyatiya" ? (
-          <a key={item.id} href={item.href}>{item.label}</a>
-        ) : (
-          <Link
-            key={item.id}
-            href={item.href}
-            aria-current={item.id === current ? "page" : undefined}
-            prefetch={item.id === "karta" ? false : undefined}
-          >
-            {item.label}
-          </Link>
-        ),
-      )}
-    </>
-  );
-}
-export function GuideHeader({ id }: { id?: GuideLocation }) {
-  return (
-    <header className="guide-bar">
-      <div className="guide-bar-inner">
-        <Link className="guide-brand" href="/" aria-label="Рублевка — главная">
-          Рублевка
-        </Link>
-        <nav className="wide-nav" aria-label="Разделы комплекса">
-          <SectionLinks current={id} />
-        </nav>
-        <Link href={bookingHref} className="guide-date">
-          Выбрать даты
-        </Link>
-        <details className="small-nav">
-          <summary>
-            <span>Меню</span>
-            <span className="guide-menu-icon" aria-hidden="true" />
-          </summary>
-          <nav aria-label="Разделы комплекса">
-            <Link className="small-nav-date" href={bookingHref}>Выбрать даты проживания</Link>
-            <SectionLinks current={id} />
-          </nav>
-        </details>
-      </div>
-    </header>
-  );
-}
+export { GuideHeader };
+
 export function GuestAction({
   action,
   contact,
@@ -285,7 +236,7 @@ export function GuestGuide({
       <a className="guide-skip" href="#guest-content">
         К содержанию
       </a>
-      {!mini && <GuideHeader id={id} />}
+      {!mini && <GuideHeader />}
       <main className="guide-body" id="guest-content">
         <GuidePageHeading page={page} catalog={catalog} lodging={lodging} intro={intro} banner={banner} actions={!banner && actions}>
           {!banner && !lodging && !mini && <BookReturn />}

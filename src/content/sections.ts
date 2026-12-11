@@ -1,4 +1,3 @@
-// Compact navigation data is also used by the book's client-side contents dialog.
 export const sections = {
   prozhivanie: "Проживание",
   besedki: "Беседки",

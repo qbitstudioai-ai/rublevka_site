@@ -1,9 +1,8 @@
 "use client";
 
 import { useCallback, useRef, useState, useEffect } from "react";
-import Link from "next/link";
 import type { BookChapter } from "./book-page";
-import { sections, sectionIds } from "@/content/sections";
+import { PublicNavigation } from "../../../events-original/components/PublicNavigation";
 import { rememberChapter } from "../guide/book-return";
 import { BookDialog } from "./book-dialog";
 import { BookCover, type BookEntryState } from "./book-cover";
@@ -157,33 +156,10 @@ export function StoryBook({ chapters }: { chapters: readonly BookChapter[] }) {
               </li>
             ))}
           </ol>
-          <nav className="book-sections" aria-label="Разделы комплекса">
-            <Link
-              href="/bronirovanie"
-              onClick={() => rememberChapter(chapters[current].id)}
-            >
-              Выбрать даты
-            </Link>
-            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- The mounted events app owns its own router. */}
-            <a
-              href="/meropriyatiya"
-              onClick={() => rememberChapter(chapters[current].id)}
-            >
-              Мероприятия
-            </a>
-            <Link href="/karta" prefetch={false} onClick={() => rememberChapter(chapters[current].id)}>
-              Карта комплекса
-            </Link>
-            {sectionIds.map((id) => (
-              <Link
-                key={id}
-                href={"/" + id}
-                onClick={() => rememberChapter(chapters[current].id)}
-              >
-                {sections[id]}
-              </Link>
-            ))}
-          </nav>
+          <PublicNavigation book onNavigate={() => {
+            rememberChapter(chapters[current].id);
+            closePanel();
+          }} />
         </BookDialog>
       )}
     </main>

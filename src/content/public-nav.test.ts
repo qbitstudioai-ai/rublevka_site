@@ -1,22 +1,36 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { bookingHref, publicNavigation } from "./public-nav";
+import { bookingLink, homeLink, navigationItems, navigationCurrent } from "./public-nav";
 
-test("public navigation keeps the approved guest journey order", () => {
-  assert.deepEqual(
-    publicNavigation.map(({ label, href }) => [label, href]),
-    [
-      ["Проживание", "/prozhivanie"],
-      ["Беседки", "/besedki"],
-      ["Банкетные залы", "/banketnye-zaly"],
-      ["Баня", "/banya"],
-      ["Услуги", "/uslugi"],
-      ["Мероприятия", "/meropriyatiya"],
-      ["Карта комплекса", "/karta"],
-      ["Галерея", "/galereya"],
-      ["Контакты", "/kontakty"],
-    ],
-  );
-  assert.equal(bookingHref, "/bronirovanie");
+test("public menu has the approved order, labels and destinations", () => {
+  assert.deepEqual([homeLink, ...navigationItems, bookingLink], [
+    { label: "РУБЛЕВКА", href: "/" },
+    { label: "Проживание", href: "/prozhivanie" },
+    {
+      label: "Инфраструктура комплекса",
+      links: [
+        { label: "Беседки", href: "/besedki" },
+        { label: "Банкетные залы", href: "/banketnye-zaly" },
+        { label: "Баня", href: "/banya" },
+        { label: "Услуги", href: "/uslugi" },
+        { label: "Карта комплекса", href: "/karta" },
+      ],
+    },
+    { label: "Мероприятия", href: "/meropriyatiya" },
+    { label: "Галерея", href: "/galereya" },
+    { label: "Блог Рублевки", href: "/blog" },
+    { label: "Контакты", href: "/kontakty" },
+    { label: "ВЫБРАТЬ ДАТЫ", href: "/bronirovanie" },
+  ]);
+});
+
+test("marks only the page or the enclosing section as current", () => {
+  assert.equal(navigationCurrent("/blog", "/blog"), "page");
+  assert.equal(navigationCurrent("/blog/", "/blog"), "page");
+  assert.equal(navigationCurrent("/blog/zapiska", "/blog"), "location");
+  assert.equal(navigationCurrent("/banketnye-zaly/zal", "/banketnye-zaly"), "location");
+  assert.equal(navigationCurrent("/meropriyatiya/event/tur", "/meropriyatiya"), "location");
+  assert.equal(navigationCurrent("/blogger", "/blog"), undefined);
+  assert.equal(navigationCurrent("/blog", "/"), undefined);
 });

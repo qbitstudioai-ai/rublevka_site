@@ -60,7 +60,7 @@ export async function GuideObjectPage({ section, id, mini = false }: ObjectRoute
   return (
     <div className={!mini ? "guest-guide storybook" : "guest-guide"}>
       <a className="guide-skip" href="#guest-content">К содержанию</a>
-      {!mini && <GuideHeader id={object.section} />}
+      {!mini && <GuideHeader />}
       <main className="guide-body lodging-profile" id="guest-content">
         <div className="lodging-profile-title">
           <Link className="back-to-book" href={mini ? miniAppHref(catalogHref) : catalogHref}>← {backLabel}</Link>

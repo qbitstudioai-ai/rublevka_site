@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { bookingHref, publicNavigation } from "@/content/public-nav";
 import { miniAppHref } from "@/content/miniapp";
-import { blogPath, blogTitle } from "@/content/blog";
 import { catalogAsset, catalogFor, publicContent } from "@/server/cms/public";
 import { MediaFrame } from "@/components/ui/media-frame";
 import { partnersPath, partnersTitle } from "@/server/cms/partners";
@@ -22,10 +21,9 @@ export async function MiniAppHome() {
         </div>
       </header>
       <nav className="mini-directory" aria-label="Разделы комплекса">
-        {publicNavigation.filter(({ id }) => id !== "karta" && id !== "meropriyatiya").map(({ id, href, label }) => (
-          <Link key={id} href={miniAppHref(href)} prefetch={false}>{label}<span aria-hidden="true">→</span></Link>
+        {publicNavigation.filter(({ href }) => href !== "/karta" && href !== "/meropriyatiya").map(({ href, label }) => (
+          <Link key={href} href={miniAppHref(href)} prefetch={false}>{label}<span aria-hidden="true">→</span></Link>
         ))}
-        <Link href={miniAppHref(blogPath)}>{blogTitle}<span aria-hidden="true">→</span></Link>
         <Link href={miniAppHref(partnersPath)}>{partnersTitle}<span aria-hidden="true">→</span></Link>
       </nav>
       <footer className="mini-legal-links">

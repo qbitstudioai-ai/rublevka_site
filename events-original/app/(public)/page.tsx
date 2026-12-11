@@ -31,7 +31,7 @@ export default async function Home() {
 
   return (
     <div className="public-site-shell">
-      <PublicSiteHeader onIndex />
+      <PublicSiteHeader />
       <main>
         <header className="events-hero" aria-labelledby="events-title">
           <div className="events-hero-inner">
