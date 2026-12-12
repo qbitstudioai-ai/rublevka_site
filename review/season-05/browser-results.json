@@ -1,0 +1,69 @@
+{
+  "origin": "http://127.0.0.1:3880",
+  "browser": "Playwright Chromium",
+  "viewports": [
+    "1440 × 1000",
+    "390 × 844"
+  ],
+  "checks": [
+    "Миграция поверх SEASON-04.1 и повторный запуск сохраняют все существующие документы CMS",
+    "Гость перенаправлен на вход, редактор получает 404",
+    "Шаблон всех 8 разделов desktop — 1440 × 528",
+    "Шаблон всех 8 разделов mobile — 390 × 234",
+    "Выбор из медиатеки, загрузка, оригинал, конфликт редакций, черновик и публикация",
+    "Подменён только источник подложки. SVG viewBox, область, контур, остальные слои и фильтр проверены",
+    "Все четыре сезона, частичная матрица, резервы, блог, книга, встроенная афиша и Network",
+    "Замена, удаление привязки, восстановление, перезапуск, журнал и сохранность остальных документов"
+  ],
+  "mapGeometry": {
+    "viewBox": "-34 -20 974 902",
+    "frame": [
+      [
+        "x",
+        "0"
+      ],
+      [
+        "y",
+        "0"
+      ],
+      [
+        "width",
+        "906"
+      ],
+      [
+        "height",
+        "876"
+      ]
+    ],
+    "layersUnchanged": true
+  },
+  "consoleErrors": [],
+  "seasonalImageRequests": {
+    "summer-draft:/besedki": [],
+    "summer:/besedki": [
+      "/cms-media/a6d87ad65a5a424a35356532a6217a57fd73293d9205e8be4e862bce2eb830c3.webp"
+    ],
+    "summer-mobile:/besedki": [
+      "/cms-media/a6d87ad65a5a424a35356532a6217a57fd73293d9205e8be4e862bce2eb830c3.webp"
+    ],
+    "summer:/prozhivanie": [],
+    "summer:/karta": [
+      "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+    ],
+    "spring:/besedki": [],
+    "autumn:/besedki": [],
+    "winter:/besedki": [
+      "/cms-media/f6b3d7516423666a6a94c38836ef3aa337e37adb4438731480d71ba459c646bc.webp"
+    ],
+    "summer-edited-draft:/besedki": [
+      "/cms-media/a6d87ad65a5a424a35356532a6217a57fd73293d9205e8be4e862bce2eb830c3.webp"
+    ],
+    "summer-replaced:/besedki": [],
+    "summer-restored:/besedki": [
+      "/cms-media/a6d87ad65a5a424a35356532a6217a57fd73293d9205e8be4e862bce2eb830c3.webp"
+    ],
+    "summer-restarted:/besedki": [
+      "/cms-media/a6d87ad65a5a424a35356532a6217a57fd73293d9205e8be4e862bce2eb830c3.webp"
+    ]
+  }
+}

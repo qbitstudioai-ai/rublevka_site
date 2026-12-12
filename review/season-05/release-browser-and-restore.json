@@ -1,0 +1,3162 @@
+{
+  "candidate": "be179e1f7c57f8aee505bdafd2704595ef287786",
+  "rollback": "bbed9fa9618e1d461fcf53f269fe3961febdac78",
+  "migratedDocuments": 13,
+  "migrationCount": 17,
+  "viewports": [
+    1440,
+    390
+  ],
+  "checks": [
+    "Drizzle 0016 applied once and all prior media editions preserved",
+    "All 36 cells work, 144 page/viewport image checks with no inactive URLs",
+    "Every map cell independently selected; fallback and SVG layout checked in both shells",
+    "Stock backup recovered PostgreSQL editions, SQLite and all 33 real seasonal files",
+    "Exact SEASON-04.1 rolled back on restored data and candidate reapplied without data changes"
+  ],
+  "consoleErrors": [],
+  "blockedExternalOrigins": [
+    "https://telegram.org"
+  ],
+  "mapGeometry": {
+    "390:/karta": {
+      "viewBox": "-34 -20 974 902",
+      "frame": [
+        [
+          "x",
+          "0"
+        ],
+        [
+          "y",
+          "0"
+        ],
+        [
+          "width",
+          "906"
+        ],
+        [
+          "height",
+          "876"
+        ]
+      ],
+      "hash": "1528b04aeff0561fe9d057506479be7f95aa5599c52c4fd1d60b801c535d54f4"
+    },
+    "1440:/karta": {
+      "viewBox": "-34 -20 974 902",
+      "frame": [
+        [
+          "x",
+          "0"
+        ],
+        [
+          "y",
+          "0"
+        ],
+        [
+          "width",
+          "906"
+        ],
+        [
+          "height",
+          "876"
+        ]
+      ],
+      "hash": "1528b04aeff0561fe9d057506479be7f95aa5599c52c4fd1d60b801c535d54f4"
+    },
+    "390:/miniapp/karta": {
+      "viewBox": "-34 -20 974 902",
+      "frame": [
+        [
+          "x",
+          "0"
+        ],
+        [
+          "y",
+          "0"
+        ],
+        [
+          "width",
+          "906"
+        ],
+        [
+          "height",
+          "876"
+        ]
+      ],
+      "hash": "1528b04aeff0561fe9d057506479be7f95aa5599c52c4fd1d60b801c535d54f4"
+    },
+    "1440:/miniapp/karta": {
+      "viewBox": "-34 -20 974 902",
+      "frame": [
+        [
+          "x",
+          "0"
+        ],
+        [
+          "y",
+          "0"
+        ],
+        [
+          "width",
+          "906"
+        ],
+        [
+          "height",
+          "876"
+        ]
+      ],
+      "hash": "1528b04aeff0561fe9d057506479be7f95aa5599c52c4fd1d60b801c535d54f4"
+    }
+  },
+  "selectedCells": {
+    "prozhivanie": {
+      "spring": "/cms-media/abd373db1a14f1abcf90e28e752fefb42a53da589efb4c835adbae36d60b776c.webp",
+      "summer": "/cms-media/0805f75a3088a1abe08c02da5c5eb02ced1ab92b7b87c5950fcb0574a3fa57d0.webp",
+      "autumn": "/cms-media/d7fa0e08f8bd22b550bc30811067043f47e0097eefccd3d592b1f15f9f04b91d.webp",
+      "winter": "/cms-media/4d1567b9efc38c758ee657fd2b15200aa8670e1ceb9c93b0cd182c81defc278d.webp"
+    },
+    "besedki": {
+      "spring": "/cms-media/15f3fed50aaa333b99b28c314aee21701fae2b406ef70f654de1bd5671a98b1d.webp",
+      "summer": "/cms-media/b255b1bf82342b6c5f318ff919c5079aaf0f9854bf8f133c0ac011a2857c84e9.webp",
+      "autumn": "/cms-media/67523dfd1270f996651cafa34ee8d36c612f5dffb2ab57b134f593ba113b55b8.webp",
+      "winter": "/cms-media/3f5fe422e60085fc984f9b3b0da8ef73c8d3cc4bf0f71481cac947b74e35a7d8.webp"
+    },
+    "banketnye-zaly": {
+      "spring": "/cms-media/e6c8bd6f9468885c6834ac62c89d75f65ca45fc9b2399a2cd0108cb2df2cf089.webp",
+      "summer": "/cms-media/4569a87556f4c8baf6ade72a8a651c324939cd36e6b6ca708646cf1453e38d2b.webp",
+      "autumn": "/cms-media/42ede2e8f3a5a63f441be53f2fcdf5e3357c85bb342e4987a6c16b4226e77bce.webp",
+      "winter": "/cms-media/cce1861236507c5b89e832ee26e7f61f19610bf57eed1cf1d274cb17026215e1.webp"
+    },
+    "banya": {
+      "spring": "/cms-media/63260a6d00005329453f8a97b0f19691576f857815dfa8838e05536668eb5d73.webp",
+      "summer": "/cms-media/7f42f3fb45e1da7142bbd1b41278a96a77d1103a15bf4df13000d2d6ba7c5f74.webp",
+      "autumn": "/cms-media/61d1bfc6679d274f8198db1d021a86ecc30359f71b2f00a15648413daab17c98.webp",
+      "winter": "/cms-media/327e11a6c31b120aa0e99ee4a83c05b1fab6d617b8050dcfd64c03f990ae1fd8.webp"
+    },
+    "uslugi": {
+      "spring": "/cms-media/de83dc91731b7716414d32034da524157a9789133e3e700fbf6784fd81d146b2.webp",
+      "summer": "/cms-media/e12f4008b02b20c6b464c99f12f6f2e36d5660241462ef083e336a8384a6fb74.webp",
+      "autumn": "/cms-media/88129933143d04a16390c6930e842dc4dc6b056ec214f1aade5343963c0d0ed8.webp",
+      "winter": "/cms-media/5ec0a08ba0130299abebe0fc3a31e746c3c7d1e6937690583b2bf21f0c6d4d5d.webp"
+    },
+    "galereya": {
+      "spring": "/cms-media/6531f55fba17364f8eca343f4ebd83206e07692bcdce604a7caeafcf2304d38c.webp",
+      "summer": "/cms-media/52e685363c9cd13bd89f835ecaccc772ff97f490f5eedd62c9f35465945b9471.webp",
+      "autumn": "/cms-media/66db2efac2527c6d03bf8f3544c97dad6dd9f8c79800f6ce7865f5257411e921.webp",
+      "winter": "/cms-media/9899a8a551ac131328cf5fe32bec9518b5657bd361800895f510691d7983da67.webp"
+    },
+    "kontakty": {
+      "spring": "/cms-media/9308a7be363716403db89bfcd188ee5082833241263560e55ff9f6cef7109f82.webp",
+      "summer": "/cms-media/925561887bcc973899bf33f45ec7f87be808958f7a033f658e521ec4cbb56ee3.webp",
+      "autumn": "/cms-media/21203a3271f4b1b7de051777b8bdfe724708b231487eab35be09ce5fba14dec8.webp",
+      "winter": "/cms-media/8927054a649ec0ae957f8e1191879744eacb442053e861f88ec454be294dbbdd.webp"
+    },
+    "partnery": {
+      "spring": "/cms-media/f6b3d7516423666a6a94c38836ef3aa337e37adb4438731480d71ba459c646bc.webp",
+      "summer": "/cms-media/a6d87ad65a5a424a35356532a6217a57fd73293d9205e8be4e862bce2eb830c3.webp",
+      "autumn": "/cms-media/4aa1d53db1e32dea4e41e68c548ff593265323ee918f222407fcbbc92ba8ebb0.webp",
+      "winter": "/cms-media/7b0b637e91b514e878361bbb4d0e14464a865638104f2a81fe1c14a71211809c.webp"
+    },
+    "map": {
+      "spring": "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp",
+      "summer": "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp",
+      "autumn": "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp",
+      "winter": "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+    }
+  },
+  "requests": [
+    {
+      "phase": "baseline",
+      "width": 390,
+      "route": "/prozhivanie",
+      "season": "auto",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "baseline",
+      "width": 1440,
+      "route": "/prozhivanie",
+      "season": "auto",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "baseline",
+      "width": 390,
+      "route": "/besedki",
+      "season": "auto",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "baseline",
+      "width": 1440,
+      "route": "/besedki",
+      "season": "auto",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "baseline",
+      "width": 390,
+      "route": "/banketnye-zaly",
+      "season": "auto",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "baseline",
+      "width": 1440,
+      "route": "/banketnye-zaly",
+      "season": "auto",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "baseline",
+      "width": 390,
+      "route": "/banya",
+      "season": "auto",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "baseline",
+      "width": 1440,
+      "route": "/banya",
+      "season": "auto",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "baseline",
+      "width": 390,
+      "route": "/uslugi",
+      "season": "auto",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "baseline",
+      "width": 1440,
+      "route": "/uslugi",
+      "season": "auto",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "baseline",
+      "width": 390,
+      "route": "/galereya",
+      "season": "auto",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "baseline",
+      "width": 390,
+      "route": "/kontakty",
+      "season": "auto",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "baseline",
+      "width": 1440,
+      "route": "/galereya",
+      "season": "auto",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "baseline",
+      "width": 390,
+      "route": "/partnery",
+      "season": "auto",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "baseline",
+      "width": 1440,
+      "route": "/kontakty",
+      "season": "auto",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "baseline",
+      "width": 1440,
+      "route": "/partnery",
+      "season": "auto",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "baseline",
+      "width": 390,
+      "route": "/karta",
+      "season": "auto",
+      "rendered": "/art/territory/grove-640.avif",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "baseline",
+      "width": 390,
+      "route": "/miniapp/prozhivanie",
+      "season": "auto",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "baseline",
+      "width": 1440,
+      "route": "/karta",
+      "season": "auto",
+      "rendered": "/art/territory/grove-1254.avif",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "baseline",
+      "width": 390,
+      "route": "/miniapp/besedki",
+      "season": "auto",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "baseline",
+      "width": 390,
+      "route": "/miniapp/banketnye-zaly",
+      "season": "auto",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "baseline",
+      "width": 1440,
+      "route": "/miniapp/prozhivanie",
+      "season": "auto",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "baseline",
+      "width": 390,
+      "route": "/miniapp/banya",
+      "season": "auto",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "baseline",
+      "width": 1440,
+      "route": "/miniapp/besedki",
+      "season": "auto",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "baseline",
+      "width": 390,
+      "route": "/miniapp/uslugi",
+      "season": "auto",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "baseline",
+      "width": 1440,
+      "route": "/miniapp/banketnye-zaly",
+      "season": "auto",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "baseline",
+      "width": 390,
+      "route": "/miniapp/galereya",
+      "season": "auto",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "baseline",
+      "width": 1440,
+      "route": "/miniapp/banya",
+      "season": "auto",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "baseline",
+      "width": 390,
+      "route": "/miniapp/kontakty",
+      "season": "auto",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "baseline",
+      "width": 1440,
+      "route": "/miniapp/uslugi",
+      "season": "auto",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "baseline",
+      "width": 390,
+      "route": "/miniapp/partnery",
+      "season": "auto",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "baseline",
+      "width": 1440,
+      "route": "/miniapp/galereya",
+      "season": "auto",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "baseline",
+      "width": 390,
+      "route": "/miniapp/karta",
+      "season": "auto",
+      "rendered": "/art/territory/grove-640.avif",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "baseline",
+      "width": 1440,
+      "route": "/miniapp/kontakty",
+      "season": "auto",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "baseline",
+      "width": 1440,
+      "route": "/miniapp/partnery",
+      "season": "auto",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "baseline",
+      "width": 1440,
+      "route": "/miniapp/karta",
+      "season": "auto",
+      "rendered": "/art/territory/grove-1254.avif",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/prozhivanie",
+      "season": "spring",
+      "rendered": "/cms-media/abd373db1a14f1abcf90e28e752fefb42a53da589efb4c835adbae36d60b776c.webp",
+      "seasonalNetwork": [
+        "/cms-media/abd373db1a14f1abcf90e28e752fefb42a53da589efb4c835adbae36d60b776c.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/abd373db1a14f1abcf90e28e752fefb42a53da589efb4c835adbae36d60b776c.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/prozhivanie",
+      "season": "spring",
+      "rendered": "/cms-media/abd373db1a14f1abcf90e28e752fefb42a53da589efb4c835adbae36d60b776c.webp",
+      "seasonalNetwork": [
+        "/cms-media/abd373db1a14f1abcf90e28e752fefb42a53da589efb4c835adbae36d60b776c.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/abd373db1a14f1abcf90e28e752fefb42a53da589efb4c835adbae36d60b776c.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/besedki",
+      "season": "spring",
+      "rendered": "/cms-media/15f3fed50aaa333b99b28c314aee21701fae2b406ef70f654de1bd5671a98b1d.webp",
+      "seasonalNetwork": [
+        "/cms-media/15f3fed50aaa333b99b28c314aee21701fae2b406ef70f654de1bd5671a98b1d.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/15f3fed50aaa333b99b28c314aee21701fae2b406ef70f654de1bd5671a98b1d.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/besedki",
+      "season": "spring",
+      "rendered": "/cms-media/15f3fed50aaa333b99b28c314aee21701fae2b406ef70f654de1bd5671a98b1d.webp",
+      "seasonalNetwork": [
+        "/cms-media/15f3fed50aaa333b99b28c314aee21701fae2b406ef70f654de1bd5671a98b1d.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/15f3fed50aaa333b99b28c314aee21701fae2b406ef70f654de1bd5671a98b1d.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/banketnye-zaly",
+      "season": "spring",
+      "rendered": "/cms-media/e6c8bd6f9468885c6834ac62c89d75f65ca45fc9b2399a2cd0108cb2df2cf089.webp",
+      "seasonalNetwork": [
+        "/cms-media/e6c8bd6f9468885c6834ac62c89d75f65ca45fc9b2399a2cd0108cb2df2cf089.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/e6c8bd6f9468885c6834ac62c89d75f65ca45fc9b2399a2cd0108cb2df2cf089.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/banketnye-zaly",
+      "season": "spring",
+      "rendered": "/cms-media/e6c8bd6f9468885c6834ac62c89d75f65ca45fc9b2399a2cd0108cb2df2cf089.webp",
+      "seasonalNetwork": [
+        "/cms-media/e6c8bd6f9468885c6834ac62c89d75f65ca45fc9b2399a2cd0108cb2df2cf089.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/e6c8bd6f9468885c6834ac62c89d75f65ca45fc9b2399a2cd0108cb2df2cf089.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/banya",
+      "season": "spring",
+      "rendered": "/cms-media/63260a6d00005329453f8a97b0f19691576f857815dfa8838e05536668eb5d73.webp",
+      "seasonalNetwork": [
+        "/cms-media/63260a6d00005329453f8a97b0f19691576f857815dfa8838e05536668eb5d73.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/63260a6d00005329453f8a97b0f19691576f857815dfa8838e05536668eb5d73.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/banya",
+      "season": "spring",
+      "rendered": "/cms-media/63260a6d00005329453f8a97b0f19691576f857815dfa8838e05536668eb5d73.webp",
+      "seasonalNetwork": [
+        "/cms-media/63260a6d00005329453f8a97b0f19691576f857815dfa8838e05536668eb5d73.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/63260a6d00005329453f8a97b0f19691576f857815dfa8838e05536668eb5d73.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/uslugi",
+      "season": "spring",
+      "rendered": "/cms-media/de83dc91731b7716414d32034da524157a9789133e3e700fbf6784fd81d146b2.webp",
+      "seasonalNetwork": [
+        "/cms-media/de83dc91731b7716414d32034da524157a9789133e3e700fbf6784fd81d146b2.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/de83dc91731b7716414d32034da524157a9789133e3e700fbf6784fd81d146b2.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/uslugi",
+      "season": "spring",
+      "rendered": "/cms-media/de83dc91731b7716414d32034da524157a9789133e3e700fbf6784fd81d146b2.webp",
+      "seasonalNetwork": [
+        "/cms-media/de83dc91731b7716414d32034da524157a9789133e3e700fbf6784fd81d146b2.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/de83dc91731b7716414d32034da524157a9789133e3e700fbf6784fd81d146b2.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/galereya",
+      "season": "spring",
+      "rendered": "/cms-media/6531f55fba17364f8eca343f4ebd83206e07692bcdce604a7caeafcf2304d38c.webp",
+      "seasonalNetwork": [
+        "/cms-media/6531f55fba17364f8eca343f4ebd83206e07692bcdce604a7caeafcf2304d38c.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/6531f55fba17364f8eca343f4ebd83206e07692bcdce604a7caeafcf2304d38c.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/galereya",
+      "season": "spring",
+      "rendered": "/cms-media/6531f55fba17364f8eca343f4ebd83206e07692bcdce604a7caeafcf2304d38c.webp",
+      "seasonalNetwork": [
+        "/cms-media/6531f55fba17364f8eca343f4ebd83206e07692bcdce604a7caeafcf2304d38c.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/6531f55fba17364f8eca343f4ebd83206e07692bcdce604a7caeafcf2304d38c.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/kontakty",
+      "season": "spring",
+      "rendered": "/cms-media/9308a7be363716403db89bfcd188ee5082833241263560e55ff9f6cef7109f82.webp",
+      "seasonalNetwork": [
+        "/cms-media/9308a7be363716403db89bfcd188ee5082833241263560e55ff9f6cef7109f82.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/9308a7be363716403db89bfcd188ee5082833241263560e55ff9f6cef7109f82.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/kontakty",
+      "season": "spring",
+      "rendered": "/cms-media/9308a7be363716403db89bfcd188ee5082833241263560e55ff9f6cef7109f82.webp",
+      "seasonalNetwork": [
+        "/cms-media/9308a7be363716403db89bfcd188ee5082833241263560e55ff9f6cef7109f82.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/9308a7be363716403db89bfcd188ee5082833241263560e55ff9f6cef7109f82.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/partnery",
+      "season": "spring",
+      "rendered": "/cms-media/f6b3d7516423666a6a94c38836ef3aa337e37adb4438731480d71ba459c646bc.webp",
+      "seasonalNetwork": [
+        "/cms-media/f6b3d7516423666a6a94c38836ef3aa337e37adb4438731480d71ba459c646bc.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/f6b3d7516423666a6a94c38836ef3aa337e37adb4438731480d71ba459c646bc.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/partnery",
+      "season": "spring",
+      "rendered": "/cms-media/f6b3d7516423666a6a94c38836ef3aa337e37adb4438731480d71ba459c646bc.webp",
+      "seasonalNetwork": [
+        "/cms-media/f6b3d7516423666a6a94c38836ef3aa337e37adb4438731480d71ba459c646bc.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/f6b3d7516423666a6a94c38836ef3aa337e37adb4438731480d71ba459c646bc.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/karta",
+      "season": "spring",
+      "rendered": "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp",
+      "seasonalNetwork": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/karta",
+      "season": "spring",
+      "rendered": "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp",
+      "seasonalNetwork": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/miniapp/prozhivanie",
+      "season": "spring",
+      "rendered": "/cms-media/abd373db1a14f1abcf90e28e752fefb42a53da589efb4c835adbae36d60b776c.webp",
+      "seasonalNetwork": [
+        "/cms-media/abd373db1a14f1abcf90e28e752fefb42a53da589efb4c835adbae36d60b776c.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/abd373db1a14f1abcf90e28e752fefb42a53da589efb4c835adbae36d60b776c.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/miniapp/prozhivanie",
+      "season": "spring",
+      "rendered": "/cms-media/abd373db1a14f1abcf90e28e752fefb42a53da589efb4c835adbae36d60b776c.webp",
+      "seasonalNetwork": [
+        "/cms-media/abd373db1a14f1abcf90e28e752fefb42a53da589efb4c835adbae36d60b776c.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/abd373db1a14f1abcf90e28e752fefb42a53da589efb4c835adbae36d60b776c.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/miniapp/besedki",
+      "season": "spring",
+      "rendered": "/cms-media/15f3fed50aaa333b99b28c314aee21701fae2b406ef70f654de1bd5671a98b1d.webp",
+      "seasonalNetwork": [
+        "/cms-media/15f3fed50aaa333b99b28c314aee21701fae2b406ef70f654de1bd5671a98b1d.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/15f3fed50aaa333b99b28c314aee21701fae2b406ef70f654de1bd5671a98b1d.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/miniapp/besedki",
+      "season": "spring",
+      "rendered": "/cms-media/15f3fed50aaa333b99b28c314aee21701fae2b406ef70f654de1bd5671a98b1d.webp",
+      "seasonalNetwork": [
+        "/cms-media/15f3fed50aaa333b99b28c314aee21701fae2b406ef70f654de1bd5671a98b1d.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/15f3fed50aaa333b99b28c314aee21701fae2b406ef70f654de1bd5671a98b1d.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/miniapp/banketnye-zaly",
+      "season": "spring",
+      "rendered": "/cms-media/e6c8bd6f9468885c6834ac62c89d75f65ca45fc9b2399a2cd0108cb2df2cf089.webp",
+      "seasonalNetwork": [
+        "/cms-media/e6c8bd6f9468885c6834ac62c89d75f65ca45fc9b2399a2cd0108cb2df2cf089.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/e6c8bd6f9468885c6834ac62c89d75f65ca45fc9b2399a2cd0108cb2df2cf089.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/miniapp/banketnye-zaly",
+      "season": "spring",
+      "rendered": "/cms-media/e6c8bd6f9468885c6834ac62c89d75f65ca45fc9b2399a2cd0108cb2df2cf089.webp",
+      "seasonalNetwork": [
+        "/cms-media/e6c8bd6f9468885c6834ac62c89d75f65ca45fc9b2399a2cd0108cb2df2cf089.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/e6c8bd6f9468885c6834ac62c89d75f65ca45fc9b2399a2cd0108cb2df2cf089.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/miniapp/banya",
+      "season": "spring",
+      "rendered": "/cms-media/63260a6d00005329453f8a97b0f19691576f857815dfa8838e05536668eb5d73.webp",
+      "seasonalNetwork": [
+        "/cms-media/63260a6d00005329453f8a97b0f19691576f857815dfa8838e05536668eb5d73.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/63260a6d00005329453f8a97b0f19691576f857815dfa8838e05536668eb5d73.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/miniapp/banya",
+      "season": "spring",
+      "rendered": "/cms-media/63260a6d00005329453f8a97b0f19691576f857815dfa8838e05536668eb5d73.webp",
+      "seasonalNetwork": [
+        "/cms-media/63260a6d00005329453f8a97b0f19691576f857815dfa8838e05536668eb5d73.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/63260a6d00005329453f8a97b0f19691576f857815dfa8838e05536668eb5d73.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/miniapp/uslugi",
+      "season": "spring",
+      "rendered": "/cms-media/de83dc91731b7716414d32034da524157a9789133e3e700fbf6784fd81d146b2.webp",
+      "seasonalNetwork": [
+        "/cms-media/de83dc91731b7716414d32034da524157a9789133e3e700fbf6784fd81d146b2.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/de83dc91731b7716414d32034da524157a9789133e3e700fbf6784fd81d146b2.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/miniapp/uslugi",
+      "season": "spring",
+      "rendered": "/cms-media/de83dc91731b7716414d32034da524157a9789133e3e700fbf6784fd81d146b2.webp",
+      "seasonalNetwork": [
+        "/cms-media/de83dc91731b7716414d32034da524157a9789133e3e700fbf6784fd81d146b2.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/de83dc91731b7716414d32034da524157a9789133e3e700fbf6784fd81d146b2.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/miniapp/galereya",
+      "season": "spring",
+      "rendered": "/cms-media/6531f55fba17364f8eca343f4ebd83206e07692bcdce604a7caeafcf2304d38c.webp",
+      "seasonalNetwork": [
+        "/cms-media/6531f55fba17364f8eca343f4ebd83206e07692bcdce604a7caeafcf2304d38c.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/6531f55fba17364f8eca343f4ebd83206e07692bcdce604a7caeafcf2304d38c.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/miniapp/galereya",
+      "season": "spring",
+      "rendered": "/cms-media/6531f55fba17364f8eca343f4ebd83206e07692bcdce604a7caeafcf2304d38c.webp",
+      "seasonalNetwork": [
+        "/cms-media/6531f55fba17364f8eca343f4ebd83206e07692bcdce604a7caeafcf2304d38c.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/6531f55fba17364f8eca343f4ebd83206e07692bcdce604a7caeafcf2304d38c.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/miniapp/kontakty",
+      "season": "spring",
+      "rendered": "/cms-media/9308a7be363716403db89bfcd188ee5082833241263560e55ff9f6cef7109f82.webp",
+      "seasonalNetwork": [
+        "/cms-media/9308a7be363716403db89bfcd188ee5082833241263560e55ff9f6cef7109f82.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/9308a7be363716403db89bfcd188ee5082833241263560e55ff9f6cef7109f82.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/miniapp/kontakty",
+      "season": "spring",
+      "rendered": "/cms-media/9308a7be363716403db89bfcd188ee5082833241263560e55ff9f6cef7109f82.webp",
+      "seasonalNetwork": [
+        "/cms-media/9308a7be363716403db89bfcd188ee5082833241263560e55ff9f6cef7109f82.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/9308a7be363716403db89bfcd188ee5082833241263560e55ff9f6cef7109f82.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/miniapp/partnery",
+      "season": "spring",
+      "rendered": "/cms-media/f6b3d7516423666a6a94c38836ef3aa337e37adb4438731480d71ba459c646bc.webp",
+      "seasonalNetwork": [
+        "/cms-media/f6b3d7516423666a6a94c38836ef3aa337e37adb4438731480d71ba459c646bc.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/f6b3d7516423666a6a94c38836ef3aa337e37adb4438731480d71ba459c646bc.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/miniapp/partnery",
+      "season": "spring",
+      "rendered": "/cms-media/f6b3d7516423666a6a94c38836ef3aa337e37adb4438731480d71ba459c646bc.webp",
+      "seasonalNetwork": [
+        "/cms-media/f6b3d7516423666a6a94c38836ef3aa337e37adb4438731480d71ba459c646bc.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/f6b3d7516423666a6a94c38836ef3aa337e37adb4438731480d71ba459c646bc.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/miniapp/karta",
+      "season": "spring",
+      "rendered": "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp",
+      "seasonalNetwork": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/miniapp/karta",
+      "season": "spring",
+      "rendered": "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp",
+      "seasonalNetwork": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/prozhivanie",
+      "season": "summer",
+      "rendered": "/cms-media/0805f75a3088a1abe08c02da5c5eb02ced1ab92b7b87c5950fcb0574a3fa57d0.webp",
+      "seasonalNetwork": [
+        "/cms-media/0805f75a3088a1abe08c02da5c5eb02ced1ab92b7b87c5950fcb0574a3fa57d0.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/0805f75a3088a1abe08c02da5c5eb02ced1ab92b7b87c5950fcb0574a3fa57d0.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/prozhivanie",
+      "season": "summer",
+      "rendered": "/cms-media/0805f75a3088a1abe08c02da5c5eb02ced1ab92b7b87c5950fcb0574a3fa57d0.webp",
+      "seasonalNetwork": [
+        "/cms-media/0805f75a3088a1abe08c02da5c5eb02ced1ab92b7b87c5950fcb0574a3fa57d0.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/0805f75a3088a1abe08c02da5c5eb02ced1ab92b7b87c5950fcb0574a3fa57d0.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/besedki",
+      "season": "summer",
+      "rendered": "/cms-media/b255b1bf82342b6c5f318ff919c5079aaf0f9854bf8f133c0ac011a2857c84e9.webp",
+      "seasonalNetwork": [
+        "/cms-media/b255b1bf82342b6c5f318ff919c5079aaf0f9854bf8f133c0ac011a2857c84e9.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/b255b1bf82342b6c5f318ff919c5079aaf0f9854bf8f133c0ac011a2857c84e9.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/besedki",
+      "season": "summer",
+      "rendered": "/cms-media/b255b1bf82342b6c5f318ff919c5079aaf0f9854bf8f133c0ac011a2857c84e9.webp",
+      "seasonalNetwork": [
+        "/cms-media/b255b1bf82342b6c5f318ff919c5079aaf0f9854bf8f133c0ac011a2857c84e9.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/b255b1bf82342b6c5f318ff919c5079aaf0f9854bf8f133c0ac011a2857c84e9.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/banketnye-zaly",
+      "season": "summer",
+      "rendered": "/cms-media/4569a87556f4c8baf6ade72a8a651c324939cd36e6b6ca708646cf1453e38d2b.webp",
+      "seasonalNetwork": [
+        "/cms-media/4569a87556f4c8baf6ade72a8a651c324939cd36e6b6ca708646cf1453e38d2b.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/4569a87556f4c8baf6ade72a8a651c324939cd36e6b6ca708646cf1453e38d2b.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/banketnye-zaly",
+      "season": "summer",
+      "rendered": "/cms-media/4569a87556f4c8baf6ade72a8a651c324939cd36e6b6ca708646cf1453e38d2b.webp",
+      "seasonalNetwork": [
+        "/cms-media/4569a87556f4c8baf6ade72a8a651c324939cd36e6b6ca708646cf1453e38d2b.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/4569a87556f4c8baf6ade72a8a651c324939cd36e6b6ca708646cf1453e38d2b.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/banya",
+      "season": "summer",
+      "rendered": "/cms-media/7f42f3fb45e1da7142bbd1b41278a96a77d1103a15bf4df13000d2d6ba7c5f74.webp",
+      "seasonalNetwork": [
+        "/cms-media/7f42f3fb45e1da7142bbd1b41278a96a77d1103a15bf4df13000d2d6ba7c5f74.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/7f42f3fb45e1da7142bbd1b41278a96a77d1103a15bf4df13000d2d6ba7c5f74.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/banya",
+      "season": "summer",
+      "rendered": "/cms-media/7f42f3fb45e1da7142bbd1b41278a96a77d1103a15bf4df13000d2d6ba7c5f74.webp",
+      "seasonalNetwork": [
+        "/cms-media/7f42f3fb45e1da7142bbd1b41278a96a77d1103a15bf4df13000d2d6ba7c5f74.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/7f42f3fb45e1da7142bbd1b41278a96a77d1103a15bf4df13000d2d6ba7c5f74.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/uslugi",
+      "season": "summer",
+      "rendered": "/cms-media/e12f4008b02b20c6b464c99f12f6f2e36d5660241462ef083e336a8384a6fb74.webp",
+      "seasonalNetwork": [
+        "/cms-media/e12f4008b02b20c6b464c99f12f6f2e36d5660241462ef083e336a8384a6fb74.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/e12f4008b02b20c6b464c99f12f6f2e36d5660241462ef083e336a8384a6fb74.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/uslugi",
+      "season": "summer",
+      "rendered": "/cms-media/e12f4008b02b20c6b464c99f12f6f2e36d5660241462ef083e336a8384a6fb74.webp",
+      "seasonalNetwork": [
+        "/cms-media/e12f4008b02b20c6b464c99f12f6f2e36d5660241462ef083e336a8384a6fb74.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/e12f4008b02b20c6b464c99f12f6f2e36d5660241462ef083e336a8384a6fb74.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/galereya",
+      "season": "summer",
+      "rendered": "/cms-media/52e685363c9cd13bd89f835ecaccc772ff97f490f5eedd62c9f35465945b9471.webp",
+      "seasonalNetwork": [
+        "/cms-media/52e685363c9cd13bd89f835ecaccc772ff97f490f5eedd62c9f35465945b9471.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/52e685363c9cd13bd89f835ecaccc772ff97f490f5eedd62c9f35465945b9471.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/galereya",
+      "season": "summer",
+      "rendered": "/cms-media/52e685363c9cd13bd89f835ecaccc772ff97f490f5eedd62c9f35465945b9471.webp",
+      "seasonalNetwork": [
+        "/cms-media/52e685363c9cd13bd89f835ecaccc772ff97f490f5eedd62c9f35465945b9471.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/52e685363c9cd13bd89f835ecaccc772ff97f490f5eedd62c9f35465945b9471.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/kontakty",
+      "season": "summer",
+      "rendered": "/cms-media/925561887bcc973899bf33f45ec7f87be808958f7a033f658e521ec4cbb56ee3.webp",
+      "seasonalNetwork": [
+        "/cms-media/925561887bcc973899bf33f45ec7f87be808958f7a033f658e521ec4cbb56ee3.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/925561887bcc973899bf33f45ec7f87be808958f7a033f658e521ec4cbb56ee3.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/kontakty",
+      "season": "summer",
+      "rendered": "/cms-media/925561887bcc973899bf33f45ec7f87be808958f7a033f658e521ec4cbb56ee3.webp",
+      "seasonalNetwork": [
+        "/cms-media/925561887bcc973899bf33f45ec7f87be808958f7a033f658e521ec4cbb56ee3.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/925561887bcc973899bf33f45ec7f87be808958f7a033f658e521ec4cbb56ee3.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/partnery",
+      "season": "summer",
+      "rendered": "/cms-media/a6d87ad65a5a424a35356532a6217a57fd73293d9205e8be4e862bce2eb830c3.webp",
+      "seasonalNetwork": [
+        "/cms-media/a6d87ad65a5a424a35356532a6217a57fd73293d9205e8be4e862bce2eb830c3.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/a6d87ad65a5a424a35356532a6217a57fd73293d9205e8be4e862bce2eb830c3.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/partnery",
+      "season": "summer",
+      "rendered": "/cms-media/a6d87ad65a5a424a35356532a6217a57fd73293d9205e8be4e862bce2eb830c3.webp",
+      "seasonalNetwork": [
+        "/cms-media/a6d87ad65a5a424a35356532a6217a57fd73293d9205e8be4e862bce2eb830c3.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/a6d87ad65a5a424a35356532a6217a57fd73293d9205e8be4e862bce2eb830c3.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/karta",
+      "season": "summer",
+      "rendered": "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp",
+      "seasonalNetwork": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/karta",
+      "season": "summer",
+      "rendered": "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp",
+      "seasonalNetwork": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/miniapp/prozhivanie",
+      "season": "summer",
+      "rendered": "/cms-media/0805f75a3088a1abe08c02da5c5eb02ced1ab92b7b87c5950fcb0574a3fa57d0.webp",
+      "seasonalNetwork": [
+        "/cms-media/0805f75a3088a1abe08c02da5c5eb02ced1ab92b7b87c5950fcb0574a3fa57d0.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/0805f75a3088a1abe08c02da5c5eb02ced1ab92b7b87c5950fcb0574a3fa57d0.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/miniapp/prozhivanie",
+      "season": "summer",
+      "rendered": "/cms-media/0805f75a3088a1abe08c02da5c5eb02ced1ab92b7b87c5950fcb0574a3fa57d0.webp",
+      "seasonalNetwork": [
+        "/cms-media/0805f75a3088a1abe08c02da5c5eb02ced1ab92b7b87c5950fcb0574a3fa57d0.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/0805f75a3088a1abe08c02da5c5eb02ced1ab92b7b87c5950fcb0574a3fa57d0.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/miniapp/besedki",
+      "season": "summer",
+      "rendered": "/cms-media/b255b1bf82342b6c5f318ff919c5079aaf0f9854bf8f133c0ac011a2857c84e9.webp",
+      "seasonalNetwork": [
+        "/cms-media/b255b1bf82342b6c5f318ff919c5079aaf0f9854bf8f133c0ac011a2857c84e9.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/b255b1bf82342b6c5f318ff919c5079aaf0f9854bf8f133c0ac011a2857c84e9.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/miniapp/besedki",
+      "season": "summer",
+      "rendered": "/cms-media/b255b1bf82342b6c5f318ff919c5079aaf0f9854bf8f133c0ac011a2857c84e9.webp",
+      "seasonalNetwork": [
+        "/cms-media/b255b1bf82342b6c5f318ff919c5079aaf0f9854bf8f133c0ac011a2857c84e9.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/b255b1bf82342b6c5f318ff919c5079aaf0f9854bf8f133c0ac011a2857c84e9.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/miniapp/banketnye-zaly",
+      "season": "summer",
+      "rendered": "/cms-media/4569a87556f4c8baf6ade72a8a651c324939cd36e6b6ca708646cf1453e38d2b.webp",
+      "seasonalNetwork": [
+        "/cms-media/4569a87556f4c8baf6ade72a8a651c324939cd36e6b6ca708646cf1453e38d2b.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/4569a87556f4c8baf6ade72a8a651c324939cd36e6b6ca708646cf1453e38d2b.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/miniapp/banketnye-zaly",
+      "season": "summer",
+      "rendered": "/cms-media/4569a87556f4c8baf6ade72a8a651c324939cd36e6b6ca708646cf1453e38d2b.webp",
+      "seasonalNetwork": [
+        "/cms-media/4569a87556f4c8baf6ade72a8a651c324939cd36e6b6ca708646cf1453e38d2b.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/4569a87556f4c8baf6ade72a8a651c324939cd36e6b6ca708646cf1453e38d2b.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/miniapp/banya",
+      "season": "summer",
+      "rendered": "/cms-media/7f42f3fb45e1da7142bbd1b41278a96a77d1103a15bf4df13000d2d6ba7c5f74.webp",
+      "seasonalNetwork": [
+        "/cms-media/7f42f3fb45e1da7142bbd1b41278a96a77d1103a15bf4df13000d2d6ba7c5f74.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/7f42f3fb45e1da7142bbd1b41278a96a77d1103a15bf4df13000d2d6ba7c5f74.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/miniapp/banya",
+      "season": "summer",
+      "rendered": "/cms-media/7f42f3fb45e1da7142bbd1b41278a96a77d1103a15bf4df13000d2d6ba7c5f74.webp",
+      "seasonalNetwork": [
+        "/cms-media/7f42f3fb45e1da7142bbd1b41278a96a77d1103a15bf4df13000d2d6ba7c5f74.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/7f42f3fb45e1da7142bbd1b41278a96a77d1103a15bf4df13000d2d6ba7c5f74.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/miniapp/uslugi",
+      "season": "summer",
+      "rendered": "/cms-media/e12f4008b02b20c6b464c99f12f6f2e36d5660241462ef083e336a8384a6fb74.webp",
+      "seasonalNetwork": [
+        "/cms-media/e12f4008b02b20c6b464c99f12f6f2e36d5660241462ef083e336a8384a6fb74.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/e12f4008b02b20c6b464c99f12f6f2e36d5660241462ef083e336a8384a6fb74.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/miniapp/uslugi",
+      "season": "summer",
+      "rendered": "/cms-media/e12f4008b02b20c6b464c99f12f6f2e36d5660241462ef083e336a8384a6fb74.webp",
+      "seasonalNetwork": [
+        "/cms-media/e12f4008b02b20c6b464c99f12f6f2e36d5660241462ef083e336a8384a6fb74.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/e12f4008b02b20c6b464c99f12f6f2e36d5660241462ef083e336a8384a6fb74.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/miniapp/galereya",
+      "season": "summer",
+      "rendered": "/cms-media/52e685363c9cd13bd89f835ecaccc772ff97f490f5eedd62c9f35465945b9471.webp",
+      "seasonalNetwork": [
+        "/cms-media/52e685363c9cd13bd89f835ecaccc772ff97f490f5eedd62c9f35465945b9471.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/52e685363c9cd13bd89f835ecaccc772ff97f490f5eedd62c9f35465945b9471.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/miniapp/galereya",
+      "season": "summer",
+      "rendered": "/cms-media/52e685363c9cd13bd89f835ecaccc772ff97f490f5eedd62c9f35465945b9471.webp",
+      "seasonalNetwork": [
+        "/cms-media/52e685363c9cd13bd89f835ecaccc772ff97f490f5eedd62c9f35465945b9471.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/52e685363c9cd13bd89f835ecaccc772ff97f490f5eedd62c9f35465945b9471.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/miniapp/kontakty",
+      "season": "summer",
+      "rendered": "/cms-media/925561887bcc973899bf33f45ec7f87be808958f7a033f658e521ec4cbb56ee3.webp",
+      "seasonalNetwork": [
+        "/cms-media/925561887bcc973899bf33f45ec7f87be808958f7a033f658e521ec4cbb56ee3.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/925561887bcc973899bf33f45ec7f87be808958f7a033f658e521ec4cbb56ee3.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/miniapp/kontakty",
+      "season": "summer",
+      "rendered": "/cms-media/925561887bcc973899bf33f45ec7f87be808958f7a033f658e521ec4cbb56ee3.webp",
+      "seasonalNetwork": [
+        "/cms-media/925561887bcc973899bf33f45ec7f87be808958f7a033f658e521ec4cbb56ee3.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/925561887bcc973899bf33f45ec7f87be808958f7a033f658e521ec4cbb56ee3.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/miniapp/partnery",
+      "season": "summer",
+      "rendered": "/cms-media/a6d87ad65a5a424a35356532a6217a57fd73293d9205e8be4e862bce2eb830c3.webp",
+      "seasonalNetwork": [
+        "/cms-media/a6d87ad65a5a424a35356532a6217a57fd73293d9205e8be4e862bce2eb830c3.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/a6d87ad65a5a424a35356532a6217a57fd73293d9205e8be4e862bce2eb830c3.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/miniapp/partnery",
+      "season": "summer",
+      "rendered": "/cms-media/a6d87ad65a5a424a35356532a6217a57fd73293d9205e8be4e862bce2eb830c3.webp",
+      "seasonalNetwork": [
+        "/cms-media/a6d87ad65a5a424a35356532a6217a57fd73293d9205e8be4e862bce2eb830c3.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/a6d87ad65a5a424a35356532a6217a57fd73293d9205e8be4e862bce2eb830c3.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/miniapp/karta",
+      "season": "summer",
+      "rendered": "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp",
+      "seasonalNetwork": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/miniapp/karta",
+      "season": "summer",
+      "rendered": "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp",
+      "seasonalNetwork": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/prozhivanie",
+      "season": "autumn",
+      "rendered": "/cms-media/d7fa0e08f8bd22b550bc30811067043f47e0097eefccd3d592b1f15f9f04b91d.webp",
+      "seasonalNetwork": [
+        "/cms-media/d7fa0e08f8bd22b550bc30811067043f47e0097eefccd3d592b1f15f9f04b91d.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/d7fa0e08f8bd22b550bc30811067043f47e0097eefccd3d592b1f15f9f04b91d.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/prozhivanie",
+      "season": "autumn",
+      "rendered": "/cms-media/d7fa0e08f8bd22b550bc30811067043f47e0097eefccd3d592b1f15f9f04b91d.webp",
+      "seasonalNetwork": [
+        "/cms-media/d7fa0e08f8bd22b550bc30811067043f47e0097eefccd3d592b1f15f9f04b91d.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/d7fa0e08f8bd22b550bc30811067043f47e0097eefccd3d592b1f15f9f04b91d.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/besedki",
+      "season": "autumn",
+      "rendered": "/cms-media/67523dfd1270f996651cafa34ee8d36c612f5dffb2ab57b134f593ba113b55b8.webp",
+      "seasonalNetwork": [
+        "/cms-media/67523dfd1270f996651cafa34ee8d36c612f5dffb2ab57b134f593ba113b55b8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/67523dfd1270f996651cafa34ee8d36c612f5dffb2ab57b134f593ba113b55b8.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/besedki",
+      "season": "autumn",
+      "rendered": "/cms-media/67523dfd1270f996651cafa34ee8d36c612f5dffb2ab57b134f593ba113b55b8.webp",
+      "seasonalNetwork": [
+        "/cms-media/67523dfd1270f996651cafa34ee8d36c612f5dffb2ab57b134f593ba113b55b8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/67523dfd1270f996651cafa34ee8d36c612f5dffb2ab57b134f593ba113b55b8.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/banketnye-zaly",
+      "season": "autumn",
+      "rendered": "/cms-media/42ede2e8f3a5a63f441be53f2fcdf5e3357c85bb342e4987a6c16b4226e77bce.webp",
+      "seasonalNetwork": [
+        "/cms-media/42ede2e8f3a5a63f441be53f2fcdf5e3357c85bb342e4987a6c16b4226e77bce.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/42ede2e8f3a5a63f441be53f2fcdf5e3357c85bb342e4987a6c16b4226e77bce.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/banketnye-zaly",
+      "season": "autumn",
+      "rendered": "/cms-media/42ede2e8f3a5a63f441be53f2fcdf5e3357c85bb342e4987a6c16b4226e77bce.webp",
+      "seasonalNetwork": [
+        "/cms-media/42ede2e8f3a5a63f441be53f2fcdf5e3357c85bb342e4987a6c16b4226e77bce.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/42ede2e8f3a5a63f441be53f2fcdf5e3357c85bb342e4987a6c16b4226e77bce.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/banya",
+      "season": "autumn",
+      "rendered": "/cms-media/61d1bfc6679d274f8198db1d021a86ecc30359f71b2f00a15648413daab17c98.webp",
+      "seasonalNetwork": [
+        "/cms-media/61d1bfc6679d274f8198db1d021a86ecc30359f71b2f00a15648413daab17c98.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/61d1bfc6679d274f8198db1d021a86ecc30359f71b2f00a15648413daab17c98.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/banya",
+      "season": "autumn",
+      "rendered": "/cms-media/61d1bfc6679d274f8198db1d021a86ecc30359f71b2f00a15648413daab17c98.webp",
+      "seasonalNetwork": [
+        "/cms-media/61d1bfc6679d274f8198db1d021a86ecc30359f71b2f00a15648413daab17c98.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/61d1bfc6679d274f8198db1d021a86ecc30359f71b2f00a15648413daab17c98.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/uslugi",
+      "season": "autumn",
+      "rendered": "/cms-media/88129933143d04a16390c6930e842dc4dc6b056ec214f1aade5343963c0d0ed8.webp",
+      "seasonalNetwork": [
+        "/cms-media/88129933143d04a16390c6930e842dc4dc6b056ec214f1aade5343963c0d0ed8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/88129933143d04a16390c6930e842dc4dc6b056ec214f1aade5343963c0d0ed8.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/uslugi",
+      "season": "autumn",
+      "rendered": "/cms-media/88129933143d04a16390c6930e842dc4dc6b056ec214f1aade5343963c0d0ed8.webp",
+      "seasonalNetwork": [
+        "/cms-media/88129933143d04a16390c6930e842dc4dc6b056ec214f1aade5343963c0d0ed8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/88129933143d04a16390c6930e842dc4dc6b056ec214f1aade5343963c0d0ed8.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/galereya",
+      "season": "autumn",
+      "rendered": "/cms-media/66db2efac2527c6d03bf8f3544c97dad6dd9f8c79800f6ce7865f5257411e921.webp",
+      "seasonalNetwork": [
+        "/cms-media/66db2efac2527c6d03bf8f3544c97dad6dd9f8c79800f6ce7865f5257411e921.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/66db2efac2527c6d03bf8f3544c97dad6dd9f8c79800f6ce7865f5257411e921.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/galereya",
+      "season": "autumn",
+      "rendered": "/cms-media/66db2efac2527c6d03bf8f3544c97dad6dd9f8c79800f6ce7865f5257411e921.webp",
+      "seasonalNetwork": [
+        "/cms-media/66db2efac2527c6d03bf8f3544c97dad6dd9f8c79800f6ce7865f5257411e921.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/66db2efac2527c6d03bf8f3544c97dad6dd9f8c79800f6ce7865f5257411e921.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/kontakty",
+      "season": "autumn",
+      "rendered": "/cms-media/21203a3271f4b1b7de051777b8bdfe724708b231487eab35be09ce5fba14dec8.webp",
+      "seasonalNetwork": [
+        "/cms-media/21203a3271f4b1b7de051777b8bdfe724708b231487eab35be09ce5fba14dec8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/21203a3271f4b1b7de051777b8bdfe724708b231487eab35be09ce5fba14dec8.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/kontakty",
+      "season": "autumn",
+      "rendered": "/cms-media/21203a3271f4b1b7de051777b8bdfe724708b231487eab35be09ce5fba14dec8.webp",
+      "seasonalNetwork": [
+        "/cms-media/21203a3271f4b1b7de051777b8bdfe724708b231487eab35be09ce5fba14dec8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/21203a3271f4b1b7de051777b8bdfe724708b231487eab35be09ce5fba14dec8.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/partnery",
+      "season": "autumn",
+      "rendered": "/cms-media/4aa1d53db1e32dea4e41e68c548ff593265323ee918f222407fcbbc92ba8ebb0.webp",
+      "seasonalNetwork": [
+        "/cms-media/4aa1d53db1e32dea4e41e68c548ff593265323ee918f222407fcbbc92ba8ebb0.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/4aa1d53db1e32dea4e41e68c548ff593265323ee918f222407fcbbc92ba8ebb0.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/partnery",
+      "season": "autumn",
+      "rendered": "/cms-media/4aa1d53db1e32dea4e41e68c548ff593265323ee918f222407fcbbc92ba8ebb0.webp",
+      "seasonalNetwork": [
+        "/cms-media/4aa1d53db1e32dea4e41e68c548ff593265323ee918f222407fcbbc92ba8ebb0.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/4aa1d53db1e32dea4e41e68c548ff593265323ee918f222407fcbbc92ba8ebb0.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/karta",
+      "season": "autumn",
+      "rendered": "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp",
+      "seasonalNetwork": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/karta",
+      "season": "autumn",
+      "rendered": "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp",
+      "seasonalNetwork": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/miniapp/prozhivanie",
+      "season": "autumn",
+      "rendered": "/cms-media/d7fa0e08f8bd22b550bc30811067043f47e0097eefccd3d592b1f15f9f04b91d.webp",
+      "seasonalNetwork": [
+        "/cms-media/d7fa0e08f8bd22b550bc30811067043f47e0097eefccd3d592b1f15f9f04b91d.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/d7fa0e08f8bd22b550bc30811067043f47e0097eefccd3d592b1f15f9f04b91d.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/miniapp/prozhivanie",
+      "season": "autumn",
+      "rendered": "/cms-media/d7fa0e08f8bd22b550bc30811067043f47e0097eefccd3d592b1f15f9f04b91d.webp",
+      "seasonalNetwork": [
+        "/cms-media/d7fa0e08f8bd22b550bc30811067043f47e0097eefccd3d592b1f15f9f04b91d.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/d7fa0e08f8bd22b550bc30811067043f47e0097eefccd3d592b1f15f9f04b91d.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/miniapp/besedki",
+      "season": "autumn",
+      "rendered": "/cms-media/67523dfd1270f996651cafa34ee8d36c612f5dffb2ab57b134f593ba113b55b8.webp",
+      "seasonalNetwork": [
+        "/cms-media/67523dfd1270f996651cafa34ee8d36c612f5dffb2ab57b134f593ba113b55b8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/67523dfd1270f996651cafa34ee8d36c612f5dffb2ab57b134f593ba113b55b8.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/miniapp/besedki",
+      "season": "autumn",
+      "rendered": "/cms-media/67523dfd1270f996651cafa34ee8d36c612f5dffb2ab57b134f593ba113b55b8.webp",
+      "seasonalNetwork": [
+        "/cms-media/67523dfd1270f996651cafa34ee8d36c612f5dffb2ab57b134f593ba113b55b8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/67523dfd1270f996651cafa34ee8d36c612f5dffb2ab57b134f593ba113b55b8.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/miniapp/banketnye-zaly",
+      "season": "autumn",
+      "rendered": "/cms-media/42ede2e8f3a5a63f441be53f2fcdf5e3357c85bb342e4987a6c16b4226e77bce.webp",
+      "seasonalNetwork": [
+        "/cms-media/42ede2e8f3a5a63f441be53f2fcdf5e3357c85bb342e4987a6c16b4226e77bce.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/42ede2e8f3a5a63f441be53f2fcdf5e3357c85bb342e4987a6c16b4226e77bce.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/miniapp/banketnye-zaly",
+      "season": "autumn",
+      "rendered": "/cms-media/42ede2e8f3a5a63f441be53f2fcdf5e3357c85bb342e4987a6c16b4226e77bce.webp",
+      "seasonalNetwork": [
+        "/cms-media/42ede2e8f3a5a63f441be53f2fcdf5e3357c85bb342e4987a6c16b4226e77bce.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/42ede2e8f3a5a63f441be53f2fcdf5e3357c85bb342e4987a6c16b4226e77bce.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/miniapp/banya",
+      "season": "autumn",
+      "rendered": "/cms-media/61d1bfc6679d274f8198db1d021a86ecc30359f71b2f00a15648413daab17c98.webp",
+      "seasonalNetwork": [
+        "/cms-media/61d1bfc6679d274f8198db1d021a86ecc30359f71b2f00a15648413daab17c98.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/61d1bfc6679d274f8198db1d021a86ecc30359f71b2f00a15648413daab17c98.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/miniapp/banya",
+      "season": "autumn",
+      "rendered": "/cms-media/61d1bfc6679d274f8198db1d021a86ecc30359f71b2f00a15648413daab17c98.webp",
+      "seasonalNetwork": [
+        "/cms-media/61d1bfc6679d274f8198db1d021a86ecc30359f71b2f00a15648413daab17c98.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/61d1bfc6679d274f8198db1d021a86ecc30359f71b2f00a15648413daab17c98.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/miniapp/uslugi",
+      "season": "autumn",
+      "rendered": "/cms-media/88129933143d04a16390c6930e842dc4dc6b056ec214f1aade5343963c0d0ed8.webp",
+      "seasonalNetwork": [
+        "/cms-media/88129933143d04a16390c6930e842dc4dc6b056ec214f1aade5343963c0d0ed8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/88129933143d04a16390c6930e842dc4dc6b056ec214f1aade5343963c0d0ed8.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/miniapp/uslugi",
+      "season": "autumn",
+      "rendered": "/cms-media/88129933143d04a16390c6930e842dc4dc6b056ec214f1aade5343963c0d0ed8.webp",
+      "seasonalNetwork": [
+        "/cms-media/88129933143d04a16390c6930e842dc4dc6b056ec214f1aade5343963c0d0ed8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/88129933143d04a16390c6930e842dc4dc6b056ec214f1aade5343963c0d0ed8.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/miniapp/galereya",
+      "season": "autumn",
+      "rendered": "/cms-media/66db2efac2527c6d03bf8f3544c97dad6dd9f8c79800f6ce7865f5257411e921.webp",
+      "seasonalNetwork": [
+        "/cms-media/66db2efac2527c6d03bf8f3544c97dad6dd9f8c79800f6ce7865f5257411e921.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/66db2efac2527c6d03bf8f3544c97dad6dd9f8c79800f6ce7865f5257411e921.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/miniapp/galereya",
+      "season": "autumn",
+      "rendered": "/cms-media/66db2efac2527c6d03bf8f3544c97dad6dd9f8c79800f6ce7865f5257411e921.webp",
+      "seasonalNetwork": [
+        "/cms-media/66db2efac2527c6d03bf8f3544c97dad6dd9f8c79800f6ce7865f5257411e921.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/66db2efac2527c6d03bf8f3544c97dad6dd9f8c79800f6ce7865f5257411e921.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/miniapp/kontakty",
+      "season": "autumn",
+      "rendered": "/cms-media/21203a3271f4b1b7de051777b8bdfe724708b231487eab35be09ce5fba14dec8.webp",
+      "seasonalNetwork": [
+        "/cms-media/21203a3271f4b1b7de051777b8bdfe724708b231487eab35be09ce5fba14dec8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/21203a3271f4b1b7de051777b8bdfe724708b231487eab35be09ce5fba14dec8.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/miniapp/kontakty",
+      "season": "autumn",
+      "rendered": "/cms-media/21203a3271f4b1b7de051777b8bdfe724708b231487eab35be09ce5fba14dec8.webp",
+      "seasonalNetwork": [
+        "/cms-media/21203a3271f4b1b7de051777b8bdfe724708b231487eab35be09ce5fba14dec8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/21203a3271f4b1b7de051777b8bdfe724708b231487eab35be09ce5fba14dec8.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/miniapp/partnery",
+      "season": "autumn",
+      "rendered": "/cms-media/4aa1d53db1e32dea4e41e68c548ff593265323ee918f222407fcbbc92ba8ebb0.webp",
+      "seasonalNetwork": [
+        "/cms-media/4aa1d53db1e32dea4e41e68c548ff593265323ee918f222407fcbbc92ba8ebb0.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/4aa1d53db1e32dea4e41e68c548ff593265323ee918f222407fcbbc92ba8ebb0.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/miniapp/partnery",
+      "season": "autumn",
+      "rendered": "/cms-media/4aa1d53db1e32dea4e41e68c548ff593265323ee918f222407fcbbc92ba8ebb0.webp",
+      "seasonalNetwork": [
+        "/cms-media/4aa1d53db1e32dea4e41e68c548ff593265323ee918f222407fcbbc92ba8ebb0.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/4aa1d53db1e32dea4e41e68c548ff593265323ee918f222407fcbbc92ba8ebb0.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/miniapp/karta",
+      "season": "autumn",
+      "rendered": "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp",
+      "seasonalNetwork": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/miniapp/karta",
+      "season": "autumn",
+      "rendered": "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp",
+      "seasonalNetwork": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/prozhivanie",
+      "season": "winter",
+      "rendered": "/cms-media/4d1567b9efc38c758ee657fd2b15200aa8670e1ceb9c93b0cd182c81defc278d.webp",
+      "seasonalNetwork": [
+        "/cms-media/4d1567b9efc38c758ee657fd2b15200aa8670e1ceb9c93b0cd182c81defc278d.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/4d1567b9efc38c758ee657fd2b15200aa8670e1ceb9c93b0cd182c81defc278d.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/prozhivanie",
+      "season": "winter",
+      "rendered": "/cms-media/4d1567b9efc38c758ee657fd2b15200aa8670e1ceb9c93b0cd182c81defc278d.webp",
+      "seasonalNetwork": [
+        "/cms-media/4d1567b9efc38c758ee657fd2b15200aa8670e1ceb9c93b0cd182c81defc278d.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/4d1567b9efc38c758ee657fd2b15200aa8670e1ceb9c93b0cd182c81defc278d.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/besedki",
+      "season": "winter",
+      "rendered": "/cms-media/3f5fe422e60085fc984f9b3b0da8ef73c8d3cc4bf0f71481cac947b74e35a7d8.webp",
+      "seasonalNetwork": [
+        "/cms-media/3f5fe422e60085fc984f9b3b0da8ef73c8d3cc4bf0f71481cac947b74e35a7d8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/3f5fe422e60085fc984f9b3b0da8ef73c8d3cc4bf0f71481cac947b74e35a7d8.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/besedki",
+      "season": "winter",
+      "rendered": "/cms-media/3f5fe422e60085fc984f9b3b0da8ef73c8d3cc4bf0f71481cac947b74e35a7d8.webp",
+      "seasonalNetwork": [
+        "/cms-media/3f5fe422e60085fc984f9b3b0da8ef73c8d3cc4bf0f71481cac947b74e35a7d8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/3f5fe422e60085fc984f9b3b0da8ef73c8d3cc4bf0f71481cac947b74e35a7d8.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/banketnye-zaly",
+      "season": "winter",
+      "rendered": "/cms-media/cce1861236507c5b89e832ee26e7f61f19610bf57eed1cf1d274cb17026215e1.webp",
+      "seasonalNetwork": [
+        "/cms-media/cce1861236507c5b89e832ee26e7f61f19610bf57eed1cf1d274cb17026215e1.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/cce1861236507c5b89e832ee26e7f61f19610bf57eed1cf1d274cb17026215e1.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/banketnye-zaly",
+      "season": "winter",
+      "rendered": "/cms-media/cce1861236507c5b89e832ee26e7f61f19610bf57eed1cf1d274cb17026215e1.webp",
+      "seasonalNetwork": [
+        "/cms-media/cce1861236507c5b89e832ee26e7f61f19610bf57eed1cf1d274cb17026215e1.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/cce1861236507c5b89e832ee26e7f61f19610bf57eed1cf1d274cb17026215e1.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/banya",
+      "season": "winter",
+      "rendered": "/cms-media/327e11a6c31b120aa0e99ee4a83c05b1fab6d617b8050dcfd64c03f990ae1fd8.webp",
+      "seasonalNetwork": [
+        "/cms-media/327e11a6c31b120aa0e99ee4a83c05b1fab6d617b8050dcfd64c03f990ae1fd8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/327e11a6c31b120aa0e99ee4a83c05b1fab6d617b8050dcfd64c03f990ae1fd8.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/banya",
+      "season": "winter",
+      "rendered": "/cms-media/327e11a6c31b120aa0e99ee4a83c05b1fab6d617b8050dcfd64c03f990ae1fd8.webp",
+      "seasonalNetwork": [
+        "/cms-media/327e11a6c31b120aa0e99ee4a83c05b1fab6d617b8050dcfd64c03f990ae1fd8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/327e11a6c31b120aa0e99ee4a83c05b1fab6d617b8050dcfd64c03f990ae1fd8.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/uslugi",
+      "season": "winter",
+      "rendered": "/cms-media/5ec0a08ba0130299abebe0fc3a31e746c3c7d1e6937690583b2bf21f0c6d4d5d.webp",
+      "seasonalNetwork": [
+        "/cms-media/5ec0a08ba0130299abebe0fc3a31e746c3c7d1e6937690583b2bf21f0c6d4d5d.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/5ec0a08ba0130299abebe0fc3a31e746c3c7d1e6937690583b2bf21f0c6d4d5d.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/uslugi",
+      "season": "winter",
+      "rendered": "/cms-media/5ec0a08ba0130299abebe0fc3a31e746c3c7d1e6937690583b2bf21f0c6d4d5d.webp",
+      "seasonalNetwork": [
+        "/cms-media/5ec0a08ba0130299abebe0fc3a31e746c3c7d1e6937690583b2bf21f0c6d4d5d.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/5ec0a08ba0130299abebe0fc3a31e746c3c7d1e6937690583b2bf21f0c6d4d5d.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/galereya",
+      "season": "winter",
+      "rendered": "/cms-media/9899a8a551ac131328cf5fe32bec9518b5657bd361800895f510691d7983da67.webp",
+      "seasonalNetwork": [
+        "/cms-media/9899a8a551ac131328cf5fe32bec9518b5657bd361800895f510691d7983da67.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/9899a8a551ac131328cf5fe32bec9518b5657bd361800895f510691d7983da67.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/galereya",
+      "season": "winter",
+      "rendered": "/cms-media/9899a8a551ac131328cf5fe32bec9518b5657bd361800895f510691d7983da67.webp",
+      "seasonalNetwork": [
+        "/cms-media/9899a8a551ac131328cf5fe32bec9518b5657bd361800895f510691d7983da67.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/9899a8a551ac131328cf5fe32bec9518b5657bd361800895f510691d7983da67.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/kontakty",
+      "season": "winter",
+      "rendered": "/cms-media/8927054a649ec0ae957f8e1191879744eacb442053e861f88ec454be294dbbdd.webp",
+      "seasonalNetwork": [
+        "/cms-media/8927054a649ec0ae957f8e1191879744eacb442053e861f88ec454be294dbbdd.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/8927054a649ec0ae957f8e1191879744eacb442053e861f88ec454be294dbbdd.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/kontakty",
+      "season": "winter",
+      "rendered": "/cms-media/8927054a649ec0ae957f8e1191879744eacb442053e861f88ec454be294dbbdd.webp",
+      "seasonalNetwork": [
+        "/cms-media/8927054a649ec0ae957f8e1191879744eacb442053e861f88ec454be294dbbdd.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/8927054a649ec0ae957f8e1191879744eacb442053e861f88ec454be294dbbdd.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/partnery",
+      "season": "winter",
+      "rendered": "/cms-media/7b0b637e91b514e878361bbb4d0e14464a865638104f2a81fe1c14a71211809c.webp",
+      "seasonalNetwork": [
+        "/cms-media/7b0b637e91b514e878361bbb4d0e14464a865638104f2a81fe1c14a71211809c.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/7b0b637e91b514e878361bbb4d0e14464a865638104f2a81fe1c14a71211809c.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/partnery",
+      "season": "winter",
+      "rendered": "/cms-media/7b0b637e91b514e878361bbb4d0e14464a865638104f2a81fe1c14a71211809c.webp",
+      "seasonalNetwork": [
+        "/cms-media/7b0b637e91b514e878361bbb4d0e14464a865638104f2a81fe1c14a71211809c.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/7b0b637e91b514e878361bbb4d0e14464a865638104f2a81fe1c14a71211809c.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/karta",
+      "season": "winter",
+      "rendered": "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp",
+      "seasonalNetwork": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/miniapp/prozhivanie",
+      "season": "winter",
+      "rendered": "/cms-media/4d1567b9efc38c758ee657fd2b15200aa8670e1ceb9c93b0cd182c81defc278d.webp",
+      "seasonalNetwork": [
+        "/cms-media/4d1567b9efc38c758ee657fd2b15200aa8670e1ceb9c93b0cd182c81defc278d.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/4d1567b9efc38c758ee657fd2b15200aa8670e1ceb9c93b0cd182c81defc278d.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/karta",
+      "season": "winter",
+      "rendered": "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp",
+      "seasonalNetwork": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/miniapp/besedki",
+      "season": "winter",
+      "rendered": "/cms-media/3f5fe422e60085fc984f9b3b0da8ef73c8d3cc4bf0f71481cac947b74e35a7d8.webp",
+      "seasonalNetwork": [
+        "/cms-media/3f5fe422e60085fc984f9b3b0da8ef73c8d3cc4bf0f71481cac947b74e35a7d8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/3f5fe422e60085fc984f9b3b0da8ef73c8d3cc4bf0f71481cac947b74e35a7d8.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/miniapp/prozhivanie",
+      "season": "winter",
+      "rendered": "/cms-media/4d1567b9efc38c758ee657fd2b15200aa8670e1ceb9c93b0cd182c81defc278d.webp",
+      "seasonalNetwork": [
+        "/cms-media/4d1567b9efc38c758ee657fd2b15200aa8670e1ceb9c93b0cd182c81defc278d.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/4d1567b9efc38c758ee657fd2b15200aa8670e1ceb9c93b0cd182c81defc278d.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/miniapp/banketnye-zaly",
+      "season": "winter",
+      "rendered": "/cms-media/cce1861236507c5b89e832ee26e7f61f19610bf57eed1cf1d274cb17026215e1.webp",
+      "seasonalNetwork": [
+        "/cms-media/cce1861236507c5b89e832ee26e7f61f19610bf57eed1cf1d274cb17026215e1.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/cce1861236507c5b89e832ee26e7f61f19610bf57eed1cf1d274cb17026215e1.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/miniapp/besedki",
+      "season": "winter",
+      "rendered": "/cms-media/3f5fe422e60085fc984f9b3b0da8ef73c8d3cc4bf0f71481cac947b74e35a7d8.webp",
+      "seasonalNetwork": [
+        "/cms-media/3f5fe422e60085fc984f9b3b0da8ef73c8d3cc4bf0f71481cac947b74e35a7d8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/3f5fe422e60085fc984f9b3b0da8ef73c8d3cc4bf0f71481cac947b74e35a7d8.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/miniapp/banya",
+      "season": "winter",
+      "rendered": "/cms-media/327e11a6c31b120aa0e99ee4a83c05b1fab6d617b8050dcfd64c03f990ae1fd8.webp",
+      "seasonalNetwork": [
+        "/cms-media/327e11a6c31b120aa0e99ee4a83c05b1fab6d617b8050dcfd64c03f990ae1fd8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/327e11a6c31b120aa0e99ee4a83c05b1fab6d617b8050dcfd64c03f990ae1fd8.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/miniapp/banketnye-zaly",
+      "season": "winter",
+      "rendered": "/cms-media/cce1861236507c5b89e832ee26e7f61f19610bf57eed1cf1d274cb17026215e1.webp",
+      "seasonalNetwork": [
+        "/cms-media/cce1861236507c5b89e832ee26e7f61f19610bf57eed1cf1d274cb17026215e1.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/cce1861236507c5b89e832ee26e7f61f19610bf57eed1cf1d274cb17026215e1.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/miniapp/uslugi",
+      "season": "winter",
+      "rendered": "/cms-media/5ec0a08ba0130299abebe0fc3a31e746c3c7d1e6937690583b2bf21f0c6d4d5d.webp",
+      "seasonalNetwork": [
+        "/cms-media/5ec0a08ba0130299abebe0fc3a31e746c3c7d1e6937690583b2bf21f0c6d4d5d.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/5ec0a08ba0130299abebe0fc3a31e746c3c7d1e6937690583b2bf21f0c6d4d5d.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/miniapp/banya",
+      "season": "winter",
+      "rendered": "/cms-media/327e11a6c31b120aa0e99ee4a83c05b1fab6d617b8050dcfd64c03f990ae1fd8.webp",
+      "seasonalNetwork": [
+        "/cms-media/327e11a6c31b120aa0e99ee4a83c05b1fab6d617b8050dcfd64c03f990ae1fd8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/327e11a6c31b120aa0e99ee4a83c05b1fab6d617b8050dcfd64c03f990ae1fd8.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/miniapp/galereya",
+      "season": "winter",
+      "rendered": "/cms-media/9899a8a551ac131328cf5fe32bec9518b5657bd361800895f510691d7983da67.webp",
+      "seasonalNetwork": [
+        "/cms-media/9899a8a551ac131328cf5fe32bec9518b5657bd361800895f510691d7983da67.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/9899a8a551ac131328cf5fe32bec9518b5657bd361800895f510691d7983da67.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/miniapp/uslugi",
+      "season": "winter",
+      "rendered": "/cms-media/5ec0a08ba0130299abebe0fc3a31e746c3c7d1e6937690583b2bf21f0c6d4d5d.webp",
+      "seasonalNetwork": [
+        "/cms-media/5ec0a08ba0130299abebe0fc3a31e746c3c7d1e6937690583b2bf21f0c6d4d5d.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/5ec0a08ba0130299abebe0fc3a31e746c3c7d1e6937690583b2bf21f0c6d4d5d.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/miniapp/kontakty",
+      "season": "winter",
+      "rendered": "/cms-media/8927054a649ec0ae957f8e1191879744eacb442053e861f88ec454be294dbbdd.webp",
+      "seasonalNetwork": [
+        "/cms-media/8927054a649ec0ae957f8e1191879744eacb442053e861f88ec454be294dbbdd.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/8927054a649ec0ae957f8e1191879744eacb442053e861f88ec454be294dbbdd.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/miniapp/galereya",
+      "season": "winter",
+      "rendered": "/cms-media/9899a8a551ac131328cf5fe32bec9518b5657bd361800895f510691d7983da67.webp",
+      "seasonalNetwork": [
+        "/cms-media/9899a8a551ac131328cf5fe32bec9518b5657bd361800895f510691d7983da67.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/9899a8a551ac131328cf5fe32bec9518b5657bd361800895f510691d7983da67.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/miniapp/partnery",
+      "season": "winter",
+      "rendered": "/cms-media/7b0b637e91b514e878361bbb4d0e14464a865638104f2a81fe1c14a71211809c.webp",
+      "seasonalNetwork": [
+        "/cms-media/7b0b637e91b514e878361bbb4d0e14464a865638104f2a81fe1c14a71211809c.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/7b0b637e91b514e878361bbb4d0e14464a865638104f2a81fe1c14a71211809c.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/miniapp/kontakty",
+      "season": "winter",
+      "rendered": "/cms-media/8927054a649ec0ae957f8e1191879744eacb442053e861f88ec454be294dbbdd.webp",
+      "seasonalNetwork": [
+        "/cms-media/8927054a649ec0ae957f8e1191879744eacb442053e861f88ec454be294dbbdd.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/8927054a649ec0ae957f8e1191879744eacb442053e861f88ec454be294dbbdd.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/miniapp/partnery",
+      "season": "winter",
+      "rendered": "/cms-media/7b0b637e91b514e878361bbb4d0e14464a865638104f2a81fe1c14a71211809c.webp",
+      "seasonalNetwork": [
+        "/cms-media/7b0b637e91b514e878361bbb4d0e14464a865638104f2a81fe1c14a71211809c.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/7b0b637e91b514e878361bbb4d0e14464a865638104f2a81fe1c14a71211809c.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 390,
+      "route": "/miniapp/karta",
+      "season": "winter",
+      "rendered": "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp",
+      "seasonalNetwork": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ]
+    },
+    {
+      "phase": "all-slots",
+      "width": 1440,
+      "route": "/miniapp/karta",
+      "season": "winter",
+      "rendered": "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp",
+      "seasonalNetwork": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ]
+    },
+    {
+      "phase": "single-map-cell-spring",
+      "width": 1440,
+      "route": "/karta",
+      "season": "spring",
+      "rendered": "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp",
+      "seasonalNetwork": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ]
+    },
+    {
+      "phase": "single-map-cell-spring",
+      "width": 1440,
+      "route": "/miniapp/karta",
+      "season": "spring",
+      "rendered": "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp",
+      "seasonalNetwork": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ]
+    },
+    {
+      "phase": "single-map-cell-spring",
+      "width": 1440,
+      "route": "/karta",
+      "season": "summer",
+      "rendered": "/art/territory/grove-1254.avif",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "single-map-cell-spring",
+      "width": 1440,
+      "route": "/miniapp/karta",
+      "season": "summer",
+      "rendered": "/art/territory/grove-1254.avif",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "single-map-cell-spring",
+      "width": 1440,
+      "route": "/karta",
+      "season": "autumn",
+      "rendered": "/art/territory/grove-1254.avif",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "single-map-cell-spring",
+      "width": 1440,
+      "route": "/miniapp/karta",
+      "season": "autumn",
+      "rendered": "/art/territory/grove-1254.avif",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "single-map-cell-spring",
+      "width": 1440,
+      "route": "/karta",
+      "season": "winter",
+      "rendered": "/art/territory/grove-1254.avif",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "single-map-cell-spring",
+      "width": 1440,
+      "route": "/miniapp/karta",
+      "season": "winter",
+      "rendered": "/art/territory/grove-1254.avif",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "single-map-cell-summer",
+      "width": 1440,
+      "route": "/karta",
+      "season": "spring",
+      "rendered": "/art/territory/grove-1254.avif",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "single-map-cell-summer",
+      "width": 1440,
+      "route": "/miniapp/karta",
+      "season": "spring",
+      "rendered": "/art/territory/grove-1254.avif",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "single-map-cell-summer",
+      "width": 1440,
+      "route": "/karta",
+      "season": "summer",
+      "rendered": "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp",
+      "seasonalNetwork": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ]
+    },
+    {
+      "phase": "single-map-cell-summer",
+      "width": 1440,
+      "route": "/miniapp/karta",
+      "season": "summer",
+      "rendered": "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp",
+      "seasonalNetwork": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ]
+    },
+    {
+      "phase": "single-map-cell-summer",
+      "width": 1440,
+      "route": "/karta",
+      "season": "autumn",
+      "rendered": "/art/territory/grove-1254.avif",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "single-map-cell-summer",
+      "width": 1440,
+      "route": "/miniapp/karta",
+      "season": "autumn",
+      "rendered": "/art/territory/grove-1254.avif",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "single-map-cell-summer",
+      "width": 1440,
+      "route": "/karta",
+      "season": "winter",
+      "rendered": "/art/territory/grove-1254.avif",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "single-map-cell-summer",
+      "width": 1440,
+      "route": "/miniapp/karta",
+      "season": "winter",
+      "rendered": "/art/territory/grove-1254.avif",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "single-map-cell-autumn",
+      "width": 1440,
+      "route": "/karta",
+      "season": "spring",
+      "rendered": "/art/territory/grove-1254.avif",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "single-map-cell-autumn",
+      "width": 1440,
+      "route": "/miniapp/karta",
+      "season": "spring",
+      "rendered": "/art/territory/grove-1254.avif",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "single-map-cell-autumn",
+      "width": 1440,
+      "route": "/karta",
+      "season": "summer",
+      "rendered": "/art/territory/grove-1254.avif",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "single-map-cell-autumn",
+      "width": 1440,
+      "route": "/miniapp/karta",
+      "season": "summer",
+      "rendered": "/art/territory/grove-1254.avif",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "single-map-cell-autumn",
+      "width": 1440,
+      "route": "/karta",
+      "season": "autumn",
+      "rendered": "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp",
+      "seasonalNetwork": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ]
+    },
+    {
+      "phase": "single-map-cell-autumn",
+      "width": 1440,
+      "route": "/miniapp/karta",
+      "season": "autumn",
+      "rendered": "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp",
+      "seasonalNetwork": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ]
+    },
+    {
+      "phase": "single-map-cell-autumn",
+      "width": 1440,
+      "route": "/karta",
+      "season": "winter",
+      "rendered": "/art/territory/grove-1254.avif",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "single-map-cell-autumn",
+      "width": 1440,
+      "route": "/miniapp/karta",
+      "season": "winter",
+      "rendered": "/art/territory/grove-1254.avif",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "single-map-cell-winter",
+      "width": 1440,
+      "route": "/karta",
+      "season": "spring",
+      "rendered": "/art/territory/grove-1254.avif",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "single-map-cell-winter",
+      "width": 1440,
+      "route": "/miniapp/karta",
+      "season": "spring",
+      "rendered": "/art/territory/grove-1254.avif",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "single-map-cell-winter",
+      "width": 1440,
+      "route": "/karta",
+      "season": "summer",
+      "rendered": "/art/territory/grove-1254.avif",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "single-map-cell-winter",
+      "width": 1440,
+      "route": "/miniapp/karta",
+      "season": "summer",
+      "rendered": "/art/territory/grove-1254.avif",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "single-map-cell-winter",
+      "width": 1440,
+      "route": "/karta",
+      "season": "autumn",
+      "rendered": "/art/territory/grove-1254.avif",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "single-map-cell-winter",
+      "width": 1440,
+      "route": "/miniapp/karta",
+      "season": "autumn",
+      "rendered": "/art/territory/grove-1254.avif",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "single-map-cell-winter",
+      "width": 1440,
+      "route": "/karta",
+      "season": "winter",
+      "rendered": "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp",
+      "seasonalNetwork": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ]
+    },
+    {
+      "phase": "single-map-cell-winter",
+      "width": 1440,
+      "route": "/miniapp/karta",
+      "season": "winter",
+      "rendered": "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp",
+      "seasonalNetwork": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ]
+    },
+    {
+      "phase": "rollback",
+      "width": 1440,
+      "route": "/prozhivanie",
+      "season": "summer",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "rollback",
+      "width": 1440,
+      "route": "/besedki",
+      "season": "summer",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "rollback",
+      "width": 1440,
+      "route": "/banketnye-zaly",
+      "season": "summer",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "rollback",
+      "width": 1440,
+      "route": "/banya",
+      "season": "summer",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "rollback",
+      "width": 1440,
+      "route": "/uslugi",
+      "season": "summer",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "rollback",
+      "width": 1440,
+      "route": "/galereya",
+      "season": "summer",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "rollback",
+      "width": 1440,
+      "route": "/kontakty",
+      "season": "summer",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "rollback",
+      "width": 1440,
+      "route": "/partnery",
+      "season": "summer",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "rollback",
+      "width": 1440,
+      "route": "/karta",
+      "season": "summer",
+      "rendered": "/art/territory/grove-1254.avif",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "rollback",
+      "width": 1440,
+      "route": "/miniapp/prozhivanie",
+      "season": "summer",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "rollback",
+      "width": 1440,
+      "route": "/miniapp/besedki",
+      "season": "summer",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "rollback",
+      "width": 1440,
+      "route": "/miniapp/banketnye-zaly",
+      "season": "summer",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "rollback",
+      "width": 1440,
+      "route": "/miniapp/banya",
+      "season": "summer",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "rollback",
+      "width": 1440,
+      "route": "/miniapp/uslugi",
+      "season": "summer",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "rollback",
+      "width": 1440,
+      "route": "/miniapp/galereya",
+      "season": "summer",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "rollback",
+      "width": 1440,
+      "route": "/miniapp/kontakty",
+      "season": "summer",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "rollback",
+      "width": 1440,
+      "route": "/miniapp/partnery",
+      "season": "summer",
+      "rendered": "/_next/image",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "rollback",
+      "width": 1440,
+      "route": "/miniapp/karta",
+      "season": "summer",
+      "rendered": "/art/territory/grove-1254.avif",
+      "seasonalNetwork": [],
+      "seasonalPayload": []
+    },
+    {
+      "phase": "recovered-candidate",
+      "width": 1440,
+      "route": "/prozhivanie",
+      "season": "summer",
+      "rendered": "/cms-media/0805f75a3088a1abe08c02da5c5eb02ced1ab92b7b87c5950fcb0574a3fa57d0.webp",
+      "seasonalNetwork": [
+        "/cms-media/0805f75a3088a1abe08c02da5c5eb02ced1ab92b7b87c5950fcb0574a3fa57d0.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/0805f75a3088a1abe08c02da5c5eb02ced1ab92b7b87c5950fcb0574a3fa57d0.webp"
+      ]
+    },
+    {
+      "phase": "recovered-candidate",
+      "width": 1440,
+      "route": "/besedki",
+      "season": "summer",
+      "rendered": "/cms-media/b255b1bf82342b6c5f318ff919c5079aaf0f9854bf8f133c0ac011a2857c84e9.webp",
+      "seasonalNetwork": [
+        "/cms-media/b255b1bf82342b6c5f318ff919c5079aaf0f9854bf8f133c0ac011a2857c84e9.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/b255b1bf82342b6c5f318ff919c5079aaf0f9854bf8f133c0ac011a2857c84e9.webp"
+      ]
+    },
+    {
+      "phase": "recovered-candidate",
+      "width": 1440,
+      "route": "/banketnye-zaly",
+      "season": "summer",
+      "rendered": "/cms-media/4569a87556f4c8baf6ade72a8a651c324939cd36e6b6ca708646cf1453e38d2b.webp",
+      "seasonalNetwork": [
+        "/cms-media/4569a87556f4c8baf6ade72a8a651c324939cd36e6b6ca708646cf1453e38d2b.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/4569a87556f4c8baf6ade72a8a651c324939cd36e6b6ca708646cf1453e38d2b.webp"
+      ]
+    },
+    {
+      "phase": "recovered-candidate",
+      "width": 1440,
+      "route": "/banya",
+      "season": "summer",
+      "rendered": "/cms-media/7f42f3fb45e1da7142bbd1b41278a96a77d1103a15bf4df13000d2d6ba7c5f74.webp",
+      "seasonalNetwork": [
+        "/cms-media/7f42f3fb45e1da7142bbd1b41278a96a77d1103a15bf4df13000d2d6ba7c5f74.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/7f42f3fb45e1da7142bbd1b41278a96a77d1103a15bf4df13000d2d6ba7c5f74.webp"
+      ]
+    },
+    {
+      "phase": "recovered-candidate",
+      "width": 1440,
+      "route": "/uslugi",
+      "season": "summer",
+      "rendered": "/cms-media/e12f4008b02b20c6b464c99f12f6f2e36d5660241462ef083e336a8384a6fb74.webp",
+      "seasonalNetwork": [
+        "/cms-media/e12f4008b02b20c6b464c99f12f6f2e36d5660241462ef083e336a8384a6fb74.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/e12f4008b02b20c6b464c99f12f6f2e36d5660241462ef083e336a8384a6fb74.webp"
+      ]
+    },
+    {
+      "phase": "recovered-candidate",
+      "width": 1440,
+      "route": "/galereya",
+      "season": "summer",
+      "rendered": "/cms-media/52e685363c9cd13bd89f835ecaccc772ff97f490f5eedd62c9f35465945b9471.webp",
+      "seasonalNetwork": [
+        "/cms-media/52e685363c9cd13bd89f835ecaccc772ff97f490f5eedd62c9f35465945b9471.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/52e685363c9cd13bd89f835ecaccc772ff97f490f5eedd62c9f35465945b9471.webp"
+      ]
+    },
+    {
+      "phase": "recovered-candidate",
+      "width": 1440,
+      "route": "/kontakty",
+      "season": "summer",
+      "rendered": "/cms-media/925561887bcc973899bf33f45ec7f87be808958f7a033f658e521ec4cbb56ee3.webp",
+      "seasonalNetwork": [
+        "/cms-media/925561887bcc973899bf33f45ec7f87be808958f7a033f658e521ec4cbb56ee3.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/925561887bcc973899bf33f45ec7f87be808958f7a033f658e521ec4cbb56ee3.webp"
+      ]
+    },
+    {
+      "phase": "recovered-candidate",
+      "width": 1440,
+      "route": "/partnery",
+      "season": "summer",
+      "rendered": "/cms-media/a6d87ad65a5a424a35356532a6217a57fd73293d9205e8be4e862bce2eb830c3.webp",
+      "seasonalNetwork": [
+        "/cms-media/a6d87ad65a5a424a35356532a6217a57fd73293d9205e8be4e862bce2eb830c3.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/a6d87ad65a5a424a35356532a6217a57fd73293d9205e8be4e862bce2eb830c3.webp"
+      ]
+    },
+    {
+      "phase": "recovered-candidate",
+      "width": 1440,
+      "route": "/karta",
+      "season": "summer",
+      "rendered": "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp",
+      "seasonalNetwork": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ]
+    },
+    {
+      "phase": "recovered-candidate",
+      "width": 1440,
+      "route": "/miniapp/prozhivanie",
+      "season": "summer",
+      "rendered": "/cms-media/0805f75a3088a1abe08c02da5c5eb02ced1ab92b7b87c5950fcb0574a3fa57d0.webp",
+      "seasonalNetwork": [
+        "/cms-media/0805f75a3088a1abe08c02da5c5eb02ced1ab92b7b87c5950fcb0574a3fa57d0.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/0805f75a3088a1abe08c02da5c5eb02ced1ab92b7b87c5950fcb0574a3fa57d0.webp"
+      ]
+    },
+    {
+      "phase": "recovered-candidate",
+      "width": 1440,
+      "route": "/miniapp/besedki",
+      "season": "summer",
+      "rendered": "/cms-media/b255b1bf82342b6c5f318ff919c5079aaf0f9854bf8f133c0ac011a2857c84e9.webp",
+      "seasonalNetwork": [
+        "/cms-media/b255b1bf82342b6c5f318ff919c5079aaf0f9854bf8f133c0ac011a2857c84e9.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/b255b1bf82342b6c5f318ff919c5079aaf0f9854bf8f133c0ac011a2857c84e9.webp"
+      ]
+    },
+    {
+      "phase": "recovered-candidate",
+      "width": 1440,
+      "route": "/miniapp/banketnye-zaly",
+      "season": "summer",
+      "rendered": "/cms-media/4569a87556f4c8baf6ade72a8a651c324939cd36e6b6ca708646cf1453e38d2b.webp",
+      "seasonalNetwork": [
+        "/cms-media/4569a87556f4c8baf6ade72a8a651c324939cd36e6b6ca708646cf1453e38d2b.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/4569a87556f4c8baf6ade72a8a651c324939cd36e6b6ca708646cf1453e38d2b.webp"
+      ]
+    },
+    {
+      "phase": "recovered-candidate",
+      "width": 1440,
+      "route": "/miniapp/banya",
+      "season": "summer",
+      "rendered": "/cms-media/7f42f3fb45e1da7142bbd1b41278a96a77d1103a15bf4df13000d2d6ba7c5f74.webp",
+      "seasonalNetwork": [
+        "/cms-media/7f42f3fb45e1da7142bbd1b41278a96a77d1103a15bf4df13000d2d6ba7c5f74.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/7f42f3fb45e1da7142bbd1b41278a96a77d1103a15bf4df13000d2d6ba7c5f74.webp"
+      ]
+    },
+    {
+      "phase": "recovered-candidate",
+      "width": 1440,
+      "route": "/miniapp/uslugi",
+      "season": "summer",
+      "rendered": "/cms-media/e12f4008b02b20c6b464c99f12f6f2e36d5660241462ef083e336a8384a6fb74.webp",
+      "seasonalNetwork": [
+        "/cms-media/e12f4008b02b20c6b464c99f12f6f2e36d5660241462ef083e336a8384a6fb74.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/e12f4008b02b20c6b464c99f12f6f2e36d5660241462ef083e336a8384a6fb74.webp"
+      ]
+    },
+    {
+      "phase": "recovered-candidate",
+      "width": 1440,
+      "route": "/miniapp/galereya",
+      "season": "summer",
+      "rendered": "/cms-media/52e685363c9cd13bd89f835ecaccc772ff97f490f5eedd62c9f35465945b9471.webp",
+      "seasonalNetwork": [
+        "/cms-media/52e685363c9cd13bd89f835ecaccc772ff97f490f5eedd62c9f35465945b9471.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/52e685363c9cd13bd89f835ecaccc772ff97f490f5eedd62c9f35465945b9471.webp"
+      ]
+    },
+    {
+      "phase": "recovered-candidate",
+      "width": 1440,
+      "route": "/miniapp/kontakty",
+      "season": "summer",
+      "rendered": "/cms-media/925561887bcc973899bf33f45ec7f87be808958f7a033f658e521ec4cbb56ee3.webp",
+      "seasonalNetwork": [
+        "/cms-media/925561887bcc973899bf33f45ec7f87be808958f7a033f658e521ec4cbb56ee3.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/925561887bcc973899bf33f45ec7f87be808958f7a033f658e521ec4cbb56ee3.webp"
+      ]
+    },
+    {
+      "phase": "recovered-candidate",
+      "width": 1440,
+      "route": "/miniapp/partnery",
+      "season": "summer",
+      "rendered": "/cms-media/a6d87ad65a5a424a35356532a6217a57fd73293d9205e8be4e862bce2eb830c3.webp",
+      "seasonalNetwork": [
+        "/cms-media/a6d87ad65a5a424a35356532a6217a57fd73293d9205e8be4e862bce2eb830c3.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/a6d87ad65a5a424a35356532a6217a57fd73293d9205e8be4e862bce2eb830c3.webp"
+      ]
+    },
+    {
+      "phase": "recovered-candidate",
+      "width": 1440,
+      "route": "/miniapp/karta",
+      "season": "summer",
+      "rendered": "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp",
+      "seasonalNetwork": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ],
+      "seasonalPayload": [
+        "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+      ]
+    }
+  ],
+  "protectedMediaVersions": {
+    "draft": [
+      "/cms-media/ba08fccdfbd1aa3355c3b34566f247da044f7761f3f04205e74b7e52a8cc286a.webp",
+      "/cms-media/abd373db1a14f1abcf90e28e752fefb42a53da589efb4c835adbae36d60b776c.webp",
+      "/cms-media/0805f75a3088a1abe08c02da5c5eb02ced1ab92b7b87c5950fcb0574a3fa57d0.webp",
+      "/cms-media/d7fa0e08f8bd22b550bc30811067043f47e0097eefccd3d592b1f15f9f04b91d.webp",
+      "/cms-media/4d1567b9efc38c758ee657fd2b15200aa8670e1ceb9c93b0cd182c81defc278d.webp",
+      "/cms-media/15f3fed50aaa333b99b28c314aee21701fae2b406ef70f654de1bd5671a98b1d.webp",
+      "/cms-media/b255b1bf82342b6c5f318ff919c5079aaf0f9854bf8f133c0ac011a2857c84e9.webp",
+      "/cms-media/67523dfd1270f996651cafa34ee8d36c612f5dffb2ab57b134f593ba113b55b8.webp",
+      "/cms-media/3f5fe422e60085fc984f9b3b0da8ef73c8d3cc4bf0f71481cac947b74e35a7d8.webp",
+      "/cms-media/e6c8bd6f9468885c6834ac62c89d75f65ca45fc9b2399a2cd0108cb2df2cf089.webp",
+      "/cms-media/4569a87556f4c8baf6ade72a8a651c324939cd36e6b6ca708646cf1453e38d2b.webp",
+      "/cms-media/42ede2e8f3a5a63f441be53f2fcdf5e3357c85bb342e4987a6c16b4226e77bce.webp",
+      "/cms-media/cce1861236507c5b89e832ee26e7f61f19610bf57eed1cf1d274cb17026215e1.webp",
+      "/cms-media/63260a6d00005329453f8a97b0f19691576f857815dfa8838e05536668eb5d73.webp",
+      "/cms-media/7f42f3fb45e1da7142bbd1b41278a96a77d1103a15bf4df13000d2d6ba7c5f74.webp",
+      "/cms-media/61d1bfc6679d274f8198db1d021a86ecc30359f71b2f00a15648413daab17c98.webp",
+      "/cms-media/327e11a6c31b120aa0e99ee4a83c05b1fab6d617b8050dcfd64c03f990ae1fd8.webp",
+      "/cms-media/de83dc91731b7716414d32034da524157a9789133e3e700fbf6784fd81d146b2.webp",
+      "/cms-media/e12f4008b02b20c6b464c99f12f6f2e36d5660241462ef083e336a8384a6fb74.webp",
+      "/cms-media/88129933143d04a16390c6930e842dc4dc6b056ec214f1aade5343963c0d0ed8.webp",
+      "/cms-media/5ec0a08ba0130299abebe0fc3a31e746c3c7d1e6937690583b2bf21f0c6d4d5d.webp",
+      "/cms-media/6531f55fba17364f8eca343f4ebd83206e07692bcdce604a7caeafcf2304d38c.webp",
+      "/cms-media/52e685363c9cd13bd89f835ecaccc772ff97f490f5eedd62c9f35465945b9471.webp",
+      "/cms-media/66db2efac2527c6d03bf8f3544c97dad6dd9f8c79800f6ce7865f5257411e921.webp",
+      "/cms-media/9899a8a551ac131328cf5fe32bec9518b5657bd361800895f510691d7983da67.webp",
+      "/cms-media/9308a7be363716403db89bfcd188ee5082833241263560e55ff9f6cef7109f82.webp",
+      "/cms-media/925561887bcc973899bf33f45ec7f87be808958f7a033f658e521ec4cbb56ee3.webp",
+      "/cms-media/21203a3271f4b1b7de051777b8bdfe724708b231487eab35be09ce5fba14dec8.webp",
+      "/cms-media/8927054a649ec0ae957f8e1191879744eacb442053e861f88ec454be294dbbdd.webp",
+      "/cms-media/f6b3d7516423666a6a94c38836ef3aa337e37adb4438731480d71ba459c646bc.webp",
+      "/cms-media/a6d87ad65a5a424a35356532a6217a57fd73293d9205e8be4e862bce2eb830c3.webp",
+      "/cms-media/4aa1d53db1e32dea4e41e68c548ff593265323ee918f222407fcbbc92ba8ebb0.webp",
+      "/cms-media/7b0b637e91b514e878361bbb4d0e14464a865638104f2a81fe1c14a71211809c.webp",
+      "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+    ],
+    "published": [
+      "/cms-media/ff50b21e8a1da04f4c1d6ab553347998cbe998d44204fd88b563287dc536e1bc.webp",
+      "/cms-media/abd373db1a14f1abcf90e28e752fefb42a53da589efb4c835adbae36d60b776c.webp",
+      "/cms-media/0805f75a3088a1abe08c02da5c5eb02ced1ab92b7b87c5950fcb0574a3fa57d0.webp",
+      "/cms-media/d7fa0e08f8bd22b550bc30811067043f47e0097eefccd3d592b1f15f9f04b91d.webp",
+      "/cms-media/4d1567b9efc38c758ee657fd2b15200aa8670e1ceb9c93b0cd182c81defc278d.webp",
+      "/cms-media/15f3fed50aaa333b99b28c314aee21701fae2b406ef70f654de1bd5671a98b1d.webp",
+      "/cms-media/b255b1bf82342b6c5f318ff919c5079aaf0f9854bf8f133c0ac011a2857c84e9.webp",
+      "/cms-media/67523dfd1270f996651cafa34ee8d36c612f5dffb2ab57b134f593ba113b55b8.webp",
+      "/cms-media/3f5fe422e60085fc984f9b3b0da8ef73c8d3cc4bf0f71481cac947b74e35a7d8.webp",
+      "/cms-media/e6c8bd6f9468885c6834ac62c89d75f65ca45fc9b2399a2cd0108cb2df2cf089.webp",
+      "/cms-media/4569a87556f4c8baf6ade72a8a651c324939cd36e6b6ca708646cf1453e38d2b.webp",
+      "/cms-media/42ede2e8f3a5a63f441be53f2fcdf5e3357c85bb342e4987a6c16b4226e77bce.webp",
+      "/cms-media/cce1861236507c5b89e832ee26e7f61f19610bf57eed1cf1d274cb17026215e1.webp",
+      "/cms-media/63260a6d00005329453f8a97b0f19691576f857815dfa8838e05536668eb5d73.webp",
+      "/cms-media/7f42f3fb45e1da7142bbd1b41278a96a77d1103a15bf4df13000d2d6ba7c5f74.webp",
+      "/cms-media/61d1bfc6679d274f8198db1d021a86ecc30359f71b2f00a15648413daab17c98.webp",
+      "/cms-media/327e11a6c31b120aa0e99ee4a83c05b1fab6d617b8050dcfd64c03f990ae1fd8.webp",
+      "/cms-media/de83dc91731b7716414d32034da524157a9789133e3e700fbf6784fd81d146b2.webp",
+      "/cms-media/e12f4008b02b20c6b464c99f12f6f2e36d5660241462ef083e336a8384a6fb74.webp",
+      "/cms-media/88129933143d04a16390c6930e842dc4dc6b056ec214f1aade5343963c0d0ed8.webp",
+      "/cms-media/5ec0a08ba0130299abebe0fc3a31e746c3c7d1e6937690583b2bf21f0c6d4d5d.webp",
+      "/cms-media/6531f55fba17364f8eca343f4ebd83206e07692bcdce604a7caeafcf2304d38c.webp",
+      "/cms-media/52e685363c9cd13bd89f835ecaccc772ff97f490f5eedd62c9f35465945b9471.webp",
+      "/cms-media/66db2efac2527c6d03bf8f3544c97dad6dd9f8c79800f6ce7865f5257411e921.webp",
+      "/cms-media/9899a8a551ac131328cf5fe32bec9518b5657bd361800895f510691d7983da67.webp",
+      "/cms-media/9308a7be363716403db89bfcd188ee5082833241263560e55ff9f6cef7109f82.webp",
+      "/cms-media/925561887bcc973899bf33f45ec7f87be808958f7a033f658e521ec4cbb56ee3.webp",
+      "/cms-media/21203a3271f4b1b7de051777b8bdfe724708b231487eab35be09ce5fba14dec8.webp",
+      "/cms-media/8927054a649ec0ae957f8e1191879744eacb442053e861f88ec454be294dbbdd.webp",
+      "/cms-media/f6b3d7516423666a6a94c38836ef3aa337e37adb4438731480d71ba459c646bc.webp",
+      "/cms-media/a6d87ad65a5a424a35356532a6217a57fd73293d9205e8be4e862bce2eb830c3.webp",
+      "/cms-media/4aa1d53db1e32dea4e41e68c548ff593265323ee918f222407fcbbc92ba8ebb0.webp",
+      "/cms-media/7b0b637e91b514e878361bbb4d0e14464a865638104f2a81fe1c14a71211809c.webp",
+      "/cms-media/0bd665f3d9fb7ac6e21093d125ceef09a7df22e7e3b1ccdbac3711cce33086c8.webp"
+    ],
+    "previous": [
+      "/cms-media/ff50b21e8a1da04f4c1d6ab553347998cbe998d44204fd88b563287dc536e1bc.webp"
+    ]
+  },
+  "restoredSeasonalFiles": 33,
+  "restoredSQLiteEvents": 5,
+  "blogCount": 8,
+  "bookCount": 4
+}
