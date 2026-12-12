@@ -3,12 +3,10 @@
 import Image from "next/image";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { updateSeason, type SeasonEditorState } from "@/app/admin/site/season/actions";
+import { seasonNames } from "@/content/season-media";
 import type { Season } from "../../../events-original/lib/shared/season";
 import { Status } from "./fields";
 
-const seasonNames: Record<Season, string> = {
-  spring: "Весна", summer: "Лето", autumn: "Осень", winter: "Зима",
-};
 const dateFormat = new Intl.DateTimeFormat("ru-RU", {
   dateStyle: "long", timeZone: "Europe/Volgograd",
 });

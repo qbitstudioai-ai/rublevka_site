@@ -178,5 +178,14 @@
   border-radius: var(--sa-radius);
 }
 .sa-season-card img { display: block; width: 100%; height: auto; border-radius: .45rem; }
-.sa-season-card:has(:checked) { border-color: var(--sa-accent); box-shadow: inset 0 0 0 1px var(--sa-accent); }
-.sa-season-card:has(:enabled) { cursor: pointer; }
+.sa-season-card:has(input[type="radio"]:checked), .sa-season-media-card[data-active] { border-color: var(--sa-accent); box-shadow: inset 0 0 0 1px var(--sa-accent); }
+.sa-season-card:has(input[type="radio"]:enabled) { cursor: pointer; }
+
+.sa-season-target { border-block-start: 1px solid var(--sa-border); padding-block: .75rem; }
+.sa-season-target > summary { cursor: pointer; font-weight: 650; }
+.sa-season-target[open] > summary { margin-block-end: .75rem; }
+.sa-season-media-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+.sa-season-media-card { display: flex; flex-direction: column; min-inline-size: 0; }
+.sa-season-media-card > .sa-stack { inline-size: 100%; }
+.sa-season-media-card .sa-photo { aspect-ratio: 5 / 3; object-fit: cover; }
+#season-map .sa-season-media-card .sa-photo { aspect-ratio: 1; object-fit: contain; }

@@ -25,12 +25,6 @@
   --guide-plaque-inner-shadow: inset 0 0 1.25rem #a3541d24;
   grid-template-rows: minmax(var(--guide-hero-height), auto);
 }
-.guide-prozhivanie .guide-plate {
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
-}
-.guide-prozhivanie .guide-plate::after { content: none; }
 
 .guide-hero--standard .guide-heading {
   position: relative;
@@ -202,20 +196,6 @@
 
 @media (min-width: 761px) {
   .guide-hero--section .guide-heading { align-self: safe end; margin-block-start: 0; }
-  .guide-prozhivanie .guide-plate::before {
-    position: absolute;
-    inset: 0 44% 0 0;
-    content: "";
-    background: var(--grove-ground) url("/art/territory/lodging-grove.avif") center / cover no-repeat;
-  }
-  .guide-prozhivanie .guide-plate figure {
-    inset: 0 0 0 auto;
-    width: 73%;
-    mask-image: linear-gradient(to right, transparent, #000 28%);
-  }
-  .guide-prozhivanie .guide-plate .lodging-default-crop img {
-    object-position: center 29% !important;
-  }
 }
 @media (min-width: 1000px) {
   .guide-prozhivanie .guide-object[data-photo="true"] {

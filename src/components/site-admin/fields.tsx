@@ -32,13 +32,16 @@ export function Status({ state }: { state: "draft" | "review" | "published" }) {
   return <span className="sa-status" data-state={state}>{labels[state]}</span>;
 }
 
+export function adminPhotoSource(asset: CmsMedia) {
+  return asset.src.startsWith("/cms-media/")
+    ? asset.src.replace("/cms-media/", "/admin/site/media-file/")
+    : asset.src;
+}
+
 export function Photo({
   asset, small = false,
 }: { asset: CmsMedia; small?: boolean }) {
-  const source = asset.src.startsWith("/cms-media/")
-    ? asset.src.replace("/cms-media/", "/admin/site/media-file/")
-    : asset.src;
-  return <Image src={source} alt={asset.alt} width={asset.width} height={asset.height}
+  return <Image src={adminPhotoSource(asset)} alt={asset.alt} width={asset.width} height={asset.height}
     unoptimized className={small ? "sa-photo sa-photo-small" : "sa-photo"}
     style={{ objectPosition: asset.focalPoint }} />;
 }

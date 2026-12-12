@@ -2,6 +2,8 @@ import { parsePublishedSeason, type PublishedSeasonSettings } from "../../../eve
 import { partnersSchema, visibleDirections, type PartnersDocument } from "./partners";
 import { z } from "zod";
 import type { GuideItem, GuidePage } from "@/content/guest-guide";
+import { seasonBannerSections, type SeasonMedia } from "@/content/season-media";
+import { seasons } from "../../../events-original/lib/shared/season";
 import { guideBannerLimits } from "@/content/guide-banner";
 import {
   eventsChapter,
@@ -158,7 +160,7 @@ export type SiteData = Record<SectionId, CmsGuide> & {
   media: { items: CmsMedia[] };
 };
 
-export type CmsDocumentData = SiteData & { season: PublishedSeasonSettings };
+export type CmsDocumentData = SiteData & { season: PublishedSeasonSettings; "season-media": SeasonMedia };
 export type CmsDocumentKey = keyof CmsDocumentData;
 
 export class CmsError extends Error {}
@@ -188,6 +190,10 @@ export function hasSiteKey(key: string): key is SiteKey {
 const text = (limit: number) => z.string().trim().min(1).max(limit);
 const optionalText = (limit: number) => z.string().trim().max(limit).optional();
 const id = z.string().regex(/^[a-z0-9][a-z0-9-]{0,79}$/u);
+const seasonMediaSchema = z.partialRecord(
+  z.enum([...Object.keys(seasonBannerSections), "map"]),
+  z.partialRecord(z.enum(seasons), id),
+);
 const rooms = z.enum(roomIds);
 const legacyRooms = ["room", "cottage", "bedrooms", "family"] as const;
 const confirmedLodging = {
@@ -423,6 +429,11 @@ export function parseSiteData<K extends CmsDocumentKey>(
   input: unknown,
   { allowLegacyBook = true, allowLegacyLodging = true, validateLodgingCounts = false, publishing = false } = {},
 ): CmsDocumentData[K] {
+  if (key === "season-media") {
+    const result = seasonMediaSchema.safeParse(input);
+    if (!result.success) throw new CmsError("Проверьте разделы, сезоны и изображения.");
+    return result.data as CmsDocumentData[K];
+  }
   if (key === "season") {
     const settings = parsePublishedSeason(input);
     if (!settings) throw new CmsError("Выберите допустимый режим оформления и сезон.");

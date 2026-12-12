@@ -1,4 +1,5 @@
 import { GuideFooter, GuideHeader, GuidePageHeading } from "./guide-page";
+import type { MediaAsset } from "@/content/media";
 import { MediaFrame } from "@/components/ui/media-frame";
 import { catalogAsset, type contactLinks, type MediaCatalog } from "@/server/cms/public";
 import {
@@ -25,10 +26,11 @@ function PartnerEntry({ partner }: { partner: Partner }) {
 }
 
 export function PartnersPage({
-  page, catalog, contact, mini = false,
+  page, catalog, contact, bannerPhoto, mini = false,
 }: {
   page: PartnersDocument;
   catalog: MediaCatalog;
+  bannerPhoto?: MediaAsset;
   contact?: ReturnType<typeof contactLinks>;
   mini?: boolean;
 }) {
@@ -40,8 +42,8 @@ export function PartnersPage({
       {!mini && <GuideHeader />}
       <main className="guide-body" id="guest-content">
         <GuidePageHeading
-          page={{ photo: page.photo, heading: page.heading, caption: "" }}
-          catalog={catalog} lodging={false} intro={page.subtitle}
+          page={{ heading: page.heading, caption: "" }}
+          photo={bannerPhoto ?? catalogAsset(catalog, page.photo)} lodging={false} intro={page.subtitle}
           banner={{ heading: page.heading, subtitle: page.subtitle }}
         />
         <div className="guide-divider" aria-hidden="true" />

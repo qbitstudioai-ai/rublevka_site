@@ -35,7 +35,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 }
 export default async function Page(props: Props) {
   const id = await sectionId(props),
-    { page, contact: reception, catalog } = await guideSection(id),
+    { page, contact: reception, catalog, bannerPhoto } = await guideSection(id),
     base = getSiteUrl(),
     url = new URL("/" + id, base).href;
   const business = {
@@ -63,9 +63,10 @@ export default async function Page(props: Props) {
     description: page.description,
     inLanguage: "ru",
     about: business,
-    image: (page.gallery ?? [page.photo]).map(
-      (media) => new URL(catalogAsset(catalog, media).src, base).href,
-    ),
+    image: [...new Set([
+      (bannerPhoto ?? catalogAsset(catalog, page.photo)).src,
+      ...(page.gallery ?? []).map((media) => catalogAsset(catalog, media).src),
+    ])].map((src) => new URL(src, base).href),
     breadcrumb: {
       "@type": "BreadcrumbList",
       itemListElement: [
@@ -76,7 +77,7 @@ export default async function Page(props: Props) {
   };
   return (
     <>
-      <GuestGuide id={id} page={page} contact={reception} catalog={catalog} />
+      <GuestGuide id={id} page={page} contact={reception} catalog={catalog} bannerPhoto={bannerPhoto} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

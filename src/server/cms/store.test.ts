@@ -13,7 +13,8 @@ import { changeBlogNote } from "./blog";
 import { db, pool } from "../events/db";
 import { cmsSiteStaff } from "./auth-schema";
 import { siteDefaults } from "./defaults";
-import { storeCmsImage } from "./image";
+import { prepareCmsImage, storeCmsImage } from "./image";
+import { getSeasonMedia } from "./season";
 import { CmsError, type SiteData } from "./model";
 import {
   cmsSiteContentAudit,
@@ -814,4 +815,68 @@ test("season settings preserve the public edition until an admin publishes and c
   assert.deepEqual(await readDocument("book"), book);
   assert.deepEqual(await readDocument("blog"), blog);
   assert.deepEqual(await readDocument("media"), media);
+});
+
+test("seasonal references use published assets, preserve other media drafts and audit revisions", async (t) => {
+  const prior = process.env.CMS_ENABLED;
+  process.env.CMS_ENABLED = "true";
+  t.after(() => {
+    if (prior === undefined) delete process.env.CMS_ENABLED;
+    else process.env.CMS_ENABLED = prior;
+  });
+  const season = await readDocument("season");
+  const manual = await saveDraft("season", { mode: "manual", season: "summer" }, season.revision, admin);
+  await publishDraft("season", manual.revision, admin);
+
+  const initial = await readDocument("season-media");
+  assert.deepEqual(initial.published, {});
+  const existingMedia = await readDocument("media");
+  await saveDraft("media", {
+    items: existingMedia.published.items.map((item, index) => index === 0
+      ? { ...item, name: "Изменение медиатеки вне сезонного оформления" }
+      : item),
+  }, existingMedia.revision, editor);
+  const media = await readDocument("media");
+  const upload = await prepareCmsImage(await sharp("public/art/territory/grove-1254.avif").png().toBuffer());
+  await storeCmsImage(upload.filename, upload.bytes);
+  const asset = { ...upload.asset, name: "Подложка", alt: "Дубовая роща", description: "Подложка комплекса" };
+  const draft = { besedki: { summer: "house-oaks", spring: "gazebo-oaks" }, map: { summer: asset.id } };
+  const related = { revision: media.revision, input: { items: [...media.draft.items, asset] } };
+  const [inactive, author] = await db.insert(cmsSiteStaff).values([
+    { login: "media-season-inactive", role: "admin", active: false, passwordHash: "disabled-test-fixture" },
+    { login: "media-season-author", role: "blog_author", passwordHash: "disabled-test-fixture" },
+  ]).returning({ id: cmsSiteStaff.id });
+  for (const actor of [editor, inactive.id, author.id]) {
+    await assert.rejects(saveDraft("season-media", draft, initial.revision, actor, related), /нет прав/);
+    await assert.rejects(publishDraft("season-media", initial.revision, actor, related), /нет прав/);
+    await assert.rejects(restorePublished("season-media", initial.revision, actor), /нет прав/);
+  }
+  await assert.rejects(saveDraft("season-media", { map: { summer: "house-oaks" } }, initial.revision, admin, related), /1254/);
+  await assert.rejects(saveDraft("season-media", { map: { frost: "house-oaks" } }, initial.revision, admin, related), CmsError);
+  await assert.rejects(saveDraft("season-media", { booking: { summer: "house-oaks" } }, initial.revision, admin, related), CmsError);
+  await assert.rejects(saveDraft("season-media", { banya: { summer: "missing" } }, initial.revision, admin, related), /отсутствует/);
+
+  const saved = await saveDraft("season-media", draft, initial.revision, admin, related);
+  await assert.rejects(saveDraft("season-media", {}, initial.revision, admin), /другом окне/);
+  await assert.rejects(publishDraft("season-media", saved.revision, admin, { revision: media.revision }), /другом окне/);
+  assert.equal(await getSeasonMedia("besedki"), undefined);
+  assert.equal(await getSeasonMedia("map"), undefined);
+
+  const published = await publishDraft("season-media", saved.revision, admin);
+  assert.equal((await getSeasonMedia("besedki"))?.id, "house-oaks");
+  assert.equal((await getSeasonMedia("map"))?.id, asset.id);
+  assert.equal(await getSeasonMedia("banya"), undefined);
+
+  const resultingMedia = await readDocument("media");
+  assert.deepEqual(resultingMedia.published.items, [...media.published.items, asset]);
+  assert.deepEqual(resultingMedia.draft.items, [...media.draft.items, asset]);
+  const replacement = await saveDraft("season-media", { besedki: { summer: "gazebo-oaks" } }, published.revision, admin);
+  const replaced = await publishDraft("season-media", replacement.revision, admin);
+  assert.equal((await getSeasonMedia("besedki"))?.id, "gazebo-oaks");
+  assert.equal(await getSeasonMedia("map"), undefined);
+  await restorePublished("season-media", replaced.revision, admin);
+  assert.deepEqual(await readPublished("season-media"), draft);
+  const audit = await db.select().from(cmsSiteContentAudit)
+    .where(eq(cmsSiteContentAudit.documentKey, "season-media")).orderBy(cmsSiteContentAudit.revision);
+  assert.deepEqual(audit.map(({ action }) => action), ["save", "publish", "save", "publish", "restore"]);
 });

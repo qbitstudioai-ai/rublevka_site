@@ -17,6 +17,7 @@ export function MediaLibrary({
   const [query, setQuery] = useState("");
   const [notice, setNotice] = useState<{ text: string; error?: true }>();
   const asset = value.items.find(({ id }) => id === selected);
+  const [focusX, focusY] = (asset?.focalPoint ?? "50% 50%").split(" ");
   const selectedIndex = value.items.findIndex(({ id }) => id === selected);
   function patch(changes: Partial<CmsMedia>) {
     change((current) => ({
@@ -103,6 +104,18 @@ export function MediaLibrary({
                 event.target.value = "";
               }} />
           </label>
+          <div className="sa-fields">
+            <label className="sa-field">
+              Фокус по горизонтали · {focusX}
+              <input type="range" min="0" max="100" value={parseInt(focusX, 10)}
+                onChange={(event) => patch({ focalPoint: `${Number(event.target.value)}% ${parseInt(focusY, 10)}%` })} />
+            </label>
+            <label className="sa-field">
+              Фокус по вертикали · {focusY}
+              <input type="range" min="0" max="100" value={parseInt(focusY, 10)}
+                onChange={(event) => patch({ focalPoint: `${parseInt(focusX, 10)}% ${Number(event.target.value)}%` })} />
+            </label>
+          </div>
           <Field label="Название изображения" value={asset.name} onChange={(name) => patch({ name })} />
           <Field label="Описание изображения" multiline value={asset.description}
             onChange={(description) => patch({ description })} />

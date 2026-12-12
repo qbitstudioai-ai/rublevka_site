@@ -48,7 +48,8 @@ test("migration over PARTNERS-01 preserves its eleven documents and all stored e
     assert.equal(before.length, 11);
     await migrate(legacyDb, { migrationsFolder: "drizzle" });
     const after = await legacyDb.select().from(cmsSiteDocuments).orderBy(cmsSiteDocuments.key);
-    assert.deepEqual(after.filter(({ key }) => key !== "blog" && key !== "season"), before);
+    const existing = new Set(before.map(({ key }) => key));
+    assert.deepEqual(after.filter(({ key }) => existing.has(key)), before);
     assert.equal(after.find(({ key }) => key === "blog")?.revision, 1);
   } finally {
     await legacyPool.end();

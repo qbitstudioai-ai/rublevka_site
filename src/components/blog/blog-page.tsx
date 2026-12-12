@@ -35,8 +35,8 @@ export async function BlogIndex({ query, mini = false }: { query?: string; mini?
   const base = mini ? miniAppHref(blogPath) : blogPath;
   return (
     <BlogPage index mini={mini} seasonalBanner={seasonal}>
-      <GuidePageHeading page={{ photo: banner.id, heading: settings.heading, caption: "" }}
-        catalog={{ [banner.id]: banner }} lodging={false} intro={settings.subtitle} displayTitle={formattedBlogHeading(settings.heading)}
+      <GuidePageHeading page={{ heading: settings.heading, caption: "" }}
+        photo={banner} lodging={false} intro={settings.subtitle} displayTitle={formattedBlogHeading(settings.heading)}
         photoSizes={seasonal ? "(max-width: 760px) 100vw, 60vw" : undefined}
         banner={{ heading: settings.heading, subtitle: settings.subtitle }} />
       <div className="guide-divider" aria-hidden="true" />

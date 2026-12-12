@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import type { CmsMedia } from "@/server/cms/model";
-import { Photo } from "./fields";
+import { adminPhotoSource, Photo } from "./fields";
 
 export function PhotosField({
   label,
@@ -12,6 +12,8 @@ export function PhotosField({
   draftMedia,
   onUpload,
   optional = false,
+  showOriginal = false,
+  uploadLabel = "Выбрать фото",
 }: {
   label: string;
   value?: string;
@@ -20,6 +22,8 @@ export function PhotosField({
   draftMedia: string[];
   onUpload: (file: File, currentId?: string) => Promise<string>;
   optional?: boolean;
+  showOriginal?: boolean;
+  uploadLabel?: string;
 }) {
   const id = useId();
   const uploadId = id + "-upload";
@@ -67,7 +71,7 @@ export function PhotosField({
       <div className="sa-actions">
         <label className="sa-button sa-file-button" htmlFor={uploadId}>
           <span aria-live="polite">
-            {uploading ? "Загрузка…" : "Выбрать фото"}
+            {uploading ? "Загрузка…" : uploadLabel}
           </span>
         </label>
         <input
@@ -82,6 +86,11 @@ export function PhotosField({
             event.target.value = "";
           }}
         />
+        {showOriginal && asset && (
+          <a className="sa-button" href={adminPhotoSource(asset)} target="_blank" rel="noopener noreferrer">
+            Полный размер ↗
+          </a>
+        )}
         {optional && value && (
           <button className="sa-button" type="button" onClick={() => onChange("")}>
             Убрать фото

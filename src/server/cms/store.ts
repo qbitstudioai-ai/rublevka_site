@@ -1,3 +1,4 @@
+import { fitsMapSource, mapSizeError, seasonalMediaIds, type SeasonMedia } from "@/content/season-media";
 import { eq, sql } from "drizzle-orm";
 import { db } from "../events/db";
 import { cmsSiteStaff } from "./auth-schema";
@@ -24,6 +25,7 @@ export { CmsError } from "./model";
 
 type DocumentRow = typeof cmsSiteDocuments.$inferSelect;
 type Transaction = Parameters<Parameters<typeof db.transaction>[0]>[0];
+type MediaOwner = Exclude<SiteKey, "media"> | "season-media";
 type Change = "save" | "submit" | "publish" | "restore";
 
 function requireDocument(
@@ -126,6 +128,16 @@ export async function listDocuments() {
     .from(cmsSiteDocuments);
 }
 
+function checkSeasonMedia(value: SeasonMedia, media: SiteData["media"]) {
+  const available = new Map(media.items.map((item) => [item.id, item]));
+  for (const id of seasonalMediaIds(value)) {
+    if (!available.has(id)) throw new CmsError("Выбранное сезонное изображение отсутствует в медиатеке.");
+  }
+  for (const id of Object.values(value.map ?? {})) {
+    if (!fitsMapSource(available.get(id)!)) throw new CmsError(mapSizeError);
+  }
+}
+
 async function checkPublication(
   tx: Transaction,
   key: CmsDocumentKey,
@@ -136,6 +148,7 @@ async function checkPublication(
     .select({
       key: cmsSiteDocuments.key,
       published: cmsSiteDocuments.published,
+      previous: cmsSiteDocuments.previous,
     })
     .from(cmsSiteDocuments);
   const published = Object.fromEntries(
@@ -145,7 +158,16 @@ async function checkPublication(
   Object.assign(published, { [key]: content });
   if (!published.media) throw new CmsError("Медиатека CMS отсутствует.");
 
+  if (key === "season-media") {
+    checkSeasonMedia(content as SeasonMedia, published.media);
+    return;
+  }
+
   if (key === "media") {
+    const seasonal = all.find((row) => row.key === "season-media");
+    for (const value of [seasonal?.published, seasonal?.previous]) {
+      if (value) checkSeasonMedia(parseSiteData("season-media", value), published.media);
+    }
     const uploads = published.media.items.filter((item) =>
       item.src.startsWith("/cms-media/"),
     );
@@ -210,7 +232,7 @@ function assertStableItems(
   before: CmsDocumentData[CmsDocumentKey],
   after: CmsDocumentData[CmsDocumentKey],
 ) {
-  if (key === "season") return;
+  if (key === "season" || key === "season-media") return;
   if (key === "partnery") {
     assertPartnerDirections(before as SiteData["partnery"], after as SiteData["partnery"]);
     return;
@@ -248,7 +270,7 @@ async function change(
       .from(cmsSiteStaff)
       .where(eq(cmsSiteStaff.id, actorId))
       .for("share");
-    if (!actor?.active || ((publication || key === "season") && actor.role !== "admin")) {
+    if (!actor?.active || ((publication || key === "season" || key === "season-media") && actor.role !== "admin")) {
       throw new CmsError("У этой учётной записи нет прав на действие.");
     }
 
@@ -343,7 +365,7 @@ export type RelatedMediaChange = {
 };
 
 async function changeRelated(
-  key: Exclude<SiteKey, "media">,
+  key: MediaOwner,
   revision: number,
   actorId: string,
   action: Exclude<Change, "restore">,
@@ -361,11 +383,11 @@ async function changeRelated(
       .from(cmsSiteStaff)
       .where(eq(cmsSiteStaff.id, actorId))
       .for("share");
-    if (!actor?.active || (publication && actor.role !== "admin")) {
+    if (!actor?.active || ((publication || key === "season-media") && actor.role !== "admin")) {
       throw new CmsError("У этой учётной записи нет прав на действие.");
     }
 
-    const lock = async (documentKey: SiteKey, expectedRevision: number) => {
+    const lock = async (documentKey: MediaOwner | "media", expectedRevision: number) => {
       const [row] = await tx
         .select()
         .from(cmsSiteDocuments)
@@ -385,7 +407,7 @@ async function changeRelated(
     const contentRow = await lock(key, revision);
 
     const apply = async (
-      documentKey: SiteKey,
+      documentKey: MediaOwner | "media",
       row: DocumentRow,
       documentInput: unknown,
     ) => {
@@ -442,6 +464,43 @@ async function changeRelated(
       return updated.revision;
     };
 
+    if (key === "season-media") {
+      const current = parseSiteData("media", mediaRow.published);
+      const draft = parseSiteData("media", action === "save" ? relatedMedia.input : mediaRow.draft);
+      const season = parseSiteData(key, action === "save" ? input : contentRow.draft);
+      const publishedIds = new Set(current.items.map(({ id }) => id));
+      const selected = seasonalMediaIds(season);
+      const additions = draft.items.filter(({ id }) => selected.has(id) && !publishedIds.has(id));
+      const available = parseSiteData("media", { items: [...current.items, ...additions] });
+      checkSeasonMedia(season, available);
+
+      if (action === "save") {
+        const original = parseSiteData("media", mediaRow.draft);
+        const known = new Set(original.items.map(({ id }) => id));
+        const append = additions.filter(({ id }) => !known.has(id));
+        if (append.length) await apply("media", mediaRow, { items: [...original.items, ...append] });
+      } else if (additions.length) {
+        // Publish only the new assets referenced by this seasonal revision.
+        await checkPublication(tx, "media", available);
+        const now = new Date();
+        const state = JSON.stringify(draft) === JSON.stringify(available) ? "published" : mediaRow.state;
+        await tx.update(cmsSiteDocuments).set({
+          published: available,
+          previous: mediaRow.published,
+          previousAt: mediaRow.publishedAt,
+          publishedAt: now,
+          updatedAt: now,
+          revision: mediaRow.revision + 1,
+          state,
+        }).where(eq(cmsSiteDocuments.key, "media"));
+        await tx.insert(cmsSiteContentAudit).values({
+          actorId, documentKey: "media", action: "publish", revision: mediaRow.revision + 1,
+        });
+        if (state === "published") await tx.delete(cmsSiteDocumentMediaDrafts);
+      }
+      return { revision: await apply(key, contentRow, input), mediaRevision: undefined };
+    }
+
     const mediaRevision = await apply(
       "media",
       mediaRow,
@@ -467,7 +526,7 @@ async function changeRelated(
   });
 }
 
-async function linkedMediaChange(key: SiteKey) {
+async function linkedMediaChange(key: MediaOwner | "media") {
   if (key === "media") return undefined;
   const [links, media, document] = await Promise.all([
     db
@@ -480,6 +539,11 @@ async function linkedMediaChange(key: SiteKey) {
   // A standalone media publication may have consumed an older link. Ignore
   // it even on databases created before link cleanup was introduced.
   if (media.state === "published") return undefined;
+  if (key === "season-media") {
+    const publishedIds = new Set(media.published.items.map(({ id }) => id));
+    const selected = seasonalMediaIds(document.draft as SeasonMedia);
+    return [...selected].some((id) => !publishedIds.has(id)) ? { revision: media.revision } : undefined;
+  }
   if (links[0]) return { revision: media.revision };
 
   // Backward-compatible recovery for media drafts saved before linkage was
@@ -493,7 +557,7 @@ async function linkedMediaChange(key: SiteKey) {
       .map((item) => item.id),
   );
   if (
-    photoReferences(key, document.draft).some((id) => changed.has(id))
+    photoReferences(key, document.draft as SiteData[typeof key]).some((id) => changed.has(id))
   ) {
     return { revision: media.revision };
   }

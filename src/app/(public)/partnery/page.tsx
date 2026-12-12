@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { cache } from "react";
 import { PartnersPage } from "@/components/guide/partners-page";
 import { catalogAsset, catalogFor, contactLinks, publicContent } from "@/server/cms/public";
+import { getSeasonMedia } from "@/server/cms/season";
 import { partnersPath } from "@/server/cms/partners";
 import { getSiteUrl, isIndexingEnabled } from "@/server/site-url";
 import "../[section]/guide.css";
@@ -11,13 +12,16 @@ import "./partners.css";
 export const dynamic = "force-dynamic";
 
 const getPage = cache(async () => {
-  const [page, media] = await Promise.all([publicContent("partnery"), publicContent("media")]);
-  return { page, catalog: catalogFor(media.items) };
+  const [page, media, seasonalPhoto] = await Promise.all([
+    publicContent("partnery"), publicContent("media"), getSeasonMedia("partnery"),
+  ]);
+  const catalog = catalogFor(media.items);
+  const photo = seasonalPhoto ?? catalogAsset(catalog, page.photo);
+  return { page, catalog, photo };
 });
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { page, catalog } = await getPage();
-  const photo = catalogAsset(catalog, page.photo);
+  const { page, photo } = await getPage();
   return {
     title: page.title,
     description: page.description,
@@ -34,7 +38,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Page() {
-  const [{ page, catalog }, contacts] = await Promise.all([getPage(), publicContent("contacts")]);
+  const [{ page, catalog, photo }, contacts] = await Promise.all([getPage(), publicContent("contacts")]);
   const base = getSiteUrl();
   const schema = {
     "@context": "https://schema.org",
@@ -43,11 +47,11 @@ export default async function Page() {
     description: page.description,
     inLanguage: "ru",
     url: new URL(partnersPath, base).href,
-    image: new URL(catalogAsset(catalog, page.photo).src, base).href,
+    image: new URL(photo.src, base).href,
   };
   return (
     <>
-      <PartnersPage page={page} catalog={catalog} contact={contactLinks(contacts)} />
+      <PartnersPage page={page} catalog={catalog} bannerPhoto={photo} contact={contactLinks(contacts)} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{
         __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
       }} />

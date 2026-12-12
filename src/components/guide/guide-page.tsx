@@ -13,7 +13,7 @@ type GuideItem = Page["items"][number];
 type Contact = ReturnType<typeof contactLinks>;
 import { guideObjectHref, isObjectGuideSection, type SectionId } from "@/content/sections";
 import { guestRulesHref, guestRulesTitle, hasGuestRules } from "@/content/guest-rules";
-import { mediaCatalog } from "@/content/media";
+import type { MediaAsset } from "@/content/media";
 import { miniAppHref } from "@/content/miniapp";
 import { accommodationHref } from "@/content/stay-request";
 import { bookingHref } from "@/content/public-nav";
@@ -55,7 +55,7 @@ export function GuestAction({
 }
 export function GuidePageHeading({
   page,
-  catalog,
+  photo,
   lodging,
   banner,
   intro,
@@ -64,8 +64,8 @@ export function GuidePageHeading({
   children,
   actions,
 }: {
-  page: Pick<Page, "photo" | "heading" | "caption">;
-  catalog: MediaCatalog;
+  page: Pick<Page, "heading" | "caption">;
+  photo: MediaAsset;
   lodging: boolean;
   banner: ReturnType<typeof getGuideBanner>;
   intro: string;
@@ -74,10 +74,6 @@ export function GuidePageHeading({
   children?: ReactNode;
   actions?: ReactNode;
 }) {
-  const photo = catalogAsset(catalog, page.photo);
-  const defaultHouse = mediaCatalog["house-oaks"];
-  const defaultLodgingCrop =
-    lodging && photo.src === defaultHouse.src && photo.focalPoint === defaultHouse.focalPoint;
   const heroClass = banner ? "guide-hero--standard guide-hero--section" : lodging ? "guide-hero--standard" : "";
 
   return (
@@ -93,12 +89,7 @@ export function GuidePageHeading({
       <div className="guide-plate">
         <MediaFrame
           asset={photo}
-          className={defaultLodgingCrop ? "lodging-default-crop" : undefined}
-          sizes={
-            photoSizes ?? (lodging
-              ? "(max-width: 760px) 100vw, 73vw"
-              : banner ? "100vw" : "(max-width: 760px) 94vw, 100vw")
-          }
+          sizes={photoSizes ?? (banner || lodging ? "100vw" : "(max-width: 760px) 94vw, 100vw")}
           eager
           fetchPriority="high"
         />
@@ -209,19 +200,21 @@ export function GuestGuide({
   page,
   contact,
   catalog,
+  bannerPhoto,
   mini = false,
 }: {
   id: SectionId;
   page: Page;
   contact: Contact;
   catalog: MediaCatalog;
+  bannerPhoto?: MediaAsset;
   mini?: boolean;
 }) {
   const lodging = id === "prozhivanie";
-  const banner = mini ? undefined : getGuideBanner(id, page.banner);
   const intro = page.action === "map" && page.intro === siteDefaults.kontakty.intro
     ? contact.address + "." : page.intro;
-  const description = banner && getGuideDescription(banner, page.heading, intro, page.body);
+  const banner = mini ? undefined : getGuideBanner(id, page.banner) ?? { heading: page.heading, subtitle: intro };
+  const description = banner && !lodging && getGuideDescription(banner, page.heading, intro, page.body);
   const actions = !lodging && <>
     <GuestAction action={page.action} contact={contact} mini={mini} />
     {id === "kontakty" && hasGuestRules(contact.guestInformation) && (
@@ -240,7 +233,7 @@ export function GuestGuide({
       </a>
       {!mini && <GuideHeader />}
       <main className="guide-body" id="guest-content">
-        <GuidePageHeading page={page} catalog={catalog} lodging={lodging} intro={intro} banner={banner} actions={!banner && actions}>
+        <GuidePageHeading page={page} photo={bannerPhoto ?? catalogAsset(catalog, page.photo)} lodging={lodging} intro={intro} banner={banner} actions={!banner && actions}>
           {!banner && !lodging && !mini && <BookReturn />}
         </GuidePageHeading>
         {(banner || lodging) && <div className="guide-divider" aria-hidden="true" />}

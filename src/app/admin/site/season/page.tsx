@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { SeasonMediaEditor } from "@/components/site-admin/season-media-editor";
+import { getCurrentSeason } from "@/server/cms/season";
 import { SeasonEditor } from "@/components/site-admin/season-editor";
 import { SiteShell } from "@/components/site-admin/shell";
 import { requireSiteUser } from "@/server/cms/auth";
@@ -11,7 +13,10 @@ import { getSeasonCover } from "../../../../../events-original/lib/shared/season
 export default async function SeasonSettingsPage() {
   const actor = await requireSiteUser();
   if (actor.role !== "admin") notFound();
-  const record = await readDocument("season");
+  const [record, seasonalMedia, media, active] = await Promise.all([
+    readDocument("season"), readDocument("season-media"), readDocument("media"), getCurrentSeason(),
+  ]);
+  const canPublish = cmsEnabled();
   const date = new Date();
   const calendar = {
     current: getSeasonSelection({ mode: "auto" }, date).season,
@@ -25,7 +30,15 @@ export default async function SeasonSettingsPage() {
         <h1>Оформление сайта</h1>
         <p>Управляйте сезоном сайта, афиши и Mini App.</p>
       </div>
-      <SeasonEditor initial={record} calendar={calendar} covers={covers} canPublish={cmsEnabled()} />
+      <nav className="sa-actions" aria-label="Подразделы оформления">
+        <a className="sa-button" href="#season-settings">Управление сезоном</a>
+        <a className="sa-button" href="#season-banners">Сезонные баннеры</a>
+        <a className="sa-button" href="#season-map">Подложка карты комплекса</a>
+      </nav>
+      <section id="season-settings" aria-label="Управление сезоном">
+        <SeasonEditor initial={record} calendar={calendar} covers={covers} canPublish={canPublish} />
+      </section>
+      <SeasonMediaEditor initial={{ record: seasonalMedia, media }} active={active.season} canPublish={canPublish} />
     </SiteShell>
   );
 }

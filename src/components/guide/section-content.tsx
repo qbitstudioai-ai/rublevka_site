@@ -1,9 +1,10 @@
 import { catalogFor, contactLinks, publicContent } from "@/server/cms/public";
+import { getSeasonMedia } from "@/server/cms/season";
 import type { SectionId } from "@/content/sections";
 
 export async function guideSection(id: SectionId) {
-  const [page, contacts, media] = await Promise.all([
-    publicContent(id), publicContent("contacts"), publicContent("media"),
+  const [page, contacts, media, bannerPhoto] = await Promise.all([
+    publicContent(id), publicContent("contacts"), publicContent("media"), getSeasonMedia(id),
   ]);
-  return { page, contact: contactLinks(contacts), catalog: catalogFor(media.items) };
+  return { page, contact: contactLinks(contacts), catalog: catalogFor(media.items), bannerPhoto };
 }
