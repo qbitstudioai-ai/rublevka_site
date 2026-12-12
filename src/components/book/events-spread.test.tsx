@@ -29,8 +29,7 @@ function renderChapter(index: number) {
 test("the opening CTA names lodging dates and keeps the booking route", () => {
   const markup = renderChapter(0);
 
-  assert.match(markup, />Выбрать даты проживания<\/a>/);
-  assert.match(markup, /href="\/bronirovanie"/);
+  assert.match(markup, /<a\b[^>]*href="\/bronirovanie"[^>]*><span>Выбрать даты проживания<\/span><\/a>/);
 });
 
 test("events is the second spread with a calendar CTA and banquet photo", () => {

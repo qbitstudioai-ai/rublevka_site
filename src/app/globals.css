@@ -866,6 +866,7 @@ h2 {
 }
 
 .book-dates { display:inline-flex;align-items:center;justify-content:center;text-decoration:none; }
+.book-dates > span { scale: 0.78; }
 .chapter-photo-caption {
   position: absolute;
   inset: auto 4% 4%;

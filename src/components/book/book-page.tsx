@@ -100,7 +100,7 @@ export function BookPage({
                 href="/bronirovanie"
                 onClick={() => rememberChapter(chapter.id)}
               >
-                Выбрать даты проживания
+                <span>Выбрать даты проживания</span>
               </Link>
             )}
             {chapter.layout === "events" && (
