@@ -6,7 +6,7 @@ import type { CmsPhotoChapter } from "@/server/cms/model";
 import type { MediaAsset } from "@/content/media";
 import type { ManifestoChapter } from "@/content/home";
 import { rememberChapter } from "../guide/book-return";
-import { ManifestoText } from "./manifesto-text";
+import { ManifestoReading } from "./manifesto-reading";
 
 export type BookChapter = (CmsPhotoChapter & { image?: MediaAsset }) | ManifestoChapter;
 
@@ -58,12 +58,7 @@ export function BookPage({
     >
       <div className="leaf recto-copy">
         {manifesto ? (
-          <div className="manifesto-copy" lang="ru">
-            <span className="numeral" aria-hidden="true">{roman(index + 1)}</span>
-            <h2 id={chapter.id + "-title"} data-title tabIndex={-1}>{chapter.title}</h2>
-            <span className="rule" aria-hidden="true" />
-            <ManifestoText chapter={chapter} />
-          </div>
+          <ManifestoReading key={active || departing ? chapter.id : undefined} chapter={chapter} numeral={roman(index + 1)} active={active} />
         ) : (
           <>
             <div className="inscription">

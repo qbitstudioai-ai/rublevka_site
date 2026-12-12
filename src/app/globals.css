@@ -61,13 +61,13 @@ button {
   display: grid;
   place-items: center;
   background: var(--season-book-background, radial-gradient(ellipse, #73452c, var(--table) 85%)) center / cover no-repeat;
-  overflow: auto;
+  overflow: clip;
 }
 .binding {
   --bookmark-top: 4.6cqh;
   --bookmark-height: 4rem;
   position: relative;
-  width: min(100%, 172dvh);
+  width: min(100%, calc((100dvh - var(--book-dock, 0px)) * 1.72));
   height: 100%;
   max-height: 67vw;
   container-type: size;
@@ -362,7 +362,15 @@ h2 {
   --manifesto-body: clamp(1rem, min(1.25cqw, 2.05cqh), 1.3rem);
 }
 .manifesto .recto-copy {
-  padding: 8cqh 4cqw 14.75cqh 7.25cqw;
+  padding: 8cqh 4cqw 8cqh 7.25cqw;
+}
+@media (min-aspect-ratio: 1/1) and (min-width: 641px) {
+  .manifesto .recto-copy {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-items: stretch;
+  }
+  .manifesto .folio-nav { position: relative; inset: auto; }
 }
 .manifesto .recto-copy::before {
   content: "";
@@ -378,10 +386,34 @@ h2 {
   position: relative;
   width: 100%;
   min-height: 0;
-  overflow-y: auto;
-  scrollbar-width: thin;
+  height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) var(--tap);
   text-align: center;
 }
+.manifesto-window { overflow: clip; }
+.manifesto-pages {
+  height: 100%;
+  column-count: 1;
+  column-gap: 0;
+  column-fill: auto;
+  translate: var(--manifesto-page-offset, 0) 0;
+}
+.manifesto-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--manifesto-gap);
+  color: var(--red);
+}
+.manifesto-pagination[hidden] { visibility: hidden; }
+.manifesto-pagination button {
+  min-inline-size: var(--tap);
+  min-block-size: var(--tap);
+  border: 0;
+  background: transparent;
+}
+.manifesto-pagination button[aria-disabled="true"] { opacity: 0.45; }
 .manifesto-copy .numeral {
   display: block;
   color: var(--manifesto-gilding);
@@ -414,13 +446,12 @@ h2 {
   text-wrap: balance;
 }
 .manifesto-prose {
-  display: grid;
-  gap: var(--manifesto-gap);
   text-align: start;
   font-size: var(--manifesto-body);
   line-height: 1.33;
   overflow-wrap: anywhere;
 }
+.manifesto-prose > * + * { margin-block-start: var(--manifesto-gap); }
 .manifesto-emphasis {
   display: grid;
   place-items: center;
@@ -474,23 +505,17 @@ h2 {
 @media (max-aspect-ratio: 1/1), (max-width: 640px) {
   .manifesto.spread {
     --manifesto-body: clamp(1rem, 4.5cqw, 1.17rem);
-    padding: max(env(safe-area-inset-top), 3.4cqh)
-      max(env(safe-area-inset-right), 8.2cqw) 0
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    gap: var(--manifesto-gap);
+    padding: var(--rhythm) max(env(safe-area-inset-right), 8.2cqw)
+      max(env(safe-area-inset-bottom), var(--rhythm))
       max(env(safe-area-inset-left), 8.2cqw);
     background: var(--paper) var(--binding) 91% 50% / 246% 120% no-repeat;
     border: 0 solid var(--table);
     border-image: var(--folio) 70 46 / 5.5cqw stretch;
-    overscroll-behavior-y: contain;
-    scroll-padding-block-end: calc(var(--tap) + 0.8rem);
-    touch-action: pan-y pinch-zoom;
   }
-  .manifesto-copy,
-  .manifesto-engraving {
-    flex: none;
-  }
-  .manifesto-copy {
-    overflow: visible;
-  }
+  .manifesto.spread:not([hidden]) { display: grid; }
+  .manifesto-copy { align-self: stretch; }
   .manifesto .recto-copy::before {
     display: none;
   }
@@ -502,17 +527,16 @@ h2 {
   }
   .manifesto-engraving {
     order: 1;
-    margin-block: 1rem;
   }
   .manifesto-engraving img {
-    width: min(100%, 21rem);
+    width: min(100%, 19cqh);
   }
+  .manifesto-engraving blockquote { font-size: clamp(0.9rem, 3.8cqw, 1.1rem); }
   .manifesto .folio-nav {
-    position: sticky;
-    bottom: 0;
-    width: calc(100% + 0.3rem);
+    position: static;
+    justify-self: stretch;
     min-height: var(--tap);
-    padding: 0 0 max(env(safe-area-inset-bottom), 0.33rem);
+    margin-block-start: 0;
     border-top: 1px solid var(--manifesto-border);
     background: var(--paper) var(--folio) center 50% / 140% 600%;
   }
@@ -637,7 +661,7 @@ h2 {
 }
 @media (max-aspect-ratio: 1/1), (max-width: 640px) {
   .binding {
-    width: min(100%, 67dvh);
+    width: min(100%, calc((100dvh - var(--book-dock, 0px)) * 0.67));
     height: 100%;
     max-height: none;
     display: grid;
@@ -645,12 +669,12 @@ h2 {
     background-image: var(--folio);
   }
   .spread {
-    /* The bookmark occupies its own row above the scrolling leaf. */
+    /* Keep the bookmark above each viewport-sized leaf. */
     position: relative;
     inset: auto;
     grid-area: 2 / 1;
     min-inline-size: 0;
-    overflow-y: auto;
+    overflow: clip;
     background: var(--folio) center bottom / 100% 100cqh no-repeat;
     display: flex;
     align-items: center;
@@ -659,7 +683,6 @@ h2 {
       max(env(safe-area-inset-right), 5.5cqw)
       max(env(safe-area-inset-bottom), 2cqh)
       max(env(safe-area-inset-left), 5.5cqw);
-    scrollbar-width: thin;
   }
   .leaf {
     display: contents;
@@ -696,7 +719,8 @@ h2 {
     order: 1;
     width: 100%;
     height: 39cqh;
-    flex: none;
+    min-height: 0;
+    flex-shrink: 1;
     margin: 1cqh 0 0;
     align-self: center;
   }
@@ -794,6 +818,23 @@ h2 {
   .index.spread { padding-top: max(env(safe-area-inset-top), 2.6cqh); }
   .index .carving { height: 25.5cqh; }
 }
+@media (min-aspect-ratio: 1/1) and (min-width: 641px) and (max-height: 34rem) {
+  .index .recto-copy { padding-block-start: 5cqh; }
+  .index .birds { height: 4cqh; }
+  .index .contents {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--rhythm);
+    width: 100%;
+    margin-inline: 0;
+  }
+  .index .contents a {
+    min-height: clamp(1.75rem, 9cqh, var(--tap));
+    font-size: clamp(0.875rem, 2cqw, 1.15rem);
+    line-height: 1.15;
+  }
+  .index .folio-nav { bottom: 4%; }
+}
 @keyframes mobile-turn {
   from {
     transform: rotateY(0);
@@ -801,13 +842,6 @@ h2 {
   to {
     transform: rotateY(-100deg);
     filter: brightness(0.65);
-  }
-}
-@media (min-aspect-ratio: 1/1) and (min-width: 641px) and (max-height: 34rem) {
-  .binding {
-    min-height: 34rem;
-    align-self: start;
-    width: 100%;
   }
 }
 @media (prefers-reduced-motion: reduce) {

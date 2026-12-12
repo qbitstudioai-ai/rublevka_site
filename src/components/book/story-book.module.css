@@ -1,9 +1,20 @@
+:global(html):has(.entry) {
+  overflow: clip;
+}
+
+:global(html) :global(body):has(.entry) {
+  /* The book reserves the fixed assistant dock within its own viewport. */
+  padding-bottom: 0;
+}
+
 .entry {
+  --book-dock: var(--assistant-dock-height, 0px);
   --cover-duration: 1.35s;
   --cover-ease: cubic-bezier(0.45, 0.02, 0.2, 1);
   --cover-gold: var(--gold);
   --cover-deep: var(--wine);
   position: relative;
+  padding-block-end: var(--book-dock);
   perspective: 1900px;
 }
 
@@ -31,7 +42,7 @@
 .entry :global(.book-cover-scene) {
   position: absolute;
   z-index: 20;
-  inset: 0;
+  inset: 0 0 var(--book-dock);
   display: grid;
   place-items: center;
   overflow: hidden;

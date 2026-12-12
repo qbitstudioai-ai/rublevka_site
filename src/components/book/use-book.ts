@@ -65,15 +65,10 @@ export function useBook(chapters: readonly BookChapter[], closePanel: () => void
   const lastFocused = useRef(0);
   useEffect(() => {
     if (lastFocused.current !== current) {
-      const spread = book.current?.querySelector<HTMLElement>("[data-active]");
-      const title = spread?.querySelector<HTMLElement>("[data-title]");
-      if (spread && chapters[current].layout === "manifesto") {
-        spread.scrollTop = 0;
-        title?.closest(".manifesto-copy")?.scrollTo({ top: 0 });
-      }
+      const title = book.current?.querySelector<HTMLElement>("[data-active] [data-title]");
       title?.focus({ preventScroll: true });
       lastFocused.current = current;
     }
-  }, [chapters, current]);
+  }, [current]);
   return { current, previous, book, select };
 }
