@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
-import { cache, type CSSProperties } from "react";
-import { getSeasonSelection, readSeasonSettings, type Season } from "./season";
+import type { CSSProperties } from "react";
+import type { Season, SeasonSelection } from "./season";
 
 type SharedArtworkSlot = "section-background" | "section-banner" | "section-decoration";
 type SiteArtworkSlot = SharedArtworkSlot | "book-background" | "book-cover" | "book-spread"
@@ -42,7 +42,11 @@ const artwork: Record<Season, SeasonArtwork> = {
   },
 };
 
-export const getCurrentSeason = cache(() => getSeasonSelection(readSeasonSettings(process.env)));
+export function getSeasonCover(season: Season) {
+  return artwork[season].site?.includes("book-cover")
+    ? `/art/seasons/${season}/book-cover.webp`
+    : "/art/book/cover-oak.webp";
+}
 
 export function getSeasonBlogBanner(season: Season) {
   const banner = artwork[season].blogBanner;
@@ -73,8 +77,7 @@ export function seasonArtworkVariables(
   ]));
 }
 
-export function getSeasonAttributes(surface: ArtworkSurface) {
-  const { mode, season } = getCurrentSeason();
+export function getSeasonAttributes(surface: ArtworkSurface, { mode, season }: SeasonSelection) {
   const entry = artwork[season];
   const previewSlots = mode === "preview" && surface === "site" && season !== "autumn"
     ? previewBookSlots.filter((slot) => existsSync(`public/art/seasons/${season}/${slot}.webp`))

@@ -157,3 +157,26 @@
   .sa-fields { grid-template-columns: minmax(0, 1fr); }
   .sa-account small { display: none; }
 }
+
+.sa-season-summary, .sa-season-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: .9rem;
+  margin: 0;
+}
+.sa-season-summary dt { color: var(--sa-muted); font-size: .88rem; }
+.sa-season-summary dd { margin: 0; font-weight: 650; }
+.sa-season-fields { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
+.sa-season-fields legend { padding: 0; margin-bottom: .4rem; font-weight: 650; }
+.sa-season-card {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: .45rem;
+  padding: .5rem;
+  border: 1px solid var(--sa-border);
+  border-radius: var(--sa-radius);
+}
+.sa-season-card img { display: block; width: 100%; height: auto; border-radius: .45rem; }
+.sa-season-card:has(:checked) { border-color: var(--sa-accent); box-shadow: inset 0 0 0 1px var(--sa-accent); }
+.sa-season-card:has(:enabled) { cursor: pointer; }

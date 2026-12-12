@@ -2,7 +2,10 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { existsSync } from "node:fs";
 import {
+  getNextSeasonChange,
   getSeasonSelection,
+  parseForwardedSeason,
+  selectSeasonSettings,
   readSeasonSettings,
   seasons,
 } from "../../events-original/lib/shared/season";
@@ -96,4 +99,34 @@ test("seasonal section artwork resolves to files served by each application", ()
       }
     }
   }
+});
+
+test("a published setting wins over env, and only development preview wins over publication", () => {
+  const env = { SITE_SEASON_MODE: "manual", SITE_SEASON: "winter", SITE_SEASON_PREVIEW: "autumn" };
+  const manual = { mode: "manual", season: "spring" } as const;
+  const auto = { mode: "auto" } as const;
+  assert.deepEqual(selectSeasonSettings({ ...env, NODE_ENV: "production" }, manual), manual);
+  assert.deepEqual(selectSeasonSettings({ ...env, NODE_ENV: "production" }, auto), auto);
+  assert.deepEqual(selectSeasonSettings({ ...env, NODE_ENV: "development" }, manual),
+    { mode: "preview", season: "autumn" });
+  for (const broken of [null, { mode: "manual", season: "constructor" }, { mode: "auto", season: "spring" }, { mode: "preview", season: "spring" }]) {
+    assert.deepEqual(selectSeasonSettings(env, broken), { mode: "manual", season: "winter" });
+    assert.deepEqual(selectSeasonSettings({}, broken), auto);
+  }
+});
+
+test("reports the next local switching date across the December year boundary", () => {
+  assert.deepEqual(getNextSeasonChange(new Date("2026-11-30T20:59:59.999Z")), { date: "2026-12-01", season: "winter" });
+  assert.deepEqual(getNextSeasonChange(new Date("2026-11-30T21:00:00.000Z")), { date: "2027-03-01", season: "spring" });
+  assert.deepEqual(getNextSeasonChange(new Date("2027-04-11T10:00:00.000Z")), { date: "2027-06-01", season: "summer" });
+  assert.deepEqual(getNextSeasonChange(new Date("2027-06-11T10:00:00.000Z")), { date: "2027-09-01", season: "autumn" });
+});
+
+test("the mounted season handoff accepts only a single, allowed selection", () => {
+  assert.deepEqual(parseForwardedSeason("manual:summer", false), { mode: "manual", season: "summer" });
+  assert.deepEqual(parseForwardedSeason("auto:winter", false), { mode: "auto", season: "winter" });
+  assert.equal(parseForwardedSeason("preview:summer", false), null);
+  assert.deepEqual(parseForwardedSeason("preview:summer", true), { mode: "preview", season: "summer" });
+  for (const bad of [null, "auto:winter, manual:spring", "manual:invalid", "auto:winter:other"])
+    assert.equal(parseForwardedSeason(bad, true), null);
 });

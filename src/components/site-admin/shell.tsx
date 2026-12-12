@@ -16,6 +16,8 @@ export const siteAdminNav = [
   { id: "seo", name: "SEO", icon: "↗" },
 ] as const;
 
+export const seasonAdminNavItem = { id: "season", name: "Оформление сайта", icon: "◈" } as const;
+
 export async function SiteShell({
   active, children,
 }: {
@@ -24,7 +26,7 @@ export async function SiteShell({
 }) {
   const user = active === "blog" ? await requireBlogUser() : await requireSiteUser();
   const nav = user.role === "admin"
-    ? [...siteAdminNav, { id: "blog", name: "Блог Рублевки", icon: "·" }, { id: "assistant", name: "Ассистент", icon: "·" }, { id: "users", name: "Сотрудники", icon: "♙" }]
+    ? [...siteAdminNav, seasonAdminNavItem, { id: "blog", name: "Блог Рублевки", icon: "·" }, { id: "assistant", name: "Ассистент", icon: "·" }, { id: "users", name: "Сотрудники", icon: "♙" }]
     : user.role === "blog_author" ? [{ id: "blog", name: "Блог Рублевки", icon: "·" }] : siteAdminNav;
   return (
     <div className={active === "blog" ? "site-admin site-admin-blog" : "site-admin"}>

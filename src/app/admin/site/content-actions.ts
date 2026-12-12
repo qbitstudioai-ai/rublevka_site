@@ -26,7 +26,7 @@ export type RelatedMediaInput = {
   data?: SiteData["media"];
 };
 
-function snapshot(record: Awaited<ReturnType<typeof readDocument>>): EditorSnapshot {
+function snapshot(record: Awaited<ReturnType<typeof readDocument<SiteKey>>>): EditorSnapshot {
   return {
     draft: record.draft,
     revision: record.revision,

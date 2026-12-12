@@ -2,15 +2,16 @@ import { cache } from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { blogBanner, blogExcerpt, blogPath, blogPhotos, blogTitle, resolveBlogBanner } from "@/content/blog";
-import { getCurrentSeason, getSeasonBlogBanner } from "../../../events-original/lib/shared/season-assets";
+import { getCurrentSeason } from "./season";
+import { getSeasonBlogBanner } from "../../../events-original/lib/shared/season-assets";
 import { isIndexingEnabled } from "@/server/site-url";
 import { blogMediaCatalog, blogNeighbours, publicBlogNote, publicBlogPage } from "./blog";
 import { catalogFor, cmsEnabled, publicContent } from "./public";
 
 export const blogPageData = cache(async () => {
-  const [settings, media] = await Promise.all([publicContent("blog"), publicContent("media")]);
+  const [settings, media, season] = await Promise.all([publicContent("blog"), publicContent("media"), getCurrentSeason()]);
   const catalog = { ...catalogFor(media.items), [blogBanner.id]: blogBanner };
-  const seasonalBanner = getSeasonBlogBanner(getCurrentSeason().season);
+  const seasonalBanner = getSeasonBlogBanner(season.season);
   return { settings, catalog, ...resolveBlogBanner(settings.photo, catalog, seasonalBanner) };
 });
 

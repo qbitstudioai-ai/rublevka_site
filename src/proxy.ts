@@ -6,8 +6,9 @@ import {
   privacyPreferenceCookie,
 } from "./server/privacy-preference";
 import { miniAppPath } from "./content/miniapp";
+import { forwardedSeasonHeader } from "../events-original/lib/shared/season";
 
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   if (pathname.startsWith("/meropriyatiya/api/internal/"))
     return new NextResponse(null, { status: 404, headers: { "Cache-Control": "no-store" } });
@@ -25,7 +26,16 @@ export function proxy(request: NextRequest) {
   }
 
   if (isPrivacyPreference(request.cookies.get(privacyPreferenceCookie)?.value)) {
-    const response = NextResponse.next();
+    const isEventsPage = pathname === "/meropriyatiya" || pathname.startsWith("/meropriyatiya/");
+    let requestHeaders: Headers | undefined;
+    if (isEventsPage) {
+      const { getCurrentSeason } = await import("./server/cms/season");
+      const { mode, season } = await getCurrentSeason();
+      requestHeaders = new Headers(request.headers);
+      requestHeaders.set(forwardedSeasonHeader, `${mode}:${season}`);
+    }
+    const response = requestHeaders
+      ? NextResponse.next({ request: { headers: requestHeaders } }) : NextResponse.next();
     response.headers.set("Cache-Control", "private, no-store");
     return response;
   }

@@ -1,3 +1,4 @@
+import { parsePublishedSeason, type PublishedSeasonSettings } from "../../../events-original/lib/shared/season";
 import { partnersSchema, visibleDirections, type PartnersDocument } from "./partners";
 import { z } from "zod";
 import type { GuideItem, GuidePage } from "@/content/guest-guide";
@@ -156,6 +157,9 @@ export type SiteData = Record<SectionId, CmsGuide> & {
   contacts: CmsContacts;
   media: { items: CmsMedia[] };
 };
+
+export type CmsDocumentData = SiteData & { season: PublishedSeasonSettings };
+export type CmsDocumentKey = keyof CmsDocumentData;
 
 export class CmsError extends Error {}
 
@@ -414,11 +418,16 @@ function normalizeLegacyBook(input: unknown) {
   return candidate;
 }
 
-export function parseSiteData<K extends SiteKey>(
+export function parseSiteData<K extends CmsDocumentKey>(
   key: K,
   input: unknown,
   { allowLegacyBook = true, allowLegacyLodging = true, validateLodgingCounts = false, publishing = false } = {},
-): SiteData[K] {
+): CmsDocumentData[K] {
+  if (key === "season") {
+    const settings = parsePublishedSeason(input);
+    if (!settings) throw new CmsError("Выберите допустимый режим оформления и сезон.");
+    return settings as CmsDocumentData[K];
+  }
   if (key === "blog") {
     const result = z.strictObject({
       title: text(160), heading: text(180), subtitle: text(300), intro: text(8000),
@@ -426,7 +435,7 @@ export function parseSiteData<K extends SiteKey>(
       indexable: z.boolean(),
     }).safeParse(input);
     if (!result.success) throw new CmsError("Проверьте настройки блога и длину полей.");
-    return result.data as SiteData[K];
+    return result.data as CmsDocumentData[K];
   }
   if (key === "partnery") {
     const result = partnersSchema.safeParse(input);
@@ -444,7 +453,7 @@ export function parseSiteData<K extends SiteKey>(
         if (incomplete) throw new CmsError(`Укажите телефон или адрес сайта партнёра «${incomplete.name}».`);
       }
     }
-    return data as SiteData[K];
+    return data as CmsDocumentData[K];
   }
   if (key === "contacts") {
     const result = contactsSchema.safeParse(input);
@@ -452,7 +461,7 @@ export function parseSiteData<K extends SiteKey>(
       throw new CmsError(
         "Проверьте телефон, адрес, почту, координаты и официальные HTTPS-ссылки.",
       );
-    return result.data as SiteData[K];
+    return result.data as CmsDocumentData[K];
   }
   if (key === "media") {
     const result = mediaSchema.safeParse(input);
@@ -483,7 +492,7 @@ export function parseSiteData<K extends SiteKey>(
       );
       positions.set(item.id, index);
     }
-    return result.data as SiteData[K];
+    return result.data as CmsDocumentData[K];
   }
   if (key === "book") {
     const result = bookSchema.safeParse(allowLegacyBook ? normalizeLegacyBook(input) : input);
@@ -506,7 +515,7 @@ export function parseSiteData<K extends SiteKey>(
         "Проверьте пять глав, их текст, ссылки и поля SEO. Глава на обложке допускает до 22 символов.",
       );
     }
-    return result.data as SiteData[K];
+    return result.data as CmsDocumentData[K];
   }
 
   const result = guideSchema.safeParse(input);
@@ -556,7 +565,7 @@ export function parseSiteData<K extends SiteKey>(
       "Категории бронирования разрешены только на странице проживания.",
     );
   }
-  return data as SiteData[K];
+  return data as CmsDocumentData[K];
 }
 
 export function photoReferences(key: SiteKey, data: SiteData[SiteKey]) {

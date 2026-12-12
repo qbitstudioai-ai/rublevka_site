@@ -9,6 +9,8 @@ import {
   hasSiteKey,
   parseSiteData,
   photoReferences,
+  type CmsDocumentData,
+  type CmsDocumentKey,
   type SiteData,
   type SiteKey,
 } from "./model";
@@ -61,10 +63,10 @@ const publicDocument = sql<unknown>`
   END
 `;
 
-export async function readPublished<K extends SiteKey>(
+export async function readPublished<K extends CmsDocumentKey>(
   key: K,
   publicOnly = false,
-): Promise<SiteData[K]> {
+): Promise<CmsDocumentData[K]> {
   const [row] = await db
     .select({ published: publicOnly ? publicDocument : cmsSiteDocuments.published })
     .from(cmsSiteDocuments)
@@ -73,7 +75,7 @@ export async function readPublished<K extends SiteKey>(
   return parseSiteData(key, row.published);
 }
 
-export async function readDocument<K extends SiteKey>(key: K) {
+export async function readDocument<K extends CmsDocumentKey>(key: K) {
   const [row] = await db
     .select()
     .from(cmsSiteDocuments)
@@ -126,9 +128,10 @@ export async function listDocuments() {
 
 async function checkPublication(
   tx: Transaction,
-  key: SiteKey,
-  content: SiteData[SiteKey],
+  key: CmsDocumentKey,
+  content: CmsDocumentData[CmsDocumentKey],
 ) {
+  if (key === "season") return;
   const all = await tx
     .select({
       key: cmsSiteDocuments.key,
@@ -203,10 +206,11 @@ async function checkPublication(
 }
 
 function assertStableItems(
-  key: SiteKey,
-  before: SiteData[SiteKey],
-  after: SiteData[SiteKey],
+  key: CmsDocumentKey,
+  before: CmsDocumentData[CmsDocumentKey],
+  after: CmsDocumentData[CmsDocumentKey],
 ) {
+  if (key === "season") return;
   if (key === "partnery") {
     assertPartnerDirections(before as SiteData["partnery"], after as SiteData["partnery"]);
     return;
@@ -226,7 +230,7 @@ function assertStableItems(
 }
 
 async function change(
-  key: SiteKey,
+  key: CmsDocumentKey,
   revision: number,
   actorId: string,
   action: Change,
@@ -244,7 +248,7 @@ async function change(
       .from(cmsSiteStaff)
       .where(eq(cmsSiteStaff.id, actorId))
       .for("share");
-    if (!actor?.active || (publication && actor.role !== "admin")) {
+    if (!actor?.active || ((publication || key === "season") && actor.role !== "admin")) {
       throw new CmsError("У этой учётной записи нет прав на действие.");
     }
 
@@ -497,13 +501,13 @@ async function linkedMediaChange(key: SiteKey) {
 }
 
 export function saveDraft(
-  key: SiteKey,
+  key: CmsDocumentKey,
   input: unknown,
   revision: number,
   actorId: string,
   relatedMedia?: RelatedMediaChange,
 ) {
-  if (relatedMedia && key !== "media") {
+  if (relatedMedia && key !== "media" && key !== "season") {
     return changeRelated(
       key,
       revision,
@@ -537,11 +541,12 @@ export async function submitDraft(
 }
 
 export async function publishDraft(
-  key: SiteKey,
+  key: CmsDocumentKey,
   revision: number,
   actorId: string,
   relatedMedia?: RelatedMediaChange,
 ) {
+  if (key === "season") return change(key, revision, actorId, "publish");
   const mediaChange = relatedMedia ?? await linkedMediaChange(key);
   if (mediaChange && key !== "media") {
     return changeRelated(
@@ -557,7 +562,7 @@ export async function publishDraft(
 }
 
 export function restorePublished(
-  key: SiteKey,
+  key: CmsDocumentKey,
   revision: number,
   actorId: string,
 ) {

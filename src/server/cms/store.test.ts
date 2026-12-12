@@ -6,6 +6,7 @@ import { after, before, test } from "node:test";
 import { and, eq } from "drizzle-orm";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 import sharp from "sharp";
+import { getSeasonSelection } from "../../../events-original/lib/shared/season";
 import { emptyBlogContent } from "@/content/blog";
 import { blogIndexMetadata, blogNoteMetadata } from "./blog-public";
 import { changeBlogNote } from "./blog";
@@ -764,7 +765,7 @@ test("blog Open Graph follows published banner changes on web and Mini App", asy
     }
   }
 
-  const seasonal = "/art/seasons/spring/blog-banner.webp";
+  const seasonal = `/art/seasons/${getSeasonSelection({ mode: "auto" }).season}/blog-banner.webp`;
   await expectImages(seasonal);
   const settings = await readDocument("blog");
   const chosen = await saveDraft("blog", { ...settings.draft, photo: "gazebo-oaks" }, settings.revision, admin);
@@ -775,4 +776,42 @@ test("blog Open Graph follows published banner changes on web and Mini App", asy
   await expectImages("/images/rublevka/gazebo-oaks.jpg");
   await publishDraft("blog", cleared.revision, admin);
   await expectImages(seasonal);
+});
+
+test("season settings preserve the public edition until an admin publishes and can restore it", async () => {
+  const initial = await readDocument("season");
+  assert.deepEqual(initial.published, { mode: "auto" });
+  assert.equal(initial.hasPrevious, false);
+  const manual = { mode: "manual", season: "spring" };
+  const book = await readDocument("book");
+  const blog = await readDocument("blog");
+  const media = await readDocument("media");
+  const [author, inactive] = await db.insert(cmsSiteStaff).values([
+    { login: "season-test-author", role: "blog_author", passwordHash: "disabled-test-fixture" },
+    { login: "season-test-inactive", role: "admin", active: false, passwordHash: "disabled-test-fixture" },
+  ]).returning({ id: cmsSiteStaff.id });
+
+  for (const actor of [editor, author.id, inactive.id]) {
+    await assert.rejects(saveDraft("season", manual, initial.revision, actor), CmsError);
+    await assert.rejects(publishDraft("season", initial.revision, actor), CmsError);
+    await assert.rejects(restorePublished("season", initial.revision, actor), CmsError);
+  }
+  await assert.rejects(saveDraft("season", { mode: "manual", season: "invalid" }, initial.revision, admin), CmsError);
+
+  const saved = await saveDraft("season", manual, initial.revision, admin);
+  await assert.rejects(saveDraft("season", { mode: "auto" }, initial.revision, admin), CmsError);
+  assert.deepEqual(await readPublished("season"), { mode: "auto" });
+  const published = await publishDraft("season", saved.revision, admin);
+  assert.deepEqual(await readPublished("season"), manual);
+  const pending = await saveDraft("season", { mode: "manual", season: "summer" }, published.revision, admin);
+  await restorePublished("season", pending.revision, admin);
+  const restored = await readDocument("season");
+  assert.deepEqual(restored.published, { mode: "auto" });
+  assert.deepEqual(restored.draft, { mode: "manual", season: "summer" });
+  const audit = await db.select().from(cmsSiteContentAudit)
+    .where(eq(cmsSiteContentAudit.documentKey, "season")).orderBy(cmsSiteContentAudit.revision);
+  assert.deepEqual(audit.map(({ action }) => action), ["save", "publish", "save", "restore"]);
+  assert.deepEqual(await readDocument("book"), book);
+  assert.deepEqual(await readDocument("blog"), blog);
+  assert.deepEqual(await readDocument("media"), media);
 });

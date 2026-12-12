@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SiteShell, siteAdminNav } from "@/components/site-admin/shell";
+import { seasonAdminNavItem, SiteShell, siteAdminNav } from "@/components/site-admin/shell";
 import { Status } from "@/components/site-admin/fields";
 import { requireSiteUser } from "@/server/cms/auth";
 import { listDocuments } from "@/server/cms/store";
@@ -8,7 +8,8 @@ export default async function AdminHome() {
   const user = await requireSiteUser();
   const records = await listDocuments();
   const pending = records.filter((entry) => entry.state === "review");
-  const nav = siteAdminNav.filter(({ id }) => id !== "" && id !== "seo");
+  const sections = user.role === "admin" ? [...siteAdminNav, seasonAdminNavItem] : siteAdminNav;
+  const nav = sections.filter(({ id }) => id !== "" && id !== "seo");
   return (
     <SiteShell active="">
       <div className="sa-heading">
