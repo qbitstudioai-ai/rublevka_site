@@ -1,0 +1,1237 @@
+{
+  "mode": "before",
+  "origin": "https://rublevka.allqbit.ru",
+  "pages": {
+    "1440:/prozhivanie": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": {
+        "id": "house-oaks",
+        "src": "/cms-media/36b4eb9e6e25265409d10ce0d54629e1e654845a1658f3b3e68e2acec71b9592.webp",
+        "images": 1,
+        "composition": "url(\"https://rublevka.allqbit.ru/art/territory/lodging-grove.avif\")",
+        "unified": false,
+        "box": [
+          1440,
+          528
+        ],
+        "text": "Проживание среди дубов"
+      },
+      "objects": [
+        {
+          "id": "upload-c532d4a368ddc0bfbeb3972aa3830a1267b444ea69f8e5e225a2874b1354870c",
+          "src": "/cms-media/c532d4a368ddc0bfbeb3972aa3830a1267b444ea69f8e5e225a2874b1354870c.webp"
+        },
+        {
+          "id": "upload-1bfb31ccf41392885a030a3976536a9acc77f11c6ea4f578634e0da6bf56008e",
+          "src": "/cms-media/1bfb31ccf41392885a030a3976536a9acc77f11c6ea4f578634e0da6bf56008e.webp"
+        },
+        {
+          "id": "bedrooms",
+          "src": "/images/rublevka/bedrooms.webp"
+        },
+        {
+          "id": "upload-7bdd770650c276ff0908b137d3a7218772427240edf38ec8e4aca19ebc2218a0",
+          "src": "/cms-media/7bdd770650c276ff0908b137d3a7218772427240edf38ec8e4aca19ebc2218a0.webp"
+        },
+        {
+          "id": "upload-41c368a9ad9d842b6459ed17c0cfd335f98aeb943a71f5cea41e3bddc31bdfba",
+          "src": "/cms-media/41c368a9ad9d842b6459ed17c0cfd335f98aeb943a71f5cea41e3bddc31bdfba.webp"
+        }
+      ],
+      "poster": []
+    },
+    "1440:/miniapp/prozhivanie": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": {
+        "id": "house-oaks",
+        "src": "/cms-media/36b4eb9e6e25265409d10ce0d54629e1e654845a1658f3b3e68e2acec71b9592.webp",
+        "images": 1,
+        "composition": "url(\"https://rublevka.allqbit.ru/art/territory/lodging-grove.avif\")",
+        "unified": false,
+        "box": [
+          1440,
+          528
+        ],
+        "text": "Проживание среди дубов"
+      },
+      "objects": [
+        {
+          "id": "upload-c532d4a368ddc0bfbeb3972aa3830a1267b444ea69f8e5e225a2874b1354870c",
+          "src": "/cms-media/c532d4a368ddc0bfbeb3972aa3830a1267b444ea69f8e5e225a2874b1354870c.webp"
+        },
+        {
+          "id": "upload-1bfb31ccf41392885a030a3976536a9acc77f11c6ea4f578634e0da6bf56008e",
+          "src": "/cms-media/1bfb31ccf41392885a030a3976536a9acc77f11c6ea4f578634e0da6bf56008e.webp"
+        },
+        {
+          "id": "bedrooms",
+          "src": "/images/rublevka/bedrooms.webp"
+        },
+        {
+          "id": "upload-7bdd770650c276ff0908b137d3a7218772427240edf38ec8e4aca19ebc2218a0",
+          "src": "/cms-media/7bdd770650c276ff0908b137d3a7218772427240edf38ec8e4aca19ebc2218a0.webp"
+        },
+        {
+          "id": "upload-41c368a9ad9d842b6459ed17c0cfd335f98aeb943a71f5cea41e3bddc31bdfba",
+          "src": "/cms-media/41c368a9ad9d842b6459ed17c0cfd335f98aeb943a71f5cea41e3bddc31bdfba.webp"
+        }
+      ],
+      "poster": []
+    },
+    "1440:/besedki": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": {
+        "id": "gazebo-oaks",
+        "src": "/cms-media/ec588186fbc0cc3a1bbd20aaf9d3d22b202de31d247e46bed68e423f2105f476.webp",
+        "images": 1,
+        "composition": "none",
+        "unified": true,
+        "box": [
+          1440,
+          528
+        ],
+        "text": "Беседки среди дубов"
+      },
+      "objects": [],
+      "poster": []
+    },
+    "1440:/miniapp/besedki": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": {
+        "id": "gazebo-oaks",
+        "src": "/cms-media/ec588186fbc0cc3a1bbd20aaf9d3d22b202de31d247e46bed68e423f2105f476.webp",
+        "images": 1,
+        "composition": "none",
+        "unified": false,
+        "box": [
+          1440,
+          535
+        ],
+        "text": "Беседки среди дубов"
+      },
+      "objects": [],
+      "poster": []
+    },
+    "1440:/banketnye-zaly": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": {
+        "id": "banquet-hall",
+        "src": "/cms-media/e63e63113c67c16c27f3c95d1cdfafd7c4020b33e31bcf2436a43322d2d368ac.webp",
+        "images": 1,
+        "composition": "none",
+        "unified": true,
+        "box": [
+          1440,
+          528
+        ],
+        "text": "Банкетные залы"
+      },
+      "objects": [
+        {
+          "id": "upload-987b608b952e1e94a1ebe1bc0f0c2f5387eb304ce503d9f9b404ccac7364fb4d",
+          "src": "/cms-media/8fd6e286994fe81105a1f99609fcbd992e57fc4bb00308dadce3a33b429c77f2.webp"
+        },
+        {
+          "id": "upload-0bd36d01bb193a868f5a7c7ba21072b69cb81496bc3b89829cb1cd9787e32afe",
+          "src": "/cms-media/0bd36d01bb193a868f5a7c7ba21072b69cb81496bc3b89829cb1cd9787e32afe.webp"
+        }
+      ],
+      "poster": []
+    },
+    "1440:/miniapp/banketnye-zaly": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": {
+        "id": "banquet-hall",
+        "src": "/cms-media/e63e63113c67c16c27f3c95d1cdfafd7c4020b33e31bcf2436a43322d2d368ac.webp",
+        "images": 1,
+        "composition": "none",
+        "unified": false,
+        "box": [
+          1440,
+          717
+        ],
+        "text": "Банкетные залы — пространство для особенных событий"
+      },
+      "objects": [
+        {
+          "id": "upload-987b608b952e1e94a1ebe1bc0f0c2f5387eb304ce503d9f9b404ccac7364fb4d",
+          "src": "/cms-media/8fd6e286994fe81105a1f99609fcbd992e57fc4bb00308dadce3a33b429c77f2.webp"
+        },
+        {
+          "id": "upload-0bd36d01bb193a868f5a7c7ba21072b69cb81496bc3b89829cb1cd9787e32afe",
+          "src": "/cms-media/0bd36d01bb193a868f5a7c7ba21072b69cb81496bc3b89829cb1cd9787e32afe.webp"
+        }
+      ],
+      "poster": []
+    },
+    "1440:/banya": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": {
+        "id": "bath-complex",
+        "src": "/cms-media/3d93f64c8225c88f30dd549cf42caa52147a0edbd4996a992215a8b918dcb9e2.webp",
+        "images": 1,
+        "composition": "none",
+        "unified": true,
+        "box": [
+          1440,
+          528
+        ],
+        "text": "Банный комплекс"
+      },
+      "objects": [
+        {
+          "id": "upload-4bd3314267184cf77bc480eafe8f060f5d3bb6aeddabd13bc94aed03697d9245",
+          "src": "/cms-media/4bd3314267184cf77bc480eafe8f060f5d3bb6aeddabd13bc94aed03697d9245.webp"
+        },
+        {
+          "id": "upload-e550e1f33490e58bb522d31519436b834fb64c083c9466a496c1e559eab4649e",
+          "src": "/cms-media/e550e1f33490e58bb522d31519436b834fb64c083c9466a496c1e559eab4649e.webp"
+        }
+      ],
+      "poster": []
+    },
+    "1440:/miniapp/banya": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": {
+        "id": "bath-complex",
+        "src": "/cms-media/3d93f64c8225c88f30dd549cf42caa52147a0edbd4996a992215a8b918dcb9e2.webp",
+        "images": 1,
+        "composition": "none",
+        "unified": false,
+        "box": [
+          1440,
+          628
+        ],
+        "text": "Банный комплекс — тепло, природа и уединение"
+      },
+      "objects": [
+        {
+          "id": "upload-4bd3314267184cf77bc480eafe8f060f5d3bb6aeddabd13bc94aed03697d9245",
+          "src": "/cms-media/4bd3314267184cf77bc480eafe8f060f5d3bb6aeddabd13bc94aed03697d9245.webp"
+        },
+        {
+          "id": "upload-e550e1f33490e58bb522d31519436b834fb64c083c9466a496c1e559eab4649e",
+          "src": "/cms-media/e550e1f33490e58bb522d31519436b834fb64c083c9466a496c1e559eab4649e.webp"
+        }
+      ],
+      "poster": []
+    },
+    "1440:/uslugi": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": {
+        "id": "oak-forest",
+        "src": "/cms-media/e7140160c4c07676c964bc9f411f2ef4509f52a4903c8740a350f88d08cad721.webp",
+        "images": 1,
+        "composition": "none",
+        "unified": true,
+        "box": [
+          1440,
+          528
+        ],
+        "text": "Отдых на Рублевке"
+      },
+      "objects": [],
+      "poster": []
+    },
+    "1440:/miniapp/uslugi": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": {
+        "id": "oak-forest",
+        "src": "/cms-media/e7140160c4c07676c964bc9f411f2ef4509f52a4903c8740a350f88d08cad721.webp",
+        "images": 1,
+        "composition": "none",
+        "unified": false,
+        "box": [
+          1440,
+          528
+        ],
+        "text": "Отдых в вашем ритме"
+      },
+      "objects": [],
+      "poster": []
+    },
+    "1440:/galereya": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": {
+        "id": "woodland-path",
+        "src": "/cms-media/8c00762e86a37ab72498d860b757ecf3c86cbc0b110c0bec47164c8845dd6f61.webp",
+        "images": 1,
+        "composition": "none",
+        "unified": false,
+        "box": [
+          1440,
+          528
+        ],
+        "text": "Галерея Рублевки"
+      },
+      "objects": [
+        {
+          "id": "upload-5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd",
+          "src": "/cms-media/5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp"
+        },
+        {
+          "id": "upload-b35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762",
+          "src": "/cms-media/b35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp"
+        },
+        {
+          "id": "upload-fafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a",
+          "src": "/cms-media/fafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp"
+        },
+        {
+          "id": "upload-79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8",
+          "src": "/cms-media/79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp"
+        },
+        {
+          "id": "upload-f7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7",
+          "src": "/cms-media/f7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp"
+        },
+        {
+          "id": "upload-ff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105",
+          "src": "/cms-media/ff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp"
+        },
+        {
+          "id": "upload-92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42",
+          "src": "/cms-media/92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp"
+        },
+        {
+          "id": "upload-6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754",
+          "src": "/cms-media/6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp"
+        },
+        {
+          "id": "upload-90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6",
+          "src": "/cms-media/90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp"
+        },
+        {
+          "id": "upload-3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f",
+          "src": "/cms-media/3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp"
+        },
+        {
+          "id": "upload-827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776",
+          "src": "/cms-media/827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp"
+        },
+        {
+          "id": "upload-b35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf",
+          "src": "/cms-media/b35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp"
+        },
+        {
+          "id": "upload-e180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3",
+          "src": "/cms-media/e180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp"
+        },
+        {
+          "id": "upload-5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c",
+          "src": "/cms-media/5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp"
+        },
+        {
+          "id": "upload-de4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485",
+          "src": "/cms-media/de4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp"
+        }
+      ],
+      "poster": []
+    },
+    "1440:/miniapp/galereya": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": {
+        "id": "woodland-path",
+        "src": "/cms-media/8c00762e86a37ab72498d860b757ecf3c86cbc0b110c0bec47164c8845dd6f61.webp",
+        "images": 1,
+        "composition": "none",
+        "unified": false,
+        "box": [
+          1440,
+          528
+        ],
+        "text": "Галерея Рублевки"
+      },
+      "objects": [
+        {
+          "id": "upload-5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd",
+          "src": "/cms-media/5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp"
+        },
+        {
+          "id": "upload-b35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762",
+          "src": "/cms-media/b35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp"
+        },
+        {
+          "id": "upload-fafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a",
+          "src": "/cms-media/fafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp"
+        },
+        {
+          "id": "upload-79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8",
+          "src": "/cms-media/79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp"
+        },
+        {
+          "id": "upload-f7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7",
+          "src": "/cms-media/f7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp"
+        },
+        {
+          "id": "upload-ff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105",
+          "src": "/cms-media/ff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp"
+        },
+        {
+          "id": "upload-92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42",
+          "src": "/cms-media/92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp"
+        },
+        {
+          "id": "upload-6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754",
+          "src": "/cms-media/6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp"
+        },
+        {
+          "id": "upload-90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6",
+          "src": "/cms-media/90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp"
+        },
+        {
+          "id": "upload-3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f",
+          "src": "/cms-media/3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp"
+        },
+        {
+          "id": "upload-827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776",
+          "src": "/cms-media/827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp"
+        },
+        {
+          "id": "upload-b35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf",
+          "src": "/cms-media/b35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp"
+        },
+        {
+          "id": "upload-e180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3",
+          "src": "/cms-media/e180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp"
+        },
+        {
+          "id": "upload-5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c",
+          "src": "/cms-media/5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp"
+        },
+        {
+          "id": "upload-de4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485",
+          "src": "/cms-media/de4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp"
+        }
+      ],
+      "poster": []
+    },
+    "1440:/kontakty": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": {
+        "id": "woodland-path",
+        "src": "/cms-media/8c00762e86a37ab72498d860b757ecf3c86cbc0b110c0bec47164c8845dd6f61.webp",
+        "images": 1,
+        "composition": "none",
+        "unified": true,
+        "box": [
+          1440,
+          528
+        ],
+        "text": "Дорога на Рублевку"
+      },
+      "objects": [],
+      "poster": []
+    },
+    "1440:/miniapp/kontakty": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": {
+        "id": "woodland-path",
+        "src": "/cms-media/8c00762e86a37ab72498d860b757ecf3c86cbc0b110c0bec47164c8845dd6f61.webp",
+        "images": 1,
+        "composition": "none",
+        "unified": false,
+        "box": [
+          1440,
+          528
+        ],
+        "text": "Как нас найти"
+      },
+      "objects": [],
+      "poster": []
+    },
+    "1440:/partnery": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": {
+        "id": "upload-699ffe4b2f4a2f4540c7fb197b911ad4d161088bfddc55b08fb0029cce1527bc",
+        "src": "/cms-media/699ffe4b2f4a2f4540c7fb197b911ad4d161088bfddc55b08fb0029cce1527bc.webp",
+        "images": 1,
+        "composition": "none",
+        "unified": true,
+        "box": [
+          1440,
+          528
+        ],
+        "text": "Партнёры Рублевки"
+      },
+      "objects": [
+        {
+          "id": "upload-cc1c33f436ce1f7f0e4416bc12ec5e34d7adffc1237cdeb16e32a63b2812f0c4",
+          "src": "/cms-media/cc1c33f436ce1f7f0e4416bc12ec5e34d7adffc1237cdeb16e32a63b2812f0c4.webp"
+        },
+        {
+          "id": "upload-a400240df6a094e355454e2bc1b88f318e12c2660e4aa041d4d559e4b4e7bcd2",
+          "src": "/cms-media/a400240df6a094e355454e2bc1b88f318e12c2660e4aa041d4d559e4b4e7bcd2.webp"
+        }
+      ],
+      "poster": []
+    },
+    "1440:/miniapp/partnery": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": {
+        "id": "upload-699ffe4b2f4a2f4540c7fb197b911ad4d161088bfddc55b08fb0029cce1527bc",
+        "src": "/cms-media/699ffe4b2f4a2f4540c7fb197b911ad4d161088bfddc55b08fb0029cce1527bc.webp",
+        "images": 1,
+        "composition": "none",
+        "unified": true,
+        "box": [
+          1440,
+          528
+        ],
+        "text": "Партнёры Рублевки"
+      },
+      "objects": [
+        {
+          "id": "upload-cc1c33f436ce1f7f0e4416bc12ec5e34d7adffc1237cdeb16e32a63b2812f0c4",
+          "src": "/cms-media/cc1c33f436ce1f7f0e4416bc12ec5e34d7adffc1237cdeb16e32a63b2812f0c4.webp"
+        },
+        {
+          "id": "upload-a400240df6a094e355454e2bc1b88f318e12c2660e4aa041d4d559e4b4e7bcd2",
+          "src": "/cms-media/a400240df6a094e355454e2bc1b88f318e12c2660e4aa041d4d559e4b4e7bcd2.webp"
+        }
+      ],
+      "poster": []
+    },
+    "1440:/karta": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": null,
+      "objects": [],
+      "terrain": "/art/territory/grove-1254.avif",
+      "poster": [],
+      "mapGeometryHash": "c48a6b70afe4ad690549d82042f7d19466e54fe72f1945a1132231ada671ab41"
+    },
+    "1440:/miniapp/karta": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": null,
+      "objects": [],
+      "terrain": "/art/territory/grove-1254.avif",
+      "poster": [],
+      "mapGeometryHash": "c48a6b70afe4ad690549d82042f7d19466e54fe72f1945a1132231ada671ab41"
+    },
+    "1440:/": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": null,
+      "objects": [],
+      "cover": "url(\"https://rublevka.allqbit.ru/art/seasons/winter/book-cover.webp\")",
+      "poster": []
+    },
+    "1440:/blog": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": {
+        "id": "blog-banner-winter",
+        "src": "/art/seasons/winter/blog-banner.webp",
+        "images": 1,
+        "composition": "none",
+        "unified": true,
+        "box": [
+          864,
+          486
+        ],
+        "text": "За­пис­ки Хо­зяй­ки"
+      },
+      "objects": [
+        {
+          "id": "814ade3a-8bad-4a2d-8b3e-673411324a8f",
+          "src": "/cms-media/blog/498815e05eb163e9fbdc5e774650a77f3bb0234e9311d57491c72e67af52e58a.webp"
+        }
+      ],
+      "poster": []
+    },
+    "1440:/miniapp/blog": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": {
+        "id": "blog-banner-winter",
+        "src": "/art/seasons/winter/blog-banner.webp",
+        "images": 1,
+        "composition": "none",
+        "unified": true,
+        "box": [
+          864,
+          486
+        ],
+        "text": "За­пис­ки Хо­зяй­ки"
+      },
+      "objects": [
+        {
+          "id": "814ade3a-8bad-4a2d-8b3e-673411324a8f",
+          "src": "/cms-media/blog/498815e05eb163e9fbdc5e774650a77f3bb0234e9311d57491c72e67af52e58a.webp"
+        }
+      ],
+      "poster": []
+    },
+    "1440:/meropriyatiya": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": null,
+      "objects": [],
+      "poster": [
+        {
+          "src": "/meropriyatiya/catalog/74eeb30a-9d19-4632-9a98-f9b135a45adc.webp"
+        },
+        {
+          "src": "/meropriyatiya/catalog/782e9147-4c66-48b2-a8fd-c88248b19b2d.webp"
+        },
+        {
+          "src": "/meropriyatiya/catalog/203b715d-3780-4b50-83e4-6a0b736e7e6b.webp"
+        }
+      ]
+    },
+    "1440:/miniapp/meropriyatiya": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": null,
+      "objects": [],
+      "poster": [
+        {
+          "src": "/meropriyatiya/catalog/74eeb30a-9d19-4632-9a98-f9b135a45adc.webp"
+        },
+        {
+          "src": "/meropriyatiya/catalog/782e9147-4c66-48b2-a8fd-c88248b19b2d.webp"
+        },
+        {
+          "src": "/meropriyatiya/catalog/203b715d-3780-4b50-83e4-6a0b736e7e6b.webp"
+        }
+      ]
+    },
+    "390:/prozhivanie": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": {
+        "id": "house-oaks",
+        "src": "/cms-media/36b4eb9e6e25265409d10ce0d54629e1e654845a1658f3b3e68e2acec71b9592.webp",
+        "images": 1,
+        "composition": "none",
+        "unified": false,
+        "box": [
+          390,
+          234
+        ],
+        "text": "Проживание среди дубов"
+      },
+      "objects": [
+        {
+          "id": "upload-c532d4a368ddc0bfbeb3972aa3830a1267b444ea69f8e5e225a2874b1354870c",
+          "src": "/cms-media/c532d4a368ddc0bfbeb3972aa3830a1267b444ea69f8e5e225a2874b1354870c.webp"
+        },
+        {
+          "id": "upload-1bfb31ccf41392885a030a3976536a9acc77f11c6ea4f578634e0da6bf56008e",
+          "src": "/cms-media/1bfb31ccf41392885a030a3976536a9acc77f11c6ea4f578634e0da6bf56008e.webp"
+        },
+        {
+          "id": "bedrooms",
+          "src": "/images/rublevka/bedrooms.webp"
+        },
+        {
+          "id": "upload-7bdd770650c276ff0908b137d3a7218772427240edf38ec8e4aca19ebc2218a0",
+          "src": "/cms-media/7bdd770650c276ff0908b137d3a7218772427240edf38ec8e4aca19ebc2218a0.webp"
+        },
+        {
+          "id": "upload-41c368a9ad9d842b6459ed17c0cfd335f98aeb943a71f5cea41e3bddc31bdfba",
+          "src": "/cms-media/41c368a9ad9d842b6459ed17c0cfd335f98aeb943a71f5cea41e3bddc31bdfba.webp"
+        }
+      ],
+      "poster": []
+    },
+    "390:/miniapp/prozhivanie": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": {
+        "id": "house-oaks",
+        "src": "/cms-media/36b4eb9e6e25265409d10ce0d54629e1e654845a1658f3b3e68e2acec71b9592.webp",
+        "images": 1,
+        "composition": "none",
+        "unified": false,
+        "box": [
+          390,
+          234
+        ],
+        "text": "Проживание среди дубов"
+      },
+      "objects": [
+        {
+          "id": "upload-c532d4a368ddc0bfbeb3972aa3830a1267b444ea69f8e5e225a2874b1354870c",
+          "src": "/cms-media/c532d4a368ddc0bfbeb3972aa3830a1267b444ea69f8e5e225a2874b1354870c.webp"
+        },
+        {
+          "id": "upload-1bfb31ccf41392885a030a3976536a9acc77f11c6ea4f578634e0da6bf56008e",
+          "src": "/cms-media/1bfb31ccf41392885a030a3976536a9acc77f11c6ea4f578634e0da6bf56008e.webp"
+        },
+        {
+          "id": "bedrooms",
+          "src": "/images/rublevka/bedrooms.webp"
+        },
+        {
+          "id": "upload-7bdd770650c276ff0908b137d3a7218772427240edf38ec8e4aca19ebc2218a0",
+          "src": "/cms-media/7bdd770650c276ff0908b137d3a7218772427240edf38ec8e4aca19ebc2218a0.webp"
+        },
+        {
+          "id": "upload-41c368a9ad9d842b6459ed17c0cfd335f98aeb943a71f5cea41e3bddc31bdfba",
+          "src": "/cms-media/41c368a9ad9d842b6459ed17c0cfd335f98aeb943a71f5cea41e3bddc31bdfba.webp"
+        }
+      ],
+      "poster": []
+    },
+    "390:/besedki": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": {
+        "id": "gazebo-oaks",
+        "src": "/cms-media/ec588186fbc0cc3a1bbd20aaf9d3d22b202de31d247e46bed68e423f2105f476.webp",
+        "images": 1,
+        "composition": "none",
+        "unified": true,
+        "box": [
+          390,
+          234
+        ],
+        "text": "Беседки среди дубов"
+      },
+      "objects": [],
+      "poster": []
+    },
+    "390:/miniapp/besedki": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": {
+        "id": "gazebo-oaks",
+        "src": "/cms-media/ec588186fbc0cc3a1bbd20aaf9d3d22b202de31d247e46bed68e423f2105f476.webp",
+        "images": 1,
+        "composition": "none",
+        "unified": false,
+        "box": [
+          390,
+          222
+        ],
+        "text": "Беседки среди дубов"
+      },
+      "objects": [],
+      "poster": []
+    },
+    "390:/banketnye-zaly": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": {
+        "id": "banquet-hall",
+        "src": "/cms-media/e63e63113c67c16c27f3c95d1cdfafd7c4020b33e31bcf2436a43322d2d368ac.webp",
+        "images": 1,
+        "composition": "none",
+        "unified": true,
+        "box": [
+          390,
+          234
+        ],
+        "text": "Банкетные залы"
+      },
+      "objects": [
+        {
+          "id": "upload-987b608b952e1e94a1ebe1bc0f0c2f5387eb304ce503d9f9b404ccac7364fb4d",
+          "src": "/cms-media/8fd6e286994fe81105a1f99609fcbd992e57fc4bb00308dadce3a33b429c77f2.webp"
+        },
+        {
+          "id": "upload-0bd36d01bb193a868f5a7c7ba21072b69cb81496bc3b89829cb1cd9787e32afe",
+          "src": "/cms-media/0bd36d01bb193a868f5a7c7ba21072b69cb81496bc3b89829cb1cd9787e32afe.webp"
+        }
+      ],
+      "poster": []
+    },
+    "390:/miniapp/banketnye-zaly": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": {
+        "id": "banquet-hall",
+        "src": "/cms-media/e63e63113c67c16c27f3c95d1cdfafd7c4020b33e31bcf2436a43322d2d368ac.webp",
+        "images": 1,
+        "composition": "none",
+        "unified": false,
+        "box": [
+          390,
+          222
+        ],
+        "text": "Банкетные залы — пространство для особенных событий"
+      },
+      "objects": [
+        {
+          "id": "upload-987b608b952e1e94a1ebe1bc0f0c2f5387eb304ce503d9f9b404ccac7364fb4d",
+          "src": "/cms-media/8fd6e286994fe81105a1f99609fcbd992e57fc4bb00308dadce3a33b429c77f2.webp"
+        },
+        {
+          "id": "upload-0bd36d01bb193a868f5a7c7ba21072b69cb81496bc3b89829cb1cd9787e32afe",
+          "src": "/cms-media/0bd36d01bb193a868f5a7c7ba21072b69cb81496bc3b89829cb1cd9787e32afe.webp"
+        }
+      ],
+      "poster": []
+    },
+    "390:/banya": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": {
+        "id": "bath-complex",
+        "src": "/cms-media/3d93f64c8225c88f30dd549cf42caa52147a0edbd4996a992215a8b918dcb9e2.webp",
+        "images": 1,
+        "composition": "none",
+        "unified": true,
+        "box": [
+          390,
+          234
+        ],
+        "text": "Банный комплекс"
+      },
+      "objects": [
+        {
+          "id": "upload-4bd3314267184cf77bc480eafe8f060f5d3bb6aeddabd13bc94aed03697d9245",
+          "src": "/cms-media/4bd3314267184cf77bc480eafe8f060f5d3bb6aeddabd13bc94aed03697d9245.webp"
+        },
+        {
+          "id": "upload-e550e1f33490e58bb522d31519436b834fb64c083c9466a496c1e559eab4649e",
+          "src": "/cms-media/e550e1f33490e58bb522d31519436b834fb64c083c9466a496c1e559eab4649e.webp"
+        }
+      ],
+      "poster": []
+    },
+    "390:/miniapp/banya": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": {
+        "id": "bath-complex",
+        "src": "/cms-media/3d93f64c8225c88f30dd549cf42caa52147a0edbd4996a992215a8b918dcb9e2.webp",
+        "images": 1,
+        "composition": "none",
+        "unified": false,
+        "box": [
+          390,
+          222
+        ],
+        "text": "Банный комплекс — тепло, природа и уединение"
+      },
+      "objects": [
+        {
+          "id": "upload-4bd3314267184cf77bc480eafe8f060f5d3bb6aeddabd13bc94aed03697d9245",
+          "src": "/cms-media/4bd3314267184cf77bc480eafe8f060f5d3bb6aeddabd13bc94aed03697d9245.webp"
+        },
+        {
+          "id": "upload-e550e1f33490e58bb522d31519436b834fb64c083c9466a496c1e559eab4649e",
+          "src": "/cms-media/e550e1f33490e58bb522d31519436b834fb64c083c9466a496c1e559eab4649e.webp"
+        }
+      ],
+      "poster": []
+    },
+    "390:/uslugi": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": {
+        "id": "oak-forest",
+        "src": "/cms-media/e7140160c4c07676c964bc9f411f2ef4509f52a4903c8740a350f88d08cad721.webp",
+        "images": 1,
+        "composition": "none",
+        "unified": true,
+        "box": [
+          390,
+          234
+        ],
+        "text": "Отдых на Рублевке"
+      },
+      "objects": [],
+      "poster": []
+    },
+    "390:/miniapp/uslugi": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": {
+        "id": "oak-forest",
+        "src": "/cms-media/e7140160c4c07676c964bc9f411f2ef4509f52a4903c8740a350f88d08cad721.webp",
+        "images": 1,
+        "composition": "none",
+        "unified": false,
+        "box": [
+          390,
+          222
+        ],
+        "text": "Отдых в вашем ритме"
+      },
+      "objects": [],
+      "poster": []
+    },
+    "390:/galereya": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": {
+        "id": "woodland-path",
+        "src": "/cms-media/8c00762e86a37ab72498d860b757ecf3c86cbc0b110c0bec47164c8845dd6f61.webp",
+        "images": 1,
+        "composition": "none",
+        "unified": false,
+        "box": [
+          390,
+          222
+        ],
+        "text": "Галерея Рублевки"
+      },
+      "objects": [
+        {
+          "id": "upload-5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd",
+          "src": "/cms-media/5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp"
+        },
+        {
+          "id": "upload-b35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762",
+          "src": "/cms-media/b35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp"
+        },
+        {
+          "id": "upload-fafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a",
+          "src": "/cms-media/fafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp"
+        },
+        {
+          "id": "upload-79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8",
+          "src": "/cms-media/79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp"
+        },
+        {
+          "id": "upload-f7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7",
+          "src": "/cms-media/f7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp"
+        },
+        {
+          "id": "upload-ff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105",
+          "src": "/cms-media/ff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp"
+        },
+        {
+          "id": "upload-92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42",
+          "src": "/cms-media/92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp"
+        },
+        {
+          "id": "upload-6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754",
+          "src": "/cms-media/6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp"
+        },
+        {
+          "id": "upload-90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6",
+          "src": "/cms-media/90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp"
+        },
+        {
+          "id": "upload-3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f",
+          "src": "/cms-media/3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp"
+        },
+        {
+          "id": "upload-827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776",
+          "src": "/cms-media/827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp"
+        },
+        {
+          "id": "upload-b35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf",
+          "src": "/cms-media/b35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp"
+        },
+        {
+          "id": "upload-e180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3",
+          "src": "/cms-media/e180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp"
+        },
+        {
+          "id": "upload-5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c",
+          "src": "/cms-media/5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp"
+        },
+        {
+          "id": "upload-de4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485",
+          "src": "/cms-media/de4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp"
+        }
+      ],
+      "poster": []
+    },
+    "390:/miniapp/galereya": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": {
+        "id": "woodland-path",
+        "src": "/cms-media/8c00762e86a37ab72498d860b757ecf3c86cbc0b110c0bec47164c8845dd6f61.webp",
+        "images": 1,
+        "composition": "none",
+        "unified": false,
+        "box": [
+          390,
+          222
+        ],
+        "text": "Галерея Рублевки"
+      },
+      "objects": [
+        {
+          "id": "upload-5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd",
+          "src": "/cms-media/5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp"
+        },
+        {
+          "id": "upload-b35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762",
+          "src": "/cms-media/b35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp"
+        },
+        {
+          "id": "upload-fafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a",
+          "src": "/cms-media/fafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp"
+        },
+        {
+          "id": "upload-79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8",
+          "src": "/cms-media/79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp"
+        },
+        {
+          "id": "upload-f7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7",
+          "src": "/cms-media/f7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp"
+        },
+        {
+          "id": "upload-ff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105",
+          "src": "/cms-media/ff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp"
+        },
+        {
+          "id": "upload-92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42",
+          "src": "/cms-media/92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp"
+        },
+        {
+          "id": "upload-6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754",
+          "src": "/cms-media/6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp"
+        },
+        {
+          "id": "upload-90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6",
+          "src": "/cms-media/90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp"
+        },
+        {
+          "id": "upload-3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f",
+          "src": "/cms-media/3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp"
+        },
+        {
+          "id": "upload-827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776",
+          "src": "/cms-media/827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp"
+        },
+        {
+          "id": "upload-b35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf",
+          "src": "/cms-media/b35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp"
+        },
+        {
+          "id": "upload-e180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3",
+          "src": "/cms-media/e180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp"
+        },
+        {
+          "id": "upload-5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c",
+          "src": "/cms-media/5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp"
+        },
+        {
+          "id": "upload-de4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485",
+          "src": "/cms-media/de4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp"
+        }
+      ],
+      "poster": []
+    },
+    "390:/kontakty": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": {
+        "id": "woodland-path",
+        "src": "/cms-media/8c00762e86a37ab72498d860b757ecf3c86cbc0b110c0bec47164c8845dd6f61.webp",
+        "images": 1,
+        "composition": "none",
+        "unified": true,
+        "box": [
+          390,
+          234
+        ],
+        "text": "Дорога на Рублевку"
+      },
+      "objects": [],
+      "poster": []
+    },
+    "390:/miniapp/kontakty": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": {
+        "id": "woodland-path",
+        "src": "/cms-media/8c00762e86a37ab72498d860b757ecf3c86cbc0b110c0bec47164c8845dd6f61.webp",
+        "images": 1,
+        "composition": "none",
+        "unified": false,
+        "box": [
+          390,
+          222
+        ],
+        "text": "Как нас найти"
+      },
+      "objects": [],
+      "poster": []
+    },
+    "390:/partnery": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": {
+        "id": "upload-699ffe4b2f4a2f4540c7fb197b911ad4d161088bfddc55b08fb0029cce1527bc",
+        "src": "/cms-media/699ffe4b2f4a2f4540c7fb197b911ad4d161088bfddc55b08fb0029cce1527bc.webp",
+        "images": 1,
+        "composition": "none",
+        "unified": true,
+        "box": [
+          390,
+          234
+        ],
+        "text": "Партнёры Рублевки"
+      },
+      "objects": [
+        {
+          "id": "upload-cc1c33f436ce1f7f0e4416bc12ec5e34d7adffc1237cdeb16e32a63b2812f0c4",
+          "src": "/cms-media/cc1c33f436ce1f7f0e4416bc12ec5e34d7adffc1237cdeb16e32a63b2812f0c4.webp"
+        },
+        {
+          "id": "upload-a400240df6a094e355454e2bc1b88f318e12c2660e4aa041d4d559e4b4e7bcd2",
+          "src": "/cms-media/a400240df6a094e355454e2bc1b88f318e12c2660e4aa041d4d559e4b4e7bcd2.webp"
+        }
+      ],
+      "poster": []
+    },
+    "390:/miniapp/partnery": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": {
+        "id": "upload-699ffe4b2f4a2f4540c7fb197b911ad4d161088bfddc55b08fb0029cce1527bc",
+        "src": "/cms-media/699ffe4b2f4a2f4540c7fb197b911ad4d161088bfddc55b08fb0029cce1527bc.webp",
+        "images": 1,
+        "composition": "none",
+        "unified": true,
+        "box": [
+          390,
+          234
+        ],
+        "text": "Партнёры Рублевки"
+      },
+      "objects": [
+        {
+          "id": "upload-cc1c33f436ce1f7f0e4416bc12ec5e34d7adffc1237cdeb16e32a63b2812f0c4",
+          "src": "/cms-media/cc1c33f436ce1f7f0e4416bc12ec5e34d7adffc1237cdeb16e32a63b2812f0c4.webp"
+        },
+        {
+          "id": "upload-a400240df6a094e355454e2bc1b88f318e12c2660e4aa041d4d559e4b4e7bcd2",
+          "src": "/cms-media/a400240df6a094e355454e2bc1b88f318e12c2660e4aa041d4d559e4b4e7bcd2.webp"
+        }
+      ],
+      "poster": []
+    },
+    "390:/karta": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": null,
+      "objects": [],
+      "terrain": "/art/territory/grove-640.avif",
+      "poster": [],
+      "mapGeometryHash": "c48a6b70afe4ad690549d82042f7d19466e54fe72f1945a1132231ada671ab41"
+    },
+    "390:/miniapp/karta": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": null,
+      "objects": [],
+      "terrain": "/art/territory/grove-640.avif",
+      "poster": [],
+      "mapGeometryHash": "c48a6b70afe4ad690549d82042f7d19466e54fe72f1945a1132231ada671ab41"
+    },
+    "390:/": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": null,
+      "objects": [],
+      "cover": "url(\"https://rublevka.allqbit.ru/art/seasons/winter/book-cover.webp\")",
+      "poster": []
+    },
+    "390:/blog": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": {
+        "id": "blog-banner-winter",
+        "src": "/art/seasons/winter/blog-banner.webp",
+        "images": 1,
+        "composition": "none",
+        "unified": true,
+        "box": [
+          390,
+          219
+        ],
+        "text": "За­пис­ки Хо­зяй­ки"
+      },
+      "objects": [
+        {
+          "id": "814ade3a-8bad-4a2d-8b3e-673411324a8f",
+          "src": "/cms-media/blog/498815e05eb163e9fbdc5e774650a77f3bb0234e9311d57491c72e67af52e58a.webp"
+        }
+      ],
+      "poster": []
+    },
+    "390:/miniapp/blog": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": {
+        "id": "blog-banner-winter",
+        "src": "/art/seasons/winter/blog-banner.webp",
+        "images": 1,
+        "composition": "none",
+        "unified": true,
+        "box": [
+          390,
+          219
+        ],
+        "text": "За­пис­ки Хо­зяй­ки"
+      },
+      "objects": [
+        {
+          "id": "814ade3a-8bad-4a2d-8b3e-673411324a8f",
+          "src": "/cms-media/blog/498815e05eb163e9fbdc5e774650a77f3bb0234e9311d57491c72e67af52e58a.webp"
+        }
+      ],
+      "poster": []
+    },
+    "390:/meropriyatiya": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": null,
+      "objects": [],
+      "poster": [
+        {
+          "src": "/meropriyatiya/catalog/74eeb30a-9d19-4632-9a98-f9b135a45adc.webp"
+        },
+        {
+          "src": "/meropriyatiya/catalog/782e9147-4c66-48b2-a8fd-c88248b19b2d.webp"
+        },
+        {
+          "src": "/meropriyatiya/catalog/203b715d-3780-4b50-83e4-6a0b736e7e6b.webp"
+        }
+      ]
+    },
+    "390:/miniapp/meropriyatiya": {
+      "season": "winter",
+      "mode": "auto",
+      "hero": null,
+      "objects": [],
+      "poster": [
+        {
+          "src": "/meropriyatiya/catalog/74eeb30a-9d19-4632-9a98-f9b135a45adc.webp"
+        },
+        {
+          "src": "/meropriyatiya/catalog/782e9147-4c66-48b2-a8fd-c88248b19b2d.webp"
+        },
+        {
+          "src": "/meropriyatiya/catalog/203b715d-3780-4b50-83e4-6a0b736e7e6b.webp"
+        }
+      ]
+    }
+  },
+  "admin": {},
+  "errors": [],
+  "external": [
+    "https://telegram.org"
+  ],
+  "blockedWrites": [],
+  "screenshots": []
+}

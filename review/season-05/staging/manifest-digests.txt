@@ -1,0 +1,12 @@
+SHA-256 файлов SHA256SUMS в закрытом каталоге /opt/rublevka-staging-backups/season052-verification-msMz3k
+original       63df005f7dde4d922fa9b1a8b2d7582d48ff19434a2116ea1d56ecdfcfa4c526
+before         a47c85f3088f763311aeb632b5a4827859b2878cf9243e6b154c3af2b8a9ebe2
+after          e96c99f2093f790eb147a396224e6d4febc89b4a675d3913887639a910456429
+after-browser  e96c99f2093f790eb147a396224e6d4febc89b4a675d3913887639a910456429
+
+original — SEASON-04.1, ручная весна, ревизия 22.
+before — SEASON-04.1, опубликован auto, ревизия 24, после проверки восстановления.
+after — SEASON-05.2, добавлен единственный пустой документ season-media, миграций 17.
+after-browser — повторная сверка после работы в браузере.
+
+Совпали все 13 прежних документов и редакций, полный архив из 68 файлов медиатеки и логическое содержимое SQLite.
