@@ -48,9 +48,9 @@ test("lodging keeps its separate main photo, public description and ordered gall
   assert.throws(() => parseSiteData("prozhivanie", guide), CmsError);
 });
 
-test("legacy lodging documents gain confirmed fields and a fifth card without replacing owner content", () => {
+test("four-category lodging documents gain confirmed fields and both new cards without replacing owner content", () => {
   const legacy = structuredClone(siteDefaults.prozhivanie);
-  legacy.items = legacy.items.filter(({ id }) => id !== "modular");
+  legacy.items = legacy.items.slice(0, 4);
   for (const item of legacy.items) delete item.lodging;
   const edited = legacy.items[0];
   edited.name = "Название владельца";
@@ -64,7 +64,7 @@ test("legacy lodging documents gain confirmed fields and a fifth card without re
   const expanded = parseSiteData("prozhivanie", legacy);
 
   assert.deepEqual(legacy, original);
-  assert.deepEqual(expanded.items.map(({ id }) => id), ["room", "cottage", "bedrooms", "family", "modular"]);
+  assert.deepEqual(expanded.items.map(({ id }) => id), ["room", "cottage", "bedrooms", "family", "modular", "dom-banya"]);
   assert.deepEqual(expanded.items[0], { ...edited, lodging: {
     ...edited.lodging, standardCapacity: 2, maximumCapacity: 3, extraBeds: 1, extraBedPriceRub: 1500, unitCount: 4,
   } });
@@ -83,6 +83,30 @@ test("legacy lodging documents gain confirmed fields and a fifth card without re
   assert.equal(parseSiteData("prozhivanie", expanded).items[4].visible, true);
 });
 
+test("SEASON-05.2 lodging gains only a hidden house bath with confirmed maximum capacity", () => {
+  const legacy = structuredClone(siteDefaults.prozhivanie);
+  legacy.items.pop();
+  legacy.items.reverse();
+  Object.assign(legacy.items[0], {
+    description: "Опубликованное описание владельца", assistantKnowledge: "Внутренняя справка",
+    photo: "cottage", gallery: ["oak-forest"], visible: true,
+  });
+  const original = structuredClone(legacy);
+  const expanded = parseSiteData("prozhivanie", legacy);
+  assert.deepEqual(legacy, original);
+  assert.deepEqual(expanded.items.slice(0, 5), original.items);
+  const house = expanded.items[5];
+  assert.deepEqual(house, {
+    id: "dom-banya", room: "dom-banya", name: "Дом-баня", description: "", visible: false,
+    lodging: { maximumCapacity: 10 },
+  });
+  assert.throws(() => parseSiteData("prozhivanie", legacy, { allowLegacyLodging: false }), CmsError);
+  house.visible = true;
+  assert.throws(() => parseSiteData("prozhivanie", expanded, { publishing: true }), /Для публикации дома-бани/u);
+  Object.assign(house, { description: "Описание", photo: "cottage" });
+  assert.deepEqual(parseSiteData("prozhivanie", expanded, { publishing: true }), expanded);
+});
+
 test("lodging writes validate adults, children and standard beds without invalidating older revisions", () => {
   const guide = structuredClone(siteDefaults.prozhivanie);
   const modular = guide.items.find(({ id }) => id === "modular")!;
@@ -94,7 +118,7 @@ test("lodging writes validate adults, children and standard beds without invalid
     { maximumCapacity: 3, beds: 4 },
   ]) {
     modular.lodging = lodging;
-    assert.deepEqual(parseSiteData("prozhivanie", guide).items.at(-1)?.lodging, lodging);
+    assert.deepEqual(parseSiteData("prozhivanie", guide).items.find(({ id }) => id === modular.id)?.lodging, lodging);
     assert.throws(() => parseSiteData("prozhivanie", guide, { validateLodgingCounts: true }), /Модульный дом/u);
   }
   modular.lodging = { standardCapacity: 2, maximumCapacity: 3, extraBeds: 1, adults: 2, children: 1, beds: 2 };
@@ -103,7 +127,7 @@ test("lodging writes validate adults, children and standard beds without invalid
 
 test("lodging validates capacity and optional numeric values", () => {
   const guide = structuredClone(siteDefaults.prozhivanie);
-  const item = guide.items.at(-1)!;
+  const item = guide.items.find(({ id }) => id === "modular")!;
   for (const lodging of [
     { standardCapacity: 4, maximumCapacity: 3 },
     { standardCapacity: 4, maximumCapacity: 6, extraBeds: 1 },
@@ -116,7 +140,7 @@ test("lodging validates capacity and optional numeric values", () => {
     assert.throws(() => parseSiteData("prozhivanie", guide), /Модульный дом/u);
   }
   item.lodging = { children: 0, extraBeds: 0 };
-  assert.deepEqual(parseSiteData("prozhivanie", guide).items.at(-1)?.lodging, item.lodging);
+  assert.deepEqual(parseSiteData("prozhivanie", guide).items.find(({ id }) => id === item.id)?.lodging, item.lodging);
 });
 
 test("legacy four-chapter books gain events second without losing edited content", () => {

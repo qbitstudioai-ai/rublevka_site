@@ -4,6 +4,7 @@ import { getGuideBanner, getGuideDescription } from "@/content/guide-banner";
 import { emptyPartnersText, visibleDirections } from "@/server/cms/partners";
 import { Photo } from "./fields";
 import { ManifestoText } from "../book/manifesto-text";
+import { accommodationFacts } from "../guide/accommodation-facts";
 
 export function ContentPreview({
   document, data, media, seoOnly,
@@ -131,13 +132,19 @@ export function ContentPreview({
           : <><p>{value.intro}</p>{value.body && <p>{value.body}</p>}</>}
         {photo(value.photo)}
         <p>{value.caption}</p>
-        {value.items.filter((item) => item.visible).map((item) => (
+        {value.items.filter((item) => item.visible || item.room === "dom-banya").map((item) => (
           <article className="sa-panel" key={item.id}>
             <h3>{item.name}</h3>
+            {!item.visible && <p className="sa-hint">Карточка скрыта от гостей</p>}
             {item.detail && <p>{item.detail}</p>}
             <p>{item.description}</p>
             {photo(item.photo)}
             {item.publicDescription && <p>{item.publicDescription}</p>}
+            {item.room === "dom-banya" && <>
+              {accommodationFacts(item).map(({ label, value }) => <p key={label}>{label} — {value}</p>)}
+              {item.lodging?.amenities && <p>{item.lodging.amenities}</p>}
+              {item.lodging?.restrictions && <p>{item.lodging.restrictions}</p>}
+            </>}
             {!!item.gallery?.length && <div className="sa-gallery">
               {item.gallery.map((id) => <div key={id}>{photo(id)}</div>)}
             </div>}

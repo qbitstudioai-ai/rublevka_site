@@ -72,10 +72,17 @@ export type CmsItem = Omit<GuideItem, "photo"> & {
   visible: boolean;
   assistantKnowledge?: string;
   lodging?: z.infer<typeof lodgingSchema>;
+  seo?: { title?: string; description?: string; indexable?: boolean };
 };
 
+function houseBathReady(item: CmsItem) {
+  return Boolean(item.description && item.photo && item.lodging?.maximumCapacity);
+}
+
 export function isPublishedAccommodation(item: CmsItem) {
-  return item.visible && (item.room !== "modular" || Boolean((item.publicDescription || item.description) && item.photo));
+  if (!item.visible) return false;
+  if (item.room === "dom-banya") return houseBathReady(item);
+  return item.room !== "modular" || Boolean((item.publicDescription || item.description) && item.photo);
 }
 
 function assertLodgingCounts({ name, lodging }: CmsItem) {
@@ -196,6 +203,7 @@ const seasonMediaSchema = z.partialRecord(
 );
 const rooms = z.enum(roomIds);
 const legacyRooms = ["room", "cottage", "bedrooms", "family"] as const;
+const previousRooms = [...legacyRooms, "modular"] as const;
 const confirmedLodging = {
   room: { standardCapacity: 2, maximumCapacity: 3, extraBeds: 1, unitCount: 4 },
   cottage: { standardCapacity: 2, maximumCapacity: 3, extraBeds: 1, unitCount: 1 },
@@ -204,16 +212,24 @@ const confirmedLodging = {
 };
 
 function expandLegacyLodging(data: CmsGuide) {
-  if (data.items.length !== legacyRooms.length ||
-      !legacyRooms.every((room) => data.items.some((item) => item.id === room && item.room === room))) return;
-  data.items = data.items.map((item) => ({
-    ...item, lodging: {
-      ...confirmedLodging[item.id as keyof typeof confirmedLodging],
-      extraBedPriceRub: 1500,
-      ...item.lodging,
-    },
-  }));
-  data.items.push({ id: "modular", room: "modular", name: roomLabels.modular, description: "", visible: false });
+  const hasRooms = (rooms: readonly string[]) => data.items.length === rooms.length &&
+    rooms.every((room) => data.items.some((item) => item.id === room && item.room === room));
+  if (hasRooms(legacyRooms)) {
+    data.items = data.items.map((item) => ({
+      ...item, lodging: {
+        ...confirmedLodging[item.id as keyof typeof confirmedLodging],
+        extraBedPriceRub: 1500,
+        ...item.lodging,
+      },
+    }));
+    data.items.push({ id: "modular", room: "modular", name: roomLabels.modular, description: "", visible: false });
+  }
+  if (hasRooms(previousRooms)) {
+    data.items.push({
+      id: "dom-banya", room: "dom-banya", name: roomLabels["dom-banya"], description: "", visible: false,
+      lodging: { maximumCapacity: 10 },
+    });
+  }
 }
 const section = z.enum([
   "prozhivanie",
@@ -266,7 +282,12 @@ const guideSchema = z.object({
         visible: z.boolean(),
         assistantKnowledge,
         lodging: lodgingSchema.optional(),
-      }).refine((item) => item.room === "modular" || item.description.length > 0, {
+        seo: z.object({
+          title: optionalText(140),
+          description: optionalText(320),
+          indexable: z.boolean().optional(),
+        }).optional(),
+      }).refine((item) => item.room === "modular" || item.room === "dom-banya" || item.description.length > 0, {
         path: ["description"], message: "Заполните описание объекта.",
       }),
     )
@@ -567,10 +588,13 @@ export function parseSiteData<K extends CmsDocumentKey>(
       )
     ) {
       throw new CmsError(
-        "Сохраните все пять категорий проживания и их исходные идентификаторы.",
+        "Сохраните все категории проживания и их исходные идентификаторы.",
       );
     }
     if (validateLodgingCounts) data.items.forEach(assertLodgingCounts);
+    if (publishing && data.items.some((item) => item.room === "dom-banya" && item.visible && !houseBathReady(item))) {
+      throw new CmsError("Для публикации дома-бани заполните краткое описание, главное фото и максимальную вместимость.");
+    }
   } else if (data.items.some((item) => item.room)) {
     throw new CmsError(
       "Категории бронирования разрешены только на странице проживания.",

@@ -496,7 +496,7 @@ test("legacy lodging revisions preserve distinct owner edits through read, publi
   const key = eq(cmsSiteDocuments.key, "prozhivanie");
   try {
     const legacy = structuredClone(siteDefaults.prozhivanie);
-    legacy.items.pop();
+    legacy.items = legacy.items.slice(0, 4);
     for (const item of legacy.items) delete item.lodging;
     const edition = (name: string) => {
       const guide = structuredClone(legacy);
@@ -601,10 +601,81 @@ test("Telegram cards use published lodging facts, description and photo from CMS
   }
 });
 
+test("house bath appears only after publication and is selected for ten guests", async (t) => {
+  const { knowledge } = await import("../assistant/knowledge");
+  const { pageContext, resolveCards } = await import("../assistant/chat-contract");
+  const originalCmsEnabled = process.env.CMS_ENABLED;
+  process.env.CMS_ENABLED = "true";
+  t.after(() => {
+    if (originalCmsEnabled === undefined) delete process.env.CMS_ENABLED;
+    else process.env.CMS_ENABLED = originalCmsEnabled;
+  });
+  const key = eq(cmsSiteDocuments.key, "prozhivanie");
+  const current = await readDocument("prozhivanie");
+  const legacyEdition = (guide: SiteData["prozhivanie"]) => ({
+    ...guide, items: guide.items.filter(({ id }) => id !== "dom-banya"),
+  });
+  const published = legacyEdition(current.published);
+  const draft = legacyEdition(current.draft);
+  const previous = structuredClone(published);
+  previous.items[0].description = "Предыдущая редакция владельца";
+  await db.update(cmsSiteDocuments).set({ published, draft, previous }).where(key);
+  const unaffected = async () => (await db.select().from(cmsSiteDocuments))
+    .filter(({ key }) => key !== "prozhivanie").sort((a, b) => a.key.localeCompare(b.key));
+  const originalDocuments = await unaffected();
+  const record = await readDocument("prozhivanie");
+  assert.deepEqual(legacyEdition(record.draft), draft);
+  assert.deepEqual(legacyEdition(record.published), published);
+  const [stored] = await db.select().from(cmsSiteDocuments).where(key);
+  assert.deepEqual([stored.draft, stored.published, stored.previous], [draft, published, previous]);
+
+  const id = "dom-banya";
+  const reference = [{ type: "accommodation" as const, id }];
+  const detail = () => knowledge("accommodations", id, new URLSearchParams());
+  const house = record.draft.items.find((item) => item.id === id)!;
+  Object.assign(house, {
+    visible: true, description: "Краткое тестовое описание", publicDescription: "Подробное тестовое описание",
+    assistantKnowledge: "Внутренняя тестовая справка", photo: "cottage", gallery: ["oak-forest"],
+    seo: { title: "Тестовый заголовок", description: "Тестовый сниппет", indexable: false },
+  });
+  const saved = await saveDraft("prozhivanie", record.draft, record.revision, editor);
+  await assert.rejects(detail(), { code: "not_found" });
+  await assert.rejects(resolveCards(reference), { code: "invalid_card" });
+  await submitDraft("prozhivanie", saved.revision, editor);
+  const accepted = await publishDraft("prozhivanie", (await readDocument("prozhivanie")).revision, admin);
+  const { data } = await detail();
+  assert.ok("assistantKnowledge" in data);
+  assert.equal(data.assistantKnowledge, house.assistantKnowledge);
+  const count = async (capacity: number) => {
+    const { data } = await knowledge("accommodations", undefined, new URLSearchParams({ category: id, capacity: String(capacity) }));
+    assert.ok("items" in data && Array.isArray(data.items));
+    return data.items.map((item) => "id" in item && item.id);
+  };
+  assert.deepEqual(await count(10), [id]);
+  assert.deepEqual(await count(11), []);
+  const [card] = await resolveCards(reference);
+  assert.equal(new URL(card.url!).pathname, "/prozhivanie/dom-banya");
+  assert.deepEqual(card.telegram?.actions, [
+    { kind: "details", path: "/miniapp/prozhivanie/dom-banya" },
+    { kind: "dates", path: "/miniapp/bronirovanie?room=dom-banya" },
+  ]);
+  assert.equal((await pageContext({ path: "/bronirovanie", stay: { adults: 10, categoryId: id } })).id, id);
+  const active = await readPublished("prozhivanie");
+  assert.deepEqual(legacyEdition(active), draft);
+  assert.deepEqual(active.items.find((item) => item.id === id), house);
+
+  await restorePublished("prozhivanie", accepted.revision, admin);
+  assert.deepEqual(legacyEdition(await readPublished("prozhivanie")), published);
+  await assert.rejects(detail(), { code: "not_found" });
+  await assert.rejects(resolveCards(reference), { code: "invalid_card" });
+  assert.deepEqual(await unaffected(), originalDocuments);
+});
+
 test("the rollback procedure projects and restores every lodging edition and rejects concurrent changes", async () => {
   const key = eq(cmsSiteDocuments.key, "prozhivanie");
   const [before] = await db.select().from(cmsSiteDocuments).where(key);
   const draft = structuredClone(before.draft as SiteData["prozhivanie"]);
+  draft.items = draft.items.filter(({ id }) => id !== "dom-banya");
   const modular = draft.items.find(({ id }) => id === "modular")!;
   Object.assign(modular, {
     description: "Черновик владельца", assistantKnowledge: "Сведения владельца", photo: "cottage",

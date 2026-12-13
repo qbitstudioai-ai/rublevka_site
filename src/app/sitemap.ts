@@ -51,7 +51,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .filter((_, index) => pages[index].indexable)
       .map((id) => ({ url: new URL("/" + id, getSiteUrl()).href })),
     ...(lodging.indexable ? lodging.items.flatMap((item) =>
-      item.room && isPublishedAccommodation(item) ? [{ url: new URL(accommodationHref(item.room), getSiteUrl()).href }] : []) : []),
+      item.room && item.seo?.indexable !== false && isPublishedAccommodation(item)
+        ? [{ url: new URL(accommodationHref(item.room), getSiteUrl()).href }] : []) : []),
     ...sectionIds.flatMap((section, index) =>
       isObjectGuideSection(section) && pages[index].indexable
         ? pages[index].items.filter(({ visible }) => visible).map(({ id }) =>

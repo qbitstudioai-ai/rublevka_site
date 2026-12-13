@@ -4,6 +4,7 @@ export const roomLabels = {
   bedrooms: "Дом с двумя спальнями",
   family: "Семейный дом",
   modular: "Модульный дом",
+  "dom-banya": "Дом-баня",
 } as const;
 export type Room = keyof typeof roomLabels;
 export type RoomLabels = Partial<Record<Room, string>>;

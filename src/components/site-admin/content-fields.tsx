@@ -185,6 +185,23 @@ export function GuideFields({
                     <AssistantKnowledgeField value={item.assistantKnowledge}
                       onChange={(assistantKnowledge) => update({ assistantKnowledge })} />}
                   {item.room && <LodgingFields value={item.lodging} change={(lodging) => update({ lodging })} />}
+                  {item.room && <fieldset className="sa-stack">
+                    <legend>SEO страницы объекта</legend>
+                    <Field label="SEO-заголовок" value={item.seo?.title} maxLength={140}
+                      hint="По умолчанию используется название объекта."
+                      onChange={(title) => update((entry) => ({ seo: { ...entry.seo, title } }))} />
+                    <Field label="SEO-описание" value={item.seo?.description} maxLength={320} multiline
+                      hint="По умолчанию используется начало публичного описания."
+                      onChange={(description) => update((entry) => ({ seo: { ...entry.seo, description } }))} />
+                    <label className="sa-check">
+                      <input type="checkbox" checked={item.seo?.indexable !== false}
+                        onChange={(event) => {
+                          const indexable = event.target.checked;
+                          update((entry) => ({ seo: { ...entry.seo, indexable } }));
+                        }} />
+                      Разрешить индексацию страницы объекта, если каталог индексируется
+                    </label>
+                  </fieldset>}
                   <PhotosField label="Фотография объекта" items={items} draftMedia={draftMedia}
                     value={item.photo} onChange={(photo) => update({ photo: photo || undefined })}
                     onUpload={hasObjectPage ? (file) => uploadPhoto(file) : uploadPhoto} optional />
@@ -195,6 +212,9 @@ export function GuideFields({
                   </fieldset>}
                   {item.room === "modular" && <p className="sa-hint">
                     Чтобы показать карточку гостям, добавьте описание и фотографию, отметьте «Показывать на странице» и опубликуйте раздел.
+                  </p>}
+                  {item.room === "dom-banya" && <p className="sa-hint">
+                    Для публикации карточки заполните краткое описание, главное фото и максимальную вместимость, затем включите видимость.
                   </p>}
                   <div className="sa-item-head">
                     <label className="sa-check">

@@ -19,7 +19,7 @@ const loadAccommodation = cache(async (id: string) => {
   const item = page.items.find((candidate) => candidate.room === room && isPublishedAccommodation(candidate));
   if (!item) notFound();
   return {
-    item, room, contact, indexable: page.indexable,
+    item, room, contact, indexable: page.indexable && item.seo?.indexable !== false,
     description: item.publicDescription || item.description,
     cover: item.photo ? catalogAsset(catalog, item.photo) : undefined,
     photos: (item.gallery ?? []).map((photo) => catalogAsset(catalog, photo)),
@@ -29,8 +29,8 @@ const loadAccommodation = cache(async (id: string) => {
 export async function accommodationMetadata(id: string, mini = false): Promise<Metadata> {
   const { item, room, description, indexable } = await loadAccommodation(id);
   return {
-    title: item.name,
-    description: description.replace(/\s+/gu, " ").slice(0, 160).trimEnd(),
+    title: item.seo?.title || item.name,
+    description: item.seo?.description || description.replace(/\s+/gu, " ").slice(0, 160).trimEnd(),
     alternates: { canonical: accommodationHref(room) },
     robots: { index: !mini && isIndexingEnabled && indexable, follow: !mini && isIndexingEnabled },
   };
@@ -43,6 +43,7 @@ export async function AccommodationPage({ id, mini = false }: { id: string; mini
   const catalogHref = mini ? miniAppHref("/prozhivanie") : "/prozhivanie";
   const facts = accommodationFacts(item);
   const detail = facts.some(({ value }) => value === item.detail) ? undefined : item.detail;
+  const houseBath = room === "dom-banya";
   const base = getSiteUrl();
   const url = new URL(accommodationHref(room), base).href;
   const schema = {
@@ -83,6 +84,7 @@ export async function AccommodationPage({ id, mini = false }: { id: string; mini
           </section>}
           <section>
             <h2>Описание</h2>
+            {houseBath && item.description !== description && <p>{item.description}</p>}
             <p>{description}</p>
           </section>
           {item.lodging?.amenities && <section>
@@ -93,7 +95,10 @@ export async function AccommodationPage({ id, mini = false }: { id: string; mini
             <h2>Ограничения</h2>
             <p>{item.lodging.restrictions}</p>
           </section>}
-          <Link className="guide-action" href={bookingHref}>Выбрать даты</Link>
+          {houseBath ? <div className="guide-section-actions">
+            <Link className="guide-action" href={bookingHref}>Выбрать даты</Link>
+            <a className="guide-action" href={contact.tel}>Позвонить администратору</a>
+          </div> : <Link className="guide-action" href={bookingHref}>Выбрать даты</Link>}
         </div>
         {photos.length > 0 && <section className="guide-details lodging-profile-gallery">
           <h2>Фотогалерея</h2>

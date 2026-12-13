@@ -111,6 +111,13 @@ export async function updateSiteContent(
         revalidatePath("/miniapp/blog/[slug]", "page");
       }
       if (key === "partnery") revalidatePath("/miniapp/partnery");
+      if (key === "prozhivanie") {
+        revalidatePath("/prozhivanie/[id]", "page");
+        revalidatePath("/miniapp/prozhivanie");
+        revalidatePath("/miniapp/prozhivanie/[id]", "page");
+        revalidatePath("/bronirovanie");
+        revalidatePath("/miniapp/bronirovanie");
+      }
       revalidatePath("/sitemap.xml");
     }
     const [record, mediaRecord] = await Promise.all([
