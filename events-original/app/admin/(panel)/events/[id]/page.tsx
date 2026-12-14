@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TicketStaffActions } from "@/components/admin/TicketStaffActions";
 import { notFound } from "next/navigation";
 import {
   deleteActivityAction,
@@ -285,6 +286,7 @@ export default async function AdminEventPage({ params, searchParams }: PageProps
                     Сумма
                   </th>
                   <th scope="col">Откуда узнали о нас</th>
+                  <th scope="col">Билет</th>
                 </tr>
               </thead>
               <tbody>
@@ -308,7 +310,8 @@ export default async function AdminEventPage({ params, searchParams }: PageProps
                     <td data-label="Сумма" className="is-number">
                       {formatRub(registration.fixed_total_kopecks)}
                     </td>
-                    <td data-label="Откуда узнали о нас">{registration.referral_source ?? "—"}</td>
+                    <td data-label="Откуда узнали о нас">{registration.referral_source ?? "Не указано"}</td>
+                    <td data-label="Билет"><TicketStaffActions eventId={event.id} reference={`staff-${registration.id}`} /></td>
                   </tr>
                 ))}
               </tbody>

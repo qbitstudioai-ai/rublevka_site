@@ -1,6 +1,8 @@
 import "server-only";
 import type { ActivityView, EventCardView, EventView, PaymentDetails } from "../../../events-original/lib/types";
 
+import type { TicketDetails } from "../../../events-original/lib/ticket";
+
 export type MiniAppEvent = {
   event: EventView;
   activities: ActivityView[];
@@ -30,4 +32,5 @@ export async function miniAppEventsRequest<T>(params?: Record<string, string>, p
 
 export const listMiniAppEvents = () => miniAppEventsRequest<EventCardView[]>();
 export const getMiniAppEvent = (event: string) => miniAppEventsRequest<MiniAppEvent>({ event });
+export const getMiniAppTicket = (ticket: string) => miniAppEventsRequest<TicketDetails>({ ticket });
 export const getMiniAppPayment = (payment: string) => miniAppEventsRequest<PaymentDetails>({ payment });

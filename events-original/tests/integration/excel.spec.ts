@@ -105,14 +105,14 @@ test("пустой мессенджер — пустая ячейка; назв�
   expect(row.getCell(7).value).toBe(3500);
 });
 
-test("ответ сохраняется как текст, у старой регистрации ячейка пустая", async () => {
+test("ответ сохраняется как текст, у старой регистрации отображается «Не указано»", async () => {
   const { db, eventId, register } = setup();
   db.prepare("INSERT INTO registrations (public_id, event_id, full_name, phone, fixed_total_kopecks, created_at) VALUES (?, ?, ?, ?, 0, ?)")
     .run("legacy", eventId, "Прежний участник", "+7 900 000-00-01", "2020-01-01T10:00:00.000Z");
   register("Новый участник", [], undefined, eventId, "=Сайт");
   const { sheet, headers } = await readBack(listRegistrations(db, eventId));
   const sourceColumn = headers.indexOf("Откуда узнали о нас") + 1;
-  expect(sheet.getRow(2).getCell(sourceColumn).value).toBeNull();
+  expect(sheet.getRow(2).getCell(sourceColumn).value).toBe("Не указано");
   expect(sheet.getRow(3).getCell(sourceColumn).type).toBe(ExcelJS.ValueType.String);
   expect(sheet.getRow(3).getCell(sourceColumn).value).toBe("=Сайт");
 });

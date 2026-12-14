@@ -13,7 +13,8 @@ export function miniAppHref(href: string) {
   const [, section, operation, id, ...rest] = path.split("/");
   const eventPage = section === "meropriyatiya" && rest.length === 0 && (
     (operation === "event" && SLUG_PATTERN.test(id ?? "")) ||
-    (operation === "payment" && /^[\da-f-]{36}$/i.test(id ?? ""))
+    (operation === "payment" && /^[\da-f-]{36}$/i.test(id ?? "")) ||
+    (operation === "ticket" && /^[a-f0-9]{48}$/.test(id ?? ""))
   );
   const accommodationPage = section === "prozhivanie" && id === undefined &&
     operation !== undefined && Object.hasOwn(roomLabels, operation);

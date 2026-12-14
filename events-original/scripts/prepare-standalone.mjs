@@ -48,6 +48,12 @@ function copyPackage(name, seen = new Set()) {
 }
 
 copyPackage("sharp");
+for (const font of ["400Regular/Montserrat_400Regular.ttf", "700Bold/Montserrat_700Bold.ttf"]) {
+  const relative = path.join("node_modules", "@expo-google-fonts", "montserrat", font);
+  const target = path.join(standalone, relative);
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  fs.copyFileSync(path.join(root, relative), target);
+}
 
 copyDir(path.join(root, "public"), path.join(standalone, "public"));
 copyDir(path.join(root, ".next", "static"), path.join(standalone, ".next", "static"));

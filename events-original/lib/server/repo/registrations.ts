@@ -13,6 +13,12 @@ export type RegistrationRow = {
   /** NULL — участник не указал мессенджер. */
   messenger: string | null;
   referral_source: string | null;
+  ticket_key: string;
+  event_title_snapshot: string | null;
+  event_date_snapshot: string | null;
+  start_time_snapshot: string | null;
+  end_date_snapshot: string | null;
+  end_time_snapshot: string | null;
   /** Стоимость участия на момент регистрации (snapshot); 0 — участие было бесплатным. */
   event_price_kopecks: number;
   /** Итог к оплате: участие + услуги с фиксированной ценой. */
@@ -63,9 +69,11 @@ export function createRegistration(
   options: { enqueueTelegram?: boolean; today?: string } = {},
 ): RegistrationWithActivities {
   return db.transaction(() => {
-    const event = db.prepare("SELECT id, event_date, price_kopecks FROM events WHERE id = ? AND status = 'published'").get(eventId) as
-      | { id: number; event_date: string; price_kopecks: number | null }
-      | undefined;
+    const event = db.prepare(
+      "SELECT title, event_date, start_time, end_date, end_time, price_kopecks FROM events WHERE id = ? AND status = 'published'",
+    ).get(eventId) as {
+      title: string; event_date: string; start_time: string; end_date: string | null; end_time: string | null; price_kopecks: number | null;
+    } | undefined;
     if (!event) throw new RegistrationError("event_unavailable", "Регистрация на это мероприятие закрыта.");
     if (options.today && event.event_date < options.today) {
       throw new RegistrationError("event_closed", "Регистрация закрыта: мероприятие уже прошло.");
@@ -94,10 +102,12 @@ export function createRegistration(
     const publicId = randomUUID();
     const { lastInsertRowid } = db
       .prepare(
-        `INSERT INTO registrations (public_id, event_id, full_name, phone, messenger, referral_source, event_price_kopecks, fixed_total_kopecks)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+        `INSERT INTO registrations (public_id, event_id, full_name, phone, messenger, referral_source, event_price_kopecks,
+          fixed_total_kopecks, event_title_snapshot, event_date_snapshot, start_time_snapshot, end_date_snapshot, end_time_snapshot)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       )
-      .run(publicId, eventId, input.fullName, input.phone, input.messenger, input.referralSource, eventPrice, total);
+      .run(publicId, eventId, input.fullName, input.phone, input.messenger, input.referralSource, eventPrice, total,
+        event.title, event.event_date, event.start_time, event.end_date, event.end_time);
 
     const insertSnapshot = db.prepare(
       `INSERT INTO registration_activities (registration_id, activity_id, activity_title_snapshot, pricing_type_snapshot,
@@ -145,6 +155,16 @@ function attachActivities(db: Database.Database, rows: RegistrationRow[]): Regis
 
 export function getRegistrationByPublicId(db: Database.Database, publicId: string): RegistrationWithActivities | null {
   const row = db.prepare("SELECT * FROM registrations WHERE public_id = ?").get(publicId) as RegistrationRow | undefined;
+  return row ? attachActivities(db, [row])[0] : null;
+}
+
+export function getRegistrationByTicketKey(db: Database.Database, key: string): RegistrationWithActivities | null {
+  const row = db.prepare("SELECT * FROM registrations WHERE ticket_key = ?").get(key) as RegistrationRow | undefined;
+  return row ? attachActivities(db, [row])[0] : null;
+}
+
+export function getRegistrationById(db: Database.Database, id: number): RegistrationWithActivities | null {
+  const row = db.prepare("SELECT * FROM registrations WHERE id = ?").get(id) as RegistrationRow | undefined;
   return row ? attachActivities(db, [row])[0] : null;
 }
 

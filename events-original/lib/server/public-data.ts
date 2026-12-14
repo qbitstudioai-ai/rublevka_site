@@ -104,6 +104,7 @@ export function getPublicSettings(db: Database.Database): { payment: PaymentView
 export function toReceipt(registration: RegistrationWithActivities, eventTitle: string): RegistrationReceipt {
   return {
     publicId: registration.public_id,
+    ticketKey: registration.ticket_key,
     eventTitle,
     fullName: registration.full_name,
     phone: registration.phone,

@@ -352,7 +352,7 @@ test.describe("регистрация", () => {
     expect(errorsOf({ fullName: "Иванов Иван", referralSource: "Сайт" })).toEqual(["phone"]);
     expect(errorsOf({ fullName: "Иванов Иван", phone: "", referralSource: "Сайт" })).toEqual(["phone"]);
     expect(errorsOf({}).sort()).toEqual(["fullName", "phone", "referralSource"]);
-    for (const referralSource of [undefined, "", " \t ", "а".repeat(161)]) {
+    for (const referralSource of [undefined, "", " \t ", "а".repeat(201)]) {
       expect(errorsOf({ fullName: "Иванов Иван", phone, referralSource })).toEqual(["referralSource"]);
     }
     expect(countRegistrations(db, eventId)).toBe(4);

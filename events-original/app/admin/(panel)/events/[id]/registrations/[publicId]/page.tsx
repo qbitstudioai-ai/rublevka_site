@@ -1,12 +1,13 @@
 import Link from "next/link";
+import { TicketStaffActions } from "@/components/admin/TicketStaffActions";
 import { notFound } from "next/navigation";
 import { formatDateTime } from "@/lib/format";
 import { formatRub, priceText } from "@/lib/money";
 import { requireAdmin } from "@/lib/server/admin-auth";
 import { getDb } from "@/lib/server/db";
 import { getEventById } from "@/lib/server/repo/events";
-import { getRegistrationByPublicId } from "@/lib/server/repo/registrations";
-import { idSchema, publicIdSchema } from "@/lib/server/validation";
+import { getStaffRegistration } from "@/lib/server/ticket-data";
+import { idSchema } from "@/lib/server/validation";
 
 const PRICING_LABELS = { fixed: "Фиксированная", free: "Бесплатно", contact: "По согласованию" } as const;
 
@@ -14,12 +15,11 @@ export default async function RegistrationDetailsPage({ params }: { params: Prom
   await requireAdmin();
   const raw = await params;
   const eventId = idSchema.safeParse(raw.id);
-  const publicId = publicIdSchema.safeParse(raw.publicId);
-  if (!eventId.success || !publicId.success) notFound();
+  if (!eventId.success) notFound();
 
   const db = getDb();
   const event = getEventById(db, eventId.data);
-  const registration = getRegistrationByPublicId(db, publicId.data);
+  const registration = getStaffRegistration(db, raw.publicId);
   if (!event || !registration || registration.event_id !== event.id) notFound();
 
   return (
@@ -47,7 +47,7 @@ export default async function RegistrationDetailsPage({ params }: { params: Prom
         </div>
         <div>
           <dt>Откуда узнали о нас</dt>
-          <dd className={registration.referral_source ? undefined : "a-muted"}>{registration.referral_source ?? "—"}</dd>
+          <dd className={registration.referral_source ? undefined : "a-muted"}>{registration.referral_source ?? "Не указано"}</dd>
         </div>
         {registration.event_price_kopecks > 0 && (
           <div>
@@ -73,6 +73,7 @@ export default async function RegistrationDetailsPage({ params }: { params: Prom
         </div>
       </dl>
 
+      <TicketStaffActions eventId={event.id} reference={raw.publicId} />
       <h2 className="a-subtitle">Выбранные услуги на момент регистрации</h2>
       {registration.activities.length === 0 ? (
         <p className="a-empty">Без дополнительных услуг.</p>

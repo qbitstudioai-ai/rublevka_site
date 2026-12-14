@@ -96,7 +96,7 @@ export function buildParticipantsWorkbook(registrations: RegistrationWithActivit
       ...(hasEventPrice ? { eventPrice: registration.event_price_kopecks / 100 } : {}),
       ...services,
       total: registration.fixed_total_kopecks / 100,
-      referralSource: registration.referral_source ?? undefined,
+      referralSource: registration.referral_source ?? "Не указано",
     });
   }
 

@@ -5,13 +5,19 @@ import { getPaymentDetails, getPublicActivities, toEventCardView, toEventView } 
 import { registerParticipant } from "@/lib/server/register-participant";
 import { getPublishedEventBySlug, listUpcomingPublishedEvents } from "@/lib/server/repo/events";
 import { publicIdSchema } from "@/lib/server/validation";
+import { getGuestTicket } from "@/lib/server/ticket-data";
 import { registrationTestEnabled } from "@/lib/shared/registration-test-mode";
 import { SLUG_PATTERN } from "@/lib/slug";
 
-export function GET(request: Request) {
+export async function GET(request: Request) {
   if (!hasEventsAccess(request)) return reply({ error: "unauthorized" }, 401);
   const params = new URL(request.url).searchParams;
   const registrationOpen = registrationTestEnabled(request.headers.get("host") ?? "");
+  const ticketKey = params.get("ticket");
+  if (ticketKey !== null) {
+    const ticket = await getGuestTicket(getDb(), ticketKey);
+    return ticket ? reply(ticket) : reply({ error: "not_found" }, 404);
+  }
   const publicId = params.get("payment");
   if (publicId !== null) {
     if (!registrationOpen || !publicIdSchema.safeParse(publicId).success)

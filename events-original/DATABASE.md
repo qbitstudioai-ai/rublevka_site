@@ -57,6 +57,9 @@ SQLite через `better-sqlite3`. Файл задаётся `DATABASE_PATH` (�
 |---|---|
 | id | внутренний id, наружу не выдаётся |
 | public_id | UNIQUE, случайный UUID v4 — используется в ссылке `/payment/[public_id]` |
+| ticket_key | UNIQUE, случайный 192-битный ключ ссылки на билет. Миграция `013` заполняет ключи существующих записей, триггер создаёт ключ при вставке. |
+| referral_source | Ответ гостя до 200 символов. В исторических записях может быть `NULL`. |
+| event_title_snapshot, event_date_snapshot, start_time_snapshot, end_date_snapshot, end_time_snapshot | Снимок названия и расписания на момент регистрации. У регистраций, оформленных до `013`, значения `NULL`. |
 | event_id | FK → events, CASCADE |
 | full_name, phone | обязательные данные участника |
 | messenger | необязательный контакт; `NULL`, если не указан (пустая строка запрещена CHECK) |

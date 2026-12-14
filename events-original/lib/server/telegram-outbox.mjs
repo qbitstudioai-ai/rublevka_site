@@ -31,10 +31,10 @@ export function enqueueRegistrationNotification(db, registrationId) {
  */
 export function loadRegistrationNotice(db, registrationId) {
   const row = db
-    .prepare("SELECT r.public_id, e.id AS event_id, e.title FROM registrations r JOIN events e ON e.id = r.event_id WHERE r.id = ?")
+    .prepare("SELECT r.id, e.id AS event_id, e.title FROM registrations r JOIN events e ON e.id = r.event_id WHERE r.id = ?")
     .get(registrationId);
   if (!row) return null;
-  return { event: { id: row.event_id, title: row.title }, registration: { public_id: row.public_id } };
+  return { event: { id: row.event_id, title: row.title }, registration: { id: row.id } };
 }
 
 function claim(db, outboxId, now, includeFailed) {

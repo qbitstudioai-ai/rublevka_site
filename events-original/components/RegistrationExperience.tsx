@@ -15,6 +15,7 @@ type Props = {
   activities: ActivityView[];
   listHref?: string;
   paymentBase?: string;
+  ticketBase?: string;
   registrationOpen?: boolean;
   registerAction: (slug: string, payload: unknown) => Promise<RegisterResult>;
   mini?: boolean;
@@ -37,7 +38,10 @@ function validateField(field: ParticipantField, value: string): string | undefin
   const trimmed = value.trim();
   if (field === "fullName" && trimmed.length < 2) return "Укажите фамилию, имя и отчество.";
   if (field === "phone" && trimmed.replace(/\D/g, "").length < 10) return "Укажите телефон полностью, например +7 900 000-00-00.";
-  if (field === "referralSource" && !trimmed) return "Расскажите, откуда вы узнали о нас.";
+  if (field === "referralSource") {
+    if (!trimmed) return "Расскажите, откуда вы узнали о нас.";
+    if (trimmed.length > 200) return "Ответ должен быть не длиннее 200 символов.";
+  }
   return undefined;
 }
 
@@ -61,7 +65,7 @@ function Field({ id, label, hint, error, ...inputProps }: FieldProps) {
 }
 
 export function RegistrationExperience({
-  event, activities, closed = false, listHref = "/", paymentBase = "/payment",
+  event, activities, closed = false, listHref = "/", paymentBase = "/payment", ticketBase = "/ticket",
   registrationOpen = true, registerAction, mini = false, initialReceipt, onReceiptChange,
 }: Props) {
   const [selectedIds, setSelectedIds] = useState<number[]>([]);
@@ -264,7 +268,7 @@ export function RegistrationExperience({
                     label="Откуда узнали о нас"
                     name="referralSource"
                     type="text"
-                    maxLength={160}
+                    maxLength={200}
                     value={participant.referralSource}
                     onChange={(e) => updateField("referralSource", e.target.value)}
                     error={errors.referralSource}
@@ -417,8 +421,11 @@ export function RegistrationExperience({
                       </div>
                     </dl>
                     <div className="success-actions">
+                      <Link className="button-primary" href={`${ticketBase}/${receipt.ticketKey}`} prefetch={false} scroll={mini ? false : undefined}>
+                        Открыть билет
+                      </Link>
                       {receipt.totalKopecks > 0 && (
-                        <Link className="button-primary" href={`${paymentBase}/${receipt.publicId}`} prefetch={false} scroll={mini ? false : undefined}>
+                        <Link className="button-secondary" href={`${paymentBase}/${receipt.publicId}`} prefetch={false} scroll={mini ? false : undefined}>
                           Оплатить {paymentSubject(receipt.eventPriceKopecks, receipt.hasPaidActivities)}
                         </Link>
                       )}

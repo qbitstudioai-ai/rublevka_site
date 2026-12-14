@@ -90,6 +90,7 @@ export type CommunityView = {
 /** Ответ сервера после успешной регистрации — только то, что показывает success-state. */
 export type RegistrationReceipt = {
   publicId: string;
+  ticketKey: string;
   eventTitle: string;
   fullName: string;
   phone: string;

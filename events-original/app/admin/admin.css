@@ -298,6 +298,7 @@
 .a-table tbody tr:last-child td { border-bottom: 0; }
 .a-table .is-number { text-align: right; white-space: nowrap; }
 .a-table-compact { background: white; border: 1px solid var(--line); border-radius: var(--radius-md); }
+.a-ticket-actions { display: grid; justify-items: start; gap: .375rem; }
 
 .a-details { display: grid; gap: 0; margin: 0; background: white; border: 1px solid var(--line); border-radius: var(--radius-md); }
 .a-details div { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px; padding: 12px 16px; border-bottom: 1px solid #ecebe5; }

@@ -1,0 +1,97 @@
+@font-face {
+  font-family: "Ticket Balkara";
+  src: url("/meropriyatiya/fonts/BalkaraFreeCond.ttf") format("truetype");
+  font-display: swap;
+}
+.ticket {
+  --ticket-paper: #fffdf6;
+  --ticket-ink: #2c190f;
+  --ticket-muted: #6f5a43;
+  --ticket-rule: #b08756;
+  --ticket-accent: #714820;
+  --ticket-tint: #f7eedc;
+  --ticket-white: #fff;
+  --ticket-small: .8125rem;
+  --ticket-body: .9375rem;
+  --ticket-gap: 1.125rem;
+  --ticket-padding: clamp(1.125rem, 5vw, 2.75rem);
+  --ticket-text: "Montserrat", "Segoe UI", Arial, sans-serif;
+  box-sizing: border-box;
+  width: min(calc(100% - 1.5rem), 36rem);
+  margin: clamp(.875rem, 4vw, 2.5rem) auto;
+  border: 1px solid var(--ticket-rule);
+  padding: clamp(.375rem, 1.4vw, .625rem);
+  color: var(--ticket-ink);
+  background: var(--ticket-paper);
+  font: 400 var(--ticket-body)/1.55 var(--ticket-text);
+  overflow-wrap: anywhere;
+}
+.ticket-sheet {
+  padding: var(--ticket-padding);
+  border: 1px solid color-mix(in srgb, var(--ticket-rule) 50%, var(--ticket-paper));
+  background: linear-gradient(color-mix(in srgb, var(--ticket-paper) 94%, transparent), color-mix(in srgb, var(--ticket-paper) 94%, transparent)),
+    url("/meropriyatiya/art/paper-grain.webp") center / 15rem repeat;
+}
+.ticket-header { text-align: center; }
+.ticket-logo { display: block; width: 7rem; height: auto; margin: 0 auto .875rem; }
+.ticket-kicker {
+  margin: 0;
+  color: var(--ticket-accent);
+  font-size: var(--ticket-small);
+  font-weight: 650;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.ticket-title {
+  margin: .375rem 0 .625rem;
+  color: var(--ticket-ink);
+  font: 400 clamp(2.25rem, 7vw, 3.75rem)/.98 "Ticket Balkara", Georgia, serif;
+}
+.ticket-schedule { margin: 0; color: var(--ticket-muted); }
+.ticket-divider { display: flex; align-items: center; gap: .75rem; margin: var(--ticket-gap) 0; }
+.ticket-divider::before, .ticket-divider::after { content: ""; flex: 1; border-top: 1px solid var(--ticket-rule); }
+.ticket-divider img { width: 1.625rem; height: 1.625rem; object-fit: contain; }
+.ticket-facts { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 1rem; }
+.ticket-facts > :first-child, .ticket-facts > :last-child { grid-column: 1 / -1; }
+.ticket-facts dt, .ticket-total > span { color: var(--ticket-muted); font-size: var(--ticket-small); }
+.ticket-facts dd { margin: .125rem 0 0; font-weight: 600; }
+.ticket-prices { list-style: none; margin: var(--ticket-gap) 0 .625rem; padding: 0; }
+.ticket-prices li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 42%);
+  gap: .625rem;
+  padding: .375rem 0;
+  border-top: 1px solid color-mix(in srgb, var(--ticket-rule) 38%, transparent);
+}
+.ticket-prices li span:last-child { text-align: end; font-weight: 600; }
+.ticket-total { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem .75rem; background: var(--ticket-tint); padding: .5rem .75rem; }
+.ticket-total strong { color: var(--ticket-accent); font: 700 clamp(1.375rem, 5vw, 1.875rem)/1.25 var(--ticket-text); }
+.ticket-status { margin: .5rem 0 0; color: var(--ticket-muted); font-size: var(--ticket-small); }
+.ticket-footer { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: flex-start; margin-block-start: var(--ticket-gap); }
+.ticket-qr { box-sizing: border-box; display: block; width: min(100%, 10rem); height: auto; padding: .625rem; background: var(--ticket-white); margin-inline: auto; }
+.ticket-instructions { flex: 1 1 12rem; }
+.ticket-instructions p { margin: 0 0 .5rem; }
+.ticket-instructions p:last-child { margin-bottom: 0; }
+.ticket a { color: var(--ticket-accent); text-decoration: underline; text-underline-offset: .15em; }
+.ticket a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.ticket-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-start: var(--ticket-gap); }
+.ticket .ticket-action {
+  flex: 1 1 10rem;
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  padding: .375rem .625rem;
+  border: 1px solid var(--ticket-accent);
+  background: var(--ticket-paper);
+  font-weight: 650;
+  text-align: center;
+  text-decoration: none;
+}
+.ticket .ticket-action-primary { background: var(--ticket-accent); color: var(--ticket-white); }
+@media (max-width: 22rem) {
+  .ticket-facts { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  .ticket { width: 100%; margin: 0; }
+  .ticket-actions { display: none; }
+}

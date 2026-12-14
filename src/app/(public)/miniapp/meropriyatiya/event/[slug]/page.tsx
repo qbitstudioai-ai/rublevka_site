@@ -18,7 +18,7 @@ export default async function MiniAppEventPage({ params }: PageProps<"/miniapp/m
     <main className="mini-content mini-event-ui">
       <MiniAppRegistration event={details.event} activities={details.activities} closed={details.closed}
         registrationOpen={details.registrationOpen && registrationTestEnabled(requestHeaders.get("host") ?? "")}
-        listHref={miniAppEventsPath} paymentBase={miniAppEventsPath + "/payment"}
+        listHref={miniAppEventsPath} paymentBase={miniAppEventsPath + "/payment"} ticketBase={miniAppEventsPath + "/ticket"}
         registerAction={registerMiniAppParticipant} />
     </main>
   );

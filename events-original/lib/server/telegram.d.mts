@@ -27,7 +27,7 @@ export type TelegramDeps = {
 /** Только то, что нужно для текста без персональных данных: название и идентификаторы для ссылки. */
 export type RegistrationNotice = {
   event: { id: number; title: string };
-  registration: Pick<RegistrationWithActivities, "public_id">;
+  registration: Pick<RegistrationWithActivities, "id">;
 };
 
 export const TEST_MESSAGE: string;

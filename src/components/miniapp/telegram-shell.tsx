@@ -137,7 +137,7 @@ export function TelegramShell({ children, preference }: { children: ReactNode; p
     if (state.rublevkaMiniApp !== position.current) history.replaceState({ ...state, rublevkaMiniApp: position.current }, "");
     historyPaths.current.set(position.current, pathname);
     if (pathname !== assistant) {
-      lastCatalog.current = pathname.startsWith(miniAppEventsPath + "/payment/") ? "/meropriyatiya" :
+      lastCatalog.current = ["/payment/", "/ticket/"].some((part) => pathname.startsWith(miniAppEventsPath + part)) ? "/meropriyatiya" :
         pathname.slice(miniAppPath.length) || "/";
     }
   }, [pathname]);
@@ -188,6 +188,14 @@ export function TelegramShell({ children, preference }: { children: ReactNode; p
     const link = (event.target as Element).closest("a[href]") as HTMLAnchorElement | null;
     if (!link || link.hasAttribute("download")) return;
     const url = new URL(link.href);
+    if (link.hasAttribute("data-mini-external") && url.origin === location.origin) {
+      const app = sdk();
+      if (initData && app?.openLink) {
+        try { app.openLink(url.href); event.preventDefault(); }
+        catch { /* Leave the normal browser link available in older clients. */ }
+      }
+      return;
+    }
     if (url.origin === location.origin) {
       const internal = miniAppCardHref(url.href, location.origin);
       if (internal && (url.pathname !== pathname || link.target === "_blank")) {

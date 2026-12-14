@@ -134,21 +134,22 @@ test.describe("публичная анкета", () => {
     await expect(page.getByRole("heading", { name: "Регистрация завершена" })).toBeVisible();
     await expect(page.getByTestId("receipt-contacts")).toHaveText("+7 900 000-00-00");
 
-    const [{ messenger, referral_source: referralSource, public_id: publicId, event_id: eventId }] = readDb<{
-      messenger: string | null; referral_source: string; public_id: string; event_id: number;
+    const [{ messenger, referral_source: referralSource, id, event_id: eventId }] = readDb<{
+      messenger: string | null; referral_source: string; id: number; event_id: number;
     }>(
-      "SELECT messenger, referral_source, public_id, event_id FROM registrations WHERE full_name = ?",
+      "SELECT messenger, referral_source, id, event_id FROM registrations WHERE full_name = ?",
       name,
     );
     expect(messenger).toBeNull();
     expect(referralSource).toBe("Рекомендация друзей");
 
     // В Telegram (зарубежный сервис) — только мероприятие и ссылка на регистрацию в админке, без ФИО и телефона.
-    const notice = await waitForTelegram(publicId);
+    const notice = await waitForTelegram(`staff-${id}`);
     expect(notice.tokenOk).toBe(true);
     expect(notice.chatId).toBe(E2E_TELEGRAM.chatId);
-    expect(notice.text).toBe(`Новая регистрация на мероприятие «Встреча на Рублёвке»\n${baseURL}/meropriyatiya/admin/events/${eventId}/registrations/${publicId}`);
+    expect(notice.text).toBe(`Новая регистрация на мероприятие «Встреча на Рублёвке»\nОткуда узнали о нас — в карточке регистрации:\n${baseURL}/meropriyatiya/admin/events/${eventId}/registrations/staff-${id}`);
     expect(notice.text).not.toContain(name);
+    expect(notice.text).not.toContain(referralSource);
     expect(notice.text).not.toContain("+7 900");
 
     // Durable outbox: запись уведомления отмечена как отправленная.
@@ -231,10 +232,34 @@ test.describe("публичная анкета", () => {
     await expect(page.getByTestId("receipt-contacts")).toHaveText("+7 900 000-00-00 · Telegram: @ivanov");
 
     // Уведомление администрации — без выбранных услуг, сумм и контактов: они видны только в админке.
-    const [{ public_id: publicId }] = readDb<{ public_id: string }>("SELECT public_id FROM registrations WHERE full_name = ?", name);
-    const notice = await waitForTelegram(publicId);
+    const [{ id, event_id: eventId }] = readDb<{ id: number; event_id: number }>("SELECT id, event_id FROM registrations WHERE full_name = ?", name);
+    const notice = await waitForTelegram(`staff-${id}`);
     expect(notice.text.startsWith("Новая регистрация на мероприятие «Встреча на Рублёвке»\n")).toBe(true);
     for (const secret of [name, "@ivanov", "Литературная гостиная", "₽"]) expect(notice.text).not.toContain(secret);
+
+    const ticketLink = page.getByRole("link", { name: "Открыть билет" });
+    const ticketPath = (await ticketLink.getAttribute("href"))!;
+    expect(ticketPath).toMatch(/\/ticket\/[0-9a-f]{48}$/);
+    const ticketPage = await page.context().newPage();
+    const response = await ticketPage.goto(ticketPath);
+    expect(response?.headers()["cache-control"]).toContain("no-store");
+    await expect(ticketPage.getByRole("heading", { name: "Встреча на Рублёвке" })).toBeVisible();
+    await expect(ticketPage.locator(".ticket")).toContainText(name);
+    await expect(ticketPage.locator(".ticket-total")).toContainText("3 500 ₽");
+    await expect(ticketPage.getByRole("link", { name: "Перейти к оплате" })).toBeVisible();
+    const pdfPath = (await ticketPage.getByRole("link", { name: "Скачать билет PDF" }).getAttribute("href"))!;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const pdf = await page.request.get(pdfPath);
+      expect(pdf.ok()).toBe(true);
+      expect(pdf.headers()["content-type"]).toBe("application/pdf");
+      expect(pdf.headers()["cache-control"]).toContain("no-store");
+      expect((await pdf.body()).subarray(0, 5).toString()).toBe("%PDF-");
+    }
+    expect(readDb("SELECT id FROM registrations WHERE full_name = ?", name)).toHaveLength(1);
+    expect((await page.request.get(ticketPath.replace(/[a-f0-9]{48}$/, "0".repeat(48)) + "/pdf")).status()).toBe(404);
+    const staffPdf = `/meropriyatiya/admin/events/${eventId}/registrations/staff-${id}/ticket/pdf`;
+    expect((await page.request.get(staffPdf)).status()).toBe(401);
+    await ticketPage.close();
 
     const payLink = page.getByRole("link", { name: "Оплатить выбранные услуги" });
     await expect(payLink).toBeVisible();

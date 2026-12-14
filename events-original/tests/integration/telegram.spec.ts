@@ -48,7 +48,7 @@ test.describe("Telegram: текст уведомления", () => {
     const registration = register([fixed, contact, free], "Telegram: @ivanov");
     const message = formatRegistrationMessage({ event, registration }, "https://reg.test");
     expect(message).toBe(
-      `Новая регистрация на мероприятие «Встреча на Рублёвке»\nhttps://reg.test/meropriyatiya/admin/events/${eventId}/registrations/${registration.public_id}`,
+      `Новая регистрация на мероприятие «Встреча на Рублёвке»\nОткуда узнали о нас — в карточке регистрации:\nhttps://reg.test/meropriyatiya/admin/events/${eventId}/registrations/staff-${registration.id}`,
     );
     for (const secret of ["Иванов", "+7 900", "@ivanov", "Литературная гостиная", "Проживание", "3 500", "сумма"]) expect(message).not.toContain(secret);
   });
@@ -141,7 +141,7 @@ test.describe("Telegram: отправка", () => {
     expect(countRegistrations(db, eventId)).toBe(1);
     expect(getRegistrationByPublicId(db, registration.public_id)?.fixed_total_kopecks).toBe(350000);
     expect(logs).toHaveLength(1);
-    expect(logs[0]).toContain(registration.public_id);
+    expect(logs[0]).toContain(`о регистрации ${registration.id} `);
     expect(logs.join("\n")).not.toContain(TOKEN);
 
     // HTTP-ошибка с токеном в описании тоже логируется без секрета.

@@ -76,7 +76,7 @@ export const registrationSchema = z.object({
     .string({ error: "Расскажите, откуда вы узнали о нас." })
     .trim()
     .min(1, "Расскажите, откуда вы узнали о нас.")
-    .max(160, "Ответ должен быть не длиннее 160 символов."),
+    .max(200, "Ответ должен быть не длиннее 200 символов."),
   activityIds: z
     .array(z.number().int().positive())
     .max(50)

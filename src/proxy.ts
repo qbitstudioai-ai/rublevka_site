@@ -13,6 +13,9 @@ export async function proxy(request: NextRequest) {
   if (pathname.startsWith("/meropriyatiya/api/internal/"))
     return new NextResponse(null, { status: 404, headers: { "Cache-Control": "no-store" } });
 
+  // A Mini App user can open the private PDF in a separate browser without its cookies.
+  if (/^\/meropriyatiya\/ticket\/[a-f0-9]{48}\/pdf$/.test(pathname)) return NextResponse.next();
+
   if (pathname === miniAppPath || pathname.startsWith(miniAppPath + "/")) {
     const response = NextResponse.next();
     response.headers.set("Cache-Control", "private, no-store");

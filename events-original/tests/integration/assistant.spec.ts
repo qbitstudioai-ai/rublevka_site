@@ -90,13 +90,13 @@ test("the Mini App event adapter refuses public calls and gates test registratio
     const headers = { host: "localhost", Authorization: "Bearer local-events-test-key" };
     const payment = new URL(url);
     payment.searchParams.set("payment", "b3f2d45a-6994-4fa8-af48-7b77af16c9f3");
-    assert.equal(miniAppGet(new Request(url)).status, 401);
+    assert.equal((await miniAppGet(new Request(url))).status, 401);
     assert.equal((await miniAppPost(new Request(url, { method: "POST" }))).status, 401);
-    assert.equal(miniAppGet(new Request(payment, { headers })).status, 404);
+    assert.equal((await miniAppGet(new Request(payment, { headers }))).status, 404);
     assert.equal((await miniAppPost(new Request(url, { method: "POST", headers }))).status, 403);
     process.env.EVENTS_ORIGINAL_TEST = "true";
     const publicHeaders = { ...headers, host: "rublevka.example" };
-    assert.equal(miniAppGet(new Request(payment, { headers: publicHeaders })).status, 404);
+    assert.equal((await miniAppGet(new Request(payment, { headers: publicHeaders }))).status, 404);
     assert.equal((await miniAppPost(new Request(url, { method: "POST", headers: publicHeaders }))).status, 403);
   } finally {
     if (old === undefined) delete process.env.ASSISTANT_EVENTS_KEY;

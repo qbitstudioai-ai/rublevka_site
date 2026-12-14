@@ -97,7 +97,7 @@ export function formatRegistrationMessage({ event, registration }, appUrl = "") 
   const lines = [`Новая регистрация на мероприятие «${event.title}»`];
   if (appUrl) {
     const eventsUrl = appUrl.endsWith("/meropriyatiya") ? appUrl : appUrl + "/meropriyatiya";
-    lines.push(`${eventsUrl}/admin/events/${event.id}/registrations/${registration.public_id}`);
+    lines.push(`Откуда узнали о нас — в карточке регистрации:\n${eventsUrl}/admin/events/${event.id}/registrations/staff-${registration.id}`);
   }
   return lines.join("\n");
 }
@@ -116,7 +116,7 @@ export async function notifyNewRegistration(config, notice, deps = {}) {
   try {
     const result = await sendTelegramMessage(config, formatRegistrationMessage(notice, config.appUrl), deps);
     if (!result.ok) {
-      log(redactSecret(`Telegram: уведомление о регистрации ${notice.registration.public_id} не отправлено (${describeFailure(result)})`, config.token));
+      log(redactSecret(`Telegram: уведомление о регистрации ${notice.registration.id} не отправлено (${describeFailure(result)})`, config.token));
     }
     return result;
   } catch (error) {
