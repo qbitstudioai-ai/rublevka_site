@@ -264,7 +264,6 @@ export function RegistrationExperience({
                     label="Откуда узнали о нас"
                     name="referralSource"
                     type="text"
-                    placeholder="Например, от друзей"
                     maxLength={160}
                     value={participant.referralSource}
                     onChange={(e) => updateField("referralSource", e.target.value)}
