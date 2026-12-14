@@ -249,7 +249,7 @@ test.describe("управление мероприятием", () => {
 
     // Регистрация участника на опубликованное мероприятие.
     const guest = uniqueName("Админ");
-    await fillParticipant(publicPage, guest);
+    await fillParticipant(publicPage, guest, undefined, "От друзей");
     await publicPage.getByLabel("ФИО").fill(guest);
     await publicPage.getByLabel("Телефон").fill("+7 927 123-45-67");
     await publicPage.getByRole("checkbox", { name: /Мастер-класс/ }).check();
@@ -260,7 +260,7 @@ test.describe("управление мероприятием", () => {
     // Второй участник — без мессенджера и без услуг.
     const guestWithoutMessenger = uniqueName("Без мессенджера");
     await publicPage.goto(`/meropriyatiya/event/${slug}`);
-    await fillParticipant(publicPage, guestWithoutMessenger, null);
+    await fillParticipant(publicPage, guestWithoutMessenger, null, "Из поиска");
     await publicPage.getByRole("button", { name: "Зарегистрироваться" }).click();
     await expect(publicPage.getByRole("heading", { name: "Регистрация завершена" })).toBeVisible();
 
@@ -272,6 +272,8 @@ test.describe("управление мероприятием", () => {
     await expect(first).toContainText("Мастер-класс, Ночёвка");
     await expect(first).toContainText("3 500 ₽");
     const second = registrations.filter({ hasText: guestWithoutMessenger });
+    await expect(first.locator('td[data-label="Откуда узнали о нас"]')).toHaveText("От друзей");
+    await expect(second.locator('td[data-label="Откуда узнали о нас"]')).toHaveText("Из поиска");
     await expect(second.locator('td[data-label="Мессенджер"]')).toHaveText("—");
     await expect(second.locator('td[data-label="Услуги"]')).toHaveText("—");
     await page.getByLabel("Поиск по ФИО или телефону").fill(guest.split(" ")[1].toLowerCase());
@@ -299,6 +301,7 @@ test.describe("управление мероприятием", () => {
 
     await page.goto(`/meropriyatiya/admin/events/${id}#registrations`);
     await page.getByRole("link", { name: guest }).click();
+    await expect(page.locator(".a-details")).toContainText("От друзей");
     await expect(page.getByTestId("registration-total")).toHaveText("3 500 ₽");
     await expect(page.getByTestId("snapshot-row").first()).toContainText("Мастер-класс");
     await expect(page.getByTestId("snapshot-row").first()).not.toContainText("Большой");
@@ -315,14 +318,16 @@ test.describe("управление мероприятием", () => {
     const [{ event_date: eventDate }] = readDb<{ event_date: string }>("SELECT event_date FROM events WHERE id = ?", id);
     expect(excel.fileName).toBe(`${slug}_uchastniki_${eventDate}.xlsx`);
     const [header, firstRow, secondRow] = excel.rows;
-    expect(header).toEqual(["Дата регистрации", "Название мероприятия", "ФИО", "Телефон", "Мессенджер", "Услуга 1", "Услуга 2", "Фиксированная сумма"]);
+    expect(header).toEqual(["Дата регистрации", "Название мероприятия", "ФИО", "Телефон", "Мессенджер", "Услуга 1", "Услуга 2", "Фиксированная сумма", "Откуда узнали о нас"]);
     // Название мероприятия — текущее, после переименования.
     expect(firstRow.slice(1, 8)).toEqual([newTitle, guest, "+7 927 123-45-67", "Telegram: @ivanov", "Мастер-класс", "Ночёвка", 3500]);
     expect(firstRow[0]).toBeInstanceOf(Date);
+    expect(firstRow[8]).toBe("От друзей");
     expect(secondRow[1]).toBe(newTitle);
     expect(secondRow[2]).toBe(guestWithoutMessenger);
     expect(secondRow[4] ?? null).toBeNull();
     expect(secondRow[7]).toBe(0);
+    expect(secondRow[8]).toBe("Из поиска");
     expect(excel.sheet.getRow(2).getCell(8).numFmt).toBe('#,##0 "₽"');
 
     // Без сессии администратора файл не выдаётся.

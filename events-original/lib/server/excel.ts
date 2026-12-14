@@ -81,6 +81,7 @@ export function buildParticipantsWorkbook(registrations: RegistrationWithActivit
       width: 20,
       style: { numFmt: moneyFormat, alignment: { vertical: "top" } },
     },
+    { header: "Откуда узнали о нас", key: "referralSource", width: 32, style: { alignment: wrap } },
   ];
 
   for (const registration of rows) {
@@ -95,6 +96,7 @@ export function buildParticipantsWorkbook(registrations: RegistrationWithActivit
       ...(hasEventPrice ? { eventPrice: registration.event_price_kopecks / 100 } : {}),
       ...services,
       total: registration.fixed_total_kopecks / 100,
+      referralSource: registration.referral_source ?? undefined,
     });
   }
 

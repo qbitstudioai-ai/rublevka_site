@@ -24,20 +24,20 @@ type Props = {
   closed?: boolean;
 };
 
-type ParticipantField = "fullName" | "phone" | "messenger";
+type ParticipantField = "fullName" | "phone" | "messenger" | "referralSource";
 type Participant = Record<ParticipantField, string>;
 type Errors = Partial<Record<ParticipantField, string>>;
 
-const fieldOrder: ParticipantField[] = ["fullName", "phone", "messenger"];
-/** Обязательны только ФИО и телефон; мессенджер — по желанию. */
-const requiredFields: ParticipantField[] = ["fullName", "phone"];
-const emptyParticipant: Participant = { fullName: "", phone: "", messenger: "" };
+const fieldOrder: ParticipantField[] = ["fullName", "phone", "messenger", "referralSource"];
+const requiredFields: ParticipantField[] = ["fullName", "phone", "referralSource"];
+const emptyParticipant: Participant = { fullName: "", phone: "", messenger: "", referralSource: "" };
 
 // Быстрая проверка в браузере для подсказок; окончательную проверку выполняет сервер.
 function validateField(field: ParticipantField, value: string): string | undefined {
   const trimmed = value.trim();
   if (field === "fullName" && trimmed.length < 2) return "Укажите фамилию, имя и отчество.";
   if (field === "phone" && trimmed.replace(/\D/g, "").length < 10) return "Укажите телефон полностью, например +7 900 000-00-00.";
+  if (field === "referralSource" && !trimmed) return "Расскажите, откуда вы узнали о нас.";
   return undefined;
 }
 
@@ -207,7 +207,7 @@ export function RegistrationExperience({
                     <span className="step-number" aria-hidden="true">1</span>
                     <div>
                       <h2 id="guest-title">{registrationOpen ? "Данные участника" : "Регистрация"}</h2>
-                      {registrationOpen && <p>ФИО и телефон обязательны. Мы свяжемся с вами для подтверждения регистрации.</p>}
+                      {registrationOpen && <p>Укажите ФИО, телефон и откуда узнали о нас. Мы свяжемся с вами для подтверждения регистрации.</p>}
                     </div>
                   </div>
                   {/* Заголовок постоянный, текст задаёт администратор у мероприятия. */}
@@ -258,6 +258,18 @@ export function RegistrationExperience({
                     value={participant.messenger}
                     onChange={(e) => updateField("messenger", e.target.value)}
                     error={errors.messenger}
+                  />
+                  <Field
+                    id="field-referralSource"
+                    label="Откуда узнали о нас"
+                    name="referralSource"
+                    type="text"
+                    placeholder="Например, от друзей"
+                    maxLength={160}
+                    value={participant.referralSource}
+                    onChange={(e) => updateField("referralSource", e.target.value)}
+                    error={errors.referralSource}
+                    required
                   />
                 </div> : <p className="registration-unavailable" role="status">Приём заявок пока закрыт.</p>}
               </section>

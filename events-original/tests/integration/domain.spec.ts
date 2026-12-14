@@ -32,7 +32,7 @@ import { activitySchema, eventSchema, registrationSchema } from "@/lib/server/va
 import { activityInput, freshDb, makeActivity, makeEvent } from "./helpers";
 
 const participant = (activityIds: number[] = []) =>
-  registrationSchema.parse({ fullName: "Иванов Иван Иванович", phone: "+7 900 000-00-00", messenger: "Telegram: @ivanov", activityIds });
+  registrationSchema.parse({ fullName: "Иванов Иван Иванович", phone: "+7 900 000-00-00", messenger: "Telegram: @ivanov", referralSource: "От друзей", activityIds });
 
 test.describe("мероприятия", () => {
   test("жизненный цикл: draft → published → edit → archived", () => {
@@ -275,11 +275,12 @@ test.describe("регистрация", () => {
       fullName: "Петров Пётр",
       phone: "+7 900 111-22-33",
       messenger: "@petrov",
+      referralSource: "От друзей",
       activityIds: [1, 1],
       fixedTotalKopecks: 1,
       price: 1,
     });
-    expect(parsed).toEqual({ fullName: "Петров Пётр", phone: "+7 900 111-22-33", messenger: "@petrov", activityIds: [1] });
+    expect(parsed).toEqual({ fullName: "Петров Пётр", phone: "+7 900 111-22-33", messenger: "@petrov", referralSource: "От друзей", activityIds: [1] });
   });
 
   test("неверная, выключенная и чужая услуга отклоняются без частичной записи", () => {
@@ -325,30 +326,35 @@ test.describe("регистрация", () => {
     expect(isPastEvent("2026-10-24", "2026-10-24")).toBe(false);
   });
 
-  test("обязательны ФИО и телефон, мессенджер — по желанию", () => {
+  test("обязательны ФИО, телефон и источник, мессенджер — по желанию", () => {
     const { db } = freshDb();
     const { id: eventId } = makeEvent(db);
     const phone = "+7 900 000-00-00";
 
-    // 1. ФИО + телефон + мессенджер.
-    const full = createRegistration(db, eventId, registrationSchema.parse({ fullName: "Иванов Иван", phone, messenger: "Telegram: @ivanov", activityIds: [] }));
+    const full = createRegistration(db, eventId, registrationSchema.parse({
+      fullName: "Иванов Иван", phone, messenger: "Telegram: @ivanov", referralSource: "  От знакомых  ", activityIds: [],
+    }));
     expect(full.messenger).toBe("Telegram: @ivanov");
-    // 2. ФИО + телефон, мессенджер пустой, из пробелов или не передан — сохраняется NULL.
+    expect(full.referral_source).toBe("От знакомых");
     for (const messenger of ["", "   ", undefined]) {
-      const registration = createRegistration(db, eventId, registrationSchema.parse({ fullName: "Петров Пётр", phone, messenger, activityIds: [] }));
+      const registration = createRegistration(db, eventId, registrationSchema.parse({
+        fullName: "Петров Пётр", phone, messenger, referralSource: "Сайт", activityIds: [],
+      }));
       expect(registration.messenger).toBeNull();
+      expect(registration.referral_source).toBe("Сайт");
     }
-    // 3–5. Нет ФИО, нет телефона, нет обоих.
     const errorsOf = (input: Record<string, unknown>) => {
       const result = registrationSchema.safeParse({ activityIds: [], ...input });
       return result.success ? [] : [...new Set(result.error.issues.map((issue) => String(issue.path[0])))];
     };
-    expect(errorsOf({ phone })).toEqual(["fullName"]);
-    expect(errorsOf({ fullName: "", phone })).toEqual(["fullName"]);
-    expect(errorsOf({ fullName: "Иванов Иван" })).toEqual(["phone"]);
-    expect(errorsOf({ fullName: "Иванов Иван", phone: "" })).toEqual(["phone"]);
-    expect(errorsOf({}).sort()).toEqual(["fullName", "phone"]);
-    expect(errorsOf({ fullName: " ", phone: " ", messenger: "" }).sort()).toEqual(["fullName", "phone"]);
+    expect(errorsOf({ phone, referralSource: "Сайт" })).toEqual(["fullName"]);
+    expect(errorsOf({ fullName: "", phone, referralSource: "Сайт" })).toEqual(["fullName"]);
+    expect(errorsOf({ fullName: "Иванов Иван", referralSource: "Сайт" })).toEqual(["phone"]);
+    expect(errorsOf({ fullName: "Иванов Иван", phone: "", referralSource: "Сайт" })).toEqual(["phone"]);
+    expect(errorsOf({}).sort()).toEqual(["fullName", "phone", "referralSource"]);
+    for (const referralSource of [undefined, "", " \t ", "а".repeat(161)]) {
+      expect(errorsOf({ fullName: "Иванов Иван", phone, referralSource })).toEqual(["referralSource"]);
+    }
     expect(countRegistrations(db, eventId)).toBe(4);
   });
 
@@ -359,14 +365,14 @@ test.describe("регистрация", () => {
       { fullName: "Иван", phone: "12345", messenger: "@abc" },
       { fullName: "Иван", phone: "+7 900 000-00-00; DROP TABLE", messenger: "@abc" },
     ];
-    for (const input of bad) expect(registrationSchema.safeParse({ ...input, activityIds: [] }).success).toBe(false);
-    expect(registrationSchema.safeParse({ fullName: "Иван", phone: "+7 900 000-00-00", messenger: "@abc", activityIds: ["1"] }).success).toBe(false);
+    for (const input of bad) expect(registrationSchema.safeParse({ ...input, referralSource: "Сайт", activityIds: [] }).success).toBe(false);
+    expect(registrationSchema.safeParse({ fullName: "Иван", phone: "+7 900 000-00-00", messenger: "@abc", referralSource: "Сайт", activityIds: ["1"] }).success).toBe(false);
   });
 
   test("поиск по ФИО без учёта регистра и по цифрам телефона", () => {
     const { db } = freshDb();
     const { id: eventId } = makeEvent(db);
-    createRegistration(db, eventId, registrationSchema.parse({ fullName: "Ёлкина Анна", phone: "+7 (927) 555-11-22", messenger: "@elkina", activityIds: [] }));
+    createRegistration(db, eventId, registrationSchema.parse({ fullName: "Ёлкина Анна", phone: "+7 (927) 555-11-22", messenger: "@elkina", referralSource: "Сайт", activityIds: [] }));
     createRegistration(db, eventId, participant());
     expect(listRegistrations(db, eventId, "елкина").map((r) => r.full_name)).toEqual(["Ёлкина Анна"]);
     expect(listRegistrations(db, eventId, "ИВАНОВ").map((r) => r.full_name)).toEqual(["Иванов Иван Иванович"]);

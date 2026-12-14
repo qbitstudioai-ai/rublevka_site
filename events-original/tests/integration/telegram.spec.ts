@@ -38,7 +38,7 @@ function setup() {
   const contact = makeActivity(db, eventId, { title: "Проживание", pricingType: "contact" });
   const free = makeActivity(db, eventId, { title: "Песни у костра", pricingType: "free" });
   const register = (activityIds: number[], messenger?: string) =>
-    createRegistration(db, eventId, registrationSchema.parse({ fullName: "Иванов Иван Иванович", phone: "+7 900 000-00-00", messenger, activityIds }));
+    createRegistration(db, eventId, registrationSchema.parse({ fullName: "Иванов Иван Иванович", phone: "+7 900 000-00-00", messenger, referralSource: "Сайт", activityIds }));
   return { db, event: getEventById(db, eventId)!, eventId, fixed, contact, free, register };
 }
 
@@ -61,7 +61,7 @@ test.describe("Telegram: текст уведомления", () => {
   test("уведомление о платном мероприятии тоже без сумм", () => {
     const { db } = freshDb();
     const { id: eventId } = makeEvent(db, { title: "Велесова ночь", eventDate: "2026-10-31", startTime: "17:00", price: "1500" });
-    const registration = createRegistration(db, eventId, registrationSchema.parse({ fullName: "Петров Пётр", phone: "+7 900 000-00-00", activityIds: [] }));
+    const registration = createRegistration(db, eventId, registrationSchema.parse({ fullName: "Петров Пётр", phone: "+7 900 000-00-00", referralSource: "Сайт", activityIds: [] }));
     const message = formatRegistrationMessage({ event: getEventById(db, eventId)!, registration }, "https://reg.test");
     expect(message.split("\n")[0]).toBe("Новая регистрация на мероприятие «Велесова ночь»");
     expect(message).not.toContain("₽");

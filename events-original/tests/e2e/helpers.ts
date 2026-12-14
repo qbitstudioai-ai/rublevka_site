@@ -34,10 +34,11 @@ let sequence = 0;
 export const uniqueName = (label: string) => `Тестов ${label} ${Date.now().toString(36)}${(sequence += 1)}`;
 
 /** Заполняет анкету; `messenger: null` — оставить необязательное поле пустым. */
-export async function fillParticipant(page: Page, fullName: string, messenger: string | null = "Telegram: @ivanov") {
+export async function fillParticipant(page: Page, fullName: string, messenger: string | null = "Telegram: @ivanov", referralSource = "Сайт") {
   await page.getByLabel("ФИО").fill(fullName);
   await page.getByLabel("Телефон").fill("+7 900 000-00-00");
   if (messenger !== null) await page.getByLabel("Мессенджер для связи").fill(messenger);
+  await page.getByLabel("Откуда узнали о нас").fill(referralSource);
 }
 
 type TelegramRequest = { tokenOk: boolean; chatId: string; text: string };

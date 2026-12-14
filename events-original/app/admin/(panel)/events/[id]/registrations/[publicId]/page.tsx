@@ -45,6 +45,10 @@ export default async function RegistrationDetailsPage({ params }: { params: Prom
           <dt>Мессенджер</dt>
           <dd className={registration.messenger ? undefined : "a-muted"}>{registration.messenger ?? "Не указан"}</dd>
         </div>
+        <div>
+          <dt>Откуда узнали о нас</dt>
+          <dd className={registration.referral_source ? undefined : "a-muted"}>{registration.referral_source ?? "—"}</dd>
+        </div>
         {registration.event_price_kopecks > 0 && (
           <div>
             <dt>Участие в мероприятии</dt>

@@ -12,6 +12,7 @@ export type RegistrationRow = {
   phone: string;
   /** NULL — участник не указал мессенджер. */
   messenger: string | null;
+  referral_source: string | null;
   /** Стоимость участия на момент регистрации (snapshot); 0 — участие было бесплатным. */
   event_price_kopecks: number;
   /** Итог к оплате: участие + услуги с фиксированной ценой. */
@@ -93,10 +94,10 @@ export function createRegistration(
     const publicId = randomUUID();
     const { lastInsertRowid } = db
       .prepare(
-        `INSERT INTO registrations (public_id, event_id, full_name, phone, messenger, event_price_kopecks, fixed_total_kopecks)
-         VALUES (?, ?, ?, ?, ?, ?, ?)`,
+        `INSERT INTO registrations (public_id, event_id, full_name, phone, messenger, referral_source, event_price_kopecks, fixed_total_kopecks)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
       )
-      .run(publicId, eventId, input.fullName, input.phone, input.messenger, eventPrice, total);
+      .run(publicId, eventId, input.fullName, input.phone, input.messenger, input.referralSource, eventPrice, total);
 
     const insertSnapshot = db.prepare(
       `INSERT INTO registration_activities (registration_id, activity_id, activity_title_snapshot, pricing_type_snapshot,

@@ -40,7 +40,7 @@ function setup() {
   const { id: eventId } = makeEvent(db, { title: "Встреча на Рублёвке" });
   const activityId = makeActivity(db, eventId, { title: "Литературная гостиная", price: "3500" });
   const register = (name = "Иванов Иван", enqueueTelegram = true) =>
-    createRegistration(db, eventId, registrationSchema.parse({ fullName: name, phone: "+7 900 000-00-00", activityIds: [activityId] }), { enqueueTelegram });
+    createRegistration(db, eventId, registrationSchema.parse({ fullName: name, phone: "+7 900 000-00-00", referralSource: "Сайт", activityIds: [activityId] }), { enqueueTelegram });
   const outbox = () => db.prepare("SELECT * FROM telegram_notification_outbox ORDER BY id").all() as OutboxRow[];
   return { db, eventId, activityId, register, outbox };
 }
@@ -56,7 +56,7 @@ test.describe("Telegram outbox", () => {
 
     // Неудачная регистрация не оставляет ни регистрации, ни записи outbox.
     expect(() =>
-      createRegistration(db, eventId, registrationSchema.parse({ fullName: "Ошибка", phone: "+7 900 000-00-01", activityIds: [999] }), { enqueueTelegram: true }),
+      createRegistration(db, eventId, registrationSchema.parse({ fullName: "Ошибка", phone: "+7 900 000-00-01", referralSource: "Сайт", activityIds: [999] }), { enqueueTelegram: true }),
     ).toThrow(RegistrationError);
     expect(outbox()).toHaveLength(1);
     expect(countRegistrations(db, eventId)).toBe(2);

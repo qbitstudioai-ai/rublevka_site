@@ -107,7 +107,7 @@ test.describe("загрузка файлов", () => {
     createRegistration(
       db,
       eventId,
-      registrationSchema.parse({ fullName: "Иванов Иван", phone: "+7 900 000-00-00", messenger: "@ivanov", activityIds: [activityId] }),
+      registrationSchema.parse({ fullName: "Иванов Иван", phone: "+7 900 000-00-00", messenger: "@ivanov", referralSource: "Сайт", activityIds: [activityId] }),
     );
 
     const { deleted, imageRefs } = deleteEvent(db, eventId);

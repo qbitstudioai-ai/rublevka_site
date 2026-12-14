@@ -284,6 +284,7 @@ export default async function AdminEventPage({ params, searchParams }: PageProps
                   <th scope="col" className="is-number">
                     Сумма
                   </th>
+                  <th scope="col">Откуда узнали о нас</th>
                 </tr>
               </thead>
               <tbody>
@@ -307,6 +308,7 @@ export default async function AdminEventPage({ params, searchParams }: PageProps
                     <td data-label="Сумма" className="is-number">
                       {formatRub(registration.fixed_total_kopecks)}
                     </td>
+                    <td data-label="Откуда узнали о нас">{registration.referral_source ?? "—"}</td>
                   </tr>
                 ))}
               </tbody>

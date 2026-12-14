@@ -86,23 +86,26 @@ test.describe("публичная анкета", () => {
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Ближайшие мероприятия");
   });
 
-  test("три отдельных полноширинных поля", async ({ page }) => {
+  test("четыре отдельных полноширинных поля", async ({ page }) => {
     await page.goto(DEMO);
-    const fields = [page.getByLabel("ФИО"), page.getByLabel("Телефон"), page.getByLabel("Мессенджер для связи")];
+    const fields = [page.getByLabel("ФИО"), page.getByLabel("Телефон"), page.getByLabel("Мессенджер для связи"), page.getByLabel("Откуда узнали о нас")];
     const boxes = [];
     for (const field of fields) {
       await expect(field).toBeVisible();
       boxes.push((await field.boundingBox())!);
     }
     await expect(page.locator("select")).toHaveCount(0);
-    expect(boxes[1].y).toBeGreaterThan(boxes[0].y + boxes[0].height);
-    expect(boxes[2].y).toBeGreaterThan(boxes[1].y + boxes[1].height);
+    for (let index = 1; index < boxes.length; index += 1) {
+      expect(boxes[index].y).toBeGreaterThan(boxes[index - 1].y + boxes[index - 1].height);
+    }
     for (const box of boxes) expect(Math.abs(box.width - boxes[0].width)).toBeLessThan(1);
   });
 
-  test("обязательны ФИО и телефон, мессенджер — по желанию", async ({ page }) => {
+  test("обязательны ФИО, телефон и источник, мессенджер — по желанию", async ({ page }) => {
     await page.goto(DEMO);
-    await expect(page.getByText("ФИО и телефон обязательны")).toBeVisible();
+    await expect(page.getByText("Укажите ФИО, телефон и откуда узнали о нас.")).toBeVisible();
+    const referralSource = page.getByLabel("Откуда узнали о нас");
+    await expect(referralSource).toHaveAttribute("required", "");
     const messenger = page.getByLabel("Мессенджер для связи (необязательно)");
     await expect(messenger).not.toHaveAttribute("required", "");
     await page.getByRole("button", { name: "Зарегистрироваться" }).click();
@@ -115,22 +118,30 @@ test.describe("публичная анкета", () => {
     await page.getByLabel("ФИО").fill(uniqueName("Без телефона"));
     await page.getByRole("button", { name: "Зарегистрироваться" }).click();
     await expect(page.getByLabel("Телефон")).toBeFocused();
+    await page.getByLabel("Телефон").fill("+7 900 000-00-00");
+    await referralSource.fill("   ");
+    await page.getByRole("button", { name: "Зарегистрироваться" }).click();
+    await expect(referralSource).toBeFocused();
+    await expect(page.getByText("Расскажите, откуда вы узнали о нас.")).toBeVisible();
     await expect(page.getByRole("heading", { name: "Регистрация завершена" })).toHaveCount(0);
   });
 
   test("регистрация без мессенджера и уведомление администрации", async ({ page, baseURL }) => {
     await page.goto(DEMO);
     const name = uniqueName("Без мессенджера");
-    await fillParticipant(page, name, null);
+    await fillParticipant(page, name, null, "Рекомендация друзей");
     await page.getByRole("button", { name: "Зарегистрироваться" }).click();
     await expect(page.getByRole("heading", { name: "Регистрация завершена" })).toBeVisible();
     await expect(page.getByTestId("receipt-contacts")).toHaveText("+7 900 000-00-00");
 
-    const [{ messenger, public_id: publicId, event_id: eventId }] = readDb<{ messenger: string | null; public_id: string; event_id: number }>(
-      "SELECT messenger, public_id, event_id FROM registrations WHERE full_name = ?",
+    const [{ messenger, referral_source: referralSource, public_id: publicId, event_id: eventId }] = readDb<{
+      messenger: string | null; referral_source: string; public_id: string; event_id: number;
+    }>(
+      "SELECT messenger, referral_source, public_id, event_id FROM registrations WHERE full_name = ?",
       name,
     );
     expect(messenger).toBeNull();
+    expect(referralSource).toBe("Рекомендация друзей");
 
     // В Telegram (зарубежный сервис) — только мероприятие и ссылка на регистрацию в админке, без ФИО и телефона.
     const notice = await waitForTelegram(publicId);

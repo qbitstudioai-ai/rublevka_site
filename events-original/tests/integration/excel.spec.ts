@@ -8,6 +8,7 @@ import { activityInput, freshDb, makeActivity, makeEvent } from "./helpers";
 
 const EVENT_TITLE = "Встреча на Рублёвке";
 const BASE_HEADERS = ["Дата регистрации", "Название мероприятия", "ФИО", "Телефон", "Мессенджер"];
+const SUMMARY_HEADERS = ["Фиксированная сумма", "Откуда узнали о нас"];
 
 /** Генерирует .xlsx и читает его обратно, как это сделал бы Excel. */
 async function readBack(registrations: ReturnType<typeof listRegistrations>) {
@@ -24,8 +25,8 @@ function setup() {
   const a = makeActivity(db, eventId, { title: "Литературная гостиная", price: "3500" });
   const b = makeActivity(db, eventId, { title: "Проживание", pricingType: "contact" });
   const c = makeActivity(db, eventId, { title: "Баня", price: "6500,50" });
-  const register = (fullName: string, activityIds: number[], messenger?: string, event = eventId) =>
-    createRegistration(db, event, registrationSchema.parse({ fullName, phone: "+7 900 000-00-00", messenger, activityIds }));
+  const register = (fullName: string, activityIds: number[], messenger?: string, event = eventId, referralSource = "Сайт") =>
+    createRegistration(db, event, registrationSchema.parse({ fullName, phone: "+7 900 000-00-00", messenger, referralSource, activityIds }));
   return { db, eventId, a, b, c, register };
 }
 
@@ -33,7 +34,7 @@ test("0 регистраций: файл только с заголовками,
   const { db, eventId } = setup();
   const { workbook, sheet, headers } = await readBack(listRegistrations(db, eventId));
   expect(workbook.worksheets.map((ws) => ws.name)).toEqual(["Участники"]);
-  expect(headers).toEqual([...BASE_HEADERS, "Фиксированная сумма"]);
+  expect(headers).toEqual([...BASE_HEADERS, ...SUMMARY_HEADERS]);
   expect(sheet.rowCount).toBe(1);
 });
 
@@ -42,7 +43,7 @@ test("1 регистрация: значения, типы ячеек и офо�
   const registration = register("Иванов Иван Иванович", [a, b], "Telegram: @ivanov");
   const { sheet, headers } = await readBack(listRegistrations(db, eventId));
 
-  expect(headers).toEqual([...BASE_HEADERS, "Услуга 1", "Услуга 2", "Фиксированная сумма"]);
+  expect(headers).toEqual([...BASE_HEADERS, "Услуга 1", "Услуга 2", ...SUMMARY_HEADERS]);
   const row = sheet.getRow(2);
   expect(row.getCell(2).value).toBe(EVENT_TITLE);
   expect(row.getCell(3).value).toBe("Иванов Иван Иванович");
@@ -50,6 +51,7 @@ test("1 регистрация: значения, типы ячеек и офо�
   expect(row.getCell(5).value).toBe("Telegram: @ivanov");
   expect(row.getCell(6).value).toBe("Литературная гостиная");
   expect(row.getCell(7).value).toBe("Проживание");
+  expect(row.getCell(9).value).toBe("Сайт");
 
   // Сумма — число в рублях с денежным форматом, а не текст «3 500 ₽».
   const total = row.getCell(8);
@@ -77,7 +79,7 @@ test("разное число услуг: колонки «Услуга 1…N» 
   register("Участник D", []);
   const { sheet, headers } = await readBack(listRegistrations(db, eventId));
 
-  expect(headers).toEqual([...BASE_HEADERS, "Услуга 1", "Услуга 2", "Услуга 3", "Фиксированная сумма"]);
+  expect(headers).toEqual([...BASE_HEADERS, "Услуга 1", "Услуга 2", "Услуга 3", ...SUMMARY_HEADERS]);
   expect(headers.filter((header) => String(header).startsWith("Услуга"))).toHaveLength(3);
   const services = (rowNumber: number) => [6, 7, 8].map((col) => sheet.getRow(rowNumber).getCell(col).value ?? null);
   expect(sheet.getRow(2).getCell(3).value).toBe("Участник A");
@@ -103,6 +105,18 @@ test("пустой мессенджер — пустая ячейка; назв�
   expect(row.getCell(7).value).toBe(3500);
 });
 
+test("ответ сохраняется как текст, у старой регистрации ячейка пустая", async () => {
+  const { db, eventId, register } = setup();
+  db.prepare("INSERT INTO registrations (public_id, event_id, full_name, phone, fixed_total_kopecks, created_at) VALUES (?, ?, ?, ?, 0, ?)")
+    .run("legacy", eventId, "Прежний участник", "+7 900 000-00-01", "2020-01-01T10:00:00.000Z");
+  register("Новый участник", [], undefined, eventId, "=Сайт");
+  const { sheet, headers } = await readBack(listRegistrations(db, eventId));
+  const sourceColumn = headers.indexOf("Откуда узнали о нас") + 1;
+  expect(sheet.getRow(2).getCell(sourceColumn).value).toBeNull();
+  expect(sheet.getRow(3).getCell(sourceColumn).type).toBe(ExcelJS.ValueType.String);
+  expect(sheet.getRow(3).getCell(sourceColumn).value).toBe("=Сайт");
+});
+
 test("выгрузка мероприятия A не содержит участников B", async () => {
   const { db, eventId, a, register } = setup();
   const { id: otherEventId } = makeEvent(db);
@@ -125,11 +139,11 @@ test("платное участие: отдельная колонка, итог
   const { db } = freshDb();
   const { id: eventId } = makeEvent(db, { price: "1500" });
   const sauna = makeActivity(db, eventId, { title: "Баня", price: "6500" });
-  createRegistration(db, eventId, registrationSchema.parse({ fullName: "Только участие", phone: "+7 900 000-00-01", activityIds: [] }));
-  createRegistration(db, eventId, registrationSchema.parse({ fullName: "С баней", phone: "+7 900 000-00-02", activityIds: [sauna] }));
+  createRegistration(db, eventId, registrationSchema.parse({ fullName: "Только участие", phone: "+7 900 000-00-01", referralSource: "Сайт", activityIds: [] }));
+  createRegistration(db, eventId, registrationSchema.parse({ fullName: "С баней", phone: "+7 900 000-00-02", referralSource: "Сайт", activityIds: [sauna] }));
   const { sheet, headers } = await readBack(listRegistrations(db, eventId));
 
-  expect(headers).toEqual([...BASE_HEADERS, "Участие в мероприятии", "Услуга 1", "Фиксированная сумма"]);
+  expect(headers).toEqual([...BASE_HEADERS, "Участие в мероприятии", "Услуга 1", ...SUMMARY_HEADERS]);
   expect([2, 3].map((row) => sheet.getRow(row).getCell(6).value)).toEqual([1500, 1500]);
   expect(sheet.getRow(2).getCell(6).numFmt).toBe('#,##0 "₽"');
   expect([2, 3].map((row) => sheet.getRow(row).getCell(8).value)).toEqual([1500, 8000]);
