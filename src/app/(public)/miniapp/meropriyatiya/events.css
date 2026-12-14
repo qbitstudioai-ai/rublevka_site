@@ -24,6 +24,20 @@
 }
 .mini-event-ui .event-card { position: relative; }
 .mini-event-ui .event-card-cta::after { position: absolute; inset: 0; content: ""; }
+.mini-event-ui .event-carousel { display: grid; gap: var(--mini-gap); min-width: 0; }
+.mini-event-ui .event-carousel-controls {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mini-gap);
+}
+.mini-event-ui .event-carousel-controls .button-secondary {
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: var(--mini-gap);
+}
 .mini-event-ui :is(.event-card-body, .hero-copy, .guest-intro, .guest-fields, .summary-main, .success-state, .activity-content, .payment-header) {
   display: grid;
   gap: var(--mini-space);

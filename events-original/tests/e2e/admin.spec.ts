@@ -70,7 +70,7 @@ test.describe("доступ к админпанели", () => {
 });
 
 /** Создаёт мероприятие через форму и возвращает его id и slug. */
-async function createEvent(page: Page, title: string, eventDate?: string, assistantKnowledge?: string) {
+async function createEvent(page: Page, title: string, eventDate?: string, assistantKnowledge?: string, gallery?: string[]) {
   await page.goto("/meropriyatiya/admin/events/new");
   await page.getByLabel("Название мероприятия").fill(title);
   if (eventDate) await page.getByLabel("Дата начала").fill(eventDate);
@@ -78,11 +78,72 @@ async function createEvent(page: Page, title: string, eventDate?: string, assist
   const slug = await page.getByLabel("Адрес страницы (slug)").inputValue();
   expect(slug).toMatch(/^[a-z0-9-]+$/);
   await page.getByLabel("Главная фотография").setInputFiles(await imageFixture("hero.jpg", "#5a8a5a", 2600, 1600));
+  if (gallery) await page.getByLabel("Добавить фотографии", { exact: true }).setInputFiles(gallery);
   await page.getByRole("button", { name: "Создать мероприятие" }).click();
   await expect(page).toHaveURL(/\/admin\/events\/\d+\?created=1/);
   const id = Number(/events\/(\d+)/.exec(page.url())![1]);
   return { id, slug };
 }
+
+test("фотографии афиши загружаются пачкой, листаются и удаляются отдельно", async ({ page, browser }, testInfo) => {
+  await login(page);
+  const title = uniqueName("Карусель афиши");
+  const files = await Promise.all([
+    imageFixture(`gallery-first-${testInfo.project.name}.jpg`, "#8a5950"),
+    imageFixture(`gallery-second-${testInfo.project.name}.jpg`, "#395385"),
+  ]);
+  const { id, slug } = await createEvent(page, title, "2099-12-01", undefined, files);
+  await expect(page.getByRole("checkbox", { name: /Удалить фото/ })).toHaveCount(2);
+  const [record] = readDb<{ hero_image: string; hero_gallery: string }>(
+    "SELECT hero_image, hero_gallery FROM events WHERE id = ?", id,
+  );
+  const [first, second] = JSON.parse(record.hero_gallery) as string[];
+  const url = (ref: string) => `/meropriyatiya/media/${ref.slice("upload:".length)}`;
+  await page.getByRole("button", { name: "Опубликовать", exact: true }).click();
+  await expect(page.getByText("Опубликовано").first()).toBeVisible();
+
+  const visitor = await newEventPage(browser, { viewport: page.viewportSize() ?? undefined });
+  try {
+    await visitor.goto("/meropriyatiya");
+    const card = visitor.getByTestId("event-card").filter({ has: visitor.getByRole("heading", { name: title }) });
+    const carousel = card.getByRole("group", { name: `Фотографии «${title}»` });
+    await expect(carousel.locator("img")).toHaveAttribute("src", url(record.hero_image));
+    await carousel.getByRole("button", { name: "Следующее фото" }).click();
+    await expect(carousel.getByText("Фото 2 из 3")).toBeVisible();
+    await expect(carousel.locator("img")).toHaveAttribute("src", url(first));
+    await carousel.getByRole("button", { name: "Следующее фото" }).click();
+    await expect(carousel.locator("img")).toHaveAttribute("src", url(second));
+    await expectNoHorizontalOverflow(visitor);
+
+    await card.getByRole("link", { name: /Зарегистрироваться/ }).click();
+    await expect(visitor).toHaveURL(new RegExp(`/event/${slug}$`));
+    const detail = visitor.getByRole("group", { name: `Фотографии «${title}»` });
+    await expect(detail.getByText("Фото 1 из 3")).toBeVisible();
+    await detail.getByRole("button", { name: "Предыдущее фото" }).click();
+    await expect(detail.locator("img")).toHaveAttribute("src", url(second));
+    await expectNoHorizontalOverflow(visitor);
+
+    await page.getByRole("checkbox", { name: "Удалить фото 1" }).check();
+    await page.getByRole("button", { name: "Сохранить изменения" }).click();
+    await expect(page.getByText("Изменения сохранены.")).toBeVisible();
+    await expect(page.getByRole("checkbox", { name: /Удалить фото/ })).toHaveCount(1);
+    await visitor.reload();
+    await expect(detail.getByText("Фото 1 из 2")).toBeVisible();
+    await detail.getByRole("button", { name: "Следующее фото" }).click();
+    await expect(detail.locator("img")).toHaveAttribute("src", url(second));
+    expect(uploadFileExists(url(first))).toBe(false);
+    expect(uploadFileExists(url(second))).toBe(true);
+
+    await page.getByRole("checkbox", { name: "Удалить фото 1" }).check();
+    await page.getByRole("button", { name: "Сохранить изменения" }).click();
+    await expect(page.getByRole("checkbox", { name: /Удалить фото/ })).toHaveCount(0);
+    await visitor.reload();
+    await expect(detail).toHaveCount(0);
+    await expect(visitor.locator(".hero-photo img")).toHaveAttribute("src", url(record.hero_image));
+  } finally {
+    await visitor.close();
+  }
+});
 
 test("дополнительные знания мероприятия редактируются и остаются закрытыми", async ({ page }) => {
   await login(page);

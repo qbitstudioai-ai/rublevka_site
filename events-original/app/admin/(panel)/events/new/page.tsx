@@ -36,6 +36,7 @@ export default async function NewEventPage() {
           locationText: "",
           status: "draft",
           heroSrc: null,
+          heroGallery: [],
         }}
       />
     </div>

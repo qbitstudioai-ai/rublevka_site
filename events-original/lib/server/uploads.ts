@@ -90,6 +90,7 @@ export function countUploadReferences(db: Database.Database, ref: string): numbe
     .prepare(
       `SELECT
          (SELECT COUNT(*) FROM events WHERE hero_image = @ref) +
+         (SELECT COUNT(*) FROM events e, json_each(e.hero_gallery) image WHERE image.value = @ref) +
          (SELECT COUNT(*) FROM activities WHERE card_image = @ref) +
          (SELECT COUNT(*) FROM activity_images WHERE image_path = @ref) +
          (SELECT COUNT(*) FROM app_settings WHERE payment_qr_image = @ref OR community_qr_image = @ref) AS count`,

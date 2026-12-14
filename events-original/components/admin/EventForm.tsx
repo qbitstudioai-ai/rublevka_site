@@ -4,7 +4,7 @@ import { useActionState, useState } from "react";
 import type { ActionState } from "@/app/admin/actions";
 import { suggestSlug } from "@/lib/slug";
 import { ASSISTANT_KNOWLEDGE_HINT, ASSISTANT_KNOWLEDGE_LABEL, ASSISTANT_KNOWLEDGE_LIMIT } from "@/lib/shared/assistant-knowledge";
-import { FieldError, FormMessage, ImageInput, submitWithoutReset, SubmitButton } from "./FormParts";
+import { FieldError, FormMessage, ImageInput, submitWithoutReset, SubmitButton, uploadFormError } from "./FormParts";
 
 export type EventFormValues = {
   title: string;
@@ -25,6 +25,7 @@ export type EventFormValues = {
   price: string;
   status: "draft" | "published" | "archived";
   heroSrc: string | null;
+  heroGallery: { ref: string; src: string }[];
 };
 
 type Props = {
@@ -66,6 +67,7 @@ export function EventForm({ mode, initial, origin, action }: Props) {
   // При создании slug следует за названием, пока администратор не изменит его вручную.
   const [slugTouched, setSlugTouched] = useState(mode === "edit");
   const [picked, setPicked] = useState<{ width: number; height: number; portrait: boolean } | null>(null);
+  const [uploadError, setUploadError] = useState<string | null>(null);
   const errors = state.errors ?? {};
 
   const set = (key: keyof EventFormValues, value: string) => setValues((current) => ({ ...current, [key]: value }));
@@ -73,7 +75,12 @@ export function EventForm({ mode, initial, origin, action }: Props) {
   const statuses = mode === "create" ? STATUS_OPTIONS.filter((option) => option.value !== "archived") : STATUS_OPTIONS;
 
   return (
-    <form className="a-form" onSubmit={(event) => submitWithoutReset(event, formAction)} noValidate>
+    <form className="a-form" onSubmit={(event) => {
+      const error = uploadFormError(event.currentTarget);
+      setUploadError(error);
+      if (error) event.preventDefault();
+      else submitWithoutReset(event, formAction);
+    }} noValidate>
       <div className="a-field">
         <label className="a-label" htmlFor="title">
           Название мероприятия
@@ -321,6 +328,29 @@ export function EventForm({ mode, initial, origin, action }: Props) {
         </p>
       )}
 
+      <fieldset className="a-field">
+        <legend className="a-label">Фотографии афиши</legend>
+        {initial.heroGallery.length > 0 && <ul className="a-gallery">
+          {initial.heroGallery.map(({ ref, src }, index) => (
+            <li key={ref}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={src} alt={`Дополнительное фото ${index + 1}`} loading="lazy" />
+              <label className="a-check">
+                <input type="checkbox" name="removeHeroGallery" value={ref} aria-label={`Удалить фото ${index + 1}`} /> Удалить
+              </label>
+            </li>
+          ))}
+        </ul>}
+        <label className="a-label a-label-secondary" htmlFor="heroGallery">Добавить фотографии</label>
+        <input id="heroGallery" name="heroGallery" type="file" multiple
+          accept="image/jpeg,image/png,image/webp" aria-invalid={Boolean(errors.heroGallery) || undefined}
+          aria-describedby={errors.heroGallery ? "hero-gallery-hint hero-gallery-error" : "hero-gallery-hint"} />
+        <p id="hero-gallery-hint" className="a-hint">
+          До 6 файлов за одно сохранение. Дополнительные фотографии появятся в карусели после главной.
+        </p>
+        <FieldError id="hero-gallery-error" message={errors.heroGallery} />
+      </fieldset>
+
       <fieldset className="a-field a-radio-group">
         <legend className="a-label">Как показывать фото</legend>
         {HERO_FIT_OPTIONS.map((option) => (
@@ -349,7 +379,7 @@ export function EventForm({ mode, initial, origin, action }: Props) {
         <FieldError id="status-error" message={errors.status} />
       </fieldset>
 
-      <FormMessage state={state} />
+      <FormMessage state={uploadError ? { message: uploadError } : state} />
       <div className="a-form-actions">
         <SubmitButton pendingText="Сохраняем…" pending={pending}>{mode === "create" ? "Создать мероприятие" : "Сохранить изменения"}</SubmitButton>
       </div>

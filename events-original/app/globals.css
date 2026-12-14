@@ -639,6 +639,29 @@ h1 { margin: 0; font-weight: 400; }
 .event-card-poster .poster-sheet { padding: 10px; border-radius: 8px; box-shadow: 0 20px 44px rgba(70, 35, 20, 0.22); }
 /* Reserve the poster slot before lazy image decoding, including unknown uploads. */
 .event-card-poster { min-height: calc(var(--poster-height, 700px) + 40px); }
+.event-carousel {
+  --event-carousel-gap: 0.5rem;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-width: 0;
+  gap: var(--event-carousel-gap);
+}
+.event-carousel-controls {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--event-carousel-gap);
+  padding: var(--event-carousel-gap);
+  font-size: var(--registration-small-text, 0.875rem);
+}
+.event-carousel-controls .button-secondary {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.25rem;
+}
+.event-carousel-controls .button-secondary:focus-visible { outline-offset: -2px; }
 .events-logo { aspect-ratio: 360 / 303; }
 @media (max-width: 420px) {
   /* Reserve the mobile lead's four lines while Montserrat replaces its fallback. */
@@ -1060,6 +1083,8 @@ h1 { margin: 0; font-weight: 400; }
   background: none;
 }
 .public-site-shell .event-card-poster { background: transparent; }
+.public-site-shell .event-card .event-carousel { padding-block: var(--event-page-edge); }
+.public-site-shell .event-carousel :is(.event-card-photo, .event-card-poster) { border: 0; }
 .public-site-shell .poster-image { object-fit: contain; }
 
 .public-site-shell .registration-page {

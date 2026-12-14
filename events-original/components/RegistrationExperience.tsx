@@ -8,8 +8,7 @@ import type { ActivityView, EventView, RegisterResult, RegistrationReceipt } fro
 import { ActivityCard } from "./ActivityCard";
 import { ActivityDetails } from "./ActivityDetails";
 import { EventDetailsScroll } from "./EventDetailsScroll";
-import { EventPhoto } from "./EventPhoto";
-import { EventPoster } from "./EventPoster";
+import { EventMedia } from "./EventMedia";
 
 type Props = {
   event: EventView;
@@ -145,10 +144,11 @@ export function RegistrationExperience({
     window.requestAnimationFrame(() => document.getElementById("field-fullName")?.focus());
   };
 
+  const hasPhoto = Boolean(event.heroImage || event.heroGallery?.length);
   return (
     <div className="registration-page">
       <header
-        className={`hero${event.heroImage ? "" : " no-photo"}${event.heroImage && event.heroFit === "contain" ? " has-poster" : ""}`}
+        className={`hero${hasPhoto ? "" : " no-photo"}${hasPhoto && event.heroFit === "contain" ? " has-poster" : ""}`}
         aria-labelledby="event-title"
       >
         <div className="hero-copy">
@@ -177,21 +177,11 @@ export function RegistrationExperience({
             </div>
           )}
         </div>
-        {event.heroImage &&
-          (event.heroFit === "contain" ? (
-            <EventPoster
-              image={event.heroImage}
-              title={event.title}
-              dateBadge={mini ? { day: event.day, month: event.month } : undefined}
-              caption={event.locationLabel}
-              closed={closed || !registrationOpen}
-            />
-          ) : (
-            <figure className="hero-photo">
-              <EventPhoto image={event.heroImage} />
-              {event.locationLabel && <figcaption className="photo-caption">{event.locationLabel}</figcaption>}
-            </figure>
-          ))}
+        {hasPhoto && <EventMedia cover={event.heroImage} gallery={event.heroGallery} fit={event.heroFit} title={event.title}
+          detail={{
+            dateBadge: mini ? { day: event.day, month: event.month } : undefined,
+            caption: event.locationLabel, closed: closed || !registrationOpen,
+          }} />}
       </header>
 
       {closed ? (

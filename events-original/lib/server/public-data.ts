@@ -4,7 +4,7 @@ import { mediaUrl } from "../media";
 import { formatRub, priceText } from "../money";
 import type { ActivityView, CommunityView, EventCardView, EventView, PaymentDetails, PaymentView, RegistrationReceipt } from "../types";
 import { listActivities, listGallery, parseDetails } from "./repo/activities";
-import { getEventById, type PublicEventRow } from "./repo/events";
+import { getEventById, readEventGallery, type PublicEventRow } from "./repo/events";
 import { getRegistrationByPublicId, type RegistrationWithActivities } from "./repo/registrations";
 import { getSettings } from "./repo/settings";
 import { usesPhone, usesQr } from "./validation";
@@ -27,6 +27,10 @@ export function toEventView(event: PublicEventRow): EventView {
     timeLabel: schedule.time,
     description: event.short_description,
     heroImage: hero ? { src: hero, alt: `${event.hero_fit === "contain" ? "Афиша" : "Фотография"} мероприятия «${event.title}»` } : null,
+    heroGallery: readEventGallery(event).flatMap((ref, index) => {
+      const src = mediaUrl(ref);
+      return src ? [{ src, alt: `Дополнительное фото ${index + 1} мероприятия «${event.title}»` }] : [];
+    }),
     heroFit: event.hero_fit,
     priceKopecks: event.price_kopecks,
     extraInfo: event.extra_info,

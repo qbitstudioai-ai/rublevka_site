@@ -20,7 +20,7 @@ import { requireAdmin } from "@/lib/server/admin-auth";
 import { getDb } from "@/lib/server/db";
 import { getOrigin } from "@/lib/server/origin";
 import { listActivities } from "@/lib/server/repo/activities";
-import { getEventById } from "@/lib/server/repo/events";
+import { getEventById, readEventGallery } from "@/lib/server/repo/events";
 import { countRegistrations, listRegistrations } from "@/lib/server/repo/registrations";
 import { idSchema } from "@/lib/server/validation";
 
@@ -141,6 +141,10 @@ export default async function AdminEventPage({ params, searchParams }: PageProps
               locationText: event.location_text ?? "",
               status: event.status,
               heroSrc: mediaUrl(event.hero_image),
+              heroGallery: readEventGallery(event).flatMap((ref) => {
+                const src = mediaUrl(ref);
+                return src ? [{ ref, src }] : [];
+              }),
             }}
           />
         </div>

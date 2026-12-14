@@ -3,7 +3,7 @@
 import { useActionState, useState } from "react";
 import type { ActionState } from "@/app/admin/actions";
 import type { PricingType } from "@/lib/money";
-import { FieldError, FormMessage, ImageInput, MAX_FILE_BYTES, MAX_FORM_FILES_BYTES, submitWithoutReset, SubmitButton } from "./FormParts";
+import { FieldError, FormMessage, ImageInput, submitWithoutReset, SubmitButton, uploadFormError } from "./FormParts";
 
 export type ActivityFormValues = {
   title: string;
@@ -52,15 +52,12 @@ export function ActivityForm({ mode, initial, cancelHref, action }: Props) {
       noValidate
       onSubmit={(event) => {
         // Проверяем объём файлов до отправки, чтобы не упереться в лимит запроса.
-        const files = Array.from(event.currentTarget.querySelectorAll<HTMLInputElement>('input[type="file"]')).flatMap((input) => Array.from(input.files ?? []));
-        const tooBig = files.find((file) => file.size > MAX_FILE_BYTES);
-        const total = files.reduce((sum, file) => sum + file.size, 0);
-        if (tooBig || total > MAX_FORM_FILES_BYTES) {
+        const error = uploadFormError(event.currentTarget);
+        setClientError(error);
+        if (error) {
           event.preventDefault();
-          setClientError(tooBig ? `Файл «${tooBig.name}» больше 10 МБ.` : "Слишком много фотографий за один раз: сохраните их в несколько приёмов.");
           return;
         }
-        setClientError(null);
         submitWithoutReset(event, formAction);
       }}
     >

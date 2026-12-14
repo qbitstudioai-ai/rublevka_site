@@ -7,6 +7,17 @@ export const MAX_FILE_BYTES = 10 * 1024 * 1024;
 /** Общий объём файлов в одном сохранении (лимит тела запроса — 30 МБ). */
 export const MAX_FORM_FILES_BYTES = 28 * 1024 * 1024;
 
+export function uploadFormError(form: HTMLFormElement) {
+  const files = Array.from(form.querySelectorAll<HTMLInputElement>('input[type="file"]'))
+    .flatMap((input) => Array.from(input.files ?? []));
+  const tooBig = files.find((file) => file.size > MAX_FILE_BYTES);
+  if (tooBig) return `Файл «${tooBig.name}» больше 10 МБ.`;
+  if (files.reduce((sum, file) => sum + file.size, 0) > MAX_FORM_FILES_BYTES) {
+    return "Слишком много фотографий за один раз: сохраните их в несколько приёмов.";
+  }
+  return null;
+}
+
 export function SubmitButton({
   children,
   pendingText,

@@ -32,6 +32,7 @@ try {
       const { id, ...content } = event;
       delete content.assistant_knowledge;
       copyMedia(content.hero_image);
+      if (content.hero_gallery) JSON.parse(content.hero_gallery).forEach(copyMedia);
       importRow("events", content);
       const target = local.prepare("SELECT id FROM events WHERE slug = ?").get(event.slug).id;
       for (const activity of original.prepare("SELECT * FROM activities WHERE event_id = ? AND is_active = 1").all(id)) {

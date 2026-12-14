@@ -103,24 +103,40 @@ const parseEventForm = (formData: FormData) =>
     status: text(formData, "status"),
   });
 
+async function saveEventImages(formData: FormData) {
+  const files = formData.getAll("heroGallery").map(pickFile).filter((file): file is File => !!file);
+  if (files.length > MAX_GALLERY_FILES_PER_SAVE) {
+    return { errors: { heroGallery: `За один раз можно добавить до ${MAX_GALLERY_FILES_PER_SAVE} фотографий.` } };
+  }
+  let hero: string | null = null;
+  let field = "heroImage";
+  try {
+    const cover = pickFile(formData.get("heroImage"));
+    if (cover) hero = await saveImage(cover, "photo");
+    field = "heroGallery";
+    const gallery = await saveFiles(files.map((file) => ({ file, kind: "photo" as const })));
+    return { hero, gallery: gallery.filter((ref): ref is string => ref !== null) };
+  } catch (error) {
+    await removeUploads([hero]);
+    if (error instanceof UploadError) return { errors: { [field]: error.message } };
+    throw error;
+  }
+}
+
 export async function createEventAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   await requireAdmin();
   const parsed = parseEventForm(formData);
   if (!parsed.success) return { errors: toFieldErrors(parsed.error), message: "Проверьте поля формы." };
 
-  let hero: string | null;
-  try {
-    [hero] = await saveFiles([{ file: pickFile(formData.get("heroImage")), kind: "photo" }]);
-  } catch (error) {
-    if (error instanceof UploadError) return { errors: { heroImage: error.message } };
-    throw error;
-  }
+  const db = getDb();
+  const images = await saveEventImages(formData);
+  if (images.errors) return { errors: images.errors };
 
   let id: number;
   try {
-    id = createEvent(getDb(), parsed.data, hero);
+    id = createEvent(db, parsed.data, images.hero, images.gallery);
   } catch (error) {
-    await removeUploads([hero]);
+    await removeUploads([images.hero, ...images.gallery]);
     if (error instanceof SlugTakenError) return { errors: { slug: error.message } };
     throw error;
   }
@@ -134,30 +150,26 @@ export async function updateEventAction(eventId: number, _prev: ActionState, for
   const parsed = parseEventForm(formData);
   if (!parsed.success) return { errors: toFieldErrors(parsed.error), message: "Проверьте поля формы." };
 
-  let newHero: string | null;
-  try {
-    [newHero] = await saveFiles([{ file: pickFile(formData.get("heroImage")), kind: "photo" }]);
-  } catch (error) {
-    if (error instanceof UploadError) return { errors: { heroImage: error.message } };
-    throw error;
-  }
-  const heroChange = newHero ?? (formData.get("removeHero") === "on" ? null : undefined);
-
   const db = getDb();
+  const images = await saveEventImages(formData);
+  if (images.errors) return { errors: images.errors };
+  const heroChange = images.hero ?? (formData.get("removeHero") === "on" ? null : undefined);
+  const remove = new Set(formData.getAll("removeHeroGallery").filter((ref): ref is string => typeof ref === "string"));
+
   let result: ReturnType<typeof updateEvent>;
   try {
-    result = updateEvent(db, id, parsed.data, heroChange);
+    result = updateEvent(db, id, parsed.data, heroChange, { add: images.gallery, remove });
   } catch (error) {
-    await removeUploads([newHero]);
+    await removeUploads([images.hero, ...images.gallery]);
     if (error instanceof SlugTakenError) return { errors: { slug: error.message } };
     throw error;
   }
   if (!result) {
-    await removeUploads([newHero]);
+    await removeUploads([images.hero, ...images.gallery]);
     return { message: "Мероприятие не найдено." };
   }
   // Старый файл удаляется только после успешного commit и только если больше не используется.
-  await deleteOrphanUploads(db, [result.replacedHero]);
+  await deleteOrphanUploads(db, [result.replacedHero, ...result.removedGallery]);
   refreshAll();
   // Redirect, а не сообщение в state: форма пересоздаётся со свежими данными (в т.ч. статусом).
   redirect(`/admin/events/${id}?saved=1`);

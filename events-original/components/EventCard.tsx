@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { formatRub } from "../lib/money";
 import type { EventCardView } from "../lib/types";
-import { EventPhoto } from "./EventPhoto";
+import { EventMedia } from "./EventMedia";
 
 type Props = {
   event: EventCardView;
@@ -15,24 +15,11 @@ type Props = {
  * ссылка «Зарегистрироваться» растянута на всю карточку через ::after.
  */
 export function EventCard({ event, eventBase = "/event", actionLabel = "Зарегистрироваться", scroll }: Props) {
-  const poster = !!event.heroImage && event.heroFit === "contain";
+  const hasPhoto = Boolean(event.heroImage || event.heroGallery?.length);
+  const poster = hasPhoto && event.heroFit === "contain";
   return (
-    <article className={`event-card${event.heroImage ? "" : " no-photo"}${poster ? " has-poster" : ""}`} data-testid="event-card">
-      {/* Фото дублирует название рядом, поэтому для экранного диктора оно декоративное. */}
-      {event.heroImage &&
-        (poster ? (
-          // Афиша целиком на персиковой подложке; прочитать её можно на странице мероприятия.
-          <figure className="event-card-poster">
-            <span className="poster-sheet">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="poster-image" src={event.heroImage.src} alt="" loading="lazy" />
-            </span>
-          </figure>
-        ) : (
-          <figure className="event-card-photo">
-            <EventPhoto image={event.heroImage} decorative lazy />
-          </figure>
-        ))}
+    <article className={`event-card${hasPhoto ? "" : " no-photo"}${poster ? " has-poster" : ""}`} data-testid="event-card">
+      {hasPhoto && <EventMedia cover={event.heroImage} gallery={event.heroGallery} fit={event.heroFit} title={event.title} />}
       <div className="event-card-body">
         <div className="event-card-head">
           <time className="event-leaf" dateTime={event.isoDate}>

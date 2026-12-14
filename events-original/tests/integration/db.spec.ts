@@ -18,7 +18,7 @@ test.describe("SQLite: миграции и seed", () => {
 
     const first = run("db-migrate.mjs", databasePath);
     expect(first).toContain(
-      "Применены миграции: 001_initial.sql, 002_optional_messenger_and_snapshot_position.sql, 003_telegram_notification_outbox.sql, 004_payment_methods.sql, 005_community_platforms.sql, 006_event_end_and_hero_fit.sql, 007_event_price.sql, 008_event_extra_info.sql, 009_event_long_description.sql, 010_event_assistant_knowledge.sql",
+      "Применены миграции: 001_initial.sql, 002_optional_messenger_and_snapshot_position.sql, 003_telegram_notification_outbox.sql, 004_payment_methods.sql, 005_community_platforms.sql, 006_event_end_and_hero_fit.sql, 007_event_price.sql, 008_event_extra_info.sql, 009_event_long_description.sql, 010_event_assistant_knowledge.sql, 011_event_hero_gallery.sql",
     );
 
     const second = run("db-migrate.mjs", databasePath);
@@ -29,7 +29,7 @@ test.describe("SQLite: миграции и seed", () => {
     expect(tables).toEqual(
       expect.arrayContaining(["activities", "activity_images", "app_settings", "events", "registration_activities", "registrations", "schema_migrations", "telegram_notification_outbox"]),
     );
-    expect(db.prepare("SELECT COUNT(*) AS c FROM schema_migrations").get()).toEqual({ c: 10 });
+    expect(db.prepare("SELECT COUNT(*) AS c FROM schema_migrations").get()).toEqual({ c: 11 });
     expect(db.pragma("journal_mode", { simple: true })).toBe("wal");
     expect(db.pragma("foreign_keys", { simple: true })).toBe(1);
     db.close();
@@ -88,6 +88,7 @@ test.describe("SQLite: миграции и seed", () => {
       "008_event_extra_info.sql",
       "009_event_long_description.sql",
       "010_event_assistant_knowledge.sql",
+      "011_event_hero_gallery.sql",
     ]);
     db.close();
 
@@ -114,7 +115,7 @@ test.describe("SQLite: миграции и seed", () => {
     edited
       .prepare("UPDATE app_settings SET community_title = 'Наш клуб', community_description = 'Свой текст', community_target_url = 'https://t.me/own'")
       .run();
-    for (const db of [defaults, edited]) expect(runMigrations(db).applied).toEqual(["005_community_platforms.sql", "006_event_end_and_hero_fit.sql", "007_event_price.sql", "008_event_extra_info.sql", "009_event_long_description.sql", "010_event_assistant_knowledge.sql"]);
+    for (const db of [defaults, edited]) expect(runMigrations(db).applied).toEqual(["005_community_platforms.sql", "006_event_end_and_hero_fit.sql", "007_event_price.sql", "008_event_extra_info.sql", "009_event_long_description.sql", "010_event_assistant_knowledge.sql", "011_event_hero_gallery.sql"]);
 
     const select = "SELECT community_title, community_description, community_target_url, community_vk_url, community_max_url FROM app_settings";
     expect(defaults.prepare(select).get()).toEqual({
@@ -143,7 +144,8 @@ test.describe("SQLite: миграции и seed", () => {
     runMigrations(db, only001);
 
     db.exec(`
-      INSERT INTO events (id, slug, title, event_date, start_time, status) VALUES (1, 'ev', 'Событие', '2026-10-24', '16:00', 'published');
+      INSERT INTO events (id, slug, title, event_date, start_time, status, hero_image)
+        VALUES (1, 'ev', 'Событие', '2026-10-24', '16:00', 'published', '/catalog/cover.webp');
       INSERT INTO activities (id, event_id, title, pricing_type, fixed_price_kopecks, sort_order) VALUES
         (1, 1, 'Первая', 'fixed', 350000, 1), (2, 1, 'Вторая', 'free', 0, 2), (3, 1, 'Третья', 'contact', NULL, 3);
       INSERT INTO registrations (id, public_id, event_id, full_name, phone, messenger, fixed_total_kopecks, created_at) VALUES
@@ -163,14 +165,15 @@ test.describe("SQLite: миграции и seed", () => {
       "008_event_extra_info.sql",
       "009_event_long_description.sql",
       "010_event_assistant_knowledge.sql",
+      "011_event_hero_gallery.sql",
     ]);
 
     expect(db.prepare("SELECT id, public_id, messenger, fixed_total_kopecks, created_at FROM registrations ORDER BY id").all()).toEqual([
       { id: 1, public_id: "p1", messenger: "Telegram: @ivanov", fixed_total_kopecks: 350000, created_at: "2026-10-16T10:00:00.000Z" },
       { id: 2, public_id: "p2", messenger: null, fixed_total_kopecks: 0, created_at: "2026-10-16T11:00:00.000Z" },
     ]);
-    expect(db.prepare("SELECT title, assistant_knowledge FROM events WHERE id = 1").get()).toEqual({
-      title: "Событие", assistant_knowledge: "",
+    expect(db.prepare("SELECT title, assistant_knowledge, hero_image, hero_gallery FROM events WHERE id = 1").get()).toEqual({
+      title: "Событие", assistant_knowledge: "", hero_image: "/catalog/cover.webp", hero_gallery: "[]",
     });
     expect(db.prepare("SELECT id, registration_id, position FROM registration_activities ORDER BY id").all()).toEqual([
       { id: 10, registration_id: 1, position: 1 },

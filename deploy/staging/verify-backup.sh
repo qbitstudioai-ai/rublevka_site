@@ -56,6 +56,7 @@ select 'cms-media/blog/' || name from public.cms_blog_media;
 SQL
 python3 - "$backup/events.sqlite" "$backup/media-config.tar.gz" "$manifest" <<'PY'
 import hashlib
+import json
 import re
 import sqlite3
 import sys
@@ -71,6 +72,9 @@ with sqlite3.connect(Path(sys.argv[1]).as_uri() + "?mode=ro", uri=True) as db:
         ("events", "hero_image"), ("activities", "card_image"), ("activity_images", "image_path"),
         ("app_settings", "payment_qr_image"), ("app_settings", "community_qr_image"),
     ) for row in db.execute(f"select {column} from {table} where {column} like 'upload:%'")}
+    if any(column[1] == "hero_gallery" for column in db.execute("pragma table_info(events)")):
+        for (gallery,) in db.execute("select hero_gallery from events"):
+            event_media.update(ref[7:] for ref in json.loads(gallery) if isinstance(ref, str) and ref.startswith("upload:"))
     print("SQLite restored snapshot is readable")
 
 cms_media = set(Path(sys.argv[3]).read_text(encoding="utf-8").splitlines())

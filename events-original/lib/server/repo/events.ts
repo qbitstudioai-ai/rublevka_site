@@ -15,6 +15,7 @@ export type EventRow = {
   short_description: string;
   location_text: string | null;
   hero_image: string | null;
+  hero_gallery: string;
   /** cover — фото заполняет рамку; contain — фото целиком (афиши, вертикальные). */
   hero_fit: HeroFit;
   /** Стоимость участия в копейках; NULL — участие бесплатное. */
@@ -33,7 +34,7 @@ export type EventListRow = EventRow & { registrations_count: number };
 export type PublicEventRow = Omit<EventRow, "assistant_knowledge">;
 
 export const publicEventColumns = `id, slug, title, event_date, start_time, end_date, end_time,
-  short_description, location_text, hero_image, hero_fit, price_kopecks, extra_info,
+  short_description, location_text, hero_image, hero_gallery, hero_fit, price_kopecks, extra_info,
   long_description, status, created_at, updated_at`;
 
 export class SlugTakenError extends Error {
@@ -76,14 +77,18 @@ export function listUpcomingPublishedEvents(db: Database.Database, today: string
     .all(today) as PublicEventRow[];
 }
 
-export function createEvent(db: Database.Database, input: EventInput, heroImage: string | null): number {
+export function readEventGallery(event: Pick<EventRow, "hero_gallery">): string[] {
+  return (JSON.parse(event.hero_gallery) as unknown[]).filter((ref): ref is string => typeof ref === "string");
+}
+
+export function createEvent(db: Database.Database, input: EventInput, heroImage: string | null, gallery: string[] = []): number {
   try {
     const result = db
       .prepare(
-        `INSERT INTO events (slug, title, event_date, start_time, end_date, end_time, short_description, location_text, hero_image, hero_fit, price_kopecks, extra_info, long_description, assistant_knowledge, status)
-         VALUES (@slug, @title, @eventDate, @startTime, @endDate, @endTime, @shortDescription, @locationText, @heroImage, @heroFit, @priceKopecks, @extraInfo, @longDescription, @assistantKnowledge, @status)`,
+        `INSERT INTO events (slug, title, event_date, start_time, end_date, end_time, short_description, location_text, hero_image, hero_gallery, hero_fit, price_kopecks, extra_info, long_description, assistant_knowledge, status)
+         VALUES (@slug, @title, @eventDate, @startTime, @endDate, @endTime, @shortDescription, @locationText, @heroImage, @heroGallery, @heroFit, @priceKopecks, @extraInfo, @longDescription, @assistantKnowledge, @status)`,
       )
-      .run({ ...input, heroImage, assistantKnowledge: input.assistantKnowledge ?? "" });
+      .run({ ...input, heroImage, heroGallery: JSON.stringify(gallery), assistantKnowledge: input.assistantKnowledge ?? "" });
     return Number(result.lastInsertRowid);
   } catch (error) {
     if (isUniqueSlugViolation(error)) throw new SlugTakenError();
@@ -95,37 +100,51 @@ export function createEvent(db: Database.Database, input: EventInput, heroImage:
  * Обновляет мероприятие. Slug меняется только явным вводом администратора —
  * при смене названия он не пересчитывается.
  * `heroImage: undefined` — оставить текущее фото.
- * Возвращает прежнее hero-фото, если оно заменено (для очистки файлов после commit).
+ * Возвращает ссылки на заменённое главное фото и удалённые кадры для очистки после commit.
  */
-export function updateEvent(db: Database.Database, id: number, input: EventInput, heroImage: string | null | undefined) {
-  const current = getEventById(db, id);
-  if (!current) return null;
-  const nextHero = heroImage === undefined ? current.hero_image : heroImage;
+export function updateEvent(
+  db: Database.Database, id: number, input: EventInput, heroImage: string | null | undefined,
+  gallery: { add: string[]; remove: Set<string> } = { add: [], remove: new Set() },
+) {
   try {
-    db.prepare(
-      `UPDATE events SET slug = @slug, title = @title, event_date = @eventDate, start_time = @startTime,
-         end_date = @endDate, end_time = @endTime,
-         short_description = @shortDescription, location_text = @locationText, hero_image = @heroImage,
-         hero_fit = @heroFit, price_kopecks = @priceKopecks, extra_info = @extraInfo, long_description = @longDescription,
-         assistant_knowledge = @assistantKnowledge, status = @status, updated_at = ${NOW}
-       WHERE id = @id`,
-    ).run({ ...input, heroImage: nextHero, assistantKnowledge: input.assistantKnowledge ?? current.assistant_knowledge, id });
+    return db.transaction(() => {
+      const current = getEventById(db, id);
+      if (!current) return null;
+      const nextHero = heroImage === undefined ? current.hero_image : heroImage;
+      const previousGallery = readEventGallery(current);
+      const nextGallery = previousGallery.filter((ref) => !gallery.remove.has(ref)).concat(gallery.add);
+      db.prepare(
+        `UPDATE events SET slug = @slug, title = @title, event_date = @eventDate, start_time = @startTime,
+           end_date = @endDate, end_time = @endTime, short_description = @shortDescription, location_text = @locationText,
+           hero_image = @heroImage, hero_gallery = @heroGallery, hero_fit = @heroFit, price_kopecks = @priceKopecks,
+           extra_info = @extraInfo, long_description = @longDescription, assistant_knowledge = @assistantKnowledge,
+           status = @status, updated_at = ${NOW}
+         WHERE id = @id`,
+      ).run({
+        ...input, heroImage: nextHero, heroGallery: JSON.stringify(nextGallery),
+        assistantKnowledge: input.assistantKnowledge ?? current.assistant_knowledge, id,
+      });
+      return {
+        replacedHero: current.hero_image !== nextHero ? current.hero_image : null,
+        removedGallery: previousGallery.filter((ref) => gallery.remove.has(ref)),
+      };
+    }).immediate();
   } catch (error) {
     if (isUniqueSlugViolation(error)) throw new SlugTakenError();
     throw error;
   }
-  return { replacedHero: current.hero_image !== nextHero ? current.hero_image : null };
 }
 
 export function setEventStatus(db: Database.Database, id: number, status: EventStatus) {
   return db.prepare(`UPDATE events SET status = ?, updated_at = ${NOW} WHERE id = ?`).run(status, id).changes > 0;
 }
 
-/** Все ссылки на изображения мероприятия: hero, карточки и галереи услуг. */
+/** Все ссылки на изображения мероприятия и его услуг. */
 export function collectEventImageRefs(db: Database.Database, id: number): string[] {
   const rows = db
     .prepare(
       `SELECT hero_image AS ref FROM events WHERE id = @id
+       UNION ALL SELECT image.value FROM events e, json_each(e.hero_gallery) image WHERE e.id = @id
        UNION ALL SELECT card_image FROM activities WHERE event_id = @id
        UNION ALL SELECT ai.image_path FROM activity_images ai JOIN activities a ON a.id = ai.activity_id WHERE a.event_id = @id`,
     )

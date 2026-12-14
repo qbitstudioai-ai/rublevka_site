@@ -26,6 +26,7 @@ export type EventView = {
   timeLabel: string;
   description: string;
   heroImage: ImageAsset | null;
+  heroGallery?: ImageAsset[];
   /** cover — фото заполняет рамку; contain — «афиша»: фото целиком в белой рамке на персиковой подложке. */
   heroFit: "cover" | "contain";
   /** Стоимость участия в копейках (обязательна при регистрации); null — участие бесплатное. */
