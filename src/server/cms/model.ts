@@ -614,8 +614,14 @@ export function photoReferences(key: SiteKey, data: SiteData[SiteKey]) {
     return photo ? [photo] : [];
   }
   if (key === "partnery") {
-    const partners = data as PartnersDocument;
-    return [partners.photo, ...partners.directions.map(({ photo }) => photo)];
+    const page = data as PartnersDocument;
+    return [
+      page.photo,
+      ...page.directions.flatMap((direction) => [
+        direction.photo,
+        ...direction.partners.flatMap((partner) => partner.gallery ?? []),
+      ]),
+    ];
   }
   const guide = data as CmsGuide;
   return [
