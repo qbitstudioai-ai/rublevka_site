@@ -1,5 +1,8 @@
 import type { NextConfig } from "next";
 import { ticketPrivateHeaders } from "./lib/ticket";
+import { eventsIndexing } from "./lib/shared/site-indexing";
+
+eventsIndexing();
 
 const nextConfig: NextConfig = {
   outputFileTracingRoot: process.cwd(),
@@ -13,6 +16,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/ticket/:path*", headers },
       { source: "/admin/events/:id/registrations/:publicId/ticket/:path*", headers },
+      { source: "/payment/:path*", headers },
     ];
   },
   experimental: {

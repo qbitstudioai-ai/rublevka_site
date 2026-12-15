@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { formatEventSchedule, isPastEvent, nextIsoDate } from "@/lib/format";
-import { getPublicActivities, toEventCardView, toReceipt } from "@/lib/server/public-data";
+import { getPaymentDetails, getPublicActivities, toEventCardView, toReceipt } from "@/lib/server/public-data";
 import {
   deleteActivity,
   getActivity,
@@ -15,6 +15,7 @@ import {
   deleteEvent,
   getEventById,
   getPublishedEventBySlug,
+  listPublishedEventSlugs,
   listUpcomingPublishedEvents,
   setEventStatus,
   SlugTakenError,
@@ -40,8 +41,10 @@ test.describe("мероприятия", () => {
     const { id, input } = makeEvent(db, { status: "draft", slug: "lifecycle" });
 
     expect(getPublishedEventBySlug(db, "lifecycle")).toBeNull();
+    expect(listPublishedEventSlugs(db)).toEqual([]);
     setEventStatus(db, id, "published");
     expect(getPublishedEventBySlug(db, "lifecycle")?.id).toBe(id);
+    expect(listPublishedEventSlugs(db)).toEqual(["lifecycle"]);
 
     // Смена названия не меняет slug.
     updateEvent(db, id, { ...input, title: "Новое название", status: "published" }, undefined);
@@ -51,7 +54,27 @@ test.describe("мероприятия", () => {
 
     setEventStatus(db, id, "archived");
     expect(getPublishedEventBySlug(db, "lifecycle")).toBeNull();
+    expect(listPublishedEventSlugs(db)).toEqual([]);
     expect(getEventById(db, id)?.status).toBe("archived");
+  });
+
+  test("завершённое событие остаётся публичным, а регистрация и оплата закрываются", () => {
+    const { db } = freshDb();
+    const { id } = makeEvent(db, {
+      slug: "event-end", eventDate: "2026-10-24", startTime: "14:00", endTime: "16:00",
+    });
+    const beforeEnd = new Date("2026-10-24T15:59:00+03:00");
+    const atEnd = new Date("2026-10-24T16:00:00+03:00");
+    const registration = createRegistration(db, id, participant(), { now: beforeEnd });
+    expect(getPaymentDetails(db, registration.public_id, beforeEnd)).not.toBeNull();
+    expect(getPaymentDetails(db, registration.public_id, atEnd)).toBeNull();
+    expect(() => createRegistration(db, id, participant(), { now: atEnd })).toThrow(RegistrationError);
+    expect(getPublishedEventBySlug(db, "event-end")?.id).toBe(id);
+    expect(listPublishedEventSlugs(db)).toEqual(["event-end"]);
+    expect(listUpcomingPublishedEvents(db, "2026-10-24", atEnd)).toEqual([]);
+    deleteRegistrationsForEvent(db, id);
+    deleteEvent(db, id);
+    expect(listPublishedEventSlugs(db)).toEqual([]);
   });
 
   test("список на главной: только опубликованные с сегодняшней даты, ближайшие первыми", () => {

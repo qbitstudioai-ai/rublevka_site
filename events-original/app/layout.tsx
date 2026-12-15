@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { BRAND_ICONS } from "../lib/brand";
+import { eventsIndexing } from "../lib/shared/site-indexing";
 import "@fontsource/montserrat/400.css";
 import "@fontsource/montserrat/500.css";
 import "@fontsource/montserrat/600.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.APP_URL?.trim() || "http://localhost:3000"),
+  metadataBase: eventsIndexing().origin,
   icons: BRAND_ICONS,
   robots: { index: false, follow: false },
   title: "Регистрация участников — Встреча на Рублёвке",

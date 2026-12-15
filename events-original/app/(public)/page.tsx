@@ -10,12 +10,18 @@ import { todayIso } from "@/lib/format";
 import { getDb } from "@/lib/server/db";
 import { getPublicSettings, toEventCardView } from "@/lib/server/public-data";
 import { listUpcomingPublishedEvents } from "@/lib/server/repo/events";
+import { eventsPath } from "@/lib/shared/events-index";
+import { eventsIndexing } from "@/lib/shared/site-indexing";
 
-export const metadata: Metadata = {
-  title: "Мероприятия — загородный комплекс «Рублёвка»",
-  description: "Ближайшие мероприятия загородного комплекса «Рублёвка»: выберите мероприятие и зарегистрируйтесь.",
-  alternates: { canonical: "/meropriyatiya" },
-};
+export function generateMetadata(): Metadata {
+  const { enabled, origin } = eventsIndexing();
+  return {
+    title: "Мероприятия — загородный комплекс «Рублёвка»",
+    description: "Ближайшие мероприятия загородного комплекса «Рублёвка»: выберите мероприятие и зарегистрируйтесь.",
+    alternates: { canonical: new URL(eventsPath, origin).href },
+    robots: { index: enabled, follow: enabled },
+  };
+}
 
 /**
  * Главная — список мероприятий с открытой регистрацией.
@@ -25,8 +31,9 @@ export const metadata: Metadata = {
 export default async function Home() {
   await connection();
   const db = getDb();
-  const today = todayIso();
-  const events = listUpcomingPublishedEvents(db, today).map((event) => toEventCardView(event, today));
+  const now = new Date();
+  const today = todayIso(now);
+  const events = listUpcomingPublishedEvents(db, today, now).map((event) => toEventCardView(event, today));
   const { community } = getPublicSettings(db);
 
   return (

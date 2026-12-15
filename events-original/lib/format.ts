@@ -29,6 +29,18 @@ export function isPastEvent(eventDate: string, today = todayIso()) {
   return eventDate < today;
 }
 
+type EventEnd = { event_date: string; end_date: string | null; end_time: string | null };
+
+export function isEventFinished(event: EventEnd, now = new Date(), today = todayIso(now)) {
+  const end = event.end_date ?? event.event_date;
+  const time = new Intl.DateTimeFormat("en-GB", { timeZone: APP_TIME_ZONE, timeStyle: "short" }).format(now);
+  return end < today || (end === today && !!event.end_time && event.end_time <= time);
+}
+
+export function isRegistrationClosed(event: EventEnd, now = new Date(), today = todayIso(now)) {
+  return isPastEvent(event.event_date, today) || isEventFinished(event, now, today);
+}
+
 /** «2026-10-24» → «2026-10-25». */
 export function nextIsoDate(isoDate: string) {
   const date = new Date(`${isoDate}T00:00:00Z`);

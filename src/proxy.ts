@@ -8,10 +8,11 @@ import {
 import { miniAppPath } from "./content/miniapp";
 import { forwardedSeasonHeader } from "../events-original/lib/shared/season";
 import { privacyReturnHeader } from "../events-original/lib/shared/privacy-preference";
+import { blockedRobotsHeader } from "../events-original/lib/shared/site-indexing";
 
 export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
-  if (pathname.startsWith("/meropriyatiya/api/internal/"))
+  if (pathname === "/meropriyatiya/api/internal" || pathname.startsWith("/meropriyatiya/api/internal/"))
     return new NextResponse(null, { status: 404, headers: { "Cache-Control": "no-store" } });
 
   // A Mini App user can open the private PDF in a separate browser without its cookies.
@@ -45,6 +46,7 @@ export async function proxy(request: NextRequest) {
     const response = NextResponse.redirect(destination, 307);
     response.headers.set("Cache-Control", "private, no-store");
     response.headers.set("Referrer-Policy", "no-referrer");
+    response.headers.set("X-Robots-Tag", blockedRobotsHeader);
     return response;
   }
 

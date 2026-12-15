@@ -13,7 +13,7 @@ import { provisionSiteStaff, findSiteUser, startSiteLogin, syncBlogOwner } from 
 import { readDocument } from "./store";
 import { siteDefaults } from "./defaults";
 import { cmsSiteDocuments } from "./schema";
-import { changeBlogNote, publicBlogNote, publicBlogPage, readBlogNote, recordBlogRead } from "./blog";
+import { changeBlogNote, indexableBlogNotes, publicBlogNote, publicBlogPage, readBlogNote, recordBlogRead } from "./blog";
 
 let actor: string;
 before(async () => {
@@ -80,6 +80,31 @@ test("migrates settings and publishes an independent, stable note with revision 
   await changeBlogNote({ ...removed, command: "restore", historyId: first.id }, actor);
   assert.equal((await readBlogNote(removed.id))?.draft.title, body.title);
   assert.equal(await publicBlogNote(published.slug), null);
+});
+
+test("sitemap lastmod tracks changed publications, including a return to a previous edition", async () => {
+  const content = { ...emptyBlogContent, title: "Тест lastmod", indexable: true, blocks: [{ kind: "paragraph" as const, text: [{ text: "Первая редакция." }] }] };
+  const note = await changeBlogNote({ command: "publish", content }, actor);
+  const lastmod = async () => (await indexableBlogNotes()).find(({ slug }) => slug === note.slug)?.lastModified;
+  const initial = await lastmod();
+  assert.ok(initial instanceof Date);
+  const edited = { ...content, title: "Тест исправленной публикации" };
+  const draft = await changeBlogNote({ ...note, command: "save", content: edited }, actor);
+  await recordBlogRead(note.slug!, randomUUID());
+  assert.deepEqual(await lastmod(), initial);
+
+  const second = await changeBlogNote({ ...draft, command: "publish", content: edited }, actor);
+  const changed = await lastmod();
+  assert.ok(changed && changed > initial);
+  const duplicate = await changeBlogNote({ ...second, command: "publish", content: edited }, actor);
+  assert.deepEqual(await lastmod(), changed);
+  const reverted = await changeBlogNote({ ...duplicate, command: "publish", content }, actor);
+  assert.ok((await lastmod())! > changed);
+
+  await pool.query("delete from cms_blog_history where note_id=$1", [note.id]);
+  assert.equal(await lastmod(), null);
+  await changeBlogNote({ ...reverted, command: "delete" }, actor);
+  assert.equal(await lastmod(), undefined);
 });
 
 test("public read counts start at zero, count repeat visits and deduplicate delivery", async () => {

@@ -206,7 +206,22 @@ export async function blogNeighbours(note: NonNullable<Awaited<ReturnType<typeof
 }
 
 export function indexableBlogNotes() {
-  return db.select({ slug: publicFields.slug, publishedAt: cmsBlogNotes.publishedAt })
+  // Only saved publication snapshots establish a reliable change date.
+  const lastModified = sql<Date | null>`(
+    select created_at
+    from (
+      select revision, created_at, snapshot,
+        lag(snapshot) over (order by revision) as previous_snapshot,
+        first_value(snapshot) over (order by revision desc) as latest_snapshot
+      from ${cmsBlogHistory}
+      where note_id = ${cmsBlogNotes}.id and action = 'publish'
+    ) publication
+    where latest_snapshot = ${cmsBlogNotes}.published
+      and snapshot is distinct from previous_snapshot
+    order by revision desc
+    limit 1
+  )`.mapWith(cmsBlogHistory.createdAt);
+  return db.select({ slug: publicFields.slug, lastModified })
     .from(cmsBlogNotes).where(and(publicOnly, sql`${cmsBlogNotes.published}->'indexable' = 'true'::jsonb`));
 }
 

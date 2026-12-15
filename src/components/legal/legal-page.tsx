@@ -10,7 +10,7 @@ type LegalDocument = {
 };
 
 export function legalMetadata({ href, label, description }: LegalDocument): Metadata {
-  return { title: label, description, alternates: { canonical: href } };
+  return { title: label, description, alternates: { canonical: href }, robots: { index: false, follow: true } };
 }
 
 export function LegalPage({ document, children, mini = false }: { document: LegalDocument; children: ReactNode; mini?: boolean }) {

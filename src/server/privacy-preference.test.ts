@@ -40,8 +40,10 @@ test("public mutations and private event routes keep their restrictions", async 
   const payment = await proxy(new NextRequest(origin + "/meropriyatiya/payment/example"));
   assert.equal(payment.status, 307);
   assert.equal(new URL(payment.headers.get("location")!).pathname, "/privacy-choice");
-  const internal = await proxy(new NextRequest(origin + "/meropriyatiya/api/internal/miniapp"));
-  assert.equal(internal.status, 404);
+  for (const suffix of ["", "/miniapp", "/seo"]) {
+    const internal = await proxy(new NextRequest(origin + "/meropriyatiya/api/internal" + suffix));
+    assert.equal(internal.status, 404);
+  }
   const miniApp = await proxy(new NextRequest(origin + "/miniapp"));
   assert.equal(miniApp.headers.get("x-robots-tag"), "noindex, nofollow");
   assert.equal(miniApp.headers.get("cache-control"), "private, no-store");

@@ -1,7 +1,9 @@
 import { validateEnvironment } from "./lib/server/env-check.mjs";
 import { closeDb } from "./lib/server/db";
+import { eventsIndexing } from "./lib/shared/site-indexing";
 
 export async function onServerStart() {
+  eventsIndexing();
   const { errors, warnings } = validateEnvironment();
   for (const warning of warnings) console.warn(`[config] ${warning}`);
   if (errors.length) {

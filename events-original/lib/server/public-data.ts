@@ -1,5 +1,5 @@
 import type Database from "better-sqlite3";
-import { eventDateParts, formatEventDate, formatEventSchedule, nextIsoDate } from "../format";
+import { eventDateParts, formatEventDate, formatEventSchedule, isEventFinished, nextIsoDate } from "../format";
 import { mediaUrl } from "../media";
 import { formatRub, priceText } from "../money";
 import type { ActivityView, CommunityView, EventCardView, EventView, PaymentDetails, PaymentView, RegistrationReceipt } from "../types";
@@ -121,11 +121,11 @@ export function toReceipt(registration: RegistrationWithActivities, eventTitle: 
   };
 }
 
-export function getPaymentDetails(db: Database.Database, publicId: string): PaymentDetails | null {
+export function getPaymentDetails(db: Database.Database, publicId: string, now = new Date()): PaymentDetails | null {
   const registration = getRegistrationByPublicId(db, publicId);
   if (!registration) return null;
   const event = getEventById(db, registration.event_id);
-  if (!event) return null;
+  if (!event || isEventFinished(event, now)) return null;
   return {
     event: { slug: event.slug, title: event.title, dateLabel: formatEventDate(event.event_date) },
     fullName: registration.full_name,

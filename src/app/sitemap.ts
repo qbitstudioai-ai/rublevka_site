@@ -9,7 +9,7 @@ import { guideObjectHref, isObjectGuideSection, sectionIds } from "@/content/sec
 import { accommodationHref } from "@/content/stay-request";
 import { partnersPath } from "@/server/cms/partners";
 import { isPublishedAccommodation } from "@/server/cms/model";
-import { privacyLinks } from "../../events-original/lib/shared/privacy-links";
+import { eventsSitemapPaths } from "@/server/events/indexing";
 
 export const dynamic = "force-dynamic";
 
@@ -18,30 +18,31 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return [];
   }
 
-  const [book, contacts, partners, ...pages] = await Promise.all([
+  const siteUrl = getSiteUrl();
+  const [events, book, contacts, partners, pages, [blog, notes]] = await Promise.all([
+    eventsSitemapPaths(siteUrl),
     publicContent("book"),
     publicContent("contacts"),
     publicContent("partnery"),
-    ...sectionIds.map((id) => publicContent(id)),
+    Promise.all(sectionIds.map((id) => publicContent(id))),
+    cmsEnabled() ? Promise.all([publicContent("blog"), indexableBlogNotes()]) : [null, []] as const,
   ]);
-  const [blog, notes] = cmsEnabled()
-    ? await Promise.all([publicContent("blog"), indexableBlogNotes()])
-    : [null, []] as const;
+  const href = (path: string) => new URL(path, siteUrl).href;
   const lodging = pages[sectionIds.indexOf("prozhivanie")];
-  return [
-    { url: new URL("/karta", getSiteUrl()).href },
-    ...(blog?.indexable ? [{ url: new URL(blogPath, getSiteUrl()).href }] : []),
-    ...notes.map(({ slug, publishedAt }) => ({
-      url: new URL(blogPath + "/" + slug, getSiteUrl()).href,
-      ...(publishedAt ? { lastModified: publishedAt } : {}),
+  const entries = [
+    { url: href("/karta") },
+    ...events.map((path) => ({ url: href(path) })),
+    ...(blog?.indexable ? [{ url: href(blogPath) }] : []),
+    ...notes.map(({ slug, lastModified }) => ({
+      url: href(blogPath + "/" + slug),
+      ...(lastModified ? { lastModified } : {}),
     })),
-    ...(partners.indexable ? [{ url: new URL(partnersPath, getSiteUrl()).href }] : []),
-    ...(hasGuestRules(contacts.guestInformation) ? [{ url: new URL(guestRulesHref, getSiteUrl()).href }] : []),
-    ...privacyLinks.map(({ href }) => ({ url: new URL(href, getSiteUrl()).href })),
+    ...(partners.indexable ? [{ url: href(partnersPath) }] : []),
+    ...(hasGuestRules(contacts.guestInformation) ? [{ url: href(guestRulesHref) }] : []),
     ...(book.indexable
       ? [
           {
-            url: getSiteUrl().toString(),
+            url: siteUrl.origin,
             changeFrequency: "weekly" as const,
             priority: 1,
           },
@@ -49,14 +50,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       : []),
     ...sectionIds
       .filter((_, index) => pages[index].indexable)
-      .map((id) => ({ url: new URL("/" + id, getSiteUrl()).href })),
+      .map((id) => ({ url: href("/" + id) })),
     ...(lodging.indexable ? lodging.items.flatMap((item) =>
       item.room && item.seo?.indexable !== false && isPublishedAccommodation(item)
-        ? [{ url: new URL(accommodationHref(item.room), getSiteUrl()).href }] : []) : []),
+        ? [{ url: href(accommodationHref(item.room)) }] : []) : []),
     ...sectionIds.flatMap((section, index) =>
       isObjectGuideSection(section) && pages[index].indexable
         ? pages[index].items.filter(({ visible }) => visible).map(({ id }) =>
-            ({ url: new URL(guideObjectHref(section, id), getSiteUrl()).href }))
+            ({ url: href(guideObjectHref(section, id)) }))
         : []),
   ];
+  return [...new Map(entries.map((entry) => [entry.url, entry])).values()];
 }

@@ -1,4 +1,5 @@
 import type Database from "better-sqlite3";
+import { isEventFinished } from "../../format";
 import type { EventInput, EventStatus, HeroFit } from "../validation";
 
 /** Доступ к таблице events. Все запросы — prepared statements с параметрами. */
@@ -67,14 +68,20 @@ export function getPublishedEventBySlug(db: Database.Database, slug: string): Ev
   return (db.prepare("SELECT * FROM events WHERE slug = ? AND status = 'published'").get(slug) as EventRow | undefined) ?? null;
 }
 
+export function listPublishedEventSlugs(db: Database.Database) {
+  return (db.prepare("SELECT slug FROM events WHERE status = 'published' ORDER BY slug").all() as { slug: string }[])
+    .map(({ slug }) => slug);
+}
+
 /**
  * Публичный список мероприятий: опубликованные, с датой не раньше сегодняшней, ближайшие первыми.
  * Черновики, архив и прошедшие мероприятия в список не попадают.
  */
-export function listUpcomingPublishedEvents(db: Database.Database, today: string): PublicEventRow[] {
-  return db
+export function listUpcomingPublishedEvents(db: Database.Database, today: string, now = new Date()): PublicEventRow[] {
+  const events = db
     .prepare(`SELECT ${publicEventColumns} FROM events WHERE status = 'published' AND event_date >= ? ORDER BY event_date ASC, start_time ASC, id ASC`)
     .all(today) as PublicEventRow[];
+  return events.filter((event) => !isEventFinished(event, now, today));
 }
 
 export function readEventGallery(event: Pick<EventRow, "hero_gallery">): string[] {
