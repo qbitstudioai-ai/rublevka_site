@@ -1,0 +1,127 @@
+{
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 1000,
+      "bannerHeight": 151,
+      "book": true,
+      "keyboard": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "bannerHeight": 220,
+      "book": true,
+      "keyboard": true
+    },
+    {
+      "width": 320,
+      "height": 700,
+      "bannerHeight": 263,
+      "book": true,
+      "keyboard": true
+    }
+  ],
+  "analytics": [
+    {
+      "label": "no choice",
+      "attemptedCounterPosts": 0,
+      "preference": null,
+      "external": [],
+      "storage": {
+        "local": [],
+        "session": []
+      }
+    },
+    {
+      "label": "accepted",
+      "attemptedCounterPosts": 1,
+      "preference": "accepted",
+      "external": [],
+      "storage": {
+        "local": [],
+        "session": []
+      }
+    },
+    {
+      "label": "revoked",
+      "attemptedCounterPosts": 1,
+      "preference": "declined",
+      "external": [],
+      "storage": {
+        "local": [],
+        "session": []
+      }
+    },
+    {
+      "label": "return visit",
+      "attemptedCounterPosts": 1,
+      "preference": "declined",
+      "external": [],
+      "storage": {
+        "local": [],
+        "session": []
+      }
+    }
+  ],
+  "noJavaScript": [
+    "/",
+    "/banketnye-zaly",
+    "/banketnye-zaly/large-hall",
+    "/banketnye-zaly/small-hall",
+    "/banya",
+    "/banya/house-and-yard",
+    "/banya/steam-room",
+    "/besedki",
+    "/blog",
+    "/blog/zagolovok-zapisi",
+    "/bronirovanie",
+    "/galereya",
+    "/karta",
+    "/kontakty",
+    "/meropriyatiya",
+    "/meropriyatiya/event/festival-bannogo-iskusstva",
+    "/meropriyatiya/event/lipovaya-svadba-v-stile-90-kh",
+    "/meropriyatiya/event/muzykalnoe-loto",
+    "/meropriyatiya/event/novogodnyaya-noch",
+    "/meropriyatiya/event/prednovogodnie-prazdniki-dlya-shkolnikov",
+    "/partnery",
+    "/pravila",
+    "/privacy-policy",
+    "/prozhivanie",
+    "/prozhivanie/bedrooms",
+    "/prozhivanie/cottage",
+    "/prozhivanie/family",
+    "/prozhivanie/modular",
+    "/prozhivanie/room",
+    "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+    "/uslugi"
+  ],
+  "admin": [
+    {
+      "route": "/admin/site",
+      "login": "/admin/site/login",
+      "form": true
+    },
+    {
+      "route": "/meropriyatiya/admin",
+      "login": "/meropriyatiya/admin/login",
+      "form": true
+    }
+  ],
+  "assistant": {
+    "status": 200,
+    "available": true,
+    "active": false
+  },
+  "events": {
+    "futurePage": true,
+    "pastRegistrationClosed": true,
+    "declined": true
+  },
+  "miniApp": {
+    "http": 200,
+    "robots": "noindex, nofollow, noarchive\nnoindex, nofollow",
+    "publicBanner": false
+  }
+}
