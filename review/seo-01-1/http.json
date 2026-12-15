@@ -1,0 +1,2736 @@
+{
+  "staging": "6069eb56e02ae6fbd6e105275cf558cd0257a8a6",
+  "candidate": "3c2a4b74a2d5796ac01cb55799a12339642d05a2",
+  "origins": {
+    "before": "https://rublevka.allqbit.ru",
+    "after": "http://127.0.0.1:39180"
+  },
+  "routes": {
+    "/": {
+      "before": {
+        "status": {
+          "get": 307,
+          "head": 307,
+          "google": 307,
+          "yandex": 307,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": "/privacy-choice?next=%2F",
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 24,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"https://rublevka.allqbit.ru\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      },
+      "after": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": null,
+        "xrobots": null,
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 35731,
+        "main": true,
+        "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180\"/>",
+        "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "jsonld": 2,
+        "season": [
+          "data-season-mode=\"manual\"",
+          "data-season=\"winter\""
+        ],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      }
+    },
+    "/?utm_source=seo-check&test=1": {
+      "before": {
+        "status": {
+          "get": 307,
+          "head": 307,
+          "google": 307,
+          "yandex": 307,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": "/privacy-choice?next=%2F%3Futm_source%3Dseo-check%26test%3D1",
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 60,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"https://rublevka.allqbit.ru\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      },
+      "after": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": null,
+        "xrobots": null,
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 35866,
+        "main": true,
+        "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180\"/>",
+        "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "jsonld": 2,
+        "season": [
+          "data-season-mode=\"manual\"",
+          "data-season=\"winter\""
+        ],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      }
+    },
+    "/admin/site": {
+      "before": {
+        "status": {
+          "get": 307,
+          "head": 307,
+          "google": 307,
+          "yandex": 307,
+          "accepted": 307,
+          "declined": 307
+        },
+        "location": "/admin/site/login",
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "setCookie": false,
+        "bodyBytes": 7776,
+        "main": false,
+        "canonical": null,
+        "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": null,
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 0,
+          "season": []
+        }
+      },
+      "after": {
+        "status": {
+          "get": 307,
+          "head": 307,
+          "google": 307,
+          "yandex": 307,
+          "accepted": 307,
+          "declined": 307
+        },
+        "location": "/admin/site/login",
+        "xrobots": null,
+        "cache": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "setCookie": false,
+        "bodyBytes": 7776,
+        "main": false,
+        "canonical": null,
+        "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": null,
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 0,
+          "season": []
+        }
+      }
+    },
+    "/banketnye-zaly": {
+      "before": {
+        "status": {
+          "get": 307,
+          "head": 307,
+          "google": 307,
+          "yandex": 307,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": "/privacy-choice?next=%2Fbanketnye-zaly",
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 38,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"https://rublevka.allqbit.ru/banketnye-zaly\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      },
+      "after": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": null,
+        "xrobots": null,
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 43079,
+        "main": true,
+        "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/banketnye-zaly\"/>",
+        "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "jsonld": 2,
+        "season": [
+          "data-season-mode=\"manual\"",
+          "data-season=\"winter\""
+        ],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/banketnye-zaly\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      }
+    },
+    "/banketnye-zaly/large-hall": {
+      "before": {
+        "status": {
+          "get": 307,
+          "head": 307,
+          "google": 307,
+          "yandex": 307,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": "/privacy-choice?next=%2Fbanketnye-zaly%2Flarge-hall",
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 51,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"https://rublevka.allqbit.ru/banketnye-zaly/large-hall\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      },
+      "after": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": null,
+        "xrobots": null,
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 40258,
+        "main": true,
+        "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/banketnye-zaly/large-hall\"/>",
+        "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "jsonld": 2,
+        "season": [
+          "data-season-mode=\"manual\"",
+          "data-season=\"winter\""
+        ],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/banketnye-zaly/large-hall\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      }
+    },
+    "/banketnye-zaly/small-hall": {
+      "before": {
+        "status": {
+          "get": 307,
+          "head": 307,
+          "google": 307,
+          "yandex": 307,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": "/privacy-choice?next=%2Fbanketnye-zaly%2Fsmall-hall",
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 51,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"https://rublevka.allqbit.ru/banketnye-zaly/small-hall\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      },
+      "after": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": null,
+        "xrobots": null,
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 30306,
+        "main": true,
+        "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/banketnye-zaly/small-hall\"/>",
+        "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "jsonld": 2,
+        "season": [
+          "data-season-mode=\"manual\"",
+          "data-season=\"winter\""
+        ],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/banketnye-zaly/small-hall\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      }
+    },
+    "/banya": {
+      "before": {
+        "status": {
+          "get": 307,
+          "head": 307,
+          "google": 307,
+          "yandex": 307,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": "/privacy-choice?next=%2Fbanya",
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 29,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"https://rublevka.allqbit.ru/banya\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      },
+      "after": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": null,
+        "xrobots": null,
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 39603,
+        "main": true,
+        "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/banya\"/>",
+        "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "jsonld": 2,
+        "season": [
+          "data-season-mode=\"manual\"",
+          "data-season=\"winter\""
+        ],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/banya\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      }
+    },
+    "/banya/house-and-yard": {
+      "before": {
+        "status": {
+          "get": 307,
+          "head": 307,
+          "google": 307,
+          "yandex": 307,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": "/privacy-choice?next=%2Fbanya%2Fhouse-and-yard",
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 46,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"https://rublevka.allqbit.ru/banya/house-and-yard\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      },
+      "after": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": null,
+        "xrobots": null,
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 46587,
+        "main": true,
+        "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/banya/house-and-yard\"/>",
+        "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "jsonld": 2,
+        "season": [
+          "data-season-mode=\"manual\"",
+          "data-season=\"winter\""
+        ],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/banya/house-and-yard\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      }
+    },
+    "/banya/steam-room": {
+      "before": {
+        "status": {
+          "get": 307,
+          "head": 307,
+          "google": 307,
+          "yandex": 307,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": "/privacy-choice?next=%2Fbanya%2Fsteam-room",
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 42,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"https://rublevka.allqbit.ru/banya/steam-room\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      },
+      "after": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": null,
+        "xrobots": null,
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 37547,
+        "main": true,
+        "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/banya/steam-room\"/>",
+        "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "jsonld": 2,
+        "season": [
+          "data-season-mode=\"manual\"",
+          "data-season=\"winter\""
+        ],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/banya/steam-room\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      }
+    },
+    "/besedki": {
+      "before": {
+        "status": {
+          "get": 307,
+          "head": 307,
+          "google": 307,
+          "yandex": 307,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": "/privacy-choice?next=%2Fbesedki",
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 31,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"https://rublevka.allqbit.ru/besedki\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      },
+      "after": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": null,
+        "xrobots": null,
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 34845,
+        "main": true,
+        "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/besedki\"/>",
+        "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "jsonld": 2,
+        "season": [
+          "data-season-mode=\"manual\"",
+          "data-season=\"winter\""
+        ],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/besedki\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      }
+    },
+    "/blog": {
+      "before": {
+        "status": {
+          "get": 307,
+          "head": 307,
+          "google": 307,
+          "yandex": 307,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": "/privacy-choice?next=%2Fblog",
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 28,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"https://rublevka.allqbit.ru/blog\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 0,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\"",
+            "data-seasonal-banner=\"true\""
+          ]
+        }
+      },
+      "after": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": null,
+        "xrobots": null,
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 31901,
+        "main": true,
+        "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/blog\"/>",
+        "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "jsonld": 0,
+        "season": [
+          "data-season-mode=\"manual\"",
+          "data-season=\"winter\"",
+          "data-seasonal-banner=\"true\""
+        ],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/blog\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 0,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\"",
+            "data-seasonal-banner=\"true\""
+          ]
+        }
+      }
+    },
+    "/blog/zagolovok-zapisi": {
+      "before": {
+        "status": {
+          "get": 307,
+          "head": 307,
+          "google": 307,
+          "yandex": 307,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": "/privacy-choice?next=%2Fblog%2Fzagolovok-zapisi",
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 47,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"https://rublevka.allqbit.ru/blog/zagolovok-zapisi\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 0,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      },
+      "after": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": null,
+        "xrobots": null,
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 28731,
+        "main": true,
+        "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/blog/zagolovok-zapisi\"/>",
+        "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "jsonld": 0,
+        "season": [
+          "data-season-mode=\"manual\"",
+          "data-season=\"winter\""
+        ],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/blog/zagolovok-zapisi\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 0,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      }
+    },
+    "/bronirovanie": {
+      "before": {
+        "status": {
+          "get": 307,
+          "head": 307,
+          "google": 307,
+          "yandex": 307,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": "/privacy-choice?next=%2Fbronirovanie",
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 36,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"https://rublevka.allqbit.ru/bronirovanie\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 0,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      },
+      "after": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": null,
+        "xrobots": null,
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 24065,
+        "main": true,
+        "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/bronirovanie\"/>",
+        "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "jsonld": 0,
+        "season": [
+          "data-season-mode=\"manual\"",
+          "data-season=\"winter\""
+        ],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/bronirovanie\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 0,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      }
+    },
+    "/galereya": {
+      "before": {
+        "status": {
+          "get": 307,
+          "head": 307,
+          "google": 307,
+          "yandex": 307,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": "/privacy-choice?next=%2Fgalereya",
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 32,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"https://rublevka.allqbit.ru/galereya\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      },
+      "after": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": null,
+        "xrobots": null,
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 48860,
+        "main": true,
+        "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/galereya\"/>",
+        "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "jsonld": 2,
+        "season": [
+          "data-season-mode=\"manual\"",
+          "data-season=\"winter\""
+        ],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/galereya\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      }
+    },
+    "/karta": {
+      "before": {
+        "status": {
+          "get": 307,
+          "head": 307,
+          "google": 307,
+          "yandex": 307,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": "/privacy-choice?next=%2Fkarta",
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 29,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"https://rublevka.allqbit.ru/karta\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      },
+      "after": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": null,
+        "xrobots": null,
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 85738,
+        "main": true,
+        "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/karta\"/>",
+        "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "jsonld": 2,
+        "season": [
+          "data-season-mode=\"manual\"",
+          "data-season=\"winter\""
+        ],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/karta\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      }
+    },
+    "/kontakty": {
+      "before": {
+        "status": {
+          "get": 307,
+          "head": 307,
+          "google": 307,
+          "yandex": 307,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": "/privacy-choice?next=%2Fkontakty",
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 32,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"https://rublevka.allqbit.ru/kontakty\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      },
+      "after": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": null,
+        "xrobots": null,
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 34302,
+        "main": true,
+        "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/kontakty\"/>",
+        "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "jsonld": 2,
+        "season": [
+          "data-season-mode=\"manual\"",
+          "data-season=\"winter\""
+        ],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/kontakty\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      }
+    },
+    "/meropriyatiya": {
+      "before": {
+        "status": {
+          "get": 307,
+          "head": 307,
+          "google": 307,
+          "yandex": 307,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": "/privacy-choice?next=%2Fmeropriyatiya",
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 37,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"https://rublevka.allqbit.ru/meropriyatiya\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 0,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      },
+      "after": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": null,
+        "xrobots": null,
+        "cache": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "setCookie": false,
+        "bodyBytes": 37763,
+        "main": true,
+        "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/meropriyatiya\"/>",
+        "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "jsonld": 0,
+        "season": [
+          "data-season-mode=\"manual\"",
+          "data-season=\"winter\""
+        ],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/meropriyatiya\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 0,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      }
+    },
+    "/meropriyatiya/admin": {
+      "before": {
+        "status": {
+          "get": 307,
+          "head": 307,
+          "google": 307,
+          "yandex": 307,
+          "accepted": 307,
+          "declined": 307
+        },
+        "location": "/meropriyatiya/admin/login",
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "setCookie": false,
+        "bodyBytes": 7752,
+        "main": false,
+        "canonical": null,
+        "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": null,
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 0,
+          "season": []
+        }
+      },
+      "after": {
+        "status": {
+          "get": 307,
+          "head": 307,
+          "google": 307,
+          "yandex": 307,
+          "accepted": 307,
+          "declined": 307
+        },
+        "location": "/meropriyatiya/admin/login",
+        "xrobots": null,
+        "cache": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "setCookie": false,
+        "bodyBytes": 7752,
+        "main": false,
+        "canonical": null,
+        "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": null,
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 0,
+          "season": []
+        }
+      }
+    },
+    "/meropriyatiya/api/internal/miniapp": {
+      "before": {
+        "status": {
+          "get": 404,
+          "head": 404,
+          "google": 404,
+          "yandex": 404,
+          "accepted": 404,
+          "declined": 404
+        },
+        "location": null,
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": null,
+        "setCookie": false,
+        "bodyBytes": 0,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": null,
+          "robots": null,
+          "jsonld": 0,
+          "season": []
+        }
+      },
+      "after": {
+        "status": {
+          "get": 404,
+          "head": 404,
+          "google": 404,
+          "yandex": 404,
+          "accepted": 404,
+          "declined": 404
+        },
+        "location": null,
+        "xrobots": null,
+        "cache": "no-store",
+        "setCookie": false,
+        "bodyBytes": 0,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": null,
+          "robots": null,
+          "jsonld": 0,
+          "season": []
+        }
+      }
+    },
+    "/meropriyatiya/event/festival-bannogo-iskusstva": {
+      "before": {
+        "status": {
+          "get": 307,
+          "head": 307,
+          "google": 307,
+          "yandex": 307,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": "/privacy-choice?next=%2Fmeropriyatiya%2Fevent%2Ffestival-bannogo-iskusstva",
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 74,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": null,
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 0,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      },
+      "after": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": null,
+        "xrobots": null,
+        "cache": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "setCookie": false,
+        "bodyBytes": 40116,
+        "main": true,
+        "canonical": null,
+        "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "jsonld": 0,
+        "season": [
+          "data-season-mode=\"manual\"",
+          "data-season=\"winter\""
+        ],
+        "withChoice": {
+          "canonical": null,
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 0,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      }
+    },
+    "/meropriyatiya/event/lipovaya-svadba-v-stile-90-kh": {
+      "before": {
+        "status": {
+          "get": 307,
+          "head": 307,
+          "google": 307,
+          "yandex": 307,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": "/privacy-choice?next=%2Fmeropriyatiya%2Fevent%2Flipovaya-svadba-v-stile-90-kh",
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 77,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": null,
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 0,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      },
+      "after": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": null,
+        "xrobots": null,
+        "cache": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "setCookie": false,
+        "bodyBytes": 39520,
+        "main": true,
+        "canonical": null,
+        "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "jsonld": 0,
+        "season": [
+          "data-season-mode=\"manual\"",
+          "data-season=\"winter\""
+        ],
+        "withChoice": {
+          "canonical": null,
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 0,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      }
+    },
+    "/meropriyatiya/event/muzykalnoe-loto": {
+      "before": {
+        "status": {
+          "get": 307,
+          "head": 307,
+          "google": 307,
+          "yandex": 307,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": "/privacy-choice?next=%2Fmeropriyatiya%2Fevent%2Fmuzykalnoe-loto",
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 63,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": null,
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 0,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      },
+      "after": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": null,
+        "xrobots": null,
+        "cache": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "setCookie": false,
+        "bodyBytes": 38981,
+        "main": true,
+        "canonical": null,
+        "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "jsonld": 0,
+        "season": [
+          "data-season-mode=\"manual\"",
+          "data-season=\"winter\""
+        ],
+        "withChoice": {
+          "canonical": null,
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 0,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      }
+    },
+    "/meropriyatiya/event/novogodnyaya-noch": {
+      "before": {
+        "status": {
+          "get": 307,
+          "head": 307,
+          "google": 307,
+          "yandex": 307,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": "/privacy-choice?next=%2Fmeropriyatiya%2Fevent%2Fnovogodnyaya-noch",
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 65,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": null,
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 0,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      },
+      "after": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": null,
+        "xrobots": null,
+        "cache": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "setCookie": false,
+        "bodyBytes": 45531,
+        "main": true,
+        "canonical": null,
+        "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "jsonld": 0,
+        "season": [
+          "data-season-mode=\"manual\"",
+          "data-season=\"winter\""
+        ],
+        "withChoice": {
+          "canonical": null,
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 0,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      }
+    },
+    "/meropriyatiya/event/prednovogodnie-prazdniki-dlya-shkolnikov": {
+      "before": {
+        "status": {
+          "get": 307,
+          "head": 307,
+          "google": 307,
+          "yandex": 307,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": "/privacy-choice?next=%2Fmeropriyatiya%2Fevent%2Fprednovogodnie-prazdniki-dlya-shkolnikov",
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 88,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": null,
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 0,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      },
+      "after": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": null,
+        "xrobots": null,
+        "cache": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "setCookie": false,
+        "bodyBytes": 46232,
+        "main": true,
+        "canonical": null,
+        "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "jsonld": 0,
+        "season": [
+          "data-season-mode=\"manual\"",
+          "data-season=\"winter\""
+        ],
+        "withChoice": {
+          "canonical": null,
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 0,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      }
+    },
+    "/meropriyatiya/payment/00000000000000000000000000000000": {
+      "before": {
+        "status": {
+          "get": 307,
+          "head": 307,
+          "google": 307,
+          "yandex": 307,
+          "accepted": 404,
+          "declined": 404
+        },
+        "location": "/privacy-choice?next=%2Fmeropriyatiya%2Fpayment%2F00000000000000000000000000000000",
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 82,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": null,
+          "robots": "<meta name=\"robots\" content=\"noindex\"/>",
+          "jsonld": 0,
+          "season": []
+        }
+      },
+      "after": {
+        "status": {
+          "get": 307,
+          "head": 307,
+          "google": 307,
+          "yandex": 307,
+          "accepted": 404,
+          "declined": 404
+        },
+        "location": "/privacy-choice?next=%2Fmeropriyatiya%2Fpayment%2F00000000000000000000000000000000",
+        "xrobots": null,
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 82,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": null,
+          "robots": "<meta name=\"robots\" content=\"noindex\"/>",
+          "jsonld": 0,
+          "season": []
+        }
+      }
+    },
+    "/meropriyatiya/ticket/000000000000000000000000000000000000000000000000/pdf": {
+      "before": {
+        "status": {
+          "get": 404,
+          "head": 404,
+          "google": 404,
+          "yandex": 404,
+          "accepted": 404,
+          "declined": 404
+        },
+        "location": null,
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-store, max-age=0, must-revalidate",
+        "setCookie": false,
+        "bodyBytes": 0,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": null,
+          "robots": null,
+          "jsonld": 0,
+          "season": []
+        }
+      },
+      "after": {
+        "status": {
+          "get": 404,
+          "head": 404,
+          "google": 404,
+          "yandex": 404,
+          "accepted": 404,
+          "declined": 404
+        },
+        "location": null,
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-store, max-age=0, must-revalidate",
+        "setCookie": false,
+        "bodyBytes": 0,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": null,
+          "robots": null,
+          "jsonld": 0,
+          "season": []
+        }
+      }
+    },
+    "/miniapp": {
+      "before": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": null,
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 17525,
+        "main": true,
+        "canonical": null,
+        "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "jsonld": 0,
+        "season": [
+          "data-season-mode=\"manual\"",
+          "data-season=\"winter\""
+        ],
+        "withChoice": {
+          "canonical": null,
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 0,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      },
+      "after": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": null,
+        "xrobots": "noindex, nofollow",
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 17579,
+        "main": true,
+        "canonical": null,
+        "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "jsonld": 0,
+        "season": [
+          "data-season-mode=\"manual\"",
+          "data-season=\"winter\""
+        ],
+        "withChoice": {
+          "canonical": null,
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 0,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      }
+    },
+    "/net-takoy-stranitsy": {
+      "before": {
+        "status": {
+          "get": 307,
+          "head": 307,
+          "google": 307,
+          "yandex": 307,
+          "accepted": 404,
+          "declined": 404
+        },
+        "location": "/privacy-choice?next=%2Fnet-takoy-stranitsy",
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 43,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": null,
+          "robots": "<meta name=\"robots\" content=\"noindex\"/>",
+          "jsonld": 0,
+          "season": []
+        }
+      },
+      "after": {
+        "status": {
+          "get": 404,
+          "head": 404,
+          "google": 404,
+          "yandex": 404,
+          "accepted": 404,
+          "declined": 404
+        },
+        "location": null,
+        "xrobots": null,
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 11018,
+        "main": false,
+        "canonical": null,
+        "robots": "<meta name=\"robots\" content=\"noindex\"/>",
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": null,
+          "robots": "<meta name=\"robots\" content=\"noindex\"/>",
+          "jsonld": 0,
+          "season": []
+        }
+      }
+    },
+    "/partnery": {
+      "before": {
+        "status": {
+          "get": 307,
+          "head": 307,
+          "google": 307,
+          "yandex": 307,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": "/privacy-choice?next=%2Fpartnery",
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 32,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"https://rublevka.allqbit.ru/partnery\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      },
+      "after": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": null,
+        "xrobots": null,
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 38184,
+        "main": true,
+        "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/partnery\"/>",
+        "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "jsonld": 2,
+        "season": [
+          "data-season-mode=\"manual\"",
+          "data-season=\"winter\""
+        ],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/partnery\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      }
+    },
+    "/pravila": {
+      "before": {
+        "status": {
+          "get": 307,
+          "head": 307,
+          "google": 307,
+          "yandex": 307,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": "/privacy-choice?next=%2Fpravila",
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 31,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"https://rublevka.allqbit.ru/pravila\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      },
+      "after": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": null,
+        "xrobots": null,
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 32198,
+        "main": true,
+        "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/pravila\"/>",
+        "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "jsonld": 2,
+        "season": [
+          "data-season-mode=\"manual\"",
+          "data-season=\"winter\""
+        ],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/pravila\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      }
+    },
+    "/pravila-prozhivaniya": {
+      "before": {
+        "status": {
+          "get": 307,
+          "head": 307,
+          "google": 307,
+          "yandex": 307,
+          "accepted": 404,
+          "declined": 404
+        },
+        "location": "/privacy-choice?next=%2Fpravila-prozhivaniya",
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 44,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": null,
+          "robots": "<meta name=\"robots\" content=\"noindex\"/>",
+          "jsonld": 0,
+          "season": []
+        }
+      },
+      "after": {
+        "status": {
+          "get": 404,
+          "head": 404,
+          "google": 404,
+          "yandex": 404,
+          "accepted": 404,
+          "declined": 404
+        },
+        "location": null,
+        "xrobots": null,
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 11021,
+        "main": false,
+        "canonical": null,
+        "robots": "<meta name=\"robots\" content=\"noindex\"/>",
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": null,
+          "robots": "<meta name=\"robots\" content=\"noindex\"/>",
+          "jsonld": 0,
+          "season": []
+        }
+      }
+    },
+    "/privacy-choice": {
+      "before": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 303,
+          "declined": 303
+        },
+        "location": null,
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 3167,
+        "main": true,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": null,
+          "robots": null,
+          "jsonld": 0,
+          "season": []
+        }
+      },
+      "after": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": null,
+        "xrobots": "noindex",
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 3179,
+        "main": true,
+        "canonical": null,
+        "robots": "<meta name=\"robots\" content=\"noindex\">",
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": null,
+          "robots": "<meta name=\"robots\" content=\"noindex\">",
+          "jsonld": 0,
+          "season": []
+        }
+      }
+    },
+    "/privacy-policy": {
+      "before": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": null,
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "setCookie": false,
+        "bodyBytes": 89031,
+        "main": true,
+        "canonical": "<link rel=\"canonical\" href=\"https://rublevka.allqbit.ru/privacy-policy\"/>",
+        "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "jsonld": 2,
+        "season": [
+          "data-season-mode=\"manual\"",
+          "data-season=\"winter\""
+        ],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"https://rublevka.allqbit.ru/privacy-policy\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      },
+      "after": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": null,
+        "xrobots": null,
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 91316,
+        "main": true,
+        "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/privacy-policy\"/>",
+        "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "jsonld": 2,
+        "season": [
+          "data-season-mode=\"manual\"",
+          "data-season=\"winter\""
+        ],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/privacy-policy\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      }
+    },
+    "/prozhivanie": {
+      "before": {
+        "status": {
+          "get": 307,
+          "head": 307,
+          "google": 307,
+          "yandex": 307,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": "/privacy-choice?next=%2Fprozhivanie",
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 35,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"https://rublevka.allqbit.ru/prozhivanie\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      },
+      "after": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": null,
+        "xrobots": null,
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 48398,
+        "main": true,
+        "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/prozhivanie\"/>",
+        "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "jsonld": 2,
+        "season": [
+          "data-season-mode=\"manual\"",
+          "data-season=\"winter\""
+        ],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/prozhivanie\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      }
+    },
+    "/prozhivanie/bedrooms": {
+      "before": {
+        "status": {
+          "get": 307,
+          "head": 307,
+          "google": 307,
+          "yandex": 307,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": "/privacy-choice?next=%2Fprozhivanie%2Fbedrooms",
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 46,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"https://rublevka.allqbit.ru/prozhivanie/bedrooms\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      },
+      "after": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": null,
+        "xrobots": null,
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 47934,
+        "main": true,
+        "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/prozhivanie/bedrooms\"/>",
+        "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "jsonld": 2,
+        "season": [
+          "data-season-mode=\"manual\"",
+          "data-season=\"winter\""
+        ],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/prozhivanie/bedrooms\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      }
+    },
+    "/prozhivanie/cottage": {
+      "before": {
+        "status": {
+          "get": 307,
+          "head": 307,
+          "google": 307,
+          "yandex": 307,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": "/privacy-choice?next=%2Fprozhivanie%2Fcottage",
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 45,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"https://rublevka.allqbit.ru/prozhivanie/cottage\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      },
+      "after": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": null,
+        "xrobots": null,
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 45318,
+        "main": true,
+        "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/prozhivanie/cottage\"/>",
+        "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "jsonld": 2,
+        "season": [
+          "data-season-mode=\"manual\"",
+          "data-season=\"winter\""
+        ],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/prozhivanie/cottage\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      }
+    },
+    "/prozhivanie/dom-banya": {
+      "before": {
+        "status": {
+          "get": 307,
+          "head": 307,
+          "google": 307,
+          "yandex": 307,
+          "accepted": 404,
+          "declined": 404
+        },
+        "location": "/privacy-choice?next=%2Fprozhivanie%2Fdom-banya",
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 47,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": null,
+          "robots": "<meta name=\"robots\" content=\"noindex\"/>",
+          "jsonld": 0,
+          "season": []
+        }
+      },
+      "after": {
+        "status": {
+          "get": 404,
+          "head": 404,
+          "google": 404,
+          "yandex": 404,
+          "accepted": 404,
+          "declined": 404
+        },
+        "location": null,
+        "xrobots": null,
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 11288,
+        "main": false,
+        "canonical": null,
+        "robots": "<meta name=\"robots\" content=\"noindex\"/>",
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": null,
+          "robots": "<meta name=\"robots\" content=\"noindex\"/>",
+          "jsonld": 0,
+          "season": []
+        }
+      }
+    },
+    "/prozhivanie/family": {
+      "before": {
+        "status": {
+          "get": 307,
+          "head": 307,
+          "google": 307,
+          "yandex": 307,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": "/privacy-choice?next=%2Fprozhivanie%2Ffamily",
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 44,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"https://rublevka.allqbit.ru/prozhivanie/family\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      },
+      "after": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": null,
+        "xrobots": null,
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 49982,
+        "main": true,
+        "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/prozhivanie/family\"/>",
+        "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "jsonld": 2,
+        "season": [
+          "data-season-mode=\"manual\"",
+          "data-season=\"winter\""
+        ],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/prozhivanie/family\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      }
+    },
+    "/prozhivanie/modular": {
+      "before": {
+        "status": {
+          "get": 307,
+          "head": 307,
+          "google": 307,
+          "yandex": 307,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": "/privacy-choice?next=%2Fprozhivanie%2Fmodular",
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 45,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"https://rublevka.allqbit.ru/prozhivanie/modular\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      },
+      "after": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": null,
+        "xrobots": null,
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 39729,
+        "main": true,
+        "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/prozhivanie/modular\"/>",
+        "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "jsonld": 2,
+        "season": [
+          "data-season-mode=\"manual\"",
+          "data-season=\"winter\""
+        ],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/prozhivanie/modular\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      }
+    },
+    "/prozhivanie/room": {
+      "before": {
+        "status": {
+          "get": 307,
+          "head": 307,
+          "google": 307,
+          "yandex": 307,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": "/privacy-choice?next=%2Fprozhivanie%2Froom",
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 42,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"https://rublevka.allqbit.ru/prozhivanie/room\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      },
+      "after": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": null,
+        "xrobots": null,
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 39503,
+        "main": true,
+        "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/prozhivanie/room\"/>",
+        "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "jsonld": 2,
+        "season": [
+          "data-season-mode=\"manual\"",
+          "data-season=\"winter\""
+        ],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/prozhivanie/room\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      }
+    },
+    "/robots.txt": {
+      "before": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": null,
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": null,
+        "setCookie": false,
+        "bodyBytes": 25,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": null,
+          "robots": null,
+          "jsonld": 0,
+          "season": []
+        }
+      },
+      "after": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": null,
+        "xrobots": null,
+        "cache": "public, max-age=0, must-revalidate",
+        "setCookie": false,
+        "bodyBytes": 58,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": null,
+          "robots": null,
+          "jsonld": 0,
+          "season": []
+        }
+      }
+    },
+    "/sitemap.xml": {
+      "before": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": null,
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "public, max-age=0, must-revalidate",
+        "setCookie": false,
+        "bodyBytes": 110,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": null,
+          "robots": null,
+          "jsonld": 0,
+          "season": []
+        }
+      },
+      "after": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": null,
+        "xrobots": null,
+        "cache": "public, max-age=0, must-revalidate",
+        "setCookie": false,
+        "bodyBytes": 110,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": null,
+          "robots": null,
+          "jsonld": 0,
+          "season": []
+        }
+      }
+    },
+    "/soglashenie-ob-obrabotke-personalnyh-dannyh": {
+      "before": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": null,
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "setCookie": false,
+        "bodyBytes": 29484,
+        "main": true,
+        "canonical": "<link rel=\"canonical\" href=\"https://rublevka.allqbit.ru/soglashenie-ob-obrabotke-personalnyh-dannyh\"/>",
+        "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "jsonld": 2,
+        "season": [
+          "data-season-mode=\"manual\"",
+          "data-season=\"winter\""
+        ],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"https://rublevka.allqbit.ru/soglashenie-ob-obrabotke-personalnyh-dannyh\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      },
+      "after": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": null,
+        "xrobots": null,
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 31827,
+        "main": true,
+        "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/soglashenie-ob-obrabotke-personalnyh-dannyh\"/>",
+        "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "jsonld": 2,
+        "season": [
+          "data-season-mode=\"manual\"",
+          "data-season=\"winter\""
+        ],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/soglashenie-ob-obrabotke-personalnyh-dannyh\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      }
+    },
+    "/uslugi": {
+      "before": {
+        "status": {
+          "get": 307,
+          "head": 307,
+          "google": 307,
+          "yandex": 307,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": "/privacy-choice?next=%2Fuslugi",
+        "xrobots": "noindex, nofollow, noarchive",
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 30,
+        "main": false,
+        "canonical": null,
+        "robots": null,
+        "jsonld": 0,
+        "season": [],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"https://rublevka.allqbit.ru/uslugi\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      },
+      "after": {
+        "status": {
+          "get": 200,
+          "head": 200,
+          "google": 200,
+          "yandex": 200,
+          "accepted": 200,
+          "declined": 200
+        },
+        "location": null,
+        "xrobots": null,
+        "cache": "private, no-store",
+        "setCookie": false,
+        "bodyBytes": 37981,
+        "main": true,
+        "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/uslugi\"/>",
+        "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+        "jsonld": 2,
+        "season": [
+          "data-season-mode=\"manual\"",
+          "data-season=\"winter\""
+        ],
+        "withChoice": {
+          "canonical": "<link rel=\"canonical\" href=\"http://127.0.0.1:39180/uslugi\"/>",
+          "robots": "<meta name=\"robots\" content=\"noindex, nofollow\"/>",
+          "jsonld": 2,
+          "season": [
+            "data-season-mode=\"manual\"",
+            "data-season=\"winter\""
+          ]
+        }
+      }
+    }
+  },
+  "indexingEnabled": {
+    "robots": {
+      "rules": {
+        "userAgent": "*",
+        "allow": "/",
+        "disallow": [
+          "/admin/",
+          "/api/"
+        ]
+      },
+      "sitemap": "https://rublevka.example/sitemap.xml",
+      "host": "https://rublevka.example"
+    },
+    "urls": [
+      "https://rublevka.example/karta",
+      "https://rublevka.example/blog",
+      "https://rublevka.example/blog/zagolovok-zapisi",
+      "https://rublevka.example/partnery",
+      "https://rublevka.example/pravila",
+      "https://rublevka.example/privacy-policy",
+      "https://rublevka.example/soglashenie-ob-obrabotke-personalnyh-dannyh",
+      "https://rublevka.example/",
+      "https://rublevka.example/prozhivanie",
+      "https://rublevka.example/besedki",
+      "https://rublevka.example/banketnye-zaly",
+      "https://rublevka.example/banya",
+      "https://rublevka.example/uslugi",
+      "https://rublevka.example/galereya",
+      "https://rublevka.example/kontakty",
+      "https://rublevka.example/prozhivanie/room",
+      "https://rublevka.example/prozhivanie/cottage",
+      "https://rublevka.example/prozhivanie/bedrooms",
+      "https://rublevka.example/prozhivanie/family",
+      "https://rublevka.example/prozhivanie/modular",
+      "https://rublevka.example/banketnye-zaly/large-hall",
+      "https://rublevka.example/banketnye-zaly/small-hall",
+      "https://rublevka.example/banya/steam-room",
+      "https://rublevka.example/banya/house-and-yard"
+    ],
+    "privacyRobots": "noindex"
+  }
+}

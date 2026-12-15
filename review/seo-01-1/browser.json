@@ -1,0 +1,483 @@
+{
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 1000,
+      "box": {
+        "x": 224,
+        "y": 841,
+        "width": 992,
+        "height": 151
+      },
+      "keyboard": true,
+      "book": true,
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "box": {
+        "x": 8,
+        "y": 616,
+        "width": 374,
+        "height": 220
+      },
+      "keyboard": true,
+      "book": true,
+      "pageErrors": []
+    },
+    {
+      "width": 320,
+      "height": 700,
+      "box": {
+        "x": 8,
+        "y": 429,
+        "width": 304,
+        "height": 263
+      },
+      "keyboard": true,
+      "book": true,
+      "pageErrors": []
+    },
+    {
+      "width": 720,
+      "height": 500,
+      "box": {
+        "x": 8,
+        "y": 320,
+        "width": 704,
+        "height": 172
+      },
+      "keyboard": true,
+      "book": true,
+      "pageErrors": []
+    }
+  ],
+  "browsers": [
+    {
+      "label": "no-choice",
+      "blogPosts": 0,
+      "external": [],
+      "storage": {
+        "local": [],
+        "session": [],
+        "visibleCookie": ""
+      },
+      "cookies": []
+    },
+    {
+      "label": "accepted",
+      "blogPosts": 1,
+      "external": [],
+      "storage": {
+        "local": [],
+        "session": [],
+        "visibleCookie": ""
+      },
+      "cookies": [
+        {
+          "name": "rublevka_cookie_preference_v2",
+          "value": "accepted",
+          "httpOnly": true
+        }
+      ]
+    },
+    {
+      "label": "revoked",
+      "blogPosts": 1,
+      "external": [],
+      "storage": {
+        "local": [],
+        "session": [],
+        "visibleCookie": ""
+      },
+      "cookies": [
+        {
+          "name": "rublevka_cookie_preference_v2",
+          "value": "declined",
+          "httpOnly": true
+        }
+      ]
+    },
+    {
+      "label": "return-with-declined",
+      "blogPosts": 1,
+      "external": [],
+      "storage": {
+        "local": [],
+        "session": [],
+        "visibleCookie": ""
+      },
+      "cookies": [
+        {
+          "name": "rublevka_cookie_preference_v2",
+          "value": "declined",
+          "httpOnly": true
+        }
+      ]
+    }
+  ],
+  "noJs": [
+    "/",
+    "/banketnye-zaly",
+    "/banketnye-zaly/large-hall",
+    "/banketnye-zaly/small-hall",
+    "/banya",
+    "/banya/house-and-yard",
+    "/banya/steam-room",
+    "/besedki",
+    "/blog",
+    "/blog/zagolovok-zapisi",
+    "/bronirovanie",
+    "/galereya",
+    "/karta",
+    "/kontakty",
+    "/meropriyatiya",
+    "/meropriyatiya/event/festival-bannogo-iskusstva",
+    "/meropriyatiya/event/lipovaya-svadba-v-stile-90-kh",
+    "/meropriyatiya/event/muzykalnoe-loto",
+    "/meropriyatiya/event/novogodnyaya-noch",
+    "/meropriyatiya/event/prednovogodnie-prazdniki-dlya-shkolnikov",
+    "/partnery",
+    "/pravila",
+    "/privacy-policy",
+    "/prozhivanie",
+    "/prozhivanie/bedrooms",
+    "/prozhivanie/cottage",
+    "/prozhivanie/family",
+    "/prozhivanie/modular",
+    "/prozhivanie/room",
+    "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+    "/uslugi"
+  ],
+  "consoleErrors": [],
+  "miniApp": {
+    "http": 200,
+    "robots": "noindex, nofollow",
+    "publicBanner": false
+  },
+  "preferencesByRoute": [
+    {
+      "route": "/",
+      "initial": 200,
+      "declined": "passed",
+      "returnDeclined": "passed",
+      "accepted": "passed",
+      "returnAccepted": "passed",
+      "revoked": "passed",
+      "settings": "direct"
+    },
+    {
+      "route": "/banketnye-zaly",
+      "initial": 200,
+      "declined": "passed",
+      "returnDeclined": "passed",
+      "accepted": "passed",
+      "returnAccepted": "passed",
+      "revoked": "passed",
+      "settings": "footer"
+    },
+    {
+      "route": "/banketnye-zaly/large-hall",
+      "initial": 200,
+      "declined": "passed",
+      "returnDeclined": "passed",
+      "accepted": "passed",
+      "returnAccepted": "passed",
+      "revoked": "passed",
+      "settings": "footer"
+    },
+    {
+      "route": "/banketnye-zaly/small-hall",
+      "initial": 200,
+      "declined": "passed",
+      "returnDeclined": "passed",
+      "accepted": "passed",
+      "returnAccepted": "passed",
+      "revoked": "passed",
+      "settings": "footer"
+    },
+    {
+      "route": "/banya",
+      "initial": 200,
+      "declined": "passed",
+      "returnDeclined": "passed",
+      "accepted": "passed",
+      "returnAccepted": "passed",
+      "revoked": "passed",
+      "settings": "footer"
+    },
+    {
+      "route": "/banya/house-and-yard",
+      "initial": 200,
+      "declined": "passed",
+      "returnDeclined": "passed",
+      "accepted": "passed",
+      "returnAccepted": "passed",
+      "revoked": "passed",
+      "settings": "footer"
+    },
+    {
+      "route": "/banya/steam-room",
+      "initial": 200,
+      "declined": "passed",
+      "returnDeclined": "passed",
+      "accepted": "passed",
+      "returnAccepted": "passed",
+      "revoked": "passed",
+      "settings": "footer"
+    },
+    {
+      "route": "/besedki",
+      "initial": 200,
+      "declined": "passed",
+      "returnDeclined": "passed",
+      "accepted": "passed",
+      "returnAccepted": "passed",
+      "revoked": "passed",
+      "settings": "footer"
+    },
+    {
+      "route": "/blog",
+      "initial": 200,
+      "declined": "passed",
+      "returnDeclined": "passed",
+      "accepted": "passed",
+      "returnAccepted": "passed",
+      "revoked": "passed",
+      "settings": "footer"
+    },
+    {
+      "route": "/blog/zagolovok-zapisi",
+      "initial": 200,
+      "declined": "passed",
+      "returnDeclined": "passed",
+      "accepted": "passed",
+      "returnAccepted": "passed",
+      "revoked": "passed",
+      "settings": "footer"
+    },
+    {
+      "route": "/bronirovanie",
+      "initial": 200,
+      "declined": "passed",
+      "returnDeclined": "passed",
+      "accepted": "passed",
+      "returnAccepted": "passed",
+      "revoked": "passed",
+      "settings": "footer"
+    },
+    {
+      "route": "/galereya",
+      "initial": 200,
+      "declined": "passed",
+      "returnDeclined": "passed",
+      "accepted": "passed",
+      "returnAccepted": "passed",
+      "revoked": "passed",
+      "settings": "footer"
+    },
+    {
+      "route": "/karta",
+      "initial": 200,
+      "declined": "passed",
+      "returnDeclined": "passed",
+      "accepted": "passed",
+      "returnAccepted": "passed",
+      "revoked": "passed",
+      "settings": "footer"
+    },
+    {
+      "route": "/kontakty",
+      "initial": 200,
+      "declined": "passed",
+      "returnDeclined": "passed",
+      "accepted": "passed",
+      "returnAccepted": "passed",
+      "revoked": "passed",
+      "settings": "footer"
+    },
+    {
+      "route": "/meropriyatiya",
+      "initial": 200,
+      "declined": "passed",
+      "returnDeclined": "passed",
+      "accepted": "passed",
+      "returnAccepted": "passed",
+      "revoked": "passed",
+      "settings": "footer"
+    },
+    {
+      "route": "/meropriyatiya/event/festival-bannogo-iskusstva",
+      "initial": 200,
+      "declined": "passed",
+      "returnDeclined": "passed",
+      "accepted": "passed",
+      "returnAccepted": "passed",
+      "revoked": "passed",
+      "settings": "footer"
+    },
+    {
+      "route": "/meropriyatiya/event/lipovaya-svadba-v-stile-90-kh",
+      "initial": 200,
+      "declined": "passed",
+      "returnDeclined": "passed",
+      "accepted": "passed",
+      "returnAccepted": "passed",
+      "revoked": "passed",
+      "settings": "footer"
+    },
+    {
+      "route": "/meropriyatiya/event/muzykalnoe-loto",
+      "initial": 200,
+      "declined": "passed",
+      "returnDeclined": "passed",
+      "accepted": "passed",
+      "returnAccepted": "passed",
+      "revoked": "passed",
+      "settings": "footer"
+    },
+    {
+      "route": "/meropriyatiya/event/novogodnyaya-noch",
+      "initial": 200,
+      "declined": "passed",
+      "returnDeclined": "passed",
+      "accepted": "passed",
+      "returnAccepted": "passed",
+      "revoked": "passed",
+      "settings": "footer"
+    },
+    {
+      "route": "/meropriyatiya/event/prednovogodnie-prazdniki-dlya-shkolnikov",
+      "initial": 200,
+      "declined": "passed",
+      "returnDeclined": "passed",
+      "accepted": "passed",
+      "returnAccepted": "passed",
+      "revoked": "passed",
+      "settings": "footer"
+    },
+    {
+      "route": "/partnery",
+      "initial": 200,
+      "declined": "passed",
+      "returnDeclined": "passed",
+      "accepted": "passed",
+      "returnAccepted": "passed",
+      "revoked": "passed",
+      "settings": "footer"
+    },
+    {
+      "route": "/pravila",
+      "initial": 200,
+      "declined": "passed",
+      "returnDeclined": "passed",
+      "accepted": "passed",
+      "returnAccepted": "passed",
+      "revoked": "passed",
+      "settings": "footer"
+    },
+    {
+      "route": "/privacy-policy",
+      "initial": 200,
+      "declined": "passed",
+      "returnDeclined": "passed",
+      "accepted": "passed",
+      "returnAccepted": "passed",
+      "revoked": "passed",
+      "settings": "footer"
+    },
+    {
+      "route": "/prozhivanie",
+      "initial": 200,
+      "declined": "passed",
+      "returnDeclined": "passed",
+      "accepted": "passed",
+      "returnAccepted": "passed",
+      "revoked": "passed",
+      "settings": "footer"
+    },
+    {
+      "route": "/prozhivanie/bedrooms",
+      "initial": 200,
+      "declined": "passed",
+      "returnDeclined": "passed",
+      "accepted": "passed",
+      "returnAccepted": "passed",
+      "revoked": "passed",
+      "settings": "footer"
+    },
+    {
+      "route": "/prozhivanie/cottage",
+      "initial": 200,
+      "declined": "passed",
+      "returnDeclined": "passed",
+      "accepted": "passed",
+      "returnAccepted": "passed",
+      "revoked": "passed",
+      "settings": "footer"
+    },
+    {
+      "route": "/prozhivanie/family",
+      "initial": 200,
+      "declined": "passed",
+      "returnDeclined": "passed",
+      "accepted": "passed",
+      "returnAccepted": "passed",
+      "revoked": "passed",
+      "settings": "footer"
+    },
+    {
+      "route": "/prozhivanie/modular",
+      "initial": 200,
+      "declined": "passed",
+      "returnDeclined": "passed",
+      "accepted": "passed",
+      "returnAccepted": "passed",
+      "revoked": "passed",
+      "settings": "footer"
+    },
+    {
+      "route": "/prozhivanie/room",
+      "initial": 200,
+      "declined": "passed",
+      "returnDeclined": "passed",
+      "accepted": "passed",
+      "returnAccepted": "passed",
+      "revoked": "passed",
+      "settings": "footer"
+    },
+    {
+      "route": "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+      "initial": 200,
+      "declined": "passed",
+      "returnDeclined": "passed",
+      "accepted": "passed",
+      "returnAccepted": "passed",
+      "revoked": "passed",
+      "settings": "footer"
+    },
+    {
+      "route": "/uslugi",
+      "initial": 200,
+      "declined": "passed",
+      "returnDeclined": "passed",
+      "accepted": "passed",
+      "returnAccepted": "passed",
+      "revoked": "passed",
+      "settings": "footer"
+    }
+  ],
+  "isolatedSecurity": {
+    "anonymousEventPost": 403,
+    "unauthenticatedAssistantKnowledge": 401,
+    "unpublishedBlogNote": 404,
+    "draftEvent": 404,
+    "assistantSession": {
+      "status": 200,
+      "active": false,
+      "available": false,
+      "setCookie": false
+    }
+  }
+}

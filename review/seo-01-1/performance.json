@@ -1,0 +1,74 @@
+[
+  {
+    "path": "/",
+    "rounds": 21,
+    "before": {
+      "ttfbMs": 17.78,
+      "bytes": 33003
+    },
+    "after": {
+      "ttfbMs": 18.35,
+      "bytes": 36483
+    }
+  },
+  {
+    "path": "/prozhivanie",
+    "rounds": 21,
+    "before": {
+      "ttfbMs": 22.68,
+      "bytes": 46844
+    },
+    "after": {
+      "ttfbMs": 23.67,
+      "bytes": 49150
+    }
+  },
+  {
+    "path": "/meropriyatiya",
+    "rounds": 21,
+    "before": {
+      "ttfbMs": 31.21,
+      "bytes": 36268
+    },
+    "after": {
+      "ttfbMs": 31.62,
+      "bytes": 38531
+    }
+  },
+  {
+    "path": "/blog/zagolovok-zapisi",
+    "rounds": 21,
+    "before": {
+      "ttfbMs": 35.08,
+      "bytes": 27262
+    },
+    "after": {
+      "ttfbMs": 33.6,
+      "bytes": 29483
+    }
+  },
+  {
+    "path": "/partnery",
+    "rounds": 21,
+    "before": {
+      "ttfbMs": 25.46,
+      "bytes": 36636
+    },
+    "after": {
+      "ttfbMs": 24.64,
+      "bytes": 38936
+    }
+  },
+  {
+    "path": "/karta",
+    "rounds": 21,
+    "before": {
+      "ttfbMs": 24.03,
+      "bytes": 84200
+    },
+    "after": {
+      "ttfbMs": 24.73,
+      "bytes": 86489
+    }
+  }
+]
