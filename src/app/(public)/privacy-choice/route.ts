@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { BRAND_ICONS } from "../../../../events-original/lib/brand";
 import { privacyLinks } from "../../../../events-original/lib/shared/privacy-links";
+import { privacyNotice } from "../../../../events-original/lib/shared/privacy-preference";
 import {
   isPrivacyPreference,
   privacyChoicePath,
@@ -34,19 +35,16 @@ function returnPath(request: NextRequest) {
     target.pathname.replace(/\/$/, "") === privacyChoicePath
   ) return "/";
 
-  return target.pathname + target.search;
+  return target.pathname + target.search + target.hash;
 }
 
-export function GET(request: NextRequest) {
-  if (isPrivacyPreference(request.cookies.get(privacyPreferenceCookie)?.value)) {
-    return new NextResponse(null, { status: 303, headers: { ...headers, Location: returnPath(request) } });
-  }
-
+export function GET() {
   return new NextResponse(`<!doctype html>
 <html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
   <title>Настройки конфиденциальности — Рублевка</title>
   ${iconLinks}
   <style>
@@ -90,26 +88,25 @@ export function GET(request: NextRequest) {
       min-height: var(--tap);
       border: 1px solid var(--accent);
       border-radius: var(--radius);
-      background: var(--paper);
-      color: var(--ink);
+      background: var(--accent);
+      color: var(--paper);
       padding: calc(var(--space) / 2) var(--space);
       font: inherit;
       cursor: pointer;
     }
-    button[value="accepted"] { background: var(--accent); color: var(--paper); }
     :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   </style>
 </head>
 <body>
   <main>
     <h1>Настройки конфиденциальности</h1>
-    <p>Перед входом ознакомьтесь с документами и выберите, разрешаете ли вы необязательные cookie. Сайт откроется при любом выборе.</p>
+    <p>${privacyNotice}</p>
     <nav aria-label="Документы">
       ${privacyLinks.map(({ href, label }) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${label} (в новой вкладке)</a>`).join("\n      ")}
     </nav>
     <form method="post">
       <button name="preference" value="accepted">Принять</button>
-      <button name="preference" value="declined">Продолжить без необязательных cookie</button>
+      <button name="preference" value="declined">Только необходимые</button>
     </form>
   </main>
 </body>

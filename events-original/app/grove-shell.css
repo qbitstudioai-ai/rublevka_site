@@ -1,5 +1,7 @@
 /* Shared by both Next.js applications. Each shell provides its own asset URLs. */
-:is(.guest-guide, .public-site-shell, .public-nav-book) {
+body:not(:has(#privacy-settings)) #privacy-settings-link { display: none; }
+
+:is(.guest-guide, .public-site-shell, .public-nav-book, .public-nav-static) {
   --grove-ground: var(--season-section-ground, #192a1b);
   --grove-ink: #2c190f;
   --grove-wine: var(--season-accent, #6f2025);
@@ -34,6 +36,35 @@
   --grove-nav-icon-width: 1.3rem;
   --grove-nav-chevron-gap: 0.38rem;
   --grove-nav-divider: 1px solid #a76c3266;
+}
+
+@media (scripting: none) {
+  .guide-bar-inner { display: none; }
+  .public-nav-static {
+    margin-inline: var(--grove-gutter);
+    padding: var(--grove-nav-panel-padding);
+    border: var(--grove-frame);
+    border-radius: var(--grove-nav-panel-radius);
+    color: var(--grove-ink);
+    background: var(--grove-pale);
+    font: 1rem/1.35 var(--grove-type);
+  }
+  .public-nav-static summary {
+    min-height: var(--grove-nav-target);
+    align-content: center;
+    cursor: pointer;
+  }
+  .public-nav-static nav {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--grove-nav-link-gap);
+    padding-block: var(--grove-nav-link-gap);
+  }
+  .public-nav-static a {
+    min-height: var(--grove-nav-target);
+    align-content: center;
+    color: var(--grove-wine);
+  }
 }
 
 .guide-bar {

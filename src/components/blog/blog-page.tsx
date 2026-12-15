@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cookies } from "next/headers";
 import type { ReactNode } from "react";
 import { GuideFooter, GuideHeader, GuidePageHeading } from "@/components/guide/guide-page";
 import { MediaFrame } from "@/components/ui/media-frame";
@@ -8,6 +9,7 @@ import { miniAppHref } from "@/content/miniapp";
 import { blogArticleData, blogListData, blogPageData } from "@/server/cms/blog-public";
 import { contactLinks, publicContent } from "@/server/cms/public";
 import { getSiteUrl, isIndexingEnabled } from "@/server/site-url";
+import { privacyPreferenceCookie } from "@/server/privacy-preference";
 import { BlogArticle, NoteDate } from "./note";
 import { TrackBlogRead } from "./track-read";
 
@@ -79,11 +81,14 @@ export async function BlogIndex({ query, mini = false }: { query?: string; mini?
 }
 
 export async function BlogDetail({ slug, mini = false }: { slug: string; mini?: boolean }) {
-  const { note, assets, signature, older, newer } = await blogArticleData(slug);
+  const [{ note, assets, signature, older, newer }, cookieStore] = await Promise.all([
+    blogArticleData(slug), cookies(),
+  ]);
+  const allowReadTracking = cookieStore.get(privacyPreferenceCookie)?.value === "accepted";
   const base = mini ? miniAppHref(blogPath) : blogPath;
   return (
     <BlogPage mini={mini}>
-      <TrackBlogRead slug={note.slug} />
+      {allowReadTracking && <TrackBlogRead slug={note.slug} />}
       <div className="blog-reading">
         <Link className="back-to-book" href={base}>← Все записки</Link>
         <BlogArticle content={note.content} displayTitle={formattedBlogHeading(note.content.title)} date={note.publishedAt} signature={signature} assets={assets} mini={mini} />

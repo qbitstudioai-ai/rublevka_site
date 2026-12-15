@@ -1,0 +1,114 @@
+html:has(.privacy-banner:is([data-pending="true"], :target)) {
+  scroll-padding-block-end: 50dvh;
+}
+
+.privacy-banner {
+  --privacy-paper: #fff0c9;
+  --privacy-ink: #472014;
+  --privacy-wine: var(--season-accent, #781b12);
+  --privacy-wine-hover: var(--season-accent-hover, #862b2d);
+  --privacy-edge: #a76c32;
+  --privacy-focus: #184659;
+  --privacy-shadow: 0 0.2rem 0.65rem #100a0659;
+  --privacy-title: Balkara, Georgia, serif;
+  --privacy-type: Georgia, "Times New Roman", serif;
+  --privacy-text-size: 0.875rem;
+  --privacy-title-size: 1.35rem;
+  --privacy-gap: 0.5rem;
+  --privacy-padding: clamp(0.65rem, 1.5vw, 1.15rem);
+  --privacy-gutter: max(0.5rem, env(safe-area-inset-bottom));
+  --privacy-radius: 0.65rem;
+  --privacy-tap: 2.75rem;
+  --privacy-width: 62rem;
+  --privacy-layer: 35;
+  display: none;
+  position: sticky;
+  z-index: var(--privacy-layer);
+  inset-block-end: var(--privacy-gutter);
+  inline-size: min(calc(100% - 2 * var(--privacy-gutter)), var(--privacy-width));
+  max-block-size: 50dvh;
+  overflow: auto;
+  margin: 0 auto var(--privacy-gutter);
+  padding: var(--privacy-padding);
+  align-items: center;
+  gap: var(--privacy-padding);
+  border: 1px solid var(--privacy-edge);
+  border-radius: var(--privacy-radius);
+  background: var(--privacy-paper);
+  box-shadow: var(--privacy-shadow);
+  color: var(--privacy-ink);
+  font: var(--privacy-text-size)/1.3 var(--privacy-type);
+  overflow-wrap: anywhere;
+}
+
+.privacy-banner:is([data-pending="true"], :target) { display: grid; }
+.privacy-banner h2 {
+  margin: 0 0 var(--privacy-gap);
+  font: var(--privacy-title-size)/1.08 var(--privacy-title);
+}
+.privacy-banner p { margin: 0; }
+.privacy-banner ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--privacy-padding);
+  row-gap: calc(var(--privacy-gap) / 2);
+  margin: var(--privacy-gap) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.privacy-banner a {
+  color: var(--privacy-wine);
+  text-decoration: underline;
+}
+.privacy-banner form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--privacy-gap);
+  margin: 0;
+}
+.privacy-banner button {
+  min-block-size: var(--privacy-tap);
+  padding: var(--privacy-gap);
+  border: 1px solid var(--privacy-wine);
+  border-radius: var(--privacy-radius);
+  background: var(--privacy-wine);
+  color: var(--privacy-paper);
+  font: inherit;
+  cursor: pointer;
+  overflow-wrap: normal;
+}
+.privacy-banner button:hover { background: var(--privacy-wine-hover); }
+.privacy-banner :is(a, button):focus-visible {
+  outline: 2px solid var(--privacy-focus);
+  outline-offset: 2px;
+}
+.privacy-banner-close { display: none; }
+.privacy-banner:target .privacy-banner-close {
+  display: grid;
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  place-items: center;
+  inline-size: var(--privacy-tap);
+  block-size: var(--privacy-tap);
+  font-size: var(--privacy-title-size);
+}
+.privacy-banner:target h2 { padding-inline-end: var(--privacy-tap); }
+body:has(.privacy-banner:target) [data-assistant] { display: none; }
+
+@media (min-width: 48rem) {
+  .privacy-banner { grid-template-columns: minmax(0, 1fr) min(37%, 20rem); }
+  .privacy-banner:target { padding-inline-end: var(--privacy-tap); }
+  .privacy-banner:target h2 { padding-inline-end: 0; }
+}
+
+@media (max-width: 36rem) {
+  .privacy-banner {
+    --privacy-title-size: clamp(1rem, 4vw, 1.15rem);
+    --privacy-gap: 0.4rem;
+  }
+}
+
+@media (max-width: 16rem) {
+  .privacy-banner form { grid-template-columns: minmax(0, 1fr); }
+}

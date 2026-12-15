@@ -1,19 +1,29 @@
 import "../../../events-original/app/season.css";
 import "./[section]/storybook.css";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { getCurrentSeason } from "@/server/cms/season";
 import { getSeasonAttributes } from "../../../events-original/lib/shared/season-assets";
 import { PublicAssistant } from "@/components/guide/public-assistant";
+import { PrivacyBanner } from "../../../events-original/components/PrivacyBanner";
 import { isPrivacyPreference, privacyPreferenceCookie } from "@/server/privacy-preference";
+import { privacyReturnHeader } from "../../../events-original/lib/shared/privacy-preference";
+import { miniAppPath } from "@/content/miniapp";
 
 export default async function PublicLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const [cookieStore, season] = await Promise.all([cookies(), getCurrentSeason()]);
-  const preference = cookieStore.get(privacyPreferenceCookie)?.value;
+  const [cookieStore, requestHeaders, season] = await Promise.all([cookies(), headers(), getCurrentSeason()]);
+  const hasPreference = isPrivacyPreference(cookieStore.get(privacyPreferenceCookie)?.value);
+  const returnTo = requestHeaders.get(privacyReturnHeader) ?? "/";
+  const pathname = returnTo.split("?", 1)[0];
+  const miniApp = pathname === miniAppPath || pathname.startsWith(miniAppPath + "/");
+  const seasonAttributes = getSeasonAttributes("site", season);
 
   return (
     <>
-      <div {...getSeasonAttributes("site", season)}>{children}</div>
-      {isPrivacyPreference(preference) && <PublicAssistant />}
+      <div {...seasonAttributes} className={seasonAttributes.className + " public-privacy-surface"}>
+        {children}
+        {!miniApp && <PrivacyBanner pending={!hasPreference} returnTo={returnTo} />}
+      </div>
+      {hasPreference && <PublicAssistant />}
     </>
   );
 }

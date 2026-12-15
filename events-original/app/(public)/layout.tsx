@@ -2,9 +2,10 @@ import "../season.css";
 import { cookies, headers } from "next/headers";
 import { connection } from "next/server";
 import { GuestAssistant } from "@/components/GuestAssistant";
+import { PrivacyBanner } from "@/components/PrivacyBanner";
 import { forwardedSeasonHeader, getSeasonSelection, parseForwardedSeason, readSeasonSettings } from "@/lib/shared/season";
 import { getSeasonAttributes } from "@/lib/shared/season-assets";
-import { isPrivacyPreference, privacyPreferenceCookie } from "@/lib/shared/privacy-preference";
+import { isPrivacyPreference, privacyPreferenceCookie, privacyReturnHeader } from "@/lib/shared/privacy-preference";
 
 export default async function PublicLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const connected = process.env.EVENTS_ASSISTANT_MOUNTED === "true";
@@ -18,7 +19,11 @@ export default async function PublicLayout({ children }: Readonly<{ children: Re
 
   return (
     <>
-      <div {...getSeasonAttributes("events", season)}>{children}</div>
+      <div {...getSeasonAttributes("events", season)}>
+        {children}
+        {connected && <PrivacyBanner pending={!isPrivacyPreference(preference)}
+          returnTo={requestHeaders?.get(privacyReturnHeader) ?? "/meropriyatiya"} />}
+      </div>
       {(!connected || isPrivacyPreference(preference)) && <GuestAssistant connected={connected} />}
     </>
   );

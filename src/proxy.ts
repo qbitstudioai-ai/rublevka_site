@@ -7,6 +7,7 @@ import {
 } from "./server/privacy-preference";
 import { miniAppPath } from "./content/miniapp";
 import { forwardedSeasonHeader } from "../events-original/lib/shared/season";
+import { privacyReturnHeader } from "../events-original/lib/shared/privacy-preference";
 
 export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
@@ -16,8 +17,11 @@ export async function proxy(request: NextRequest) {
   // A Mini App user can open the private PDF in a separate browser without its cookies.
   if (/^\/meropriyatiya\/ticket\/[a-f0-9]{48}\/pdf$/.test(pathname)) return NextResponse.next();
 
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set(privacyReturnHeader, pathname + search);
+
   if (pathname === miniAppPath || pathname.startsWith(miniAppPath + "/")) {
-    const response = NextResponse.next();
+    const response = NextResponse.next({ request: { headers: requestHeaders } });
     response.headers.set("Cache-Control", "private, no-store");
     response.headers.set("Referrer-Policy", "no-referrer");
     response.headers.set("X-Robots-Tag", "noindex, nofollow");
@@ -28,23 +32,32 @@ export async function proxy(request: NextRequest) {
     return response;
   }
 
-  if (isPrivacyPreference(request.cookies.get(privacyPreferenceCookie)?.value)) {
-    const isEventsPage = pathname === "/meropriyatiya" || pathname.startsWith("/meropriyatiya/");
-    let requestHeaders: Headers | undefined;
-    if (isEventsPage) {
-      const { getCurrentSeason } = await import("./server/cms/season");
-      const { mode, season } = await getCurrentSeason();
-      requestHeaders = new Headers(request.headers);
-      requestHeaders.set(forwardedSeasonHeader, `${mode}:${season}`);
-    }
-    const response = requestHeaders
-      ? NextResponse.next({ request: { headers: requestHeaders } }) : NextResponse.next();
+  const hasPreference = isPrivacyPreference(request.cookies.get(privacyPreferenceCookie)?.value);
+  const isLegalPage = privacyLinks.some(({ href }) => href === pathname);
+  if (!hasPreference && !isLegalPage && request.method !== "GET" && request.method !== "HEAD") {
+    // Mounted event registration uses a public-page Server Action.
+    return new NextResponse(null, { status: 403, headers: { "Cache-Control": "no-store" } });
+  }
+
+  if (!hasPreference && /^\/meropriyatiya\/(?:ticket|payment)(?:\/|$)/.test(pathname)) {
+    const destination = new URL(privacyChoicePath, request.url);
+    destination.searchParams.set("next", pathname + search);
+    const response = NextResponse.redirect(destination, 307);
     response.headers.set("Cache-Control", "private, no-store");
+    response.headers.set("Referrer-Policy", "no-referrer");
     return response;
   }
 
-  if (privacyLinks.some(({ href }) => href === pathname)) {
-    const response = NextResponse.next();
+  const isEventsPage = pathname === "/meropriyatiya" || pathname.startsWith("/meropriyatiya/");
+  if (isEventsPage) {
+    const { getCurrentSeason } = await import("./server/cms/season");
+    const { mode, season } = await getCurrentSeason();
+    requestHeaders.set(forwardedSeasonHeader, `${mode}:${season}`);
+  }
+
+  const response = NextResponse.next({ request: { headers: requestHeaders } });
+  response.headers.set("Cache-Control", "private, no-store");
+  if (!hasPreference && isLegalPage) {
     response.headers.set("Referrer-Policy", "no-referrer");
     response.headers.set("X-DNS-Prefetch-Control", "off");
     response.headers.set("Content-Security-Policy", [
@@ -56,18 +69,7 @@ export async function proxy(request: NextRequest) {
       "object-src 'none'",
       "base-uri 'self'",
     ].join("; "));
-    return response;
   }
-
-  if (request.method !== "GET" && request.method !== "HEAD") {
-    return new NextResponse(null, { status: 403, headers: { "Cache-Control": "no-store" } });
-  }
-
-  const destination = new URL(privacyChoicePath, request.url);
-  destination.searchParams.set("next", pathname + search);
-  const response = NextResponse.redirect(destination, 307);
-  response.headers.set("Cache-Control", "private, no-store");
-  response.headers.set("Referrer-Policy", "no-referrer");
   return response;
 }
 

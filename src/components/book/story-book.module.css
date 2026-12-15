@@ -18,6 +18,32 @@
   perspective: 1900px;
 }
 
+/* The notice has its own row so it cannot cover the cover or page controls. */
+:global(.public-privacy-surface):has(> .entry):has(> :global(.privacy-banner:is([data-pending="true"], :target))) {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100dvh;
+  background: var(--season-book-background, var(--table)) center / cover no-repeat;
+}
+
+:global(.public-privacy-surface):has(> :global(.privacy-banner:is([data-pending="true"], :target))) > .entry {
+  --book-dock: 0px;
+  height: 100%;
+  background: transparent;
+}
+
+@media (scripting: none) {
+  :global(html):has(.entry) { overflow: visible; }
+  :global(.public-privacy-surface):has(> .entry) {
+    display: block;
+    height: auto;
+  }
+  :global(.public-privacy-surface):has(> .entry) > .entry {
+    height: 62dvh;
+  }
+  .entry :global(.book-open-button) { display: none; }
+}
+
 .entry :global(.binding) {
   opacity: 0;
   pointer-events: none;

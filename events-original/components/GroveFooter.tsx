@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { privacyLinks } from "../lib/shared/privacy-links";
+import { privacySettingsId, privacySettingsLinkId } from "../lib/shared/privacy-preference";
 
 type FooterContact = {
   address: string;
@@ -63,6 +64,7 @@ export function GroveFooter({
           {privacyLinks.map(({ href, label }) => (
             <a key={href} href={href}>{label}</a>
           ))}
+          <a id={privacySettingsLinkId} href={"#" + privacySettingsId}>Настройки конфиденциальности</a>
         </div>
       </div>
     </footer>

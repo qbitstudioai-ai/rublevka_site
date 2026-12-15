@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Link, useEffect, useId, usePathname, useRef, useState } from "@/components/public-navigation-runtime";
 
 import { bookingLink, homeLink, navigationCurrent, navigationItems } from "../lib/shared/public-navigation";
+import { StaticPublicNavigation } from "./StaticPublicNavigation";
 
 export function PublicNavigation({
   mounted = false,
@@ -148,5 +149,5 @@ export function PublicNavigation({
     </div>
   );
 
-  return book ? content : <header className="guide-bar">{content}</header>;
+  return book ? content : <header className="guide-bar">{content}<StaticPublicNavigation /></header>;
 }
