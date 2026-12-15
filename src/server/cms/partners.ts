@@ -41,6 +41,9 @@ const partnerSchema = z.strictObject({
   website: optional(partnerLimits.website)
     .refine((value) => !value || partnerWebsiteHref(value), "Введите адрес сайта с http:// или https://."),
   description: optional(partnerLimits.description),
+  gallery: z.array(id)
+    .refine((photos) => new Set(photos).size === photos.length, "Фотографии партнёра не должны повторяться.")
+    .optional(),
   visible: z.boolean(),
 });
 const directionSchema = z.strictObject({

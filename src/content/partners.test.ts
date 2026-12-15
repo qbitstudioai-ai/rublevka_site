@@ -49,3 +49,28 @@ test("blocks removing a populated direction unless its records were moved", () =
   after.directions[0].partners.push(...removed.partners);
   assert.doesNotThrow(() => assertPartnerDirections(before, after));
 });
+
+test("keeps historical directions and validates ordered galleries per partner", () => {
+  const data = document();
+  const [direction] = data.directions;
+  const legacy = parseSiteData("partnery", data);
+  assert.equal(legacy.directions[0].partners[0].gallery, undefined);
+  assert.equal(legacy.directions[0].photo, direction.photo);
+
+  const gallery = ["woodland-path", "oak-forest"];
+  direction.partners[0].gallery = gallery;
+  direction.partners.push({ ...entry, id: "partner-2", gallery: [...gallery].reverse() });
+  const parsed = parseSiteData("partnery", data);
+  assert.deepEqual(parsed.directions[0].partners.map((partner) => partner.gallery), [
+    gallery, [...gallery].reverse(),
+  ]);
+  assert.deepEqual(photoReferences("partnery", parsed), [
+    data.photo, direction.photo, ...gallery, ...[...gallery].reverse(),
+    ...data.directions.slice(1).map(({ photo }) => photo),
+  ]);
+
+  direction.partners[0].gallery = [gallery[0], gallery[0]];
+  assert.throws(() => parseSiteData("partnery", data), /не должны повторяться/u);
+  direction.partners[0].gallery = ["../invalid-photo"];
+  assert.throws(() => parseSiteData("partnery", data), /идентификатор/u);
+});

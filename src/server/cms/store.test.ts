@@ -186,14 +186,27 @@ test("the Partners document uses CMS review, publication and restoration in Post
   const removed = { ...document, directions: document.directions.slice(1) };
   await assert.rejects(saveDraft("partnery", removed, draft.revision, editor), /Перенесите/u);
   direction.partners[0].website = "https://example.com/";
-  const saved = await saveDraft("partnery", document, draft.revision, editor);
+  direction.partners[0].gallery = ["missing-partner-photo"];
+  const missing = await saveDraft("partnery", document, draft.revision, editor);
+  await assert.rejects(publishDraft("partnery", missing.revision, admin), /Сначала опубликуйте выбранные фотографии/u);
+  direction.partners[0].gallery = ["woodland-path", "oak-forest"];
+  const saved = await saveDraft("partnery", document, missing.revision, editor);
   const review = await submitDraft("partnery", saved.revision, editor);
   await assert.rejects(publishDraft("partnery", review.revision, editor), CmsError);
   const published = await publishDraft("partnery", review.revision, admin);
   assert.deepEqual(await readPublished("partnery"), document);
   await assert.rejects(restorePublished("partnery", published.revision, editor), CmsError);
-  await restorePublished("partnery", published.revision, admin);
+  const legacy = await restorePublished("partnery", published.revision, admin);
   assert.deepEqual(await readPublished("partnery"), initial.published);
+  const galleryPublication = await restorePublished("partnery", legacy.revision, admin);
+  assert.deepEqual(await readPublished("partnery"), document);
+  const [partner] = direction.partners.splice(0, 1);
+  document.directions[1].partners.push(partner);
+  const moved = await saveDraft("partnery", document, galleryPublication.revision, editor);
+  assert.deepEqual((await readDocument("partnery")).draft.directions[1].partners[0].gallery, ["woodland-path", "oak-forest"]);
+  const secondPublication = await publishDraft("partnery", moved.revision, admin);
+  await restorePublished("partnery", secondPublication.revision, admin);
+  assert.deepEqual((await readPublished("partnery")).directions[0].partners[0].gallery, ["woodland-path", "oak-forest"]);
 });
 
 test("concurrent saves reject stale revisions and contact publications are audited", async () => {

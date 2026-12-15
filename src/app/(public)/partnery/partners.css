@@ -5,6 +5,7 @@
 
 .partners-direction {
   --partners-gap: clamp(0.65rem, 1.4vw, 1.15rem);
+  container-type: inline-size;
   overflow-wrap: anywhere;
 }
 
@@ -37,16 +38,24 @@
   line-height: 1.2;
 }
 
-.guide-object .partners-entry p {
+.guide-object .partners-entry > p {
   margin-block: var(--partners-gap);
   white-space: pre-line;
+}
+
+.partners-entry-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--partners-gap);
+  margin-block-start: var(--partners-gap);
 }
 
 .partners-entry dl {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: calc(var(--partners-gap) / 2);
-  margin: var(--partners-gap) 0 0;
+  margin: 0;
   font-family: var(--reading);
 }
 
@@ -54,8 +63,19 @@
 .partners-entry dd { margin: 0; }
 .partners-entry a { color: var(--wine); }
 
+.partners-entry-gallery .viewer-tools { gap: calc(var(--partners-gap) / 2); }
+.partners-entry-gallery .viewer-tools p { margin: 0; }
+.partners-entry-gallery .photo-viewer figure { aspect-ratio: auto; }
+.partners-entry-gallery .photo-viewer img { object-fit: contain; }
+
 .mini-app .guide-objects.partners-directions { grid-template-columns: minmax(0, 1fr); }
-.mini-app .partners-direction figure { aspect-ratio: 16 / 9; }
+
+@container (min-width: 22rem) {
+  .partners-entry-details:has(.partners-entry-gallery) {
+    grid-template-columns: minmax(0, 57fr) minmax(0, 43fr);
+  }
+  .partners-entry-gallery { grid-column: 2; }
+}
 
 @media (max-width: 760px) {
   .guide-objects.partners-directions { grid-template-columns: minmax(0, 1fr); }

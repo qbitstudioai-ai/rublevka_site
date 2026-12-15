@@ -287,7 +287,7 @@
   border-radius: var(--grove-radius);
   box-shadow: var(--grove-shadow);
 }
-.guide-object[data-photo="true"] { padding: 0.55rem; }
+.guide-object:is([data-photo="true"], .partners-direction) { padding: 0.55rem; }
 .guide-object figure {
   width: 100%;
   aspect-ratio: 4 / 3;
@@ -367,6 +367,9 @@
 .photo-grid b { color: var(--wine); }
 .photo-grid-cover li:first-child { grid-column: 1 / -1; }
 .photo-grid-cover figure { aspect-ratio: 16 / 9; }
+.photo-grid--carousel { grid-template-columns: minmax(0, 1fr); }
+.photo-grid--carousel li:first-child { grid-column: 1 / -1; }
+.photo-grid--carousel a { touch-action: pan-y pinch-zoom; }
 .photo-viewer {
   width: min(92vw, 76rem);
   max-height: 94dvh;
@@ -379,13 +382,18 @@
 .photo-viewer figure { height: min(72dvh, 62vw); }
 .viewer-image { touch-action: pan-y pinch-zoom; }
 .photo-viewer img { width: 100%; height: 100%; object-fit: contain; }
-.photo-viewer button {
+.photo-viewer button,
+.photo-grid--carousel + .viewer-tools button {
   min-width: 46px;
   min-height: 46px;
   color: inherit;
   background: transparent;
   border: 1px solid var(--gold);
   cursor: pointer;
+}
+.photo-grid--carousel + .viewer-tools button {
+  min-width: var(--tap);
+  min-height: var(--tap);
 }
 .viewer-close { display: block; margin: 0 0 0.6rem auto; padding-inline: 1rem; }
 .viewer-tools { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 0.6rem; }

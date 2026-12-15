@@ -1,5 +1,6 @@
-import { useState, type ComponentProps } from "react";
+import { useId, useState, type ComponentProps } from "react";
 import { partnerLimits as limits, type Partner, type PartnersDocument } from "@/server/cms/partners";
+import { GalleryFields } from "./content-fields";
 import { Field, MoveButtons, moveAt } from "./fields";
 import { PhotosField } from "./photo-field";
 
@@ -15,6 +16,7 @@ export function PartnersFields({
 }) {
   const [editingPartner, setEditingPartner] = useState<string>();
   const [openDirection, setOpenDirection] = useState<string>();
+  const galleryHeadingId = useId();
   const { directions } = value;
   const saveDirections = (next: PartnersDocument["directions"]) => change((current) => ({ ...current, directions: next }));
   const updateDirection = (id: string, patch: Partial<PartnersDocument["directions"][number]>) =>
@@ -32,14 +34,30 @@ export function PartnersFields({
   }
 
   function movePartner(from: string, to: string, partner: Partner) {
-    saveDirections(directions.map((direction) => {
-      if (direction.id === from) {
-        return { ...direction, partners: direction.partners.filter(({ id }) => id !== partner.id) };
-      }
-      if (direction.id === to) return { ...direction, partners: [...direction.partners, partner] };
-      return direction;
-    }));
+    change((current) => {
+      const moving = current.directions.find(({ id }) => id === from)?.partners.find(({ id }) => id === partner.id);
+      if (!moving) return current;
+      return {
+        ...current,
+        directions: current.directions.map((direction) => {
+          if (direction.id === from) {
+            return { ...direction, partners: direction.partners.filter(({ id }) => id !== partner.id) };
+          }
+          if (direction.id === to) return { ...direction, partners: [...direction.partners, moving] };
+          return direction;
+        }),
+      };
+    });
     setOpenDirection(to);
+  }
+
+  function updatePartner(id: string, edit: (partner: Partner) => Partner) {
+    change((current) => ({
+      ...current,
+      directions: current.directions.map((direction) => direction.partners.some((partner) => partner.id === id)
+        ? { ...direction, partners: direction.partners.map((partner) => partner.id === id ? edit(partner) : partner) }
+        : direction),
+    }));
   }
 
   return (
@@ -72,9 +90,6 @@ export function PartnersFields({
               <Field label="Описание направления" value={direction.description} multiline
                 maxLength={limits.directionDescription}
                 onChange={(description) => updateDirection(direction.id, { description })} />
-              <PhotosField label="Изображение направления" value={direction.photo} items={items}
-                draftMedia={draftMedia} onUpload={uploadPhoto}
-                onChange={(photo) => updateDirection(direction.id, { photo })} />
               <label><input type="checkbox" checked={direction.visible}
                 onChange={(event) => updateDirection(direction.id, { visible: event.target.checked })} /> Показывать направление</label>
               <MoveButtons name={direction.name || "Новое направление"} index={index} count={directions.length}
@@ -92,10 +107,8 @@ export function PartnersFields({
               }}>Добавить партнёра</button></div>
               {direction.partners.map((partner, position) => {
                 const name = partner.name || "Новый партнёр";
-                const update = (patch: Partial<Partner>) => updateDirection(direction.id, {
-                  partners: direction.partners.map((item) =>
-                    item.id === partner.id ? { ...item, ...patch } : item),
-                });
+                const update = (patch: Partial<Partner>) => updatePartner(partner.id, (current) => ({ ...current, ...patch }));
+                const headingId = `${galleryHeadingId}-${partner.id}`;
                 return (
                   <details className="sa-panel" key={partner.id} open={editingPartner === partner.id}
                     onToggle={(event) => {
@@ -114,6 +127,16 @@ export function PartnersFields({
                         onChange={(website) => update({ website })} />
                       <Field label="Краткая информация о партнёре" value={partner.description} multiline
                         maxLength={limits.description} onChange={(description) => update({ description })} />
+                      <section className="sa-stack" aria-labelledby={headingId}>
+                        <h4 id={headingId}>Фотографии партнёра</h4>
+                        <p className="sa-hint">Первая фотография — основная. Порядок можно изменить стрелками.</p>
+                        <GalleryFields gallery={partner.gallery ?? []} items={items}
+                          draftMedia={draftMedia} uploadPhoto={uploadPhoto} multiple
+                          update={(edit) => updatePartner(partner.id, (current) => {
+                            const gallery = edit(current.gallery ?? []);
+                            return { ...current, gallery: gallery.length ? gallery : undefined };
+                          })} />
+                      </section>
                       <label><input type="checkbox" checked={partner.visible}
                         onChange={(event) => update({ visible: event.target.checked })} /> Показывать партнёра</label>
                       <label className="sa-field">Направление

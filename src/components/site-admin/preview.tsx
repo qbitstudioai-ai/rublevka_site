@@ -100,7 +100,6 @@ export function ContentPreview({
         {!directions.length && <p>{emptyPartnersText}</p>}
         {directions.map((direction) => (
           <article className="sa-panel sa-stack" key={direction.id}>
-            {photo(direction.photo)}
             <h4>{direction.name}</h4>
             {direction.description && <p>{direction.description}</p>}
             {direction.partners.map((partner) => (
@@ -110,6 +109,9 @@ export function ContentPreview({
                 {partner.phone && <p>Телефон: {partner.phone}</p>}
                 {partner.contact && <p>Контакт: {partner.contact}</p>}
                 {partner.website && <p>Адрес сайта: {partner.website}</p>}
+                {!!partner.gallery?.length && <div className="sa-gallery">
+                  {partner.gallery.map((id) => <div key={id}>{photo(id)}</div>)}
+                </div>}
               </div>
             ))}
           </article>

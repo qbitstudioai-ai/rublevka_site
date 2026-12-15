@@ -8,7 +8,7 @@ import { PhotosField } from "./photo-field";
 import { ASSISTANT_KNOWLEDGE_HINT, ASSISTANT_KNOWLEDGE_LABEL, ASSISTANT_KNOWLEDGE_LIMIT } from "../../../events-original/lib/shared/assistant-knowledge";
 
 type SpareMedia = {
-  items: SiteData["media"]["items"];
+  items: Readonly<SiteData["media"]["items"]>;
   draftMedia: string[];
   uploadPhoto: (file: File, currentId?: string) => Promise<string>;
 };
@@ -88,8 +88,9 @@ export function SeoFields({
   );
 }
 
-function GalleryFields({ gallery, update, items, draftMedia, uploadPhoto }: SpareMedia & {
+export function GalleryFields({ gallery, update, items, draftMedia, uploadPhoto, multiple = false }: SpareMedia & {
   gallery: string[]; update: (edit: (current: string[]) => string[]) => void;
+  multiple?: boolean;
 }) {
   const available = items.filter(({ id }) => !gallery.includes(id));
   return (
@@ -119,6 +120,7 @@ function GalleryFields({ gallery, update, items, draftMedia, uploadPhoto }: Spar
       </div>}
       <PhotosField label="Добавить фотографию из медиатеки" value=""
         items={available} draftMedia={draftMedia} onUpload={uploadPhoto} optional
+        multiple={multiple} uploadLabel={multiple ? "Загрузить фотографии" : undefined}
         onChange={(photo) => {
           if (photo) update((current) => current.includes(photo) ? current : [...current, photo]);
         }} />

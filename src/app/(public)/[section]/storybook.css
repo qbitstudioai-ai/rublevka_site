@@ -1,11 +1,14 @@
 .guest-guide.storybook {
   --book-leaf-light: #ffebc4;
-  --book-leaf-shadow: #0e120d73;
   --book-leaf-art: url("/art/book/leaves/reading.webp");
   --book-leaf-slice: 51 72 61 fill;
   --book-leaf-margin: clamp(0.9rem, 2vw, 1.8rem);
-  --book-frame-art: url("/art/book/leaves/joints.webp");
   --book-frame-crest: url("/art/book/leaves/crest.webp");
+}
+
+.guest-guide:is(.storybook, .guide-partners) {
+  --book-leaf-shadow: #0e120d73;
+  --book-frame-art: url("/art/book/leaves/joints.webp");
 }
 
 .guest-guide.storybook :is(.guide-heading, .guide-editorial, .guide-object, .contacts-list, .lodging-profile-title, .lodging-facts, .legal-document, .stay-form, .stay-aside, .territory-intro) {
@@ -75,7 +78,8 @@
   background: var(--paper-light);
 }
 
-.guest-guide.storybook :is(.guide-object > figure, .photo-grid figure) {
+:is(.guest-guide.storybook :is(.guide-object > figure, .photo-grid figure),
+    .guide-partners .photo-grid--carousel figure) {
   position: relative;
   border: var(--book-frame-rail) solid transparent;
   border-radius: 0;
@@ -83,7 +87,8 @@
 }
 
 /* Paint joints over the photo perimeter so the corners can be wider than the rails. */
-.guest-guide.storybook :is(.guide-object > figure, .photo-grid figure)::after {
+:is(.guest-guide.storybook :is(.guide-object > figure, .photo-grid figure),
+    .guide-partners .photo-grid--carousel figure)::after {
   content: "";
   position: absolute;
   inset: calc(-1 * var(--book-frame-rail));
@@ -97,7 +102,8 @@
   overflow: visible;
 }
 
-.guest-guide.storybook .photo-grid:not(.photo-grid-cover) figure {
+.guest-guide.storybook .photo-grid:not(.photo-grid-cover) figure,
+.guide-partners .photo-grid--carousel figure {
   --book-frame-rail: clamp(0.15rem, 0.34vw, 0.3rem);
   overflow: visible;
 }

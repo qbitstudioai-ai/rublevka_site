@@ -1,26 +1,32 @@
 import { GuideFooter, GuideHeader, GuidePageHeading } from "./guide-page";
 import type { MediaAsset } from "@/content/media";
-import { MediaFrame } from "@/components/ui/media-frame";
+import { PhotoGallery } from "./gallery";
 import { catalogAsset, type contactLinks, type MediaCatalog } from "@/server/cms/public";
 import {
   emptyPartnersText, partnerPhoneHref, partnerWebsiteHref, visibleDirections,
   type Partner, type PartnersDocument,
 } from "@/server/cms/partners";
 
-function PartnerEntry({ partner }: { partner: Partner }) {
+function PartnerEntry({ partner, catalog }: { partner: Partner; catalog: MediaCatalog }) {
   const phone = partnerPhoneHref(partner.phone);
   const website = partnerWebsiteHref(partner.website);
+  const photos = partner.gallery?.map((id) => catalogAsset(catalog, id)) ?? [];
   return (
     <li className="partners-entry">
       <h3>{partner.name}</h3>
       {partner.description && <p>{partner.description}</p>}
-      {(phone || partner.contact || website) && (
-        <dl>
-          {phone && <div><dt>Телефон</dt><dd><a href={phone}>{partner.phone}</a></dd></div>}
-          {partner.contact && <div><dt>Контакт</dt><dd>{partner.contact}</dd></div>}
-          {website && <div><dt>Адрес сайта</dt><dd><a href={website} target="_blank" rel="noopener noreferrer">{partner.website}</a></dd></div>}
-        </dl>
-      )}
+      <div className="partners-entry-details">
+        {(phone || partner.contact || website) && (
+          <dl>
+            {phone && <div><dt>Телефон</dt><dd><a href={phone}>{partner.phone}</a></dd></div>}
+            {partner.contact && <div><dt>Контакт</dt><dd>{partner.contact}</dd></div>}
+            {website && <div><dt>Адрес сайта</dt><dd><a href={website} target="_blank" rel="noopener noreferrer">{partner.website}</a></dd></div>}
+          </dl>
+        )}
+        {photos.length > 0 && <div className="partners-entry-gallery">
+          <PhotoGallery photos={photos} carousel />
+        </div>}
+      </div>
     </li>
   );
 }
@@ -54,16 +60,13 @@ export function PartnersPage({
           <section className="guide-details guide-details--after-divider" aria-label="Направления деятельности">
             <div className="guide-objects partners-directions">
               {directions.map((direction) => (
-                <article className="guide-object partners-direction" data-photo="true" key={direction.id}>
-                  <MediaFrame asset={catalogAsset(catalog, direction.photo)} sizes={mini
-                    ? "(max-width: 720px) 100vw, 720px"
-                    : "(max-width: 760px) 100vw, (max-width: 1920px) 48vw, 920px"} />
+                <article className="guide-object partners-direction" key={direction.id}>
                   <div className="guide-object-copy">
                     <h2>{direction.name}</h2>
                     {direction.description && <p>{direction.description}</p>}
                     <div className="guide-divider" aria-hidden="true" />
                     <ul className="partners-list">
-                      {direction.partners.map((partner) => <PartnerEntry key={partner.id} partner={partner} />)}
+                      {direction.partners.map((partner) => <PartnerEntry key={partner.id} partner={partner} catalog={catalog} />)}
                     </ul>
                   </div>
                 </article>

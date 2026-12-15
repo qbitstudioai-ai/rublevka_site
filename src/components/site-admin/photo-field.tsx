@@ -14,6 +14,7 @@ export function PhotosField({
   optional = false,
   showOriginal = false,
   uploadLabel = "Выбрать фото",
+  multiple = false,
 }: {
   label: string;
   value?: string;
@@ -24,6 +25,7 @@ export function PhotosField({
   optional?: boolean;
   showOriginal?: boolean;
   uploadLabel?: string;
+  multiple?: boolean;
 }) {
   const id = useId();
   const uploadId = id + "-upload";
@@ -31,20 +33,20 @@ export function PhotosField({
   const [error, setError] = useState<string>();
   const asset = items.find((photo) => photo.id === value);
 
-  async function upload(file: File) {
+  async function upload(files: File[]) {
     setUploading(true);
     setError(undefined);
-    try {
-      onChange(await onUpload(file, value));
-    } catch (reason) {
-      setError(
-        reason instanceof Error
-          ? reason.message
-          : "Не удалось загрузить фотографию.",
-      );
-    } finally {
-      setUploading(false);
+    for (const file of files) {
+      try {
+        onChange(await onUpload(file, value));
+      } catch (reason) {
+        const message = reason instanceof Error ? reason.message : "Не удалось загрузить фотографию.";
+        setError((current) => multiple
+          ? [current, `${file.name} — ${message}`].filter(Boolean).join(" ")
+          : message);
+      }
     }
+    setUploading(false);
   }
 
   return (
@@ -79,10 +81,11 @@ export function PhotosField({
           id={uploadId}
           type="file"
           accept="image/jpeg,image/png,image/webp,image/avif"
+          multiple={multiple}
           disabled={uploading}
           onChange={(event) => {
-            const file = event.target.files?.[0];
-            if (file) void upload(file);
+            const files = Array.from(event.target.files ?? []);
+            if (files.length) void upload(files);
             event.target.value = "";
           }}
         />
