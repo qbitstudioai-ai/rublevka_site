@@ -1,4 +1,5 @@
 import { after } from "next/server";
+import { todayIso } from "../format";
 import { getDb } from "./db";
 import { toReceipt } from "./public-data";
 import { clientKey, hitRateLimit } from "./rate-limit";
@@ -38,7 +39,7 @@ export async function registerParticipant(requestHeaders: Headers, slug: unknown
     // Одна транзакция: регистрация, snapshots и pending-запись outbox (если Telegram настроен).
     const telegram = readTelegramConfig();
     // Дата проверяется внутри транзакции: даже открытая со вчера вкладка не сохранит регистрацию на прошедшее мероприятие.
-    const registration = createRegistration(db, event.id, parsed.data, { enqueueTelegram: !!telegram, now: new Date() });
+    const registration = createRegistration(db, event.id, parsed.data, { enqueueTelegram: !!telegram, today: todayIso() });
 
     // Быстрая попытка после ответа пользователю. Если она не удалась или процесс остановился,
     // запись остаётся в outbox и будет отправлена командой telegram:retry или из админки.

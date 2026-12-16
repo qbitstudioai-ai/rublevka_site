@@ -6,7 +6,7 @@ import { CommunitySection } from "@/components/CommunitySection";
 import { RegistrationExperience } from "@/components/RegistrationExperience";
 import { PublicSiteHeader } from "@/components/PublicSiteHeader";
 import { GroveFooter } from "@/components/GroveFooter";
-import { isRegistrationClosed } from "@/lib/format";
+import { isPastEvent } from "@/lib/format";
 import { getDb } from "@/lib/server/db";
 import { getPublicActivities, getPublicSettings, toEventView } from "@/lib/server/public-data";
 import { getPublishedEventBySlug } from "@/lib/server/repo/events";
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!event) notFound();
   const { enabled, origin } = eventsIndexing();
   return {
-    title: isRegistrationClosed(event) ? `Регистрация закрыта — ${event.title}` : `Регистрация участников — ${event.title}`,
+    title: isPastEvent(event.event_date) ? `Регистрация закрыта — ${event.title}` : `Регистрация участников — ${event.title}`,
     description: event.short_description || "Анкета регистрации участников мероприятия загородного комплекса «Рублёвка».",
     alternates: { canonical: new URL(eventCanonicalPath(event.slug), origin).href },
     robots: { index: enabled, follow: enabled },
@@ -45,7 +45,7 @@ export default async function EventPage({ params }: PageProps) {
 
   const db = getDb();
   // Прошедшее мероприятие остаётся доступным по ссылке, но вместо анкеты — «Регистрация закрыта».
-  const closed = isRegistrationClosed(event);
+  const closed = isPastEvent(event.event_date);
   const activities = closed ? [] : getPublicActivities(db, event.id);
   const { community } = getPublicSettings(db);
 

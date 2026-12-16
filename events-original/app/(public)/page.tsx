@@ -31,9 +31,8 @@ export function generateMetadata(): Metadata {
 export default async function Home() {
   await connection();
   const db = getDb();
-  const now = new Date();
-  const today = todayIso(now);
-  const events = listUpcomingPublishedEvents(db, today, now).map((event) => toEventCardView(event, today));
+  const today = todayIso();
+  const events = listUpcomingPublishedEvents(db, today).map((event) => toEventCardView(event, today));
   const { community } = getPublicSettings(db);
 
   return (

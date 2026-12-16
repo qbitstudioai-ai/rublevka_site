@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { formatEventSchedule, isPastEvent, nextIsoDate } from "@/lib/format";
+import { formatEventSchedule, isPastEvent, nextIsoDate, todayIso } from "@/lib/format";
 import { getPaymentDetails, getPublicActivities, toEventCardView, toReceipt } from "@/lib/server/public-data";
 import {
   deleteActivity,
@@ -58,20 +58,22 @@ test.describe("мероприятия", () => {
     expect(getEventById(db, id)?.status).toBe("archived");
   });
 
-  test("завершённое событие остаётся публичным, а регистрация и оплата закрываются", () => {
+  test("время окончания не меняет календарное правило регистрации и доступ к оплате", () => {
     const { db } = freshDb();
     const { id } = makeEvent(db, {
-      slug: "event-end", eventDate: "2026-10-24", startTime: "14:00", endTime: "16:00",
+      slug: "event-end", eventDate: "2025-10-24", startTime: "14:00", endTime: "16:00",
     });
-    const beforeEnd = new Date("2026-10-24T15:59:00+03:00");
-    const atEnd = new Date("2026-10-24T16:00:00+03:00");
-    const registration = createRegistration(db, id, participant(), { now: beforeEnd });
-    expect(getPaymentDetails(db, registration.public_id, beforeEnd)).not.toBeNull();
-    expect(getPaymentDetails(db, registration.public_id, atEnd)).toBeNull();
-    expect(() => createRegistration(db, id, participant(), { now: atEnd })).toThrow(RegistrationError);
+    for (const time of ["15:59", "16:00", "16:01", "23:59"]) {
+      const today = todayIso(new Date(`2025-10-24T${time}:00+03:00`));
+      const registration = createRegistration(db, id, participant(), { today });
+      expect(getPaymentDetails(db, registration.public_id)).not.toBeNull();
+      expect(listUpcomingPublishedEvents(db, today).map((event) => event.id)).toEqual([id]);
+    }
+    const tomorrow = todayIso(new Date("2025-10-25T00:00:00+03:00"));
+    expect(() => createRegistration(db, id, participant(), { today: tomorrow })).toThrow(RegistrationError);
+    expect(listUpcomingPublishedEvents(db, tomorrow)).toEqual([]);
     expect(getPublishedEventBySlug(db, "event-end")?.id).toBe(id);
     expect(listPublishedEventSlugs(db)).toEqual(["event-end"]);
-    expect(listUpcomingPublishedEvents(db, "2026-10-24", atEnd)).toEqual([]);
     deleteRegistrationsForEvent(db, id);
     deleteEvent(db, id);
     expect(listPublishedEventSlugs(db)).toEqual([]);

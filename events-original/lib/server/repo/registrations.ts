@@ -1,6 +1,5 @@
 import type Database from "better-sqlite3";
 import { randomUUID } from "node:crypto";
-import { isRegistrationClosed } from "../../format";
 import type { PricingType } from "../../money";
 import { enqueueRegistrationNotification } from "../telegram-outbox.mjs";
 import type { RegistrationInput } from "../validation";
@@ -60,13 +59,14 @@ type ActivityPriceRow = {
  * Создаёт регистрацию. Стоимость клиент не передаёт: сервер берёт услуги из БД,
  * проверяет принадлежность мероприятию и активность, считает фиксированный итог
  * и сохраняет snapshots — всё в одной транзакции.
- * Публичная регистрация передаёт текущее время для проверки в транзакции.
+ * `options.today` (YYYY-MM-DD) — закрыть регистрацию, если дата мероприятия раньше;
+ * публичная регистрация передаёт его всегда.
  */
 export function createRegistration(
   db: Database.Database,
   eventId: number,
   input: RegistrationInput,
-  options: { enqueueTelegram?: boolean; today?: string; now?: Date } = {},
+  options: { enqueueTelegram?: boolean; today?: string } = {},
 ): RegistrationWithActivities {
   return db.transaction(() => {
     const event = db.prepare(
@@ -75,7 +75,7 @@ export function createRegistration(
       title: string; event_date: string; start_time: string; end_date: string | null; end_time: string | null; price_kopecks: number | null;
     } | undefined;
     if (!event) throw new RegistrationError("event_unavailable", "Регистрация на это мероприятие закрыта.");
-    if (options.now ? isRegistrationClosed(event, options.now) : options.today && event.event_date < options.today) {
+    if (options.today && event.event_date < options.today) {
       throw new RegistrationError("event_closed", "Регистрация закрыта: мероприятие уже прошло.");
     }
 

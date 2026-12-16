@@ -1,4 +1,4 @@
-import { isRegistrationClosed, todayIso } from "@/lib/format";
+import { isPastEvent, todayIso } from "@/lib/format";
 import { getDb } from "@/lib/server/db";
 import { hasEventsAccess, privateEventsReply as reply } from "@/lib/server/internal-access";
 import { getPaymentDetails, getPublicActivities, toEventCardView, toEventView } from "@/lib/server/public-data";
@@ -28,13 +28,12 @@ export async function GET(request: Request) {
   const slug = params.get("event");
   const db = getDb();
   if (slug === null) {
-    const now = new Date();
-    const today = todayIso(now);
-    return reply(listUpcomingPublishedEvents(db, today, now).map((event) => toEventCardView(event, today)));
+    const today = todayIso();
+    return reply(listUpcomingPublishedEvents(db, today).map((event) => toEventCardView(event, today)));
   }
   const event = SLUG_PATTERN.test(slug) ? getPublishedEventBySlug(db, slug) : null;
   if (!event) return reply({ error: "not_found" }, 404);
-  const closed = isRegistrationClosed(event);
+  const closed = isPastEvent(event.event_date);
   return reply({
     event: toEventView(event), closed, registrationOpen,
     activities: closed ? [] : getPublicActivities(db, event.id),
