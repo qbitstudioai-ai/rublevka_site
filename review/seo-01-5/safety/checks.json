@@ -1,0 +1,49 @@
+{
+  "postgres": [
+    {
+      "document": "blog",
+      "draft": 3,
+      "published": 2,
+      "previous": 1,
+      "draftPublicationWarning": true,
+      "unsentDraftInvisible": true,
+      "combinedPublicationObserved": true
+    },
+    {
+      "document": "partnery",
+      "draft": 3,
+      "published": 2,
+      "previous": 1,
+      "draftPublicationWarning": true,
+      "unsentDraftInvisible": true,
+      "combinedPublicationObserved": true
+    },
+    {
+      "document": "blog",
+      "rollbackContentEdit": true,
+      "followUpPublished": true,
+      "readableAfterReturn": true,
+      "mediaHashMatched": true,
+      "editorialAuditRows": 8
+    },
+    {
+      "document": "partnery",
+      "rollbackContentEdit": true,
+      "followUpPublished": false,
+      "readableAfterReturn": true,
+      "mediaHashMatched": true,
+      "editorialAuditRows": 7
+    }
+  ],
+  "sqlite": {
+    "oldVersionRead": true,
+    "oldVersionEdit": true,
+    "oldVersionCreate": true,
+    "existingSeoPreserved": true,
+    "settingsUnchanged": true,
+    "registrationRows": 1,
+    "integrity": "ok",
+    "foreignKeys": "ok"
+  },
+  "pageErrors": []
+}
