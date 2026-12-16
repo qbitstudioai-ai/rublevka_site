@@ -480,7 +480,8 @@ test.describe("управление мероприятием", () => {
     for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844 }]) {
       const closed = await newEventPage(browser, { viewport });
       expect((await closed.goto(`/meropriyatiya/event/${slug}`))?.status()).toBe(200);
-      await expect(closed.getByRole("heading", { level: 1 })).toContainText("Регистрация закрыта");
+      await expect(closed.getByRole("heading", { level: 1 })).toHaveText(`«${title}»`);
+      await expect(closed.locator(".hero .hero-kicker")).toHaveText("Регистрация закрыта");
       const notice = closed.getByTestId("registration-closed");
       await expect(notice.getByRole("heading", { name: "Мероприятие уже прошло" })).toBeVisible();
       await expect(notice).toContainText(`«${title}» состоялось ${formatEventDate(yesterdayIso)}.`);

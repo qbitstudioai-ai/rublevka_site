@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState, useEffect } from "react";
-import type { BookChapter } from "./book-page";
+import type { BookChapter } from "./chapter-content";
 import { PublicNavigation } from "../../../events-original/components/PublicNavigation";
 import { rememberChapter } from "../guide/book-return";
 import { BookDialog } from "./book-dialog";
@@ -129,6 +129,7 @@ export function StoryBook({ chapters }: { chapters: readonly BookChapter[] }) {
             count={chapters.length}
             active={i === current}
             departing={i === previous}
+            primaryHeading={bookOpen && i === current}
             select={select}
           />
         ))}

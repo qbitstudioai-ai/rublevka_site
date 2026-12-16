@@ -27,6 +27,17 @@
 }
 
 .legal-document :is(h2, h3) { line-height: 1.25; }
+.legal-document .legal-section-compact {
+  --legal-compact-heading-size: 1.17em;
+  --legal-compact-heading-margin: 1em;
+  margin-block: var(--legal-compact-heading-margin);
+  color: inherit;
+  font-size: var(--legal-compact-heading-size);
+  font-weight: bold;
+  letter-spacing: normal;
+  text-shadow: none;
+  text-wrap: wrap;
+}
 .legal-document ul { padding-inline-start: calc(1.5 * var(--legal-spacing)); }
 .legal-table { max-width: 100%; overflow-x: auto; }
 .legal-table table { width: 100%; border-collapse: collapse; }

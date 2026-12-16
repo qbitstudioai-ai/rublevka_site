@@ -55,10 +55,10 @@ export default async function Home() {
                 Админпанель
               </Link>
             </div>
-            <h1 id="events-title">
+            <div className="event-heading-group">
               <span className="hero-kicker">Регистрация участников</span>
-              <span className="hero-title">Ближайшие мероприятия</span>
-            </h1>
+              <h1 className="hero-title" id="events-title">Ближайшие мероприятия</h1>
+            </div>
             {events.length > 0 && (
               <p className="hero-lead">Выберите мероприятие — на его странице можно зарегистрироваться и добавить активности к своему дню.</p>
             )}

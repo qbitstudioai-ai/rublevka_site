@@ -149,6 +149,8 @@ export function RegistrationExperience({
   };
 
   const hasPhoto = Boolean(event.heroImage || event.heroGallery?.length);
+  const HeadingGroup = mini ? "h1" : "div";
+  const Heading = mini ? "span" : "h1";
   return (
     <div className="registration-page">
       <header
@@ -159,10 +161,10 @@ export function RegistrationExperience({
           <Link className="back-link hero-back" href={listHref} {...returnProps}>
             <span aria-hidden="true">←</span> Назад к списку мероприятий
           </Link>
-          <h1 id="event-title">
+          <HeadingGroup id={mini ? "event-title" : undefined} className={mini ? undefined : "event-heading-group"}>
             <span className="hero-kicker">{closed || !registrationOpen ? "Регистрация закрыта" : "Регистрация участников"}</span>
-            <span className="hero-title">«{event.title}»</span>
-          </h1>
+            <Heading className="hero-title" id={mini ? undefined : "event-title"}>«{event.title}»</Heading>
+          </HeadingGroup>
           <dl className="event-facts">
             {event.scheduleFacts.map((fact) => (
               <div key={fact.label}>

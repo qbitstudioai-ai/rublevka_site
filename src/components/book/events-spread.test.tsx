@@ -4,7 +4,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import { chapters } from "@/content/home";
 import { resolveMedia } from "@/content/media";
-import { BookPage, type BookChapter } from "./book-page";
+import { BookPage } from "./book-page";
+import type { BookChapter } from "./chapter-content";
 
 function renderChapter(index: number) {
   const chapter = chapters[index];

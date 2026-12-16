@@ -29,10 +29,10 @@ export function BookCover({
         <div className="book-page-block" aria-hidden="true" />
         <div className="book-front-cover" onAnimationEnd={finishOpening}>
           <div className="book-cover-copy">
-            <div className="book-cover-title">
+            <h1 className="book-cover-title">
               <span>Загородный комплекс </span>
               <strong>«Рублевка»</strong>
-            </div>
+            </h1>
             <span className="book-cover-rule" aria-hidden="true" />
             <p className="book-cover-motto">
               Уехать от городского шума, чтобы отдохнуть душой.

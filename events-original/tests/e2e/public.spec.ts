@@ -27,7 +27,7 @@ test.describe("публичная анкета", () => {
   test("назначение страницы и данные мероприятия из БД", async ({ page }) => {
     await page.goto(DEMO);
     const h1 = page.getByRole("heading", { level: 1 });
-    await expect(h1).toContainText("Регистрация участников");
+    await expect(page.locator(".hero .hero-kicker")).toHaveText("Регистрация участников");
     await expect(h1).toContainText("Встреча на Рублёвке");
     await expect(page.locator(".hero .brand-logo")).toHaveCount(0);
     await expect(page.getByText(demoDateLabel())).toBeVisible();

@@ -176,6 +176,13 @@ h1 { margin: 0; font-weight: 400; }
   line-height: 0.98;
   letter-spacing: 0.015em;
 }
+.event-heading-group .hero-kicker {
+  font-synthesis: none;
+  text-wrap: pretty;
+}
+.events-hero .event-heading-group .hero-kicker {
+  font-family: var(--heading-font);
+}
 .hero .hero-kicker {
   color: var(--muted);
   font: 600 var(--registration-small-text)/1.4 var(--body-font);

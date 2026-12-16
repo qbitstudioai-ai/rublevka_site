@@ -4,10 +4,11 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { ManifestoChapter } from "@/content/home";
 import { ManifestoText } from "./manifesto-text";
 
-export function ManifestoReading({ chapter, numeral, active }: {
+export function ManifestoReading({ chapter, numeral, active, primaryHeading }: {
   chapter: ManifestoChapter;
   numeral: string;
   active: boolean;
+  primaryHeading: boolean;
 }) {
   const reading = useRef<HTMLDivElement>(null);
   const [page, setPage] = useState(0);
@@ -32,13 +33,14 @@ export function ManifestoReading({ chapter, numeral, active }: {
     };
   }, [active, chapter]);
 
+  const Title = primaryHeading ? "h1" : "h2";
   return (
     <div className="manifesto-copy" lang="ru">
       <div className="manifesto-window">
         <div className="manifesto-pages" ref={reading}
           style={{ "--manifesto-page-offset": `${-page * 100}%` } as CSSProperties}>
           <span className="numeral" aria-hidden="true">{numeral}</span>
-          <h2 id={chapter.id + "-title"} data-title tabIndex={-1}>{chapter.title}</h2>
+          <Title id={chapter.id + "-title"} data-title tabIndex={-1}>{chapter.title}</Title>
           <span className="rule" aria-hidden="true" />
           <ManifestoText chapter={chapter} />
         </div>

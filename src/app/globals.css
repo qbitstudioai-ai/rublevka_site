@@ -63,6 +63,38 @@ button {
   background: var(--season-book-background, radial-gradient(ellipse, #73452c, var(--table) 85%)) center / cover no-repeat;
   overflow: clip;
 }
+@media (scripting: none) {
+  .library[data-entry] { display: none; }
+}
+.book-reading {
+  --manifesto-gap: var(--reading-pad);
+  --manifesto-gilding: var(--red);
+  padding: var(--reading-pad);
+  background: var(--season-book-background, radial-gradient(ellipse, #73452c, var(--table) 85%)) center / cover no-repeat;
+}
+.book-reading section {
+  display: grid;
+  gap: var(--reading-pad);
+  max-inline-size: 46rem;
+  margin: 0 auto var(--reading-pad);
+  padding: var(--reading-pad);
+  background: var(--season-book-folio, url("/art/book/folio.webp")) center / cover no-repeat, var(--paper);
+  overflow-wrap: anywhere;
+}
+.book-reading :is(h1, h2) { font: normal 2rem/1.1 var(--title); }
+.book-reading :is(ol, ul) { padding-inline-start: var(--reading-pad); }
+.book-reading a { color: var(--red); }
+.book-reading .seal {
+  justify-self: start;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--red);
+  text-shadow: none;
+  text-decoration: underline;
+}
+.book-reading .manifesto-engraving { text-align: center; }
+.book-reading img { display: block; max-inline-size: 100%; block-size: auto; margin-inline: auto; }
 .binding {
   --bookmark-top: 4.6cqh;
   --bookmark-height: 4rem;
@@ -155,14 +187,15 @@ h2 {
   font-weight: 500;
   text-wrap: balance;
 }
-.spread h2 {
+.spread :is(h1, h2)[data-title] {
   font-size: calc(clamp(2rem, 4.4cqw, 6rem) * var(--chapter-title-scale, 1));
 }
-.opening h1 {
+.opening :is(h1, h2)[data-title] {
   font: normal calc(min(7.4cqw, 14cqh) * var(--chapter-title-scale, 1))/1 var(--title);
   letter-spacing: 0;
 }
-h2 {
+h2,
+:where(.spread) h1:where([data-title]) {
   font-size: clamp(2rem, 4.4cqw, 6rem);
   line-height: 0.99;
   letter-spacing: 0;
@@ -419,12 +452,12 @@ h2 {
   color: var(--manifesto-gilding);
   font-size: clamp(1.2rem, min(2cqw, 3.2cqh), 2.2rem);
 }
-.manifesto h2[data-title] {
+.spread.manifesto :is(h1, h2)[data-title] {
   margin: var(--manifesto-gap) auto 0;
   font: normal clamp(1.8rem, min(2.65cqw, 4.6cqh), 3.1rem)/1.05 var(--title);
   overflow-wrap: anywhere;
 }
-.manifesto h2[data-title]:focus-visible {
+.manifesto :is(h1, h2)[data-title]:focus-visible {
   text-decoration: none;
 }
 .manifesto .rule {
@@ -432,7 +465,7 @@ h2 {
   height: clamp(0.75rem, 2cqh, 1.3rem);
   margin: var(--manifesto-gap) auto;
 }
-.manifesto h2[data-title]:focus-visible + .rule {
+.manifesto :is(h1, h2)[data-title]:focus-visible + .rule {
   outline: 1px dotted var(--wine);
   outline-offset: 0.2rem;
 }
@@ -522,7 +555,7 @@ h2 {
   .manifesto-prose {
     line-height: 1.42;
   }
-  .manifesto h2[data-title] {
+  .spread.manifesto :is(h1, h2)[data-title] {
     font-size: clamp(1.7rem, 7.4cqw, 2.4rem);
   }
   .manifesto-engraving {
@@ -699,14 +732,14 @@ h2 {
     height: 7cqh;
     width: 42%;
   }
-  .opening h1 {
-    font-size: calc(min(17cqw, 12cqh) * var(--chapter-title-scale, 1));
-  }
   h2 {
     font-size: clamp(2.1rem, min(11cqw, 6cqh), 4rem);
   }
-  .spread h2 {
+  .spread :is(h1, h2)[data-title] {
     font-size: calc(clamp(2.1rem, min(11cqw, 6cqh), 4rem) * var(--chapter-title-scale, 1));
+  }
+  .opening :is(h1, h2)[data-title] {
+    font-size: calc(min(17cqw, 12cqh) * var(--chapter-title-scale, 1));
   }
   .rule {
     height: 1.6cqh;

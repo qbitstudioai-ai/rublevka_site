@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { BookChapter } from "./book-page";
+import type { BookChapter } from "./chapter-content";
 
 export function useBook(chapters: readonly BookChapter[], closePanel: () => void) {
   const [current, setCurrent] = useState(0);

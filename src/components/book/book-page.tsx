@@ -1,14 +1,8 @@
 import { MediaFrame } from "../ui/media-frame";
-import Image from "next/image";
-import Link from "next/link";
 import type { CSSProperties } from "react";
-import type { CmsPhotoChapter } from "@/server/cms/model";
-import type { MediaAsset } from "@/content/media";
-import type { ManifestoChapter } from "@/content/home";
 import { rememberChapter } from "../guide/book-return";
+import { ChapterLinks, ManifestoIllustration, type BookChapter } from "./chapter-content";
 import { ManifestoReading } from "./manifesto-reading";
-
-export type BookChapter = (CmsPhotoChapter & { image?: MediaAsset }) | ManifestoChapter;
 
 export function roman(page: number) {
   const numerals = [
@@ -32,6 +26,7 @@ type Props = {
   count: number;
   active: boolean;
   departing: boolean;
+  primaryHeading?: boolean;
   select: (n: number) => void;
 };
 export function BookPage({
@@ -40,11 +35,12 @@ export function BookPage({
   count,
   active,
   departing,
+  primaryHeading = false,
   select,
 }: Props) {
   const opening = chapter.layout === "opening";
   const manifesto = chapter.layout === "manifesto";
-  const Title = opening ? "h1" : "h2";
+  const Title = primaryHeading ? "h1" : "h2";
   const titleLimit = opening ? 8 : chapter.layout === "index" ? 19 : 33;
   const titleScale = Math.min(1, titleLimit / chapter.title.length);
   return (
@@ -58,7 +54,7 @@ export function BookPage({
     >
       <div className="leaf recto-copy">
         {manifesto ? (
-          <ManifestoReading key={active || departing ? chapter.id : undefined} chapter={chapter} numeral={roman(index + 1)} active={active} />
+          <ManifestoReading key={active || departing ? chapter.id : undefined} chapter={chapter} numeral={roman(index + 1)} active={active} primaryHeading={primaryHeading} />
         ) : (
           <>
             <div className="inscription">
@@ -79,41 +75,7 @@ export function BookPage({
               <span className="rule" aria-hidden="true" />
               {chapter.text && <p className="motto">{chapter.text}</p>}
             </div>
-            {chapter.layout === "index" && chapter.entries && (
-              <ul className="contents">
-                {chapter.entries.map((entry) => (
-                  <li key={entry.section}>
-                    <Link
-                      href={"/" + entry.section}
-                      onClick={() => rememberChapter(chapter.id)}
-                    >
-                      {entry.title}
-                      <span aria-hidden="true">→</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
-            {opening && (
-              <Link
-                className="seal book-dates"
-                href="/bronirovanie"
-                onClick={() => rememberChapter(chapter.id)}
-              >
-                <span>Выбрать даты проживания</span>
-              </Link>
-            )}
-            {chapter.layout === "events" && (
-              // Full navigation is required because events is a separately mounted application.
-              // eslint-disable-next-line @next/next/no-html-link-for-pages
-              <a
-                className="seal book-events"
-                href="/meropriyatiya"
-                onClick={() => rememberChapter(chapter.id)}
-              >
-                Календарь
-              </a>
-            )}
+            <ChapterLinks chapter={chapter} onNavigate={() => rememberChapter(chapter.id)} />
           </>
         )}
         <nav className="folio-nav" aria-label="Страницы книги">
@@ -139,17 +101,7 @@ export function BookPage({
       </div>
       <div className="leaf recto-photo">
         {manifesto ? (
-          <figure className="manifesto-engraving">
-            <Image
-              src="/art/book/ancient-oak.webp"
-              alt="Гравюра векового дуба с раскидистой кроной и могучими корнями"
-              width={1150}
-              height={1150}
-              sizes="(max-width: 640px) 80vw, 36vw"
-            />
-            <span className="rule" aria-hidden="true" />
-            <blockquote>{chapter.quote}</blockquote>
-          </figure>
+          <ManifestoIllustration chapter={chapter} />
         ) : (
           <div
             className={`carving${chapter.image ? "" : " carving-empty"}`}
