@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { searchOverridesSchema } from "./search-schema";
 
 export const partnersPath = "/partnery";
 export const partnersTitle = "Партнёры";
@@ -55,6 +56,7 @@ const directionSchema = z.strictObject({
   partners: z.array(partnerSchema),
 });
 export const partnersSchema = z.strictObject({
+  seo: searchOverridesSchema,
   title: required(140, "Укажите SEO-заголовок."),
   description: required(320, "Укажите SEO-описание."),
   indexable: z.boolean(),
