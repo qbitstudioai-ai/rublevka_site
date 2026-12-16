@@ -1,0 +1,134 @@
+[
+  {
+    "width": 390,
+    "path": "/",
+    "different": 0,
+    "significant": 0
+  },
+  {
+    "width": 1440,
+    "path": "/",
+    "different": 0,
+    "significant": 0
+  },
+  {
+    "width": 390,
+    "path": "/prozhivanie",
+    "different": 0,
+    "significant": 0
+  },
+  {
+    "width": 1440,
+    "path": "/prozhivanie",
+    "different": 0,
+    "significant": 0
+  },
+  {
+    "width": 390,
+    "path": "/banketnye-zaly/large-hall",
+    "different": 0,
+    "significant": 0
+  },
+  {
+    "width": 1440,
+    "path": "/banketnye-zaly/large-hall",
+    "different": 0,
+    "significant": 0
+  },
+  {
+    "width": 1440,
+    "path": "/banya/steam-room",
+    "different": 0,
+    "significant": 0
+  },
+  {
+    "width": 390,
+    "path": "/banya/steam-room",
+    "different": 0,
+    "significant": 0
+  },
+  {
+    "width": 390,
+    "path": "/karta",
+    "different": 26,
+    "significant": 1
+  },
+  {
+    "width": 1440,
+    "path": "/karta",
+    "different": 0,
+    "significant": 0
+  },
+  {
+    "width": 390,
+    "path": "/partnery",
+    "different": 0,
+    "significant": 0
+  },
+  {
+    "width": 1440,
+    "path": "/partnery",
+    "different": 0,
+    "significant": 0
+  },
+  {
+    "width": 390,
+    "path": "/blog",
+    "different": 0,
+    "significant": 0
+  },
+  {
+    "width": 1440,
+    "path": "/blog",
+    "different": 12,
+    "significant": 1
+  },
+  {
+    "width": 390,
+    "path": "/meropriyatiya",
+    "different": 0,
+    "significant": 0
+  },
+  {
+    "width": 1440,
+    "path": "/meropriyatiya",
+    "different": 0,
+    "significant": 0
+  },
+  {
+    "width": 390,
+    "path": "/meropriyatiya/event/seo-future",
+    "different": 0,
+    "significant": 0
+  },
+  {
+    "width": 390,
+    "path": "/pravila",
+    "different": 0,
+    "significant": 0
+  },
+  {
+    "width": 1440,
+    "path": "/meropriyatiya/event/seo-future",
+    "different": 0,
+    "significant": 0
+  },
+  {
+    "width": 390,
+    "path": "/privacy-policy",
+    "different": 0,
+    "significant": 0
+  },
+  {
+    "width": 1440,
+    "path": "/pravila",
+    "different": 103,
+    "significant": 0
+  },
+  {
+    "width": 1440,
+    "path": "/privacy-policy",
+    "different": 0,
+    "significant": 0
+  }
+]

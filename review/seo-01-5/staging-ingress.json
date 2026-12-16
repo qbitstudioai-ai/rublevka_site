@@ -1,0 +1,162 @@
+[
+  {
+    "path": "/",
+    "status": 200,
+    "tag": "noindex, nofollow, noarchive, noindex, nofollow, noarchive"
+  },
+  {
+    "path": "/prozhivanie",
+    "status": 200,
+    "tag": "noindex, nofollow, noarchive, noindex, nofollow, noarchive"
+  },
+  {
+    "path": "/prozhivanie/room",
+    "status": 200,
+    "tag": "noindex, nofollow, noarchive, noindex, nofollow, noarchive"
+  },
+  {
+    "path": "/prozhivanie/cottage",
+    "status": 200,
+    "tag": "noindex, nofollow, noarchive, noindex, nofollow, noarchive"
+  },
+  {
+    "path": "/prozhivanie/bedrooms",
+    "status": 200,
+    "tag": "noindex, nofollow, noarchive, noindex, nofollow, noarchive"
+  },
+  {
+    "path": "/prozhivanie/family",
+    "status": 200,
+    "tag": "noindex, nofollow, noarchive, noindex, nofollow, noarchive"
+  },
+  {
+    "path": "/prozhivanie/modular",
+    "status": 200,
+    "tag": "noindex, nofollow, noarchive, noindex, nofollow, noarchive"
+  },
+  {
+    "path": "/prozhivanie/dom-banya",
+    "status": 200,
+    "tag": "noindex, nofollow, noarchive, noindex, nofollow, noarchive"
+  },
+  {
+    "path": "/besedki",
+    "status": 200,
+    "tag": "noindex, nofollow, noarchive, noindex, nofollow, noarchive"
+  },
+  {
+    "path": "/banketnye-zaly",
+    "status": 200,
+    "tag": "noindex, nofollow, noarchive, noindex, nofollow, noarchive"
+  },
+  {
+    "path": "/banketnye-zaly/large-hall",
+    "status": 200,
+    "tag": "noindex, nofollow, noarchive, noindex, nofollow, noarchive"
+  },
+  {
+    "path": "/banketnye-zaly/small-hall",
+    "status": 200,
+    "tag": "noindex, nofollow, noarchive, noindex, nofollow, noarchive"
+  },
+  {
+    "path": "/banya",
+    "status": 200,
+    "tag": "noindex, nofollow, noarchive, noindex, nofollow, noarchive"
+  },
+  {
+    "path": "/banya/steam-room",
+    "status": 200,
+    "tag": "noindex, nofollow, noarchive, noindex, nofollow, noarchive"
+  },
+  {
+    "path": "/banya/house-and-yard",
+    "status": 200,
+    "tag": "noindex, nofollow, noarchive, noindex, nofollow, noarchive"
+  },
+  {
+    "path": "/uslugi",
+    "status": 200,
+    "tag": "noindex, nofollow, noarchive, noindex, nofollow, noarchive"
+  },
+  {
+    "path": "/galereya",
+    "status": 200,
+    "tag": "noindex, nofollow, noarchive, noindex, nofollow, noarchive"
+  },
+  {
+    "path": "/kontakty",
+    "status": 200,
+    "tag": "noindex, nofollow, noarchive, noindex, nofollow, noarchive"
+  },
+  {
+    "path": "/karta",
+    "status": 200,
+    "tag": "noindex, nofollow, noarchive, noindex, nofollow, noarchive"
+  },
+  {
+    "path": "/partnery",
+    "status": 200,
+    "tag": "noindex, nofollow, noarchive, noindex, nofollow, noarchive"
+  },
+  {
+    "path": "/blog",
+    "status": 200,
+    "tag": "noindex, nofollow, noarchive, noindex, nofollow, noarchive"
+  },
+  {
+    "path": "/blog/zagolovok-zapisi",
+    "status": 200,
+    "tag": "noindex, nofollow, noarchive, noindex, nofollow, noarchive"
+  },
+  {
+    "path": "/pravila",
+    "status": 200,
+    "tag": "noindex, nofollow, noarchive, noindex, nofollow, noarchive"
+  },
+  {
+    "path": "/meropriyatiya",
+    "status": 200,
+    "tag": "noindex, nofollow, noarchive"
+  },
+  {
+    "path": "/meropriyatiya/event/festival-bannogo-iskusstva",
+    "status": 200,
+    "tag": "noindex, nofollow, noarchive"
+  },
+  {
+    "path": "/meropriyatiya/event/lipovaya-svadba-v-stile-90-kh",
+    "status": 200,
+    "tag": "noindex, nofollow, noarchive"
+  },
+  {
+    "path": "/meropriyatiya/event/muzykalnoe-loto",
+    "status": 200,
+    "tag": "noindex, nofollow, noarchive"
+  },
+  {
+    "path": "/meropriyatiya/event/novogodnyaya-noch",
+    "status": 200,
+    "tag": "noindex, nofollow, noarchive"
+  },
+  {
+    "path": "/meropriyatiya/event/prednovogodnie-prazdniki-dlya-shkolnikov",
+    "status": 200,
+    "tag": "noindex, nofollow, noarchive"
+  },
+  {
+    "path": "/miniapp/meropriyatiya",
+    "status": 200,
+    "tag": "noindex, nofollow, noarchive, noindex, nofollow"
+  },
+  {
+    "path": "/robots.txt",
+    "status": 200,
+    "tag": "noindex, nofollow, noarchive"
+  },
+  {
+    "path": "/sitemap.xml",
+    "status": 200,
+    "tag": "noindex, nofollow, noarchive, noindex, nofollow, noarchive"
+  }
+]

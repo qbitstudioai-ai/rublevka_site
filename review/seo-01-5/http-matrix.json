@@ -1,0 +1,557 @@
+{
+  "staging": {
+    "routes": [
+      {
+        "path": "/",
+        "status": 200,
+        "title": "Загородный комплекс в дубовом лесу — Рублевка",
+        "description": "Загородный отдых в дубовой роще под Волгоградом. Дома, беседки, два банкетных зала и баня в Краснослободске — фотографии и контакты «Рублевки».",
+        "canonical": "https://rublevka.allqbit.ru",
+        "robots": "noindex, nofollow",
+        "header": "noindex, nofollow, noarchive"
+      },
+      {
+        "path": "/prozhivanie",
+        "status": 200,
+        "title": "Дома и номера для отдыха под Волгоградом — Рублевка",
+        "description": "Выберите номер в срубе, отдельный коттедж или семейный дом в Краснослободске. Планировки и телефон администратора «Рублевки».",
+        "canonical": "https://rublevka.allqbit.ru/prozhivanie",
+        "robots": "noindex, nofollow",
+        "header": "noindex, nofollow, noarchive"
+      },
+      {
+        "path": "/prozhivanie/room",
+        "status": 200,
+        "title": "Номер в срубе — Рублевка",
+        "description": "В деревянном корпусе четыре номера. В каждом есть двуспальная кровать, кухонный уголок и душ.",
+        "canonical": "https://rublevka.allqbit.ru/prozhivanie/room",
+        "robots": "noindex, nofollow",
+        "header": "noindex, nofollow, noarchive"
+      },
+      {
+        "path": "/prozhivanie/cottage",
+        "status": 200,
+        "title": "Отдельный коттедж — Рублевка",
+        "description": "Спальня и собственная кухня. Возле дома можно собраться в беседке у мангала.",
+        "canonical": "https://rublevka.allqbit.ru/prozhivanie/cottage",
+        "robots": "noindex, nofollow",
+        "header": "noindex, nofollow, noarchive"
+      },
+      {
+        "path": "/prozhivanie/bedrooms",
+        "status": 200,
+        "title": "Дом с двумя спальнями — Рублевка",
+        "description": "В обеих спальнях двуспальные кровати. За общим столом на кухне поместится вся семья.",
+        "canonical": "https://rublevka.allqbit.ru/prozhivanie/bedrooms",
+        "robots": "noindex, nofollow",
+        "header": "noindex, nofollow, noarchive"
+      },
+      {
+        "path": "/prozhivanie/family",
+        "status": 200,
+        "title": "Семейный дом — Рублевка",
+        "description": "Две спальни и балкон наверху, кухня и гостиная на первом этаже.",
+        "canonical": "https://rublevka.allqbit.ru/prozhivanie/family",
+        "robots": "noindex, nofollow",
+        "header": "noindex, nofollow, noarchive"
+      },
+      {
+        "path": "/prozhivanie/modular",
+        "status": 200,
+        "title": "Модульный дом — Рублевка",
+        "description": "Описание синтетической карточки для проверки метаданных.",
+        "canonical": "https://rublevka.allqbit.ru/prozhivanie/modular",
+        "robots": "noindex, nofollow",
+        "header": "noindex, nofollow, noarchive"
+      },
+      {
+        "path": "/prozhivanie/dom-banya",
+        "status": 200,
+        "title": "Дом-баня — Рублевка",
+        "description": "Описание синтетической карточки для проверки метаданных.",
+        "canonical": "https://rublevka.allqbit.ru/prozhivanie/dom-banya",
+        "robots": "noindex, nofollow",
+        "header": "noindex, nofollow, noarchive"
+      },
+      {
+        "path": "/besedki",
+        "status": 200,
+        "title": "Аренда беседок под Волгоградом — Рублевка",
+        "description": "Три беседки для компаний до 20, 25 и 45 человек на территории «Рублевки». Сравните вместимость и узнайте условия аренды.",
+        "canonical": "https://rublevka.allqbit.ru/besedki",
+        "robots": "noindex, nofollow",
+        "header": "noindex, nofollow, noarchive"
+      },
+      {
+        "path": "/banketnye-zaly",
+        "status": 200,
+        "title": "Два банкетных зала для праздника под Волгоградом — Рублевка",
+        "description": "Большой зал до 120 гостей и малый до 60 в Краснослободске. Сравните площадки для свадьбы, фуршета или семейного праздника.",
+        "canonical": "https://rublevka.allqbit.ru/banketnye-zaly",
+        "robots": "noindex, nofollow",
+        "header": "noindex, nofollow, noarchive"
+      },
+      {
+        "path": "/banketnye-zaly/large-hall",
+        "status": 200,
+        "title": "Большой зал — Рублевка",
+        "description": "Подиум можно отвести для молодожёнов, ведущего или музыкантов.",
+        "canonical": "https://rublevka.allqbit.ru/banketnye-zaly/large-hall",
+        "robots": "noindex, nofollow",
+        "header": "noindex, nofollow, noarchive"
+      },
+      {
+        "path": "/banketnye-zaly/small-hall",
+        "status": 200,
+        "title": "Малый зал — Рублевка",
+        "description": "Есть проектор и своя беседка для фуршета или выездной регистрации.",
+        "canonical": "https://rublevka.allqbit.ru/banketnye-zaly/small-hall",
+        "robots": "noindex, nofollow",
+        "header": "noindex, nofollow, noarchive"
+      },
+      {
+        "path": "/banya",
+        "status": 200,
+        "title": "Баня на дровах в Краснослободске под Волгоградом — Рублевка",
+        "description": "Двухэтажный сруб с парной, купелью и местом для отдыха на территории «Рублевки». Контакты для уточнения растопки и даты.",
+        "canonical": "https://rublevka.allqbit.ru/banya",
+        "robots": "noindex, nofollow",
+        "header": "noindex, nofollow, noarchive"
+      },
+      {
+        "path": "/banya/steam-room",
+        "status": 200,
+        "title": "Парная и купель — Рублевка",
+        "description": "Парную топят дровами. Время растопки удобно согласовать при звонке.",
+        "canonical": "https://rublevka.allqbit.ru/banya/steam-room",
+        "robots": "noindex, nofollow",
+        "header": "noindex, nofollow, noarchive"
+      },
+      {
+        "path": "/banya/house-and-yard",
+        "status": 200,
+        "title": "Дом и двор — Рублевка",
+        "description": "Наверху расположены две спальни, на огороженном участке — столы и место для мангала.",
+        "canonical": "https://rublevka.allqbit.ru/banya/house-and-yard",
+        "robots": "noindex, nofollow",
+        "header": "noindex, nofollow, noarchive"
+      },
+      {
+        "path": "/uslugi",
+        "status": 200,
+        "title": "Бассейн, спорт и отдых на территории турбазы под Волгоградом — Рублевка",
+        "description": "Узнайте, чем заняться в «Рублевке»: бассейн, детская площадка, волейбол и настольный теннис. Условия посещения уточнит администратор.",
+        "canonical": "https://rublevka.allqbit.ru/uslugi",
+        "robots": "noindex, nofollow",
+        "header": "noindex, nofollow, noarchive"
+      },
+      {
+        "path": "/galereya",
+        "status": 200,
+        "title": "Фотографии домов, залов и дубовой рощи «Рублевки»",
+        "description": "Посмотрите фотографии загородного комплекса в Волгоградской области: жилой сруб, беседки, баня, банкетный зал и прогулочные дорожки.",
+        "canonical": "https://rublevka.allqbit.ru/galereya",
+        "robots": "noindex, nofollow",
+        "header": "noindex, nofollow, noarchive"
+      },
+      {
+        "path": "/kontakty",
+        "status": 200,
+        "title": "Контакты и маршрут до «Рублевки» в Краснослободске",
+        "description": "Адрес турбазы «Рублевка» в Краснослободске, координаты для навигатора, телефон и электронная почта администратора.",
+        "canonical": "https://rublevka.allqbit.ru/kontakty",
+        "robots": "noindex, nofollow",
+        "header": "noindex, nofollow, noarchive"
+      },
+      {
+        "path": "/karta",
+        "status": 200,
+        "title": "Карта комплекса — Рублевка",
+        "description": "Интерактивная карта Рублевки. Найдите дома, беседки, банкетные залы, бассейны и другие объекты на территории комплекса.",
+        "canonical": "https://rublevka.allqbit.ru/karta",
+        "robots": "noindex, nofollow",
+        "header": "noindex, nofollow, noarchive"
+      },
+      {
+        "path": "/partnery",
+        "status": 200,
+        "title": "Партнёры Рублевки — специалисты для мероприятий",
+        "description": "Партнёры загородного комплекса «Рублевка» для свадеб, банкетов, корпоративов и семейных торжеств.",
+        "canonical": "https://rublevka.allqbit.ru/partnery",
+        "robots": "noindex, nofollow",
+        "header": "noindex, nofollow, noarchive"
+      },
+      {
+        "path": "/blog",
+        "status": 200,
+        "title": "Записки Хозяйки — Рублевка",
+        "description": "Личный дневник о жизни среди дубов, маленьких радостях и больших событиях на Рублевке.",
+        "canonical": "https://rublevka.allqbit.ru/blog",
+        "robots": "noindex, nofollow",
+        "header": "noindex, nofollow, noarchive"
+      },
+      {
+        "path": "/blog/seo-fixture-note",
+        "status": 200,
+        "title": "SEO fixture note — Рублевка",
+        "description": "Первый текст вымышленной записки.",
+        "canonical": "https://rublevka.allqbit.ru/blog/seo-fixture-note",
+        "robots": "noindex, nofollow",
+        "header": "noindex, nofollow, noarchive"
+      },
+      {
+        "path": "/pravila",
+        "status": 200,
+        "title": "Правила посещения и проживания — Рублевка",
+        "description": "Правила для гостей загородного комплекса «Рублевка».",
+        "canonical": "https://rublevka.allqbit.ru/pravila",
+        "robots": "noindex, nofollow",
+        "header": "noindex, nofollow, noarchive"
+      },
+      {
+        "path": "/meropriyatiya",
+        "status": 200,
+        "title": "Индивидуальная афиша — Рублевка",
+        "description": "Ближайшие мероприятия загородного комплекса «Рублевка»: выберите мероприятие и зарегистрируйтесь.",
+        "canonical": "https://rublevka.allqbit.ru/meropriyatiya",
+        "robots": "noindex, nofollow",
+        "header": null
+      },
+      {
+        "path": "/meropriyatiya/event/seo-future",
+        "status": 200,
+        "title": "Индивидуальное событие — Рублевка",
+        "description": "Синтетические данные",
+        "canonical": "https://rublevka.allqbit.ru/meropriyatiya/event/seo-future",
+        "robots": "noindex, nofollow",
+        "header": null
+      },
+      {
+        "path": "/meropriyatiya/event/seo-completed",
+        "status": 200,
+        "title": "seo-completed — Рублевка",
+        "description": "Синтетические данные",
+        "canonical": "https://rublevka.allqbit.ru/meropriyatiya/event/seo-completed",
+        "robots": "noindex, nofollow",
+        "header": null
+      },
+      {
+        "path": "/privacy-policy",
+        "status": 200,
+        "title": "Политика конфиденциальности — Рублевка",
+        "description": "Политика загородного комплекса «Рублевка» в отношении обработки персональных данных.",
+        "canonical": "https://rublevka.allqbit.ru/privacy-policy",
+        "robots": "noindex, follow",
+        "header": "noindex, nofollow, noarchive"
+      },
+      {
+        "path": "/bronirovanie",
+        "status": 200,
+        "title": "Выбор дат проживания — Рублевка",
+        "description": "Подберите даты, состав гостей и тип размещения для обращения к администратору Рублевки.",
+        "canonical": "https://rublevka.allqbit.ru/bronirovanie",
+        "robots": "noindex, nofollow",
+        "header": "noindex, nofollow, noarchive"
+      },
+      {
+        "path": "/miniapp/meropriyatiya",
+        "status": 200,
+        "title": "Афиша — Рублевка в Telegram",
+        "description": "Загородный комплекс для тихого отдыха и мероприятий в Волгоградской области.",
+        "robots": "noindex, nofollow",
+        "header": "noindex, nofollow"
+      }
+    ],
+    "urls": [],
+    "robots": "User-Agent: *\nDisallow: /\n\n"
+  },
+  "public": {
+    "routes": [
+      {
+        "path": "/",
+        "status": 200,
+        "title": "Загородный комплекс в дубовом лесу — Рублевка",
+        "description": "Загородный отдых в дубовой роще под Волгоградом. Дома, беседки, два банкетных зала и баня в Краснослободске — фотографии и контакты «Рублевки».",
+        "canonical": "https://rublevka-launch.example",
+        "robots": "index, follow",
+        "header": null
+      },
+      {
+        "path": "/prozhivanie",
+        "status": 200,
+        "title": "Дома и номера для отдыха под Волгоградом — Рублевка",
+        "description": "Выберите номер в срубе, отдельный коттедж или семейный дом в Краснослободске. Планировки и телефон администратора «Рублевки».",
+        "canonical": "https://rublevka-launch.example/prozhivanie",
+        "robots": "index, follow",
+        "header": null
+      },
+      {
+        "path": "/prozhivanie/room",
+        "status": 200,
+        "title": "Номер в срубе — Рублевка",
+        "description": "В деревянном корпусе четыре номера. В каждом есть двуспальная кровать, кухонный уголок и душ.",
+        "canonical": "https://rublevka-launch.example/prozhivanie/room",
+        "robots": "index, follow",
+        "header": null
+      },
+      {
+        "path": "/prozhivanie/cottage",
+        "status": 200,
+        "title": "Отдельный коттедж — Рублевка",
+        "description": "Спальня и собственная кухня. Возле дома можно собраться в беседке у мангала.",
+        "canonical": "https://rublevka-launch.example/prozhivanie/cottage",
+        "robots": "index, follow",
+        "header": null
+      },
+      {
+        "path": "/prozhivanie/bedrooms",
+        "status": 200,
+        "title": "Дом с двумя спальнями — Рублевка",
+        "description": "В обеих спальнях двуспальные кровати. За общим столом на кухне поместится вся семья.",
+        "canonical": "https://rublevka-launch.example/prozhivanie/bedrooms",
+        "robots": "index, follow",
+        "header": null
+      },
+      {
+        "path": "/prozhivanie/family",
+        "status": 200,
+        "title": "Семейный дом — Рублевка",
+        "description": "Две спальни и балкон наверху, кухня и гостиная на первом этаже.",
+        "canonical": "https://rublevka-launch.example/prozhivanie/family",
+        "robots": "index, follow",
+        "header": null
+      },
+      {
+        "path": "/prozhivanie/modular",
+        "status": 200,
+        "title": "Модульный дом — Рублевка",
+        "description": "Описание синтетической карточки для проверки метаданных.",
+        "canonical": "https://rublevka-launch.example/prozhivanie/modular",
+        "robots": "index, follow",
+        "header": null
+      },
+      {
+        "path": "/prozhivanie/dom-banya",
+        "status": 200,
+        "title": "Дом-баня — Рублевка",
+        "description": "Описание синтетической карточки для проверки метаданных.",
+        "canonical": "https://rublevka-launch.example/prozhivanie/dom-banya",
+        "robots": "index, follow",
+        "header": null
+      },
+      {
+        "path": "/besedki",
+        "status": 200,
+        "title": "Аренда беседок под Волгоградом — Рублевка",
+        "description": "Три беседки для компаний до 20, 25 и 45 человек на территории «Рублевки». Сравните вместимость и узнайте условия аренды.",
+        "canonical": "https://rublevka-launch.example/besedki",
+        "robots": "index, follow",
+        "header": null
+      },
+      {
+        "path": "/banketnye-zaly",
+        "status": 200,
+        "title": "Два банкетных зала для праздника под Волгоградом — Рублевка",
+        "description": "Большой зал до 120 гостей и малый до 60 в Краснослободске. Сравните площадки для свадьбы, фуршета или семейного праздника.",
+        "canonical": "https://rublevka-launch.example/banketnye-zaly",
+        "robots": "index, follow",
+        "header": null
+      },
+      {
+        "path": "/banketnye-zaly/large-hall",
+        "status": 200,
+        "title": "Большой зал — Рублевка",
+        "description": "Подиум можно отвести для молодожёнов, ведущего или музыкантов.",
+        "canonical": "https://rublevka-launch.example/banketnye-zaly/large-hall",
+        "robots": "noindex, follow",
+        "header": null
+      },
+      {
+        "path": "/banketnye-zaly/small-hall",
+        "status": 200,
+        "title": "Малый зал — Рублевка",
+        "description": "Есть проектор и своя беседка для фуршета или выездной регистрации.",
+        "canonical": "https://rublevka-launch.example/banketnye-zaly/small-hall",
+        "robots": "index, follow",
+        "header": null
+      },
+      {
+        "path": "/banya",
+        "status": 200,
+        "title": "Баня на дровах в Краснослободске под Волгоградом — Рублевка",
+        "description": "Двухэтажный сруб с парной, купелью и местом для отдыха на территории «Рублевки». Контакты для уточнения растопки и даты.",
+        "canonical": "https://rublevka-launch.example/banya",
+        "robots": "index, follow",
+        "header": null
+      },
+      {
+        "path": "/banya/steam-room",
+        "status": 200,
+        "title": "Парная и купель — Рублевка",
+        "description": "Парную топят дровами. Время растопки удобно согласовать при звонке.",
+        "canonical": "https://rublevka-launch.example/banya/steam-room",
+        "robots": "index, follow",
+        "header": null
+      },
+      {
+        "path": "/banya/house-and-yard",
+        "status": 200,
+        "title": "Дом и двор — Рублевка",
+        "description": "Наверху расположены две спальни, на огороженном участке — столы и место для мангала.",
+        "canonical": "https://rublevka-launch.example/banya/house-and-yard",
+        "robots": "index, follow",
+        "header": null
+      },
+      {
+        "path": "/uslugi",
+        "status": 200,
+        "title": "Бассейн, спорт и отдых на территории турбазы под Волгоградом — Рублевка",
+        "description": "Узнайте, чем заняться в «Рублевке»: бассейн, детская площадка, волейбол и настольный теннис. Условия посещения уточнит администратор.",
+        "canonical": "https://rublevka-launch.example/uslugi",
+        "robots": "index, follow",
+        "header": null
+      },
+      {
+        "path": "/galereya",
+        "status": 200,
+        "title": "Фотографии домов, залов и дубовой рощи «Рублевки»",
+        "description": "Посмотрите фотографии загородного комплекса в Волгоградской области: жилой сруб, беседки, баня, банкетный зал и прогулочные дорожки.",
+        "canonical": "https://rublevka-launch.example/galereya",
+        "robots": "index, follow",
+        "header": null
+      },
+      {
+        "path": "/kontakty",
+        "status": 200,
+        "title": "Контакты и маршрут до «Рублевки» в Краснослободске",
+        "description": "Адрес турбазы «Рублевка» в Краснослободске, координаты для навигатора, телефон и электронная почта администратора.",
+        "canonical": "https://rublevka-launch.example/kontakty",
+        "robots": "index, follow",
+        "header": null
+      },
+      {
+        "path": "/karta",
+        "status": 200,
+        "title": "Карта комплекса — Рублевка",
+        "description": "Интерактивная карта Рублевки. Найдите дома, беседки, банкетные залы, бассейны и другие объекты на территории комплекса.",
+        "canonical": "https://rublevka-launch.example/karta",
+        "robots": "noindex, follow",
+        "header": null
+      },
+      {
+        "path": "/partnery",
+        "status": 200,
+        "title": "Партнёры Рублевки — специалисты для мероприятий",
+        "description": "Партнёры загородного комплекса «Рублевка» для свадеб, банкетов, корпоративов и семейных торжеств.",
+        "canonical": "https://rublevka-launch.example/partnery",
+        "robots": "index, follow",
+        "header": null
+      },
+      {
+        "path": "/blog",
+        "status": 200,
+        "title": "Записки Хозяйки — Рублевка",
+        "description": "Личный дневник о жизни среди дубов, маленьких радостях и больших событиях на Рублевке.",
+        "canonical": "https://rublevka-launch.example/blog",
+        "robots": "index, follow",
+        "header": null
+      },
+      {
+        "path": "/blog/seo-fixture-note",
+        "status": 200,
+        "title": "SEO fixture note — Рублевка",
+        "description": "Первый текст вымышленной записки.",
+        "canonical": "https://rublevka-launch.example/blog/seo-fixture-note",
+        "robots": "index, follow",
+        "header": null
+      },
+      {
+        "path": "/pravila",
+        "status": 200,
+        "title": "Правила посещения и проживания — Рублевка",
+        "description": "Правила для гостей загородного комплекса «Рублевка».",
+        "canonical": "https://rublevka-launch.example/pravila",
+        "robots": "index, follow",
+        "header": null
+      },
+      {
+        "path": "/meropriyatiya",
+        "status": 200,
+        "title": "Индивидуальная афиша — Рублевка",
+        "description": "Ближайшие мероприятия загородного комплекса «Рублевка»: выберите мероприятие и зарегистрируйтесь.",
+        "canonical": "https://rublevka-launch.example/meropriyatiya",
+        "robots": "noindex, follow",
+        "header": null
+      },
+      {
+        "path": "/meropriyatiya/event/seo-future",
+        "status": 200,
+        "title": "Индивидуальное событие — Рублевка",
+        "description": "Синтетические данные",
+        "canonical": "https://rublevka-launch.example/meropriyatiya/event/seo-future",
+        "robots": "noindex, follow",
+        "header": null
+      },
+      {
+        "path": "/meropriyatiya/event/seo-completed",
+        "status": 200,
+        "title": "seo-completed — Рублевка",
+        "description": "Синтетические данные",
+        "canonical": "https://rublevka-launch.example/meropriyatiya/event/seo-completed",
+        "robots": "index, follow",
+        "header": null
+      },
+      {
+        "path": "/privacy-policy",
+        "status": 200,
+        "title": "Политика конфиденциальности — Рублевка",
+        "description": "Политика загородного комплекса «Рублевка» в отношении обработки персональных данных.",
+        "canonical": "https://rublevka-launch.example/privacy-policy",
+        "robots": "noindex, follow",
+        "header": null
+      },
+      {
+        "path": "/bronirovanie",
+        "status": 200,
+        "title": "Выбор дат проживания — Рублевка",
+        "description": "Подберите даты, состав гостей и тип размещения для обращения к администратору Рублевки.",
+        "canonical": "https://rublevka-launch.example/bronirovanie",
+        "robots": "noindex, nofollow",
+        "header": null
+      },
+      {
+        "path": "/miniapp/meropriyatiya",
+        "status": 200,
+        "title": "Афиша — Рублевка в Telegram",
+        "description": "Загородный комплекс для тихого отдыха и мероприятий в Волгоградской области.",
+        "robots": "noindex, nofollow",
+        "header": "noindex, nofollow"
+      }
+    ],
+    "urls": [
+      "https://rublevka-launch.example/meropriyatiya/event/seo-completed",
+      "https://rublevka-launch.example/blog",
+      "https://rublevka-launch.example/blog/seo-fixture-note",
+      "https://rublevka-launch.example/partnery",
+      "https://rublevka-launch.example/pravila",
+      "https://rublevka-launch.example",
+      "https://rublevka-launch.example/prozhivanie",
+      "https://rublevka-launch.example/besedki",
+      "https://rublevka-launch.example/banketnye-zaly",
+      "https://rublevka-launch.example/banya",
+      "https://rublevka-launch.example/uslugi",
+      "https://rublevka-launch.example/galereya",
+      "https://rublevka-launch.example/kontakty",
+      "https://rublevka-launch.example/prozhivanie/room",
+      "https://rublevka-launch.example/prozhivanie/cottage",
+      "https://rublevka-launch.example/prozhivanie/bedrooms",
+      "https://rublevka-launch.example/prozhivanie/family",
+      "https://rublevka-launch.example/prozhivanie/modular",
+      "https://rublevka-launch.example/prozhivanie/dom-banya",
+      "https://rublevka-launch.example/banketnye-zaly/small-hall",
+      "https://rublevka-launch.example/banya/steam-room",
+      "https://rublevka-launch.example/banya/house-and-yard"
+    ],
+    "robots": "User-Agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\nDisallow: /meropriyatiya/admin/\nDisallow: /meropriyatiya/api/\n\nSitemap: https://rublevka-launch.example/sitemap.xml\n"
+  }
+}
