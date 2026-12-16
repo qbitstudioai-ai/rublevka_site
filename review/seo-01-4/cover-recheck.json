@@ -1,0 +1,110 @@
+[
+  {
+    "mode": "default",
+    "season": "spring",
+    "baseRepeat": {
+      "mean": 0,
+      "large": 0,
+      "max": 0
+    },
+    "candidateRepeat": {
+      "mean": 0,
+      "large": 0,
+      "max": 0
+    },
+    "comparison": {
+      "mean": 1.0347530864197532,
+      "large": 313,
+      "max": 34
+    },
+    "computedDifferences": [
+      [
+        ".book-front-cover",
+        2,
+        "url(\"http://127.0.0.1:39913/art/seasons/spring/book-cover.webp\")",
+        "url(\"http://127.0.0.1:39911/art/seasons/spring/book-cover.webp\")"
+      ]
+    ]
+  },
+  {
+    "mode": "default",
+    "season": "summer",
+    "baseRepeat": {
+      "mean": 0,
+      "large": 0,
+      "max": 0
+    },
+    "candidateRepeat": {
+      "mean": 0,
+      "large": 0,
+      "max": 0
+    },
+    "comparison": {
+      "mean": 0,
+      "large": 0,
+      "max": 0
+    },
+    "computedDifferences": [
+      [
+        ".book-front-cover",
+        2,
+        "url(\"http://127.0.0.1:39913/art/seasons/summer/book-cover.webp\")",
+        "url(\"http://127.0.0.1:39911/art/seasons/summer/book-cover.webp\")"
+      ]
+    ]
+  },
+  {
+    "mode": "software",
+    "season": "spring",
+    "baseRepeat": {
+      "mean": 0,
+      "large": 0,
+      "max": 0
+    },
+    "candidateRepeat": {
+      "mean": 0,
+      "large": 0,
+      "max": 0
+    },
+    "comparison": {
+      "mean": 0,
+      "large": 0,
+      "max": 0
+    },
+    "computedDifferences": [
+      [
+        ".book-front-cover",
+        2,
+        "url(\"http://127.0.0.1:39913/art/seasons/spring/book-cover.webp\")",
+        "url(\"http://127.0.0.1:39911/art/seasons/spring/book-cover.webp\")"
+      ]
+    ]
+  },
+  {
+    "mode": "software",
+    "season": "summer",
+    "baseRepeat": {
+      "mean": 0,
+      "large": 0,
+      "max": 0
+    },
+    "candidateRepeat": {
+      "mean": 0,
+      "large": 0,
+      "max": 0
+    },
+    "comparison": {
+      "mean": 0,
+      "large": 0,
+      "max": 0
+    },
+    "computedDifferences": [
+      [
+        ".book-front-cover",
+        2,
+        "url(\"http://127.0.0.1:39913/art/seasons/summer/book-cover.webp\")",
+        "url(\"http://127.0.0.1:39911/art/seasons/summer/book-cover.webp\")"
+      ]
+    ]
+  }
+]

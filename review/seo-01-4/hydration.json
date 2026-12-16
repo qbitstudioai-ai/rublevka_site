@@ -1,0 +1,38 @@
+[
+  {
+    "width": 1440,
+    "before": [
+      517.84375,
+      271.40625,
+      404.296875,
+      87.84375
+    ],
+    "afterEqual": true,
+    "scriptsDeferred": 4,
+    "opened": true
+  },
+  {
+    "width": 390,
+    "before": [
+      66.734375,
+      231.109375,
+      256.5,
+      55.71875
+    ],
+    "afterEqual": true,
+    "scriptsDeferred": 4,
+    "opened": true
+  },
+  {
+    "width": 320,
+    "before": [
+      54.765625,
+      213.6875,
+      210.46875,
+      45.71875
+    ],
+    "afterEqual": true,
+    "scriptsDeferred": 4,
+    "opened": true
+  }
+]

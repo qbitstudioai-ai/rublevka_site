@@ -1,0 +1,2050 @@
+{
+  "base": {
+    "/": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Рублевка"
+        ],
+        [
+          "h2",
+          "Мероприятия"
+        ],
+        [
+          "h2",
+          "Место, где вас ждут"
+        ],
+        [
+          "h2",
+          "Тишина, которую хочется сохранить"
+        ],
+        [
+          "h2",
+          "Что такое загородный комплекс «РУБЛЕВКА»?"
+        ]
+      ]
+    },
+    "/banketnye-zaly": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banketnye-zaly/large-hall",
+        "/banketnye-zaly/small-hall",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Банкетные залы"
+        ],
+        [
+          "h2",
+          "Две площадки для праздника"
+        ],
+        [
+          "h3",
+          "Большой зал"
+        ],
+        [
+          "h3",
+          "Малый зал"
+        ]
+      ]
+    },
+    "/banketnye-zaly/large-hall": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Большой зал"
+        ],
+        [
+          "h2",
+          "Основные характеристики"
+        ],
+        [
+          "h2",
+          "Описание"
+        ]
+      ]
+    },
+    "/banketnye-zaly/small-hall": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Малый зал"
+        ],
+        [
+          "h2",
+          "Основные характеристики"
+        ],
+        [
+          "h2",
+          "Описание"
+        ]
+      ]
+    },
+    "/banya": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/banya/house-and-yard",
+        "/banya/steam-room",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Банный комплекс"
+        ],
+        [
+          "h2",
+          "Как устроен комплекс"
+        ],
+        [
+          "h3",
+          "Парная и купель"
+        ],
+        [
+          "h3",
+          "Дом и двор"
+        ]
+      ]
+    },
+    "/banya/house-and-yard": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Дом и двор"
+        ],
+        [
+          "h2",
+          "Основные характеристики"
+        ],
+        [
+          "h2",
+          "Описание"
+        ]
+      ]
+    },
+    "/banya/steam-room": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Парная и купель"
+        ],
+        [
+          "h2",
+          "Основные характеристики"
+        ],
+        [
+          "h2",
+          "Описание"
+        ]
+      ]
+    },
+    "/besedki": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Беседки среди дубов"
+        ],
+        [
+          "h2",
+          "Какую беседку выбрать"
+        ],
+        [
+          "h3",
+          "Оранжевая"
+        ],
+        [
+          "h3",
+          "Зелёная"
+        ],
+        [
+          "h3",
+          "Бежевая"
+        ]
+      ]
+    },
+    "/blog": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/blog/excluded-seo-note",
+        "/blog/seo-fixture-note",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "За­пис­ки Хо­зяй­ки"
+        ],
+        [
+          "h2",
+          "Excluded SEO note"
+        ],
+        [
+          "h2",
+          "SEO fixture note"
+        ]
+      ]
+    },
+    "/blog/excluded-seo-note": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/blog/seo-fixture-note",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Excluded SEO note"
+        ]
+      ]
+    },
+    "/blog/seo-fixture-note": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/blog/excluded-seo-note",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "SEO fixture note"
+        ]
+      ]
+    },
+    "/bronirovanie": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Выбрать даты"
+        ],
+        [
+          "h2",
+          "Параметры поездки"
+        ],
+        [
+          "h2",
+          "Ваша поездка"
+        ]
+      ]
+    },
+    "/galereya": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Галерея Рублевки"
+        ],
+        [
+          "h2",
+          "Фотографии комплекса"
+        ]
+      ]
+    },
+    "/karta": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Карта комплекса"
+        ]
+      ]
+    },
+    "/kontakty": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/pravila",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Дорога на Рублевку"
+        ],
+        [
+          "h2",
+          "Как нас найти"
+        ],
+        [
+          "h2",
+          "Связаться с администратором"
+        ]
+      ]
+    },
+    "/meropriyatiya": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/meropriyatiya/event/seo-future",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Регистрация участниковБлижайшие мероприятия"
+        ],
+        [
+          "h2",
+          "seo-future"
+        ],
+        [
+          "h2",
+          "Выбирайте удобное для Вас сообщество"
+        ]
+      ]
+    },
+    "/meropriyatiya/event/seo-completed": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Регистрация закрыта«seo-completed»"
+        ],
+        [
+          "h2",
+          "Мероприятие уже прошло"
+        ],
+        [
+          "h2",
+          "Выбирайте удобное для Вас сообщество"
+        ]
+      ]
+    },
+    "/meropriyatiya/event/seo-future": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Регистрация участников«seo-future»"
+        ],
+        [
+          "h2",
+          "Данные участника"
+        ],
+        [
+          "h2",
+          "Завершите регистрацию"
+        ],
+        [
+          "h2",
+          "Выбирайте удобное для Вас сообщество"
+        ]
+      ]
+    },
+    "/partnery": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Партнёры Рублевки"
+        ]
+      ]
+    },
+    "/pravila": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Правила посещения и проживания"
+        ],
+        [
+          "h2",
+          "Правила посещения"
+        ]
+      ]
+    },
+    "/privacy-policy": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Политика конфиденциальности"
+        ],
+        [
+          "h2",
+          "1. Общие положения"
+        ],
+        [
+          "h3",
+          "2. Основные понятия, используемые в Политике"
+        ],
+        [
+          "h3",
+          "3. Основные права и обязанности Оператора"
+        ],
+        [
+          "h3",
+          "4. Основные права и обязанности субъектов персональных данных"
+        ],
+        [
+          "h3",
+          "5. Принципы обработки персональных данных"
+        ],
+        [
+          "h3",
+          "6. Цели обработки персональных данных"
+        ],
+        [
+          "h3",
+          "7. Условия обработки персональных данных"
+        ],
+        [
+          "h3",
+          "8. Порядок сбора, хранения, передачи и других видов обработки персональных данных"
+        ],
+        [
+          "h3",
+          "9. Перечень действий, производимых Оператором с полученными персональными данными"
+        ],
+        [
+          "h3",
+          "10. Трансграничная передача персональных данных"
+        ],
+        [
+          "h3",
+          "11. Конфиденциальность персональных данных"
+        ],
+        [
+          "h3",
+          "12. Заключительные положения"
+        ]
+      ]
+    },
+    "/prozhivanie": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/prozhivanie/bedrooms",
+        "/prozhivanie/cottage",
+        "/prozhivanie/family",
+        "/prozhivanie/room",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Проживание среди дубов"
+        ],
+        [
+          "h2",
+          "Где остановиться"
+        ],
+        [
+          "h3",
+          "Номер в срубе"
+        ],
+        [
+          "h3",
+          "Отдельный коттедж"
+        ],
+        [
+          "h3",
+          "Дом с двумя спальнями"
+        ],
+        [
+          "h3",
+          "Семейный дом"
+        ]
+      ]
+    },
+    "/prozhivanie/bedrooms": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Дом с двумя спальнями"
+        ],
+        [
+          "h2",
+          "Основные характеристики"
+        ],
+        [
+          "h2",
+          "Описание"
+        ]
+      ]
+    },
+    "/prozhivanie/cottage": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Отдельный коттедж"
+        ],
+        [
+          "h2",
+          "Основные характеристики"
+        ],
+        [
+          "h2",
+          "Описание"
+        ]
+      ]
+    },
+    "/prozhivanie/family": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Семейный дом"
+        ],
+        [
+          "h2",
+          "Основные характеристики"
+        ],
+        [
+          "h2",
+          "Описание"
+        ]
+      ]
+    },
+    "/prozhivanie/room": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Номер в срубе"
+        ],
+        [
+          "h2",
+          "Основные характеристики"
+        ],
+        [
+          "h2",
+          "Описание"
+        ]
+      ]
+    },
+    "/soglashenie-ob-obrabotke-personalnyh-dannyh": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Соглашение об обработке персональных данных"
+        ]
+      ]
+    },
+    "/uslugi": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Отдых на Рублевке"
+        ],
+        [
+          "h2",
+          "Отдых на территории"
+        ],
+        [
+          "h2",
+          "Чем заняться"
+        ],
+        [
+          "h3",
+          "Бассейн"
+        ],
+        [
+          "h3",
+          "Игры на воздухе"
+        ],
+        [
+          "h3",
+          "Отдых с детьми"
+        ]
+      ]
+    }
+  },
+  "candidate": {
+    "/": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h2",
+          "Рублевка"
+        ],
+        [
+          "h2",
+          "Мероприятия"
+        ],
+        [
+          "h2",
+          "Место, где вас ждут"
+        ],
+        [
+          "h2",
+          "Тишина, которую хочется сохранить"
+        ],
+        [
+          "h2",
+          "Что такое загородный комплекс «РУБЛЕВКА»?"
+        ],
+        [
+          "h1",
+          "Загородный комплекс «Рублевка»"
+        ],
+        [
+          "h1",
+          "Рублевка"
+        ],
+        [
+          "h2",
+          "Мероприятия"
+        ],
+        [
+          "h2",
+          "Место, где вас ждут"
+        ],
+        [
+          "h2",
+          "Тишина, которую хочется сохранить"
+        ],
+        [
+          "h2",
+          "Что такое загородный комплекс «РУБЛЕВКА»?"
+        ]
+      ]
+    },
+    "/banketnye-zaly": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banketnye-zaly/large-hall",
+        "/banketnye-zaly/small-hall",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Банкетные залы"
+        ],
+        [
+          "h2",
+          "Две площадки для праздника"
+        ],
+        [
+          "h3",
+          "Большой зал"
+        ],
+        [
+          "h3",
+          "Малый зал"
+        ]
+      ]
+    },
+    "/banketnye-zaly/large-hall": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Большой зал"
+        ],
+        [
+          "h2",
+          "Основные характеристики"
+        ],
+        [
+          "h2",
+          "Описание"
+        ]
+      ]
+    },
+    "/banketnye-zaly/small-hall": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Малый зал"
+        ],
+        [
+          "h2",
+          "Основные характеристики"
+        ],
+        [
+          "h2",
+          "Описание"
+        ]
+      ]
+    },
+    "/banya": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/banya/house-and-yard",
+        "/banya/steam-room",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Банный комплекс"
+        ],
+        [
+          "h2",
+          "Как устроен комплекс"
+        ],
+        [
+          "h3",
+          "Парная и купель"
+        ],
+        [
+          "h3",
+          "Дом и двор"
+        ]
+      ]
+    },
+    "/banya/house-and-yard": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Дом и двор"
+        ],
+        [
+          "h2",
+          "Основные характеристики"
+        ],
+        [
+          "h2",
+          "Описание"
+        ]
+      ]
+    },
+    "/banya/steam-room": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Парная и купель"
+        ],
+        [
+          "h2",
+          "Основные характеристики"
+        ],
+        [
+          "h2",
+          "Описание"
+        ]
+      ]
+    },
+    "/besedki": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Беседки среди дубов"
+        ],
+        [
+          "h2",
+          "Какую беседку выбрать"
+        ],
+        [
+          "h3",
+          "Оранжевая"
+        ],
+        [
+          "h3",
+          "Зелёная"
+        ],
+        [
+          "h3",
+          "Бежевая"
+        ]
+      ]
+    },
+    "/blog": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/blog/excluded-seo-note",
+        "/blog/seo-fixture-note",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "За­пис­ки Хо­зяй­ки"
+        ],
+        [
+          "h2",
+          "Excluded SEO note"
+        ],
+        [
+          "h2",
+          "SEO fixture note"
+        ]
+      ]
+    },
+    "/blog/excluded-seo-note": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/blog/seo-fixture-note",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Excluded SEO note"
+        ]
+      ]
+    },
+    "/blog/seo-fixture-note": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/blog/excluded-seo-note",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "SEO fixture note"
+        ]
+      ]
+    },
+    "/bronirovanie": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Выбрать даты"
+        ],
+        [
+          "h2",
+          "Параметры поездки"
+        ],
+        [
+          "h2",
+          "Ваша поездка"
+        ]
+      ]
+    },
+    "/galereya": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Галерея Рублевки"
+        ],
+        [
+          "h2",
+          "Фотографии комплекса"
+        ]
+      ]
+    },
+    "/karta": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Карта комплекса"
+        ]
+      ]
+    },
+    "/kontakty": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/pravila",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Дорога на Рублевку"
+        ],
+        [
+          "h2",
+          "Как нас найти"
+        ],
+        [
+          "h2",
+          "Связаться с администратором"
+        ]
+      ]
+    },
+    "/meropriyatiya": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/meropriyatiya/event/seo-future",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Ближайшие мероприятия"
+        ],
+        [
+          "h2",
+          "seo-future"
+        ],
+        [
+          "h2",
+          "Выбирайте удобное для Вас сообщество"
+        ]
+      ]
+    },
+    "/meropriyatiya/event/seo-completed": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "«seo-completed»"
+        ],
+        [
+          "h2",
+          "Мероприятие уже прошло"
+        ],
+        [
+          "h2",
+          "Выбирайте удобное для Вас сообщество"
+        ]
+      ]
+    },
+    "/meropriyatiya/event/seo-future": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "«seo-future»"
+        ],
+        [
+          "h2",
+          "Данные участника"
+        ],
+        [
+          "h2",
+          "Завершите регистрацию"
+        ],
+        [
+          "h2",
+          "Выбирайте удобное для Вас сообщество"
+        ]
+      ]
+    },
+    "/partnery": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Партнёры Рублевки"
+        ]
+      ]
+    },
+    "/pravila": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Правила посещения и проживания"
+        ],
+        [
+          "h2",
+          "Правила посещения"
+        ]
+      ]
+    },
+    "/privacy-policy": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Политика конфиденциальности"
+        ],
+        [
+          "h2",
+          "1. Общие положения"
+        ],
+        [
+          "h2",
+          "2. Основные понятия, используемые в Политике"
+        ],
+        [
+          "h2",
+          "3. Основные права и обязанности Оператора"
+        ],
+        [
+          "h2",
+          "4. Основные права и обязанности субъектов персональных данных"
+        ],
+        [
+          "h2",
+          "5. Принципы обработки персональных данных"
+        ],
+        [
+          "h2",
+          "6. Цели обработки персональных данных"
+        ],
+        [
+          "h2",
+          "7. Условия обработки персональных данных"
+        ],
+        [
+          "h2",
+          "8. Порядок сбора, хранения, передачи и других видов обработки персональных данных"
+        ],
+        [
+          "h2",
+          "9. Перечень действий, производимых Оператором с полученными персональными данными"
+        ],
+        [
+          "h2",
+          "10. Трансграничная передача персональных данных"
+        ],
+        [
+          "h2",
+          "11. Конфиденциальность персональных данных"
+        ],
+        [
+          "h2",
+          "12. Заключительные положения"
+        ]
+      ]
+    },
+    "/prozhivanie": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/prozhivanie/bedrooms",
+        "/prozhivanie/cottage",
+        "/prozhivanie/family",
+        "/prozhivanie/room",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Проживание среди дубов"
+        ],
+        [
+          "h2",
+          "Где остановиться"
+        ],
+        [
+          "h3",
+          "Номер в срубе"
+        ],
+        [
+          "h3",
+          "Отдельный коттедж"
+        ],
+        [
+          "h3",
+          "Дом с двумя спальнями"
+        ],
+        [
+          "h3",
+          "Семейный дом"
+        ]
+      ]
+    },
+    "/prozhivanie/bedrooms": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Дом с двумя спальнями"
+        ],
+        [
+          "h2",
+          "Основные характеристики"
+        ],
+        [
+          "h2",
+          "Описание"
+        ]
+      ]
+    },
+    "/prozhivanie/cottage": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Отдельный коттедж"
+        ],
+        [
+          "h2",
+          "Основные характеристики"
+        ],
+        [
+          "h2",
+          "Описание"
+        ]
+      ]
+    },
+    "/prozhivanie/family": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Семейный дом"
+        ],
+        [
+          "h2",
+          "Основные характеристики"
+        ],
+        [
+          "h2",
+          "Описание"
+        ]
+      ]
+    },
+    "/prozhivanie/room": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Номер в срубе"
+        ],
+        [
+          "h2",
+          "Основные характеристики"
+        ],
+        [
+          "h2",
+          "Описание"
+        ]
+      ]
+    },
+    "/soglashenie-ob-obrabotke-personalnyh-dannyh": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Соглашение об обработке персональных данных"
+        ]
+      ]
+    },
+    "/uslugi": {
+      "status": 200,
+      "links": [
+        "/",
+        "/banketnye-zaly",
+        "/banya",
+        "/besedki",
+        "/blog",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/partnery",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "h": [
+        [
+          "h1",
+          "Отдых на Рублевке"
+        ],
+        [
+          "h2",
+          "Отдых на территории"
+        ],
+        [
+          "h2",
+          "Чем заняться"
+        ],
+        [
+          "h3",
+          "Бассейн"
+        ],
+        [
+          "h3",
+          "Игры на воздухе"
+        ],
+        [
+          "h3",
+          "Отдых с детьми"
+        ]
+      ]
+    }
+  }
+}
