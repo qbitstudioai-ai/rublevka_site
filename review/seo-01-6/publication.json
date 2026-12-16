@@ -1,0 +1,14 @@
+{
+  "draftIsPrivate": true,
+  "afterPublish": {
+    "title": "DRAFT_016 заголовок поиска — Рублевка",
+    "image": "https://rublevka-launch.example/cms-media/ec588186fbc0cc3a1bbd20aaf9d3d22b202de31d247e46bed68e423f2105f476.webp",
+    "types": [
+      "CollectionPage",
+      "WebSite",
+      "LodgingBusiness",
+      "Blog"
+    ]
+  },
+  "restored": true
+}

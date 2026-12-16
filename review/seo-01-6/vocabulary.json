@@ -1,0 +1,272 @@
+{
+  "schemaVersionUrl": "https://schema.org/version/latest/schemaorg-current-https.jsonld",
+  "rows": [
+    {
+      "types": [
+        "LodgingBusiness",
+        "PostalAddress",
+        "GeoCoordinates",
+        "WebSite",
+        "WebPage"
+      ],
+      "errors": []
+    },
+    {
+      "types": [
+        "CollectionPage",
+        "WebSite",
+        "LodgingBusiness"
+      ],
+      "errors": []
+    },
+    {
+      "types": [
+        "CollectionPage",
+        "WebSite",
+        "LodgingBusiness"
+      ],
+      "errors": []
+    },
+    {
+      "types": [
+        "CollectionPage",
+        "WebSite",
+        "LodgingBusiness"
+      ],
+      "errors": []
+    },
+    {
+      "types": [
+        "CollectionPage",
+        "WebSite",
+        "LodgingBusiness"
+      ],
+      "errors": []
+    },
+    {
+      "types": [
+        "CollectionPage",
+        "WebSite",
+        "LodgingBusiness"
+      ],
+      "errors": []
+    },
+    {
+      "types": [
+        "ImageGallery",
+        "WebSite",
+        "LodgingBusiness"
+      ],
+      "errors": []
+    },
+    {
+      "types": [
+        "LodgingBusiness",
+        "PostalAddress",
+        "GeoCoordinates",
+        "WebSite",
+        "ContactPage"
+      ],
+      "errors": []
+    },
+    {
+      "types": [
+        "WebPage",
+        "WebSite",
+        "LodgingBusiness",
+        "Accommodation",
+        "QuantitativeValue",
+        "LocationFeatureSpecification",
+        "PropertyValue"
+      ],
+      "errors": []
+    },
+    {
+      "types": [
+        "WebPage",
+        "WebSite",
+        "LodgingBusiness",
+        "Accommodation",
+        "QuantitativeValue",
+        "LocationFeatureSpecification",
+        "PropertyValue"
+      ],
+      "errors": []
+    },
+    {
+      "types": [
+        "WebPage",
+        "WebSite",
+        "LodgingBusiness",
+        "Accommodation",
+        "QuantitativeValue",
+        "LocationFeatureSpecification",
+        "PropertyValue"
+      ],
+      "errors": []
+    },
+    {
+      "types": [
+        "WebPage",
+        "WebSite",
+        "LodgingBusiness",
+        "Accommodation",
+        "QuantitativeValue",
+        "LocationFeatureSpecification",
+        "PropertyValue"
+      ],
+      "errors": []
+    },
+    {
+      "types": [
+        "WebPage",
+        "WebSite",
+        "LodgingBusiness",
+        "Accommodation",
+        "QuantitativeValue",
+        "LocationFeatureSpecification",
+        "PropertyValue"
+      ],
+      "errors": []
+    },
+    {
+      "types": [
+        "WebPage",
+        "WebSite",
+        "LodgingBusiness",
+        "Accommodation",
+        "QuantitativeValue",
+        "LocationFeatureSpecification",
+        "PropertyValue"
+      ],
+      "errors": []
+    },
+    {
+      "types": [
+        "WebPage",
+        "WebSite",
+        "LodgingBusiness",
+        "EventVenue"
+      ],
+      "errors": []
+    },
+    {
+      "types": [
+        "WebPage",
+        "WebSite",
+        "LodgingBusiness",
+        "EventVenue"
+      ],
+      "errors": []
+    },
+    {
+      "types": [
+        "WebPage",
+        "WebSite",
+        "LodgingBusiness",
+        "Place"
+      ],
+      "errors": []
+    },
+    {
+      "types": [
+        "WebPage",
+        "WebSite",
+        "LodgingBusiness",
+        "Place"
+      ],
+      "errors": []
+    },
+    {
+      "types": [
+        "WebPage",
+        "WebSite",
+        "LodgingBusiness",
+        "Map"
+      ],
+      "errors": []
+    },
+    {
+      "types": [
+        "CollectionPage",
+        "WebSite",
+        "LodgingBusiness"
+      ],
+      "errors": []
+    },
+    {
+      "types": [
+        "CollectionPage",
+        "WebSite",
+        "LodgingBusiness",
+        "Blog"
+      ],
+      "errors": []
+    },
+    {
+      "types": [
+        "WebPage",
+        "WebSite",
+        "LodgingBusiness"
+      ],
+      "errors": []
+    },
+    {
+      "types": [
+        "CollectionPage",
+        "WebSite",
+        "LodgingBusiness"
+      ],
+      "errors": []
+    },
+    {
+      "types": [
+        "WebPage",
+        "WebSite",
+        "LodgingBusiness",
+        "Event",
+        "PostalAddress"
+      ],
+      "errors": []
+    },
+    {
+      "types": [
+        "WebPage",
+        "WebSite",
+        "LodgingBusiness",
+        "Event",
+        "PostalAddress"
+      ],
+      "errors": []
+    },
+    {
+      "types": [
+        "WebPage",
+        "WebSite",
+        "LodgingBusiness",
+        "Event",
+        "PostalAddress"
+      ],
+      "errors": []
+    },
+    {
+      "types": [
+        "WebPage",
+        "WebSite",
+        "LodgingBusiness",
+        "Event",
+        "PostalAddress"
+      ],
+      "errors": []
+    },
+    {
+      "types": [
+        "WebPage",
+        "WebSite",
+        "LodgingBusiness",
+        "BlogPosting"
+      ],
+      "errors": []
+    }
+  ]
+}

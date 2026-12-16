@@ -1,0 +1,20 @@
+{
+  "validator": "https://validator.schema.org/",
+  "shapes": [
+    "LodgingBusiness,WebSite,WebPage",
+    "CollectionPage",
+    "ImageGallery",
+    "LodgingBusiness,WebSite,ContactPage",
+    "WebPageAccommodation",
+    "WebPageEventVenue",
+    "WebPagePlace",
+    "WebPage,Map",
+    "CollectionPageBlog",
+    "WebPage",
+    "WebPage,Event",
+    "WebPageBlogPosting"
+  ],
+  "summary": [],
+  "transport": [],
+  "status": "traffic-protection"
+}

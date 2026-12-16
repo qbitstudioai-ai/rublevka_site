@@ -1,0 +1,1316 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LodgingBusiness",
+        "@id": "https://example.com/demo#complex",
+        "name": "Demo name",
+        "url": "https://example.com/demo",
+        "logo": "https://example.com/demo",
+        "image": [
+          "https://example.com/demo"
+        ],
+        "description": "Demo description",
+        "telephone": "+1-202-555-0144",
+        "email": "contact@example.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Demo streetAddress",
+          "addressLocality": "Demo addressLocality",
+          "addressRegion": "Demo addressRegion",
+          "addressCountry": "Demo addressCountry"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 1,
+          "longitude": 1
+        },
+        "sameAs": [
+          "https://example.com/demo",
+          "https://example.com/demo",
+          "https://example.com/demo",
+          "https://example.com/demo"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://example.com/demo#website",
+        "url": "https://example.com/demo",
+        "name": "Demo name",
+        "inLanguage": "ru-RU",
+        "publisher": {
+          "@type": "LodgingBusiness",
+          "@id": "https://example.com/demo#complex"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://example.com/demo#webpage",
+        "url": "https://example.com/demo",
+        "name": "Demo name",
+        "description": "Demo description",
+        "inLanguage": "ru-RU",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://example.com/demo#website"
+        },
+        "about": {
+          "@type": "LodgingBusiness",
+          "@id": "https://example.com/demo#complex"
+        }
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://example.com/demo#webpage",
+        "url": "https://example.com/demo",
+        "name": "Demo name",
+        "description": "Demo description",
+        "inLanguage": "ru-RU",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://example.com/demo#website"
+        },
+        "about": {
+          "@type": "LodgingBusiness",
+          "@id": "https://example.com/demo#complex"
+        },
+        "image": [
+          "https://example.com/demo"
+        ]
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://example.com/demo#webpage",
+        "url": "https://example.com/demo",
+        "name": "Demo name",
+        "description": "Demo description",
+        "inLanguage": "ru-RU",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://example.com/demo#website"
+        },
+        "about": {
+          "@type": "LodgingBusiness",
+          "@id": "https://example.com/demo#complex"
+        },
+        "image": [
+          "https://example.com/demo"
+        ]
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://example.com/demo#webpage",
+        "url": "https://example.com/demo",
+        "name": "Demo name",
+        "description": "Demo description",
+        "inLanguage": "ru-RU",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://example.com/demo#website"
+        },
+        "about": {
+          "@type": "LodgingBusiness",
+          "@id": "https://example.com/demo#complex"
+        },
+        "image": [
+          "https://example.com/demo"
+        ]
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://example.com/demo#webpage",
+        "url": "https://example.com/demo",
+        "name": "Demo name",
+        "description": "Demo description",
+        "inLanguage": "ru-RU",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://example.com/demo#website"
+        },
+        "about": {
+          "@type": "LodgingBusiness",
+          "@id": "https://example.com/demo#complex"
+        },
+        "image": [
+          "https://example.com/demo"
+        ]
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://example.com/demo#webpage",
+        "url": "https://example.com/demo",
+        "name": "Demo name",
+        "description": "Demo description",
+        "inLanguage": "ru-RU",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://example.com/demo#website"
+        },
+        "about": {
+          "@type": "LodgingBusiness",
+          "@id": "https://example.com/demo#complex"
+        },
+        "image": [
+          "https://example.com/demo"
+        ]
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ImageGallery",
+        "@id": "https://example.com/demo#webpage",
+        "url": "https://example.com/demo",
+        "name": "Demo name",
+        "description": "Demo description",
+        "inLanguage": "ru-RU",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://example.com/demo#website"
+        },
+        "about": {
+          "@type": "LodgingBusiness",
+          "@id": "https://example.com/demo#complex"
+        },
+        "image": [
+          "https://example.com/demo",
+          "https://example.com/demo",
+          "https://example.com/demo",
+          "https://example.com/demo",
+          "https://example.com/demo",
+          "https://example.com/demo",
+          "https://example.com/demo",
+          "https://example.com/demo",
+          "https://example.com/demo",
+          "https://example.com/demo",
+          "https://example.com/demo",
+          "https://example.com/demo",
+          "https://example.com/demo",
+          "https://example.com/demo",
+          "https://example.com/demo",
+          "https://example.com/demo"
+        ]
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LodgingBusiness",
+        "@id": "https://example.com/demo#complex",
+        "name": "Demo name",
+        "url": "https://example.com/demo",
+        "logo": "https://example.com/demo",
+        "image": [
+          "https://example.com/demo"
+        ],
+        "description": "Demo description",
+        "telephone": "+1-202-555-0144",
+        "email": "contact@example.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Demo streetAddress",
+          "addressLocality": "Demo addressLocality",
+          "addressRegion": "Demo addressRegion",
+          "addressCountry": "Demo addressCountry"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 1,
+          "longitude": 1
+        },
+        "sameAs": [
+          "https://example.com/demo",
+          "https://example.com/demo",
+          "https://example.com/demo",
+          "https://example.com/demo"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://example.com/demo#website",
+        "url": "https://example.com/demo",
+        "name": "Demo name",
+        "inLanguage": "ru-RU",
+        "publisher": {
+          "@type": "LodgingBusiness",
+          "@id": "https://example.com/demo#complex"
+        }
+      },
+      {
+        "@type": "ContactPage",
+        "@id": "https://example.com/demo#webpage",
+        "url": "https://example.com/demo",
+        "name": "Demo name",
+        "description": "Demo description",
+        "inLanguage": "ru-RU",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://example.com/demo#website"
+        },
+        "about": {
+          "@type": "LodgingBusiness",
+          "@id": "https://example.com/demo#complex"
+        },
+        "image": [
+          "https://example.com/demo"
+        ]
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://example.com/demo#webpage",
+        "url": "https://example.com/demo",
+        "name": "Demo name",
+        "description": "Demo description",
+        "inLanguage": "ru-RU",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://example.com/demo#website"
+        },
+        "about": {
+          "@type": "LodgingBusiness",
+          "@id": "https://example.com/demo#complex"
+        },
+        "mainEntity": {
+          "@type": "Accommodation",
+          "@id": "https://example.com/demo#accommodation",
+          "name": "Demo name",
+          "description": "Demo description",
+          "url": "https://example.com/demo",
+          "image": [
+            "https://example.com/demo"
+          ],
+          "containedInPlace": {
+            "@type": "LodgingBusiness",
+            "@id": "https://example.com/demo#complex"
+          },
+          "occupancy": {
+            "@type": "QuantitativeValue",
+            "maxValue": 3
+          },
+          "numberOfBedrooms": 1,
+          "amenityFeature": [
+            {
+              "@type": "LocationFeatureSpecification",
+              "name": "Demo name",
+              "value": true
+            }
+          ],
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "Demo name",
+              "value": "Demo value"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "Demo name",
+              "value": "Demo value"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "Demo name",
+              "value": 2
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "Demo name",
+              "value": 1
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "Demo name",
+              "value": 2
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "Demo name",
+              "value": 1
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://example.com/demo#webpage",
+        "url": "https://example.com/demo",
+        "name": "Demo name",
+        "description": "Demo description",
+        "inLanguage": "ru-RU",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://example.com/demo#website"
+        },
+        "about": {
+          "@type": "LodgingBusiness",
+          "@id": "https://example.com/demo#complex"
+        },
+        "mainEntity": {
+          "@type": "Accommodation",
+          "@id": "https://example.com/demo#accommodation",
+          "name": "Demo name",
+          "description": "Demo description",
+          "url": "https://example.com/demo",
+          "image": [
+            "https://example.com/demo",
+            "https://example.com/demo",
+            "https://example.com/demo",
+            "https://example.com/demo",
+            "https://example.com/demo"
+          ],
+          "containedInPlace": {
+            "@type": "LodgingBusiness",
+            "@id": "https://example.com/demo#complex"
+          },
+          "occupancy": {
+            "@type": "QuantitativeValue",
+            "maxValue": 3
+          },
+          "numberOfBedrooms": 1,
+          "amenityFeature": [
+            {
+              "@type": "LocationFeatureSpecification",
+              "name": "Demo name",
+              "value": true
+            }
+          ],
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "Demo name",
+              "value": "Demo value"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "Demo name",
+              "value": "Demo value"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "Demo name",
+              "value": 2
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "Demo name",
+              "value": 1
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "Demo name",
+              "value": 2
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "Demo name",
+              "value": 1
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://example.com/demo#webpage",
+        "url": "https://example.com/demo",
+        "name": "Demo name",
+        "description": "Demo description",
+        "inLanguage": "ru-RU",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://example.com/demo#website"
+        },
+        "about": {
+          "@type": "LodgingBusiness",
+          "@id": "https://example.com/demo#complex"
+        },
+        "mainEntity": {
+          "@type": "Accommodation",
+          "@id": "https://example.com/demo#accommodation",
+          "name": "Demo name",
+          "description": "Demo description",
+          "url": "https://example.com/demo",
+          "image": [
+            "https://example.com/demo",
+            "https://example.com/demo",
+            "https://example.com/demo",
+            "https://example.com/demo",
+            "https://example.com/demo",
+            "https://example.com/demo"
+          ],
+          "containedInPlace": {
+            "@type": "LodgingBusiness",
+            "@id": "https://example.com/demo#complex"
+          },
+          "occupancy": {
+            "@type": "QuantitativeValue",
+            "maxValue": 6
+          },
+          "numberOfBedrooms": 2,
+          "amenityFeature": [
+            {
+              "@type": "LocationFeatureSpecification",
+              "name": "Demo name",
+              "value": true
+            }
+          ],
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "Demo name",
+              "value": "Demo value"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "Demo name",
+              "value": "Demo value"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "Demo name",
+              "value": 4
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "Demo name",
+              "value": 2
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "Demo name",
+              "value": 4
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "Demo name",
+              "value": 2
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://example.com/demo#webpage",
+        "url": "https://example.com/demo",
+        "name": "Demo name",
+        "description": "Demo description",
+        "inLanguage": "ru-RU",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://example.com/demo#website"
+        },
+        "about": {
+          "@type": "LodgingBusiness",
+          "@id": "https://example.com/demo#complex"
+        },
+        "mainEntity": {
+          "@type": "Accommodation",
+          "@id": "https://example.com/demo#accommodation",
+          "name": "Demo name",
+          "description": "Demo description",
+          "url": "https://example.com/demo",
+          "image": [
+            "https://example.com/demo",
+            "https://example.com/demo",
+            "https://example.com/demo",
+            "https://example.com/demo",
+            "https://example.com/demo",
+            "https://example.com/demo",
+            "https://example.com/demo"
+          ],
+          "containedInPlace": {
+            "@type": "LodgingBusiness",
+            "@id": "https://example.com/demo#complex"
+          },
+          "occupancy": {
+            "@type": "QuantitativeValue",
+            "maxValue": 8
+          },
+          "numberOfBedrooms": 2,
+          "amenityFeature": [
+            {
+              "@type": "LocationFeatureSpecification",
+              "name": "Demo name",
+              "value": true
+            }
+          ],
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "Demo name",
+              "value": "Demo value"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "Demo name",
+              "value": "Demo value"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "Demo name",
+              "value": 6
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "Demo name",
+              "value": 2
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "Demo name",
+              "value": 6
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "Demo name",
+              "value": 2
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://example.com/demo#webpage",
+        "url": "https://example.com/demo",
+        "name": "Demo name",
+        "description": "Demo description",
+        "inLanguage": "ru-RU",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://example.com/demo#website"
+        },
+        "about": {
+          "@type": "LodgingBusiness",
+          "@id": "https://example.com/demo#complex"
+        },
+        "mainEntity": {
+          "@type": "Accommodation",
+          "@id": "https://example.com/demo#accommodation",
+          "name": "Demo name",
+          "description": "Demo description",
+          "url": "https://example.com/demo",
+          "image": [
+            "https://example.com/demo"
+          ],
+          "containedInPlace": {
+            "@type": "LodgingBusiness",
+            "@id": "https://example.com/demo#complex"
+          },
+          "occupancy": {
+            "@type": "QuantitativeValue",
+            "maxValue": 3
+          },
+          "numberOfBedrooms": 1,
+          "amenityFeature": [
+            {
+              "@type": "LocationFeatureSpecification",
+              "name": "Demo name",
+              "value": true
+            }
+          ],
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "Demo name",
+              "value": "Demo value"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "Demo name",
+              "value": "Demo value"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "Demo name",
+              "value": 2
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "Demo name",
+              "value": 1
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "Demo name",
+              "value": 1
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "Demo name",
+              "value": 1
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://example.com/demo#webpage",
+        "url": "https://example.com/demo",
+        "name": "Demo name",
+        "description": "Demo description",
+        "inLanguage": "ru-RU",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://example.com/demo#website"
+        },
+        "about": {
+          "@type": "LodgingBusiness",
+          "@id": "https://example.com/demo#complex"
+        },
+        "mainEntity": {
+          "@type": "Accommodation",
+          "@id": "https://example.com/demo#accommodation",
+          "name": "Demo name",
+          "description": "Demo description",
+          "url": "https://example.com/demo",
+          "image": [
+            "https://example.com/demo",
+            "https://example.com/demo",
+            "https://example.com/demo",
+            "https://example.com/demo",
+            "https://example.com/demo",
+            "https://example.com/demo",
+            "https://example.com/demo",
+            "https://example.com/demo"
+          ],
+          "containedInPlace": {
+            "@type": "LodgingBusiness",
+            "@id": "https://example.com/demo#complex"
+          },
+          "occupancy": {
+            "@type": "QuantitativeValue",
+            "maxValue": 11
+          },
+          "numberOfBedrooms": 2,
+          "amenityFeature": [
+            {
+              "@type": "LocationFeatureSpecification",
+              "name": "Demo name",
+              "value": true
+            }
+          ],
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "Demo name",
+              "value": "Demo value"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "Demo name",
+              "value": "Demo value"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "Demo name",
+              "value": 2
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "Demo name",
+              "value": 2
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "Demo name",
+              "value": 1
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://example.com/demo#webpage",
+        "url": "https://example.com/demo",
+        "name": "Demo name",
+        "description": "Demo description",
+        "inLanguage": "ru-RU",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://example.com/demo#website"
+        },
+        "about": {
+          "@type": "LodgingBusiness",
+          "@id": "https://example.com/demo#complex"
+        },
+        "mainEntity": {
+          "@type": "EventVenue",
+          "@id": "https://example.com/demo#place",
+          "name": "Demo name",
+          "description": "Demo description",
+          "url": "https://example.com/demo",
+          "image": [
+            "https://example.com/demo",
+            "https://example.com/demo",
+            "https://example.com/demo",
+            "https://example.com/demo",
+            "https://example.com/demo",
+            "https://example.com/demo",
+            "https://example.com/demo"
+          ],
+          "containedInPlace": {
+            "@type": "LodgingBusiness",
+            "@id": "https://example.com/demo#complex"
+          },
+          "maximumAttendeeCapacity": 120
+        }
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://example.com/demo#webpage",
+        "url": "https://example.com/demo",
+        "name": "Demo name",
+        "description": "Demo description",
+        "inLanguage": "ru-RU",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://example.com/demo#website"
+        },
+        "about": {
+          "@type": "LodgingBusiness",
+          "@id": "https://example.com/demo#complex"
+        },
+        "mainEntity": {
+          "@type": "EventVenue",
+          "@id": "https://example.com/demo#place",
+          "name": "Demo name",
+          "description": "Demo description",
+          "url": "https://example.com/demo",
+          "image": [
+            "https://example.com/demo"
+          ],
+          "containedInPlace": {
+            "@type": "LodgingBusiness",
+            "@id": "https://example.com/demo#complex"
+          },
+          "maximumAttendeeCapacity": 60
+        }
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://example.com/demo#webpage",
+        "url": "https://example.com/demo",
+        "name": "Demo name",
+        "description": "Demo description",
+        "inLanguage": "ru-RU",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://example.com/demo#website"
+        },
+        "about": {
+          "@type": "LodgingBusiness",
+          "@id": "https://example.com/demo#complex"
+        },
+        "mainEntity": {
+          "@type": "Place",
+          "@id": "https://example.com/demo#place",
+          "name": "Demo name",
+          "description": "Demo description",
+          "url": "https://example.com/demo",
+          "image": [
+            "https://example.com/demo",
+            "https://example.com/demo",
+            "https://example.com/demo"
+          ],
+          "containedInPlace": {
+            "@type": "LodgingBusiness",
+            "@id": "https://example.com/demo#complex"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://example.com/demo#webpage",
+        "url": "https://example.com/demo",
+        "name": "Demo name",
+        "description": "Demo description",
+        "inLanguage": "ru-RU",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://example.com/demo#website"
+        },
+        "about": {
+          "@type": "LodgingBusiness",
+          "@id": "https://example.com/demo#complex"
+        },
+        "mainEntity": {
+          "@type": "Place",
+          "@id": "https://example.com/demo#place",
+          "name": "Demo name",
+          "description": "Demo description",
+          "url": "https://example.com/demo",
+          "image": [
+            "https://example.com/demo",
+            "https://example.com/demo",
+            "https://example.com/demo",
+            "https://example.com/demo",
+            "https://example.com/demo",
+            "https://example.com/demo",
+            "https://example.com/demo"
+          ],
+          "containedInPlace": {
+            "@type": "LodgingBusiness",
+            "@id": "https://example.com/demo#complex"
+          },
+          "maximumAttendeeCapacity": 15
+        }
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://example.com/demo#webpage",
+        "url": "https://example.com/demo",
+        "name": "Demo name",
+        "description": "Demo description",
+        "inLanguage": "ru-RU",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://example.com/demo#website"
+        },
+        "about": {
+          "@type": "LodgingBusiness",
+          "@id": "https://example.com/demo#complex"
+        },
+        "mainEntity": {
+          "@id": "https://example.com/demo#map"
+        }
+      },
+      {
+        "@type": "Map",
+        "@id": "https://example.com/demo#map",
+        "name": "Demo name",
+        "description": "Demo description",
+        "url": "https://example.com/demo"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://example.com/demo#webpage",
+        "url": "https://example.com/demo",
+        "name": "Demo name",
+        "description": "Demo description",
+        "inLanguage": "ru-RU",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://example.com/demo#website"
+        },
+        "about": {
+          "@type": "LodgingBusiness",
+          "@id": "https://example.com/demo#complex"
+        },
+        "image": [
+          "https://example.com/demo"
+        ]
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://example.com/demo#webpage",
+        "url": "https://example.com/demo",
+        "name": "Demo name",
+        "description": "Demo description",
+        "inLanguage": "ru-RU",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://example.com/demo#website"
+        },
+        "about": {
+          "@type": "LodgingBusiness",
+          "@id": "https://example.com/demo#complex"
+        },
+        "mainEntity": {
+          "@type": "Blog",
+          "@id": "https://example.com/demo#blog",
+          "name": "Demo name",
+          "description": "Demo description",
+          "inLanguage": "ru-RU",
+          "url": "https://example.com/demo",
+          "image": [
+            "https://example.com/demo"
+          ],
+          "publisher": {
+            "@type": "LodgingBusiness",
+            "@id": "https://example.com/demo#complex"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://example.com/demo#webpage",
+        "url": "https://example.com/demo",
+        "name": "Demo name",
+        "description": "Demo description",
+        "inLanguage": "ru-RU",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://example.com/demo#website"
+        },
+        "about": {
+          "@type": "LodgingBusiness",
+          "@id": "https://example.com/demo#complex"
+        }
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://example.com/demo#webpage",
+        "url": "https://example.com/demo",
+        "name": "Demo name",
+        "description": "Demo description",
+        "inLanguage": "ru-RU",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://example.com/demo#website"
+        },
+        "about": {
+          "@type": "LodgingBusiness",
+          "@id": "https://example.com/demo#complex"
+        }
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://example.com/demo#webpage",
+        "url": "https://example.com/demo",
+        "name": "Demo name",
+        "description": "Demo description",
+        "inLanguage": "ru-RU",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://example.com/demo#website"
+        },
+        "about": {
+          "@type": "LodgingBusiness",
+          "@id": "https://example.com/demo#complex"
+        },
+        "mainEntity": {
+          "@id": "https://example.com/demo#event"
+        }
+      },
+      {
+        "@type": "Event",
+        "@id": "https://example.com/demo#event",
+        "name": "Demo name",
+        "description": "Demo description",
+        "url": "https://example.com/demo",
+        "image": "https://example.com/demo",
+        "startDate": "2030-07-13T10:00:00+03:00",
+        "endDate": "2030-07-14",
+        "location": {
+          "@type": "LodgingBusiness",
+          "@id": "https://example.com/demo#complex",
+          "name": "Demo name",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Demo streetAddress",
+            "addressLocality": "Demo addressLocality",
+            "addressRegion": "Demo addressRegion",
+            "addressCountry": "Demo addressCountry"
+          }
+        },
+        "organizer": {
+          "@type": "LodgingBusiness",
+          "@id": "https://example.com/demo#complex"
+        },
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://example.com/demo#webpage",
+        "url": "https://example.com/demo",
+        "name": "Demo name",
+        "description": "Demo description",
+        "inLanguage": "ru-RU",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://example.com/demo#website"
+        },
+        "about": {
+          "@type": "LodgingBusiness",
+          "@id": "https://example.com/demo#complex"
+        },
+        "mainEntity": {
+          "@id": "https://example.com/demo#event"
+        }
+      },
+      {
+        "@type": "Event",
+        "@id": "https://example.com/demo#event",
+        "name": "Demo name",
+        "description": "Demo description",
+        "url": "https://example.com/demo",
+        "image": "https://example.com/demo",
+        "startDate": "2030-07-13T10:00:00+03:00",
+        "endDate": "2030-07-14",
+        "location": {
+          "@type": "LodgingBusiness",
+          "@id": "https://example.com/demo#complex",
+          "name": "Demo name",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Demo streetAddress",
+            "addressLocality": "Demo addressLocality",
+            "addressRegion": "Demo addressRegion",
+            "addressCountry": "Demo addressCountry"
+          }
+        },
+        "organizer": {
+          "@type": "LodgingBusiness",
+          "@id": "https://example.com/demo#complex"
+        },
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://example.com/demo#webpage",
+        "url": "https://example.com/demo",
+        "name": "Demo name",
+        "description": "Demo description",
+        "inLanguage": "ru-RU",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://example.com/demo#website"
+        },
+        "about": {
+          "@type": "LodgingBusiness",
+          "@id": "https://example.com/demo#complex"
+        },
+        "mainEntity": {
+          "@id": "https://example.com/demo#event"
+        }
+      },
+      {
+        "@type": "Event",
+        "@id": "https://example.com/demo#event",
+        "name": "Demo name",
+        "description": "Demo description",
+        "url": "https://example.com/demo",
+        "image": "https://example.com/demo",
+        "startDate": "2030-07-13T10:00:00+03:00",
+        "endDate": "2030-07-14",
+        "location": {
+          "@type": "LodgingBusiness",
+          "@id": "https://example.com/demo#complex",
+          "name": "Demo name",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Demo streetAddress",
+            "addressLocality": "Demo addressLocality",
+            "addressRegion": "Demo addressRegion",
+            "addressCountry": "Demo addressCountry"
+          }
+        },
+        "organizer": {
+          "@type": "LodgingBusiness",
+          "@id": "https://example.com/demo#complex"
+        },
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://example.com/demo#webpage",
+        "url": "https://example.com/demo",
+        "name": "Demo name",
+        "description": "Demo description",
+        "inLanguage": "ru-RU",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://example.com/demo#website"
+        },
+        "about": {
+          "@type": "LodgingBusiness",
+          "@id": "https://example.com/demo#complex"
+        },
+        "mainEntity": {
+          "@id": "https://example.com/demo#event"
+        }
+      },
+      {
+        "@type": "Event",
+        "@id": "https://example.com/demo#event",
+        "name": "Demo name",
+        "description": "Demo description",
+        "url": "https://example.com/demo",
+        "image": "https://example.com/demo",
+        "startDate": "2030-07-13T10:00:00+03:00",
+        "endDate": "2030-07-14",
+        "location": {
+          "@type": "LodgingBusiness",
+          "@id": "https://example.com/demo#complex",
+          "name": "Demo name",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Demo streetAddress",
+            "addressLocality": "Demo addressLocality",
+            "addressRegion": "Demo addressRegion",
+            "addressCountry": "Demo addressCountry"
+          }
+        },
+        "organizer": {
+          "@type": "LodgingBusiness",
+          "@id": "https://example.com/demo#complex"
+        },
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://example.com/demo#webpage",
+        "url": "https://example.com/demo",
+        "name": "Demo name",
+        "description": "Demo description",
+        "inLanguage": "ru-RU",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://example.com/demo#website"
+        },
+        "about": {
+          "@type": "LodgingBusiness",
+          "@id": "https://example.com/demo#complex"
+        },
+        "mainEntity": {
+          "@type": "BlogPosting",
+          "@id": "https://example.com/demo#post",
+          "headline": "Demo headline",
+          "description": "Demo description",
+          "inLanguage": "ru-RU",
+          "datePublished": "2030-07-13T10:00:00+03:00",
+          "dateModified": "2030-07-13T10:00:00+03:00",
+          "url": "https://example.com/demo",
+          "publisher": {
+            "@type": "LodgingBusiness",
+            "@id": "https://example.com/demo#complex"
+          },
+          "isPartOf": {
+            "@id": "https://example.com/demo#blog"
+          },
+          "image": [
+            "https://example.com/demo"
+          ]
+        }
+      }
+    ]
+  }
+]

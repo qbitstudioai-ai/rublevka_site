@@ -1,0 +1,656 @@
+{
+  "rows": [
+    {
+      "width": 320,
+      "season": "winter",
+      "path": "/",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 390,
+      "season": "winter",
+      "path": "/",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 1440,
+      "season": "winter",
+      "path": "/",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 320,
+      "season": "winter",
+      "path": "/prozhivanie",
+      "different": 101,
+      "significant": 0
+    },
+    {
+      "width": 390,
+      "season": "winter",
+      "path": "/prozhivanie",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 320,
+      "season": "winter",
+      "path": "/besedki",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 390,
+      "season": "winter",
+      "path": "/besedki",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 1440,
+      "season": "winter",
+      "path": "/prozhivanie",
+      "different": 2,
+      "significant": 0
+    },
+    {
+      "width": 320,
+      "season": "winter",
+      "path": "/banketnye-zaly",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 390,
+      "season": "winter",
+      "path": "/banketnye-zaly",
+      "different": 99,
+      "significant": 0
+    },
+    {
+      "width": 320,
+      "season": "winter",
+      "path": "/banya",
+      "different": 101,
+      "significant": 0
+    },
+    {
+      "width": 1440,
+      "season": "winter",
+      "path": "/besedki",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 390,
+      "season": "winter",
+      "path": "/banya",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 320,
+      "season": "winter",
+      "path": "/uslugi",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 1440,
+      "season": "winter",
+      "path": "/banketnye-zaly",
+      "different": 103,
+      "significant": 0
+    },
+    {
+      "width": 390,
+      "season": "winter",
+      "path": "/uslugi",
+      "different": 99,
+      "significant": 0
+    },
+    {
+      "width": 320,
+      "season": "winter",
+      "path": "/galereya",
+      "different": 12,
+      "significant": 0
+    },
+    {
+      "width": 1440,
+      "season": "winter",
+      "path": "/banya",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 390,
+      "season": "winter",
+      "path": "/galereya",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 320,
+      "season": "winter",
+      "path": "/kontakty",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 1440,
+      "season": "winter",
+      "path": "/uslugi",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 390,
+      "season": "winter",
+      "path": "/kontakty",
+      "different": 99,
+      "significant": 0
+    },
+    {
+      "width": 320,
+      "season": "winter",
+      "path": "/prozhivanie/room",
+      "different": 101,
+      "significant": 0
+    },
+    {
+      "width": 1440,
+      "season": "winter",
+      "path": "/galereya",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 390,
+      "season": "winter",
+      "path": "/prozhivanie/room",
+      "different": 99,
+      "significant": 0
+    },
+    {
+      "width": 320,
+      "season": "winter",
+      "path": "/prozhivanie/cottage",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 1440,
+      "season": "winter",
+      "path": "/kontakty",
+      "different": 103,
+      "significant": 0
+    },
+    {
+      "width": 390,
+      "season": "winter",
+      "path": "/prozhivanie/cottage",
+      "different": 99,
+      "significant": 0
+    },
+    {
+      "width": 320,
+      "season": "winter",
+      "path": "/prozhivanie/bedrooms",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 1440,
+      "season": "winter",
+      "path": "/prozhivanie/room",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 390,
+      "season": "winter",
+      "path": "/prozhivanie/bedrooms",
+      "different": 99,
+      "significant": 0
+    },
+    {
+      "width": 320,
+      "season": "winter",
+      "path": "/prozhivanie/family",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 390,
+      "season": "winter",
+      "path": "/prozhivanie/family",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 320,
+      "season": "winter",
+      "path": "/prozhivanie/modular",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 1440,
+      "season": "winter",
+      "path": "/prozhivanie/cottage",
+      "different": 103,
+      "significant": 0
+    },
+    {
+      "width": 390,
+      "season": "winter",
+      "path": "/prozhivanie/modular",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 320,
+      "season": "winter",
+      "path": "/prozhivanie/dom-banya",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 1440,
+      "season": "winter",
+      "path": "/prozhivanie/bedrooms",
+      "different": 105,
+      "significant": 0
+    },
+    {
+      "width": 390,
+      "season": "winter",
+      "path": "/prozhivanie/dom-banya",
+      "different": 99,
+      "significant": 0
+    },
+    {
+      "width": 320,
+      "season": "winter",
+      "path": "/banketnye-zaly/large-hall",
+      "different": 101,
+      "significant": 0
+    },
+    {
+      "width": 1440,
+      "season": "winter",
+      "path": "/prozhivanie/family",
+      "different": 103,
+      "significant": 0
+    },
+    {
+      "width": 390,
+      "season": "winter",
+      "path": "/banketnye-zaly/large-hall",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 320,
+      "season": "winter",
+      "path": "/banketnye-zaly/small-hall",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 1440,
+      "season": "winter",
+      "path": "/prozhivanie/modular",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 390,
+      "season": "winter",
+      "path": "/banketnye-zaly/small-hall",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 390,
+      "season": "winter",
+      "path": "/banya/steam-room",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 1440,
+      "season": "winter",
+      "path": "/prozhivanie/dom-banya",
+      "different": 103,
+      "significant": 0
+    },
+    {
+      "width": 320,
+      "season": "winter",
+      "path": "/banya/steam-room",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 390,
+      "season": "winter",
+      "path": "/banya/house-and-yard",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 1440,
+      "season": "winter",
+      "path": "/banketnye-zaly/large-hall",
+      "different": 103,
+      "significant": 0
+    },
+    {
+      "width": 320,
+      "season": "winter",
+      "path": "/banya/house-and-yard",
+      "different": 101,
+      "significant": 0
+    },
+    {
+      "width": 390,
+      "season": "winter",
+      "path": "/karta",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 320,
+      "season": "winter",
+      "path": "/karta",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 1440,
+      "season": "winter",
+      "path": "/banketnye-zaly/small-hall",
+      "different": 103,
+      "significant": 0
+    },
+    {
+      "width": 390,
+      "season": "winter",
+      "path": "/partnery",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 320,
+      "season": "winter",
+      "path": "/partnery",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 390,
+      "season": "winter",
+      "path": "/blog",
+      "different": 12,
+      "significant": 1
+    },
+    {
+      "width": 320,
+      "season": "winter",
+      "path": "/blog",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 390,
+      "season": "winter",
+      "path": "/pravila",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 1440,
+      "season": "winter",
+      "path": "/banya/steam-room",
+      "different": 103,
+      "significant": 0
+    },
+    {
+      "width": 320,
+      "season": "winter",
+      "path": "/pravila",
+      "different": 101,
+      "significant": 0
+    },
+    {
+      "width": 1440,
+      "season": "winter",
+      "path": "/banya/house-and-yard",
+      "different": 103,
+      "significant": 0
+    },
+    {
+      "width": 390,
+      "season": "winter",
+      "path": "/meropriyatiya",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 320,
+      "season": "winter",
+      "path": "/meropriyatiya",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 1440,
+      "season": "winter",
+      "path": "/karta",
+      "different": 103,
+      "significant": 0
+    },
+    {
+      "width": 320,
+      "season": "winter",
+      "path": "/meropriyatiya/event/festival-bannogo-iskusstva",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 390,
+      "season": "winter",
+      "path": "/meropriyatiya/event/festival-bannogo-iskusstva",
+      "different": 99,
+      "significant": 0
+    },
+    {
+      "width": 1440,
+      "season": "winter",
+      "path": "/partnery",
+      "different": 103,
+      "significant": 0
+    },
+    {
+      "width": 320,
+      "season": "winter",
+      "path": "/meropriyatiya/event/lipovaya-svadba-v-stile-90-kh",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 390,
+      "season": "winter",
+      "path": "/meropriyatiya/event/lipovaya-svadba-v-stile-90-kh",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 1440,
+      "season": "winter",
+      "path": "/blog",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 320,
+      "season": "winter",
+      "path": "/meropriyatiya/event/muzykalnoe-loto",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 390,
+      "season": "winter",
+      "path": "/meropriyatiya/event/muzykalnoe-loto",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 1440,
+      "season": "winter",
+      "path": "/pravila",
+      "different": 103,
+      "significant": 0
+    },
+    {
+      "width": 320,
+      "season": "winter",
+      "path": "/meropriyatiya/event/novogodnyaya-noch",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 390,
+      "season": "winter",
+      "path": "/meropriyatiya/event/novogodnyaya-noch",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 320,
+      "season": "winter",
+      "path": "/meropriyatiya/event/prednovogodnie-prazdniki-dlya-shkolnikov",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 1440,
+      "season": "winter",
+      "path": "/meropriyatiya",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 390,
+      "season": "winter",
+      "path": "/meropriyatiya/event/prednovogodnie-prazdniki-dlya-shkolnikov",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 1440,
+      "season": "winter",
+      "path": "/meropriyatiya/event/festival-bannogo-iskusstva",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 1440,
+      "season": "winter",
+      "path": "/meropriyatiya/event/lipovaya-svadba-v-stile-90-kh",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 1440,
+      "season": "winter",
+      "path": "/meropriyatiya/event/muzykalnoe-loto",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 1440,
+      "season": "winter",
+      "path": "/meropriyatiya/event/novogodnyaya-noch",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 1440,
+      "season": "winter",
+      "path": "/meropriyatiya/event/prednovogodnie-prazdniki-dlya-shkolnikov",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 390,
+      "season": "spring",
+      "path": "/",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 320,
+      "season": "spring",
+      "path": "/",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 1440,
+      "season": "spring",
+      "path": "/",
+      "different": 12,
+      "significant": 1
+    },
+    {
+      "width": 390,
+      "season": "summer",
+      "path": "/",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 320,
+      "season": "summer",
+      "path": "/",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 1440,
+      "season": "summer",
+      "path": "/",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 390,
+      "season": "autumn",
+      "path": "/",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 320,
+      "season": "autumn",
+      "path": "/",
+      "different": 0,
+      "significant": 0
+    },
+    {
+      "width": 1440,
+      "season": "autumn",
+      "path": "/",
+      "different": 0,
+      "significant": 0
+    }
+  ],
+  "errors": []
+}
