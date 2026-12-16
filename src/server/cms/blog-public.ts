@@ -1,7 +1,7 @@
 import { cache } from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { blogBanner, blogExcerpt, blogPath, blogPhotos, blogTitle, resolveBlogBanner } from "@/content/blog";
+import { blogBanner, blogExcerpt, blogPath, blogPhotos, blogTitle, resolveBlogBanner, type BlogContent } from "@/content/blog";
 import { getCurrentSeason } from "./season";
 import { getSeasonBlogBanner } from "../../../events-original/lib/shared/season-assets";
 import { pageSearchMetadata } from "./search-metadata";
@@ -48,7 +48,10 @@ export async function blogIndexMetadata(query?: string, mini = false): Promise<M
     }, { title, description: settings.description }, cmsEnabled() && page === 1 && (settings.seo?.indexable ?? settings.indexable), banner);
 }
 
-export const isSampleNote = (slug: string) => slug === "zagolovok-zapisi";
+export function isSampleNote({ blocks }: Pick<BlogContent, "blocks">) {
+  // The original editorial placeholder can have an announcement and test photos.
+  return blogExcerpt({ blocks, announcement: "" }).toLowerCase() === "текст записки";
+}
 export const blogContentDate = cache(publishedBlogContentDate);
 
 export async function blogNoteMetadata(slug: string, mini = false): Promise<Metadata> {
@@ -60,7 +63,7 @@ export async function blogNoteMetadata(slug: string, mini = false): Promise<Meta
   const description = content.seoDescription || blogExcerpt(content);
   const canonical = blogPath + "/" + note.slug;
   if (!mini) {
-    const sample = isSampleNote(note.slug);
+    const sample = isSampleNote(content);
     const modified = !sample && content.indexable ? await blogContentDate(note.id) : null;
     return pageSearchMetadata(canonical, { title: content.seoTitle, description: content.seoDescription },
       { title: content.title, description: blogExcerpt(content) }, content.indexable,

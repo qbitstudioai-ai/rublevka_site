@@ -23,7 +23,7 @@ test("JSON-LD keeps CMS text fenced inside its script", () => {
   assert.equal(JSON.parse(output)["@graph"][0].name, name);
 });
 
-test("Event uses published local dates and refuses ambiguous or non-public entries", () => {
+test("Event follows the published schedule and status without using its slug as a veto", () => {
   const input = eventSchema.parse({
     title: "Тестовое событие", slug: "seo-future", eventDate: "2099-12-01",
     startTime: "14:30", endDate: "2099-12-02", shortDescription: "Программа",
@@ -34,16 +34,26 @@ test("Event uses published local dates and refuses ambiguous or non-public entri
     start_time: input.startTime, end_date: input.endDate, location_text: input.locationText,
     short_description: input.shortDescription, seo_indexable: 1,
   } as EventRow;
-  const url = origin.origin + "/meropriyatiya/event/seo-future";
-  const schema = publishedEventSchema(event, origin, url, complexImage, "2099-11-30");
+  const render = (row: EventRow, today: string) => publishedEventSchema(
+    row, origin, origin.origin + "/meropriyatiya/event/" + row.slug, complexImage, today,
+  );
+  const schema = render(event, "2099-11-30");
   assert.equal(schema?.startDate, "2099-12-01T14:30:00+03:00");
   assert.equal(schema?.endDate, "2099-12-02");
   assert.ok(schema && !("eventStatus" in schema) && !("offers" in schema));
-  assert.equal(publishedEventSchema(event, origin, url, complexImage, "2099-12-02"), undefined);
-  for (const patch of [
-    { status: "draft" }, { seo_indexable: 0 }, { slug: "prednovogodnie-prazdniki-dlya-shkolnikov" },
-    { location_text: "Другая площадка" },
-  ] as Partial<EventRow>[]) {
-    assert.equal(publishedEventSchema({ ...event, ...patch }, origin, url, complexImage, "2099-11-30"), undefined);
-  }
+  assert.equal(render(event, "2099-12-02"), undefined);
+  assert.equal(render(event, "2099-12-03")?.endDate, schema?.endDate);
+  assert.equal(render({ ...event, end_date: null }, "2099-12-01")?.startDate, schema?.startDate);
+  assert.equal(render({ ...event, end_date: "2099-11-30" }, "2099-11-28"), undefined);
+  assert.equal(render({ ...event, status: "draft" }, "2099-11-30"), undefined);
+  assert.equal(render({ ...event, seo_indexable: 0 }, "2099-11-30"), undefined);
+  assert.equal(render({ ...event, location_text: "Другая площадка" }, "2099-11-30"), undefined);
+
+  const schoolEvent = {
+    ...event, slug: "prednovogodnie-prazdniki-dlya-shkolnikov",
+    event_date: "2026-12-15", end_date: "2026-12-29",
+  };
+  assert.equal(render(schoolEvent, "2026-12-16"), undefined);
+  const corrected = render({ ...schoolEvent, event_date: "2026-12-16" }, "2026-12-16");
+  assert.ok(corrected?.["@id"].endsWith("/" + schoolEvent.slug + "#event"));
 });

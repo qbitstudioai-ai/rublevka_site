@@ -48,9 +48,11 @@ const confirmedEvents = new Map([
 ]);
 
 export function publishedEventSchema(event: EventRow, origin: URL, url: string, photo?: ShareImage, today = todayIso()) {
-  if (event.status !== "published" || event.seo_indexable !== 1 ||
-      event.slug === "prednovogodnie-prazdniki-dlya-shkolnikov") return undefined;
-  if (event.end_date && isPastEvent(event.event_date, today) && event.end_date >= today) return undefined;
+  if (event.status !== "published" || event.seo_indexable !== 1) return undefined;
+  // The public card closes by its start date. Suppress Event while its schedule still spans today.
+  const closed = isPastEvent(event.event_date, today);
+  const scheduleEnded = isPastEvent(event.end_date ?? event.event_date, today);
+  if (closed !== scheduleEnded) return undefined;
   const location = event.location_text?.trim();
   const explicitVenue = /^(?:загородный комплекс\s+)?[«"]?рубл[её]вка[»"]?$/iu.test(location ?? "");
   const catalogVenue = confirmedEvents.get(event.slug) === event.title &&

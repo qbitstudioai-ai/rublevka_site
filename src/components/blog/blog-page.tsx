@@ -89,7 +89,7 @@ export async function BlogDetail({ slug, mini = false }: { slug: string; mini?: 
   ]);
   const allowReadTracking = cookieStore.get(privacyPreferenceCookie)?.value === "accepted";
   const base = mini ? miniAppHref(blogPath) : blogPath;
-  const structured = !mini && isIndexingEnabled && note.content.indexable && !isSampleNote(slug);
+  const structured = !mini && isIndexingEnabled && note.content.indexable && !isSampleNote(note.content);
   const modified = structured ? await blogContentDate(note.id) : null;
   return (
     <BlogPage mini={mini}>
