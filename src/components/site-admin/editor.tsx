@@ -275,6 +275,11 @@ export function ContentEditor({
       </div>
       <aside id="site-publish" className="sa-panel sa-publish sa-stack" aria-label="Публикация">
         <h2>Публикация</h2>
+        {(seoOnly || metadata || documentKey === "book" || documentKey === "partnery" || documentKey === "blog" || documentKey === "contacts") && (
+          <p className="sa-warning">
+            Публикуется весь сохранённый черновик документа. Вместе с SEO-настройками на сайт попадут все сохранённые правки текста, фотографий и других карточек этого документа. Проверьте черновик целиком перед публикацией.
+          </p>
+        )}
         {newPhotos.length > 0 && <a className="sa-button" href="#new-photo-details">К полям новых фотографий</a>}
         <Status state={currentStatus} />
         {saved.publishedAt && <p className="sa-hint">На сайте с {date.format(new Date(saved.publishedAt))}</p>}

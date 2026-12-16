@@ -383,6 +383,7 @@ export function EventForm({ mode, initial, origin, action }: Props) {
         <FieldError id="status-error" message={errors.status} />
       </fieldset>
 
+      <p className="a-hint">SEO-настройки сохраняются вместе со всей карточкой. Если у мероприятия статус «Опубликовано», все сохранённые правки сразу появятся на сайте.</p>
       <SearchFields initial={initial.seo}
         fallback={{ title: values.title, description: values.shortDescription || values.longDescription }}
         canonical={new URL(eventCanonicalPath(values.slug), origin).href} errors={errors} />

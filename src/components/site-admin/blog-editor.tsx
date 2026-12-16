@@ -271,6 +271,7 @@ export function BlogEditor({ initial, assets: initialAssets, signature }: {
       <details className="sa-item">
         <summary>Анонс и SEO</summary>
         <div className="sa-stack">
+          <p className="sa-warning">При публикации SEO-настроек выходят все сохранённые правки этой записки, включая текст и фотографии.</p>
           <Field label="Анонс для карточки" value={draft.announcement} maxLength={280}
             hint="Если оставить поле пустым, в карточке появится начало записки."
             onChange={(announcement) => setDraft({ ...draft, announcement })} multiline />
