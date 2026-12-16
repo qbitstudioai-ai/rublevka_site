@@ -193,6 +193,23 @@ export async function publicBlogNote(slug: string) {
   return note ?? null;
 }
 
+export async function publishedBlogContentDate(id: string) {
+  const [row] = await db.select({
+    modified: sql<Date | null>`(
+      select created_at from (
+        select revision, created_at, snapshot - array['seoTitle','seoDescription','indexable'] as content,
+          lag(snapshot - array['seoTitle','seoDescription','indexable']) over (order by revision) as previous_content
+        from ${cmsBlogHistory}
+        where note_id = ${cmsBlogNotes}.id and action = 'publish'
+      ) revisions
+      where content is distinct from previous_content
+        and content = ${cmsBlogNotes}.published - array['seoTitle','seoDescription','indexable']
+      order by revision desc limit 1
+    )`.mapWith(cmsBlogHistory.createdAt),
+  }).from(cmsBlogNotes).where(and(publicOnly, eq(cmsBlogNotes.id, id)));
+  return row?.modified ?? null;
+}
+
 export async function blogNeighbours(note: NonNullable<Awaited<ReturnType<typeof publicBlogNote>>>) {
   const fields = { slug: publicFields.slug, title: sql<string>`${cmsBlogNotes.published}->>'title'` };
   const key = sql`(${cmsBlogNotes.publishedAt}, ${cmsBlogNotes.id})`;

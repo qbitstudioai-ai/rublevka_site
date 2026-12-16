@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { GuestGuide } from "@/components/guide/guide-page";
 import { guideSection } from "@/components/guide/section-content";
-import {
-  publicContent,
-  catalogAsset,
-} from "@/server/cms/public";
+import { catalogAsset } from "@/server/cms/public";
 import { sectionIds, type SectionId } from "@/content/sections";
 
-import { getSiteUrl } from "@/server/site-url";
+import { getSiteUrl, isIndexingEnabled } from "@/server/site-url";
 import { pageSearchMetadata } from "@/server/cms/search-metadata";
+import { schemaImages, siteEntities } from "@/server/cms/published-schema";
+import { JsonLd } from "../../../../events-original/components/JsonLd";
+import { webPage } from "../../../../events-original/lib/shared/published-metadata";
 import "./guide.css";
 import "./lodging.css";
 
@@ -23,60 +23,26 @@ async function sectionId({ params }: Props): Promise<SectionId> {
 }
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const id = await sectionId(props);
-  const page = await publicContent(id);
-  return pageSearchMetadata("/" + id, page.seo, page, page.seo?.indexable ?? page.indexable);
+  const { page, catalog, bannerPhoto } = await guideSection(id);
+  return pageSearchMetadata("/" + id, page.seo, page, page.seo?.indexable ?? page.indexable,
+    bannerPhoto ?? catalogAsset(catalog, page.photo));
 }
 export default async function Page(props: Props) {
-  const id = await sectionId(props),
-    { page, contact: reception, catalog, bannerPhoto } = await guideSection(id),
-    base = getSiteUrl(),
-    url = new URL("/" + id, base).href;
-  const business = {
-    "@type": "LodgingBusiness",
-    "@id": new URL("/#complex", base).href,
-    name: "Загородный комплекс «Рублевка»",
-    telephone: reception.phone,
-    address: reception.address,
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: reception.latitude,
-      longitude: reception.longitude,
-    },
-  };
-  const schema = {
-    "@context": "https://schema.org",
-    "@type":
-      id === "galereya"
-        ? "ImageGallery"
-        : id === "kontakty"
-          ? "ContactPage"
-          : "WebPage",
-    name: page.heading,
-    url,
-    description: page.description,
-    inLanguage: "ru",
-    about: business,
-    image: [...new Set([
-      (bannerPhoto ?? catalogAsset(catalog, page.photo)).src,
-      ...(page.gallery ?? []).map((media) => catalogAsset(catalog, media).src),
-    ])].map((src) => new URL(src, base).href),
-    breadcrumb: {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Рублевка", item: base.href },
-        { "@type": "ListItem", position: 2, name: page.heading, item: url },
-      ],
-    },
-  };
+  const id = await sectionId(props);
+  const { page, contact: reception, catalog, bannerPhoto } = await guideSection(id);
+  const indexable = isIndexingEnabled && (page.seo?.indexable ?? page.indexable);
+  const type = id === "galereya" ? "ImageGallery" : id === "kontakty" ? "ContactPage" : "CollectionPage";
   return (
     <>
       <GuestGuide id={id} page={page} contact={reception} catalog={catalog} bannerPhoto={bannerPhoto} />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
-        }}
-      />
+      {indexable && <JsonLd nodes={[
+        ...(id === "kontakty" ? await siteEntities() : []),
+        {
+          ...webPage(getSiteUrl(), "/" + id, type, page.heading, page.description),
+          image: schemaImages([bannerPhoto ?? catalogAsset(catalog, page.photo),
+            ...(page.gallery ?? []).map((media) => catalogAsset(catalog, media))]),
+        },
+      ]} />}
     </>
   );
 }

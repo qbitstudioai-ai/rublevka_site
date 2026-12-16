@@ -4,8 +4,11 @@ import { PartnersPage } from "@/components/guide/partners-page";
 import { catalogAsset, catalogFor, contactLinks, publicContent } from "@/server/cms/public";
 import { getSeasonMedia } from "@/server/cms/season";
 import { partnersPath } from "@/server/cms/partners";
-import { getSiteUrl } from "@/server/site-url";
+import { getSiteUrl, isIndexingEnabled } from "@/server/site-url";
 import { pageSearchMetadata } from "@/server/cms/search-metadata";
+import { schemaImages } from "@/server/cms/published-schema";
+import { JsonLd } from "../../../../events-original/components/JsonLd";
+import { webPage } from "../../../../events-original/lib/shared/published-metadata";
 import "../[section]/guide.css";
 import "../[section]/lodging.css";
 import "./partners.css";
@@ -23,36 +26,19 @@ const getPage = cache(async () => {
 
 export async function generateMetadata(): Promise<Metadata> {
   const { page, photo } = await getPage();
-  return {
-    ...pageSearchMetadata(partnersPath, page.seo, page, page.seo?.indexable ?? page.indexable),
-    openGraph: {
-      type: "website",
-      title: page.title,
-      description: page.description,
-      url: partnersPath,
-      images: [{ url: photo.src, width: photo.width, height: photo.height, alt: photo.alt }],
-    },
-  };
+  return pageSearchMetadata(partnersPath, page.seo, page, page.seo?.indexable ?? page.indexable, photo);
 }
 
 export default async function Page() {
   const [{ page, catalog, photo }, contacts] = await Promise.all([getPage(), publicContent("contacts")]);
   const base = getSiteUrl();
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: page.heading,
-    description: page.description,
-    inLanguage: "ru",
-    url: new URL(partnersPath, base).href,
-    image: new URL(photo.src, base).href,
-  };
   return (
     <>
       <PartnersPage page={page} catalog={catalog} bannerPhoto={photo} contact={contactLinks(contacts)} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{
-        __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
-      }} />
+      {isIndexingEnabled && (page.seo?.indexable ?? page.indexable) && <JsonLd nodes={[{
+        ...webPage(base, partnersPath, "CollectionPage", page.heading, page.description),
+        image: schemaImages([photo]),
+      }]} />}
     </>
   );
 }

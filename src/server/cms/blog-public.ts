@@ -5,7 +5,7 @@ import { blogBanner, blogExcerpt, blogPath, blogPhotos, blogTitle, resolveBlogBa
 import { getCurrentSeason } from "./season";
 import { getSeasonBlogBanner } from "../../../events-original/lib/shared/season-assets";
 import { pageSearchMetadata } from "./search-metadata";
-import { blogMediaCatalog, blogNeighbours, publicBlogNote, publicBlogPage } from "./blog";
+import { blogMediaCatalog, blogNeighbours, publicBlogNote, publicBlogPage, publishedBlogContentDate } from "./blog";
 import { catalogFor, cmsEnabled, publicContent } from "./public";
 
 export const blogPageData = cache(async () => {
@@ -43,14 +43,13 @@ export async function blogIndexMetadata(query?: string, mini = false): Promise<M
   const page = query && Number(query) > 1 ? Number(query) : 1;
   const canonical = page > 1 ? blogPath + "?page=" + page : blogPath;
   const title = page > 1 ? settings.title + " · страница " + page : settings.title;
-  return {
-    ...pageSearchMetadata(canonical, {
+  return pageSearchMetadata(canonical, {
       ...settings.seo, title: settings.seo?.title && page > 1 ? settings.seo.title + " · " + page : settings.seo?.title,
-    }, { title, description: settings.description }, cmsEnabled() && page === 1 && (settings.seo?.indexable ?? settings.indexable)),
-    openGraph: { type: "website", title, description: settings.description, url: canonical,
-      images },
-  };
+    }, { title, description: settings.description }, cmsEnabled() && page === 1 && (settings.seo?.indexable ?? settings.indexable), banner);
 }
+
+export const isSampleNote = (slug: string) => slug === "zagolovok-zapisi";
+export const blogContentDate = cache(publishedBlogContentDate);
 
 export async function blogNoteMetadata(slug: string, mini = false): Promise<Metadata> {
   const { note, assets } = await liveNote(slug);
@@ -60,10 +59,16 @@ export async function blogNoteMetadata(slug: string, mini = false): Promise<Meta
   const title = content.seoTitle || content.title;
   const description = content.seoDescription || blogExcerpt(content);
   const canonical = blogPath + "/" + note.slug;
+  if (!mini) {
+    const sample = isSampleNote(note.slug);
+    const modified = !sample && content.indexable ? await blogContentDate(note.id) : null;
+    return pageSearchMetadata(canonical, { title: content.seoTitle, description: content.seoDescription },
+      { title: content.title, description: blogExcerpt(content) }, content.indexable,
+      sample ? banner : { ...image, alt: content.cover?.alt || image.alt },
+      { publishedTime: sample ? undefined : note.publishedAt?.toISOString(), modifiedTime: modified?.toISOString() });
+  }
   return {
-    ...(mini ? { title, description, alternates: { canonical }, robots: { index: false, follow: false } }
-      : pageSearchMetadata(canonical, { title: content.seoTitle, description: content.seoDescription },
-          { title: content.title, description: blogExcerpt(content) }, content.indexable)),
+    title, description, alternates: { canonical }, robots: { index: false, follow: false },
     openGraph: { type: "article", title, description, url: canonical,
       publishedTime: note.publishedAt?.toISOString(),
       images: [{ url: image.src, width: image.width, height: image.height, alt: content.cover?.alt || image.alt }] },

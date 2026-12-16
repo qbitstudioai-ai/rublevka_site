@@ -1,24 +1,18 @@
 import Link from "next/link";
-import { guestRulesHref, guestRulesTitle } from "@/content/guest-rules";
+import { guestRulesHref, guestRulesTitle, hasGuestRules } from "@/content/guest-rules";
 import { rulesSearchFallback } from "@/content/search-fallbacks";
 import { miniAppHref } from "@/content/miniapp";
 import type { SiteData } from "@/server/cms/model";
 import { contactLinks } from "@/server/cms/public";
-import { getSiteUrl } from "@/server/site-url";
+import { getSiteUrl, isIndexingEnabled } from "@/server/site-url";
+import { JsonLd } from "../../../events-original/components/JsonLd";
+import { webPage } from "../../../events-original/lib/shared/published-metadata";
 import { GuideFooter, GuideHeader } from "./guide-page";
 
 export const guestRulesDescription = rulesSearchFallback.description;
 
 export function GuestRulesPage({ contacts, mini = false }: { contacts: SiteData["contacts"]; mini?: boolean }) {
   const { visitingTerms, stayRules, checkIn, checkOut } = contacts.guestInformation ?? {};
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: guestRulesTitle,
-    description: guestRulesDescription,
-    url: new URL(guestRulesHref, getSiteUrl()).href,
-    inLanguage: "ru",
-  };
 
   return (
     <div className={mini ? "guest-guide guest-rules-page" : "guest-guide guest-rules-page storybook"}>
@@ -51,11 +45,8 @@ export function GuestRulesPage({ contacts, mini = false }: { contacts: SiteData[
         </article>
       </main>
       {!mini && <GuideFooter contact={contactLinks(contacts)} />}
-      {!mini && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
-        }} />
-      )}
+      {!mini && isIndexingEnabled && contacts.rulesSeo?.indexable !== false && hasGuestRules(contacts.guestInformation) &&
+        <JsonLd nodes={[webPage(getSiteUrl(), guestRulesHref, "WebPage", guestRulesTitle, guestRulesDescription)]} />}
     </div>
   );
 }

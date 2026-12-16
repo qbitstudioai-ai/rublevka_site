@@ -845,7 +845,7 @@ test("blog Open Graph follows published banner changes on web and Mini App", asy
         assert.ok(Array.isArray(images));
         const first = images[0];
         assert.ok(first && typeof first === "object" && "url" in first);
-        assert.equal(first.url, expected);
+        assert.equal(mini ? first.url : new URL(first.url).pathname, expected);
       }
     }
   }

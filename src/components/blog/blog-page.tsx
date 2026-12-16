@@ -6,12 +6,15 @@ import { MediaFrame } from "@/components/ui/media-frame";
 import { blogAdminPath, blogExcerpt, blogPath, formatBlogReads } from "@/content/blog";
 import { formattedBlogHeading } from "@/content/blog-headings";
 import { miniAppHref } from "@/content/miniapp";
-import { blogArticleData, blogListData, blogPageData } from "@/server/cms/blog-public";
-import { contactLinks, publicContent } from "@/server/cms/public";
+import { blogArticleData, blogContentDate, blogListData, blogPageData, isSampleNote } from "@/server/cms/blog-public";
+import { cmsEnabled, contactLinks, publicContent } from "@/server/cms/public";
 import { getSiteUrl, isIndexingEnabled } from "@/server/site-url";
 import { privacyPreferenceCookie } from "@/server/privacy-preference";
 import { BlogArticle, NoteDate } from "./note";
 import { TrackBlogRead } from "./track-read";
+import { JsonLd } from "../../../events-original/components/JsonLd";
+import { complexRef, webPage } from "../../../events-original/lib/shared/published-metadata";
+import { schemaImages } from "@/server/cms/published-schema";
 
 async function BlogPage({
   children, index = false, mini = false, seasonalBanner = false,
@@ -26,10 +29,6 @@ async function BlogPage({
       {!mini && <GuideFooter contact={contact} />}
     </div>
   );
-}
-
-function structured(data: object) {
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</gu, "\\u003c") }} />;
 }
 
 export async function BlogIndex({ query, mini = false }: { query?: string; mini?: boolean }) {
@@ -71,11 +70,15 @@ export async function BlogIndex({ query, mini = false }: { query?: string; mini?
           {more && <Link rel="next" href={base + "?page=" + (page + 1)}>Раньше →</Link>}
         </nav>}
       </section>
-      {!mini && isIndexingEnabled && settings.indexable && page === 1 && structured({
-        "@context": "https://schema.org", "@type": "Blog", name: settings.heading,
-        description: settings.description, inLanguage: "ru", url: new URL(blogPath, getSiteUrl()).href,
-        image: new URL(banner.src, getSiteUrl()).href,
-      })}
+      {!mini && isIndexingEnabled && cmsEnabled() && (settings.seo?.indexable ?? settings.indexable) && page === 1 &&
+        <JsonLd nodes={[{
+          ...webPage(getSiteUrl(), blogPath, "CollectionPage", settings.heading, settings.description),
+          mainEntity: {
+            "@type": "Blog", "@id": new URL(blogPath + "#blog", getSiteUrl()).href,
+            name: settings.heading, description: settings.description, inLanguage: "ru-RU",
+            url: new URL(blogPath, getSiteUrl()).href, image: schemaImages([banner]), publisher: complexRef(getSiteUrl()),
+          },
+        }]} />}
     </BlogPage>
   );
 }
@@ -86,6 +89,8 @@ export async function BlogDetail({ slug, mini = false }: { slug: string; mini?: 
   ]);
   const allowReadTracking = cookieStore.get(privacyPreferenceCookie)?.value === "accepted";
   const base = mini ? miniAppHref(blogPath) : blogPath;
+  const structured = !mini && isIndexingEnabled && note.content.indexable && !isSampleNote(slug);
+  const modified = structured ? await blogContentDate(note.id) : null;
   return (
     <BlogPage mini={mini}>
       {allowReadTracking && <TrackBlogRead slug={note.slug} />}
@@ -101,12 +106,17 @@ export async function BlogDetail({ slug, mini = false }: { slug: string; mini?: 
           </Link>}
         </nav>}
       </div>
-      {!mini && isIndexingEnabled && note.content.indexable && structured({
-        "@context": "https://schema.org", "@type": "BlogPosting", headline: note.content.title,
-        description: note.content.seoDescription || blogExcerpt(note.content), inLanguage: "ru",
-        datePublished: note.publishedAt?.toISOString(), url: new URL(blogPath + "/" + slug, getSiteUrl()).href,
-        ...(note.content.cover && assets[note.content.cover.id] ? { image: new URL(assets[note.content.cover.id].src, getSiteUrl()).href } : {}),
-      })}
+      {structured && <JsonLd nodes={[{
+        ...webPage(getSiteUrl(), blogPath + "/" + slug, "WebPage", note.content.title, blogExcerpt(note.content)),
+        mainEntity: {
+          "@type": "BlogPosting", "@id": new URL(blogPath + "/" + slug + "#post", getSiteUrl()).href,
+          headline: note.content.title, description: blogExcerpt(note.content), inLanguage: "ru-RU",
+          datePublished: note.publishedAt?.toISOString(), dateModified: modified?.toISOString(),
+          url: new URL(blogPath + "/" + slug, getSiteUrl()).href, publisher: complexRef(getSiteUrl()),
+          isPartOf: { "@id": new URL(blogPath + "#blog", getSiteUrl()).href },
+          image: note.content.cover ? schemaImages([assets[note.content.cover.id]]) : undefined,
+        },
+      }]} />}
     </BlogPage>
   );
 }

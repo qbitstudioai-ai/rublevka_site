@@ -12,6 +12,9 @@ import { GuideFooter, GuideHeader } from "./guide-page";
 import { guideSection } from "./section-content";
 import { PhotoGallery } from "./gallery";
 import { accommodationFacts } from "./accommodation-facts";
+import { schemaImages } from "@/server/cms/published-schema";
+import { JsonLd } from "../../../events-original/components/JsonLd";
+import { complexRef, webPage } from "../../../events-original/lib/shared/published-metadata";
 
 const loadAccommodation = cache(async (id: string) => {
   const room = roomIds.find((candidate) => candidate === id);
@@ -28,10 +31,10 @@ const loadAccommodation = cache(async (id: string) => {
 });
 
 export async function accommodationMetadata(id: string, mini = false): Promise<Metadata> {
-  const { item, room, description, indexable } = await loadAccommodation(id);
+  const { item, room, description, indexable, cover } = await loadAccommodation(id);
   if (!mini) return pageSearchMetadata(accommodationHref(room), item.seo, {
     title: item.name, description,
-  }, indexable);
+  }, indexable, cover);
   return {
     title: item.seo?.title || item.name,
     description: item.seo?.description || description.replace(/\s+/gu, " ").slice(0, 160).trimEnd(),
@@ -41,7 +44,7 @@ export async function accommodationMetadata(id: string, mini = false): Promise<M
 }
 
 export async function AccommodationPage({ id, mini = false }: { id: string; mini?: boolean }) {
-  const { item, room, contact, description, cover, photos } = await loadAccommodation(id);
+  const { item, room, contact, description, cover, photos, indexable } = await loadAccommodation(id);
   const booking = `/bronirovanie?room=${room}`;
   const bookingHref = mini ? miniAppHref(booking) : booking;
   const catalogHref = mini ? miniAppHref("/prozhivanie") : "/prozhivanie";
@@ -49,24 +52,20 @@ export async function AccommodationPage({ id, mini = false }: { id: string; mini
   const detail = facts.some(({ value }) => value === item.detail) ? undefined : item.detail;
   const houseBath = room === "dom-banya";
   const base = getSiteUrl();
-  const url = new URL(accommodationHref(room), base).href;
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: item.name, description, url, inLanguage: "ru",
-    about: {
-      "@type": "Accommodation",
-      name: item.name, description,
-      image: [...new Set([...(cover ? [cover] : []), ...photos].map((photo) => new URL(photo.src, base).href))],
-    },
-    breadcrumb: {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Рублевка", item: base.href },
-        { "@type": "ListItem", position: 2, name: "Проживание", item: new URL("/prozhivanie", base).href },
-        { "@type": "ListItem", position: 3, name: item.name, item: url },
-      ],
-    },
+  const path = accommodationHref(room);
+  const entity = { "@id": new URL(path + "#accommodation", base).href };
+  const occupancy = item.lodging?.maximumCapacity ?? item.lodging?.standardCapacity ?? item.lodging?.capacity;
+  const accommodation = {
+    "@type": "Accommodation", ...entity,
+    name: item.name, description, url: new URL(path, base).href,
+    image: schemaImages([cover, ...photos]),
+    containedInPlace: complexRef(base),
+    occupancy: occupancy ? { "@type": "QuantitativeValue", maxValue: occupancy } : undefined,
+    numberOfBedrooms: item.lodging?.bedrooms,
+    amenityFeature: item.lodging?.amenities
+      ? [{ "@type": "LocationFeatureSpecification", name: item.lodging.amenities, value: true }] : undefined,
+    additionalProperty: facts.filter(({ label }) => !/стоимость|цен[аы]|рубл/iu.test(label))
+      .map(({ label, value }) => ({ "@type": "PropertyValue", name: label, value })),
   };
   return (
     <div className={mini ? "guest-guide" : "guest-guide storybook"}>
@@ -111,8 +110,9 @@ export async function AccommodationPage({ id, mini = false }: { id: string; mini
         </section>}
       </main>
       {!mini && <GuideFooter contact={contact} />}
-      {!mini && <script type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />}
+      {!mini && isIndexingEnabled && indexable && <JsonLd nodes={[
+        { ...webPage(base, path, "WebPage", item.name, description), mainEntity: accommodation },
+      ]} />}
     </div>
   );
 }

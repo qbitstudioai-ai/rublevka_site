@@ -14,16 +14,18 @@ import { eventsPath } from "@/lib/shared/events-index";
 import { eventsIndexing } from "@/lib/shared/site-indexing";
 import { agendaSearchFallback, eventSearchMetadata } from "@/lib/server/event-search";
 import { getSettings } from "@/lib/server/repo/settings";
+import { sharingMetadata, webPage } from "@/lib/shared/published-metadata";
+import { JsonLd } from "@/components/JsonLd";
 
 export async function generateMetadata(): Promise<Metadata> {
   await connection();
   const { enabled, origin } = eventsIndexing();
   const settings = getSettings(getDb());
-  return {
+  return sharingMetadata({
     ...eventSearchMetadata(settings, agendaSearchFallback),
     alternates: { canonical: new URL(eventsPath, origin).href },
     robots: { index: enabled && settings.seo_indexable === 1, follow: enabled },
-  };
+  }, origin, undefined);
 }
 
 /**
@@ -37,6 +39,8 @@ export default async function Home() {
   const today = todayIso();
   const events = listUpcomingPublishedEvents(db, today).map((event) => toEventCardView(event, today));
   const { community } = getPublicSettings(db);
+  const { enabled, origin } = eventsIndexing();
+  const indexable = enabled && getSettings(db).seo_indexable === 1;
 
   return (
     <div className="public-site-shell">
@@ -91,6 +95,9 @@ export default async function Home() {
         <CommunitySection community={community} />
       </main>
       <GroveFooter />
+      {indexable && <JsonLd nodes={[
+        webPage(origin, eventsPath, "CollectionPage", agendaSearchFallback.title, agendaSearchFallback.description),
+      ]} />}
     </div>
   );
 }

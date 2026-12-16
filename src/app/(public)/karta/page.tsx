@@ -2,10 +2,13 @@ import type { Metadata } from "next";
 
 import { GuideFooter, GuideHeader } from "@/components/guide/guide-page";
 import { TerritoryContent, mapTitle as title } from "@/components/territory-map/territory-content";
-import { getSiteUrl } from "@/server/site-url";
+import { getSiteUrl, isIndexingEnabled } from "@/server/site-url";
 import { pageSearchMetadata } from "@/server/cms/search-metadata";
 import { publicContent } from "@/server/cms/public";
 import { mapSearchFallback } from "@/content/search-fallbacks";
+import { getSeasonMedia } from "@/server/cms/season";
+import { JsonLd } from "../../../../events-original/components/JsonLd";
+import { webPage } from "../../../../events-original/lib/shared/published-metadata";
 
 import "../[section]/guide.css";
 import "./territory.css";
@@ -13,20 +16,14 @@ import "./territory.css";
 const { description } = mapSearchFallback;
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { mapSeo } = await publicContent("contacts");
-  return pageSearchMetadata("/karta", mapSeo, mapSearchFallback);
+  const [{ mapSeo }, image] = await Promise.all([publicContent("contacts"), getSeasonMedia("map")]);
+  return pageSearchMetadata("/karta", mapSeo, mapSearchFallback, true, image ?? undefined);
 }
 
-export default function MapPage() {
-  const url = new URL("/karta", getSiteUrl()).href;
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "Map",
-    name: `${title} «Рублевка»`,
-    description,
-    inLanguage: "ru-RU",
-    url,
-  };
+export default async function MapPage() {
+  const { mapSeo } = await publicContent("contacts");
+  const base = getSiteUrl();
+  const map = { "@id": new URL("/karta#map", base).href };
 
   return (
     <div className="guest-guide territory-page storybook">
@@ -34,10 +31,10 @@ export default function MapPage() {
       <GuideHeader />
       <TerritoryContent />
       <GuideFooter />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
-      />
+      {isIndexingEnabled && mapSeo?.indexable !== false && <JsonLd nodes={[
+        { ...webPage(base, "/karta", "WebPage", title, description), mainEntity: map },
+        { "@type": "Map", ...map, name: title, description, url: new URL("/karta", base).href },
+      ]} />}
     </div>
   );
 }

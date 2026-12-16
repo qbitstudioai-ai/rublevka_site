@@ -10,6 +10,9 @@ import { pageSearchMetadata } from "@/server/cms/search-metadata";
 import { PhotoGallery } from "./gallery";
 import { GuestAction, GuideFooter, GuideHeader } from "./guide-page";
 import { guideSection } from "./section-content";
+import { schemaImages } from "@/server/cms/published-schema";
+import { JsonLd } from "../../../events-original/components/JsonLd";
+import { complexRef, webPage } from "../../../events-original/lib/shared/published-metadata";
 
 type ObjectRoute = { section: string; id: string };
 
@@ -30,7 +33,7 @@ export async function guideObjectMetadata({ section, id }: ObjectRoute, mini = f
   const object = await loadObject(section, id);
   if (!mini) return pageSearchMetadata(guideObjectHref(object.section, id), object.item.seo, {
     title: object.item.name, description: object.description,
-  }, object.page.seo?.indexable ?? object.page.indexable);
+  }, object.page.seo?.indexable ?? object.page.indexable, object.cover);
   return {
     title: object.item.name,
     description: object.description.replace(/\s+/gu, " ").slice(0, 160).trimEnd(),
@@ -45,20 +48,14 @@ export async function GuideObjectPage({ section, id, mini = false }: ObjectRoute
   const catalogHref = `/${object.section}`;
   const backLabel = object.section === "banya" ? "К банному комплексу" : "Все банкетные залы";
   const base = getSiteUrl();
-  const url = new URL(guideObjectHref(object.section, id), base).href;
+  const path = guideObjectHref(object.section, id);
+  const entity = { "@id": new URL(path + "#place", base).href };
+  const capacity = item.detail?.match(/^До (\d+) гост(?:ей|я)(?=\s|$)/iu)?.[1];
   const schema = {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: item.name, description, url, inLanguage: "ru",
-    image: [...new Set([...(cover ? [cover] : []), ...photos].map((photo) => new URL(photo.src, base).href))],
-    breadcrumb: {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Рублевка", item: base.href },
-        { "@type": "ListItem", position: 2, name: page.heading, item: new URL(catalogHref, base).href },
-        { "@type": "ListItem", position: 3, name: item.name, item: url },
-      ],
-    },
+    "@type": object.section === "banya" ? "Place" : "EventVenue", ...entity,
+    name: item.name, description, url: new URL(path, base).href,
+    image: schemaImages([cover, ...photos]), containedInPlace: complexRef(base),
+    maximumAttendeeCapacity: capacity ? Number(capacity) : undefined,
   };
 
   return (
@@ -89,8 +86,8 @@ export async function GuideObjectPage({ section, id, mini = false }: ObjectRoute
         </section>}
       </main>
       {!mini && <GuideFooter contact={contact} />}
-      {!mini && <script type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />}
+      {!mini && isIndexingEnabled && (page.seo?.indexable ?? page.indexable) && item.seo?.indexable !== false &&
+        <JsonLd nodes={[{ ...webPage(base, path, "WebPage", item.name, description), mainEntity: schema }]} />}
     </div>
   );
 }
