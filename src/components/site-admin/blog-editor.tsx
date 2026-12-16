@@ -6,7 +6,8 @@ import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { updateBlogNote } from "@/app/admin/site/blog/actions";
 import { BlogArticle } from "@/components/blog/note";
-import { blogAdminPath, blogPath, emptyBlogContent, formatBlogDate, type BlogBlock, type BlogContent, type BlogPhoto } from "@/content/blog";
+import { blogAdminPath, blogExcerpt, blogPath, emptyBlogContent, formatBlogDate, type BlogBlock, type BlogContent, type BlogPhoto } from "@/content/blog";
+import { SeoFields } from "./content-fields";
 import type { MediaAsset } from "@/content/media";
 import type { BlogCommand, readBlogNote } from "@/server/cms/blog";
 import { BlogRichText } from "./blog-rich-text";
@@ -273,11 +274,11 @@ export function BlogEditor({ initial, assets: initialAssets, signature }: {
           <Field label="Анонс для карточки" value={draft.announcement} maxLength={280}
             hint="Если оставить поле пустым, в карточке появится начало записки."
             onChange={(announcement) => setDraft({ ...draft, announcement })} multiline />
-          <Field label="SEO-заголовок записки" value={draft.seoTitle} maxLength={160} onChange={(seoTitle) => setDraft({ ...draft, seoTitle })} />
-          <Field label="SEO-описание записки" value={draft.seoDescription} maxLength={300}
-            onChange={(seoDescription) => setDraft({ ...draft, seoDescription })} multiline />
-          <label className="sa-check"><input type="checkbox" checked={draft.indexable}
-            onChange={(event) => setDraft({ ...draft, indexable: event.target.checked })} /> Разрешить индексацию записки</label>
+          <SeoFields canonical={record?.slug ? blogPath + "/" + record.slug : blogPath}
+            fallback={{ title: draft.title, description: blogExcerpt(draft) }} descriptionLimit={300}
+            value={{ title: draft.seoTitle, description: draft.seoDescription, indexable: draft.indexable }}
+            change={({ title, description, indexable }) => setDraft({ ...draft,
+              seoTitle: title ?? "", seoDescription: description ?? "", indexable: indexable ?? draft.indexable })} />
         </div>
       </details>
     </fieldset>

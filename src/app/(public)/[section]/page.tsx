@@ -8,7 +8,8 @@ import {
 } from "@/server/cms/public";
 import { sectionIds, type SectionId } from "@/content/sections";
 
-import { getSiteUrl, isIndexingEnabled } from "@/server/site-url";
+import { getSiteUrl } from "@/server/site-url";
+import { pageSearchMetadata } from "@/server/cms/search-metadata";
 import "./guide.css";
 import "./lodging.css";
 
@@ -23,15 +24,7 @@ async function sectionId({ params }: Props): Promise<SectionId> {
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const id = await sectionId(props);
   const page = await publicContent(id);
-  return {
-    title: page.title,
-    description: page.description,
-    robots: {
-      index: isIndexingEnabled && page.indexable,
-      follow: isIndexingEnabled,
-    },
-    alternates: { canonical: "/" + id },
-  };
+  return pageSearchMetadata("/" + id, page.seo, page, page.seo?.indexable ?? page.indexable);
 }
 export default async function Page(props: Props) {
   const id = await sectionId(props),

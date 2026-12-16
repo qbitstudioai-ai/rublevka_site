@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { guestRulesHref, guestRulesTitle } from "@/content/guest-rules";
+import { rulesSearchFallback } from "@/content/search-fallbacks";
 import { miniAppHref } from "@/content/miniapp";
 import type { SiteData } from "@/server/cms/model";
 import { contactLinks } from "@/server/cms/public";
 import { getSiteUrl } from "@/server/site-url";
 import { GuideFooter, GuideHeader } from "./guide-page";
 
-export const guestRulesDescription = "Правила для гостей загородного комплекса «Рублевка».";
+export const guestRulesDescription = rulesSearchFallback.description;
 
 export function GuestRulesPage({ contacts, mini = false }: { contacts: SiteData["contacts"]; mini?: boolean }) {
   const { visitingTerms, stayRules, checkIn, checkOut } = contacts.guestInformation ?? {};

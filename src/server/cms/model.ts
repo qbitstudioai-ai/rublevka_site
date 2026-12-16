@@ -1,5 +1,7 @@
 import { parsePublishedSeason, type PublishedSeasonSettings } from "../../../events-original/lib/shared/season";
 import { partnersSchema, visibleDirections, type PartnersDocument } from "./partners";
+import { searchOverridesSchema } from "./search-schema";
+import type { SearchOverrides } from "../../../events-original/lib/shared/search-metadata";
 import { z } from "zod";
 import type { GuideItem, GuidePage } from "@/content/guest-guide";
 import { seasonBannerSections, type SeasonMedia } from "@/content/season-media";
@@ -104,6 +106,7 @@ function assertLodgingCounts({ name, lodging }: CmsItem) {
     throw new CmsError(`«${name}». Стандартных спальных мест больше, чем гостей по указанной вместимости.`);
 }
 export type CmsGuide = Omit<GuidePage, "items" | "photo" | "gallery"> & {
+  seo?: SearchOverrides;
   photo: string;
   items: CmsItem[];
   gallery?: string[];
@@ -123,6 +126,7 @@ export type CmsEventsChapter = Omit<EventsChapter, "photo"> & {
 export type CmsPhotoChapter = CmsRequiredPhotoChapter | CmsEventsChapter;
 export type CmsChapter = CmsPhotoChapter | ManifestoChapter;
 export type CmsBook = {
+  seo?: SearchOverrides;
   chapters: CmsChapter[];
   title: string;
   description: string;
@@ -144,6 +148,8 @@ const guestInformation = z.object({
 });
 
 export type CmsContacts = {
+  mapSeo?: SearchOverrides;
+  rulesSeo?: SearchOverrides;
   guestInformation?: z.infer<typeof guestInformation>;
   phone: string;
   email: string;
@@ -156,6 +162,7 @@ export type CmsContacts = {
 export type CmsMedia = MediaAsset & { name: string };
 export type SiteKey = SectionId | "book" | "contacts" | "media" | "partnery" | "blog";
 export type CmsBlogSettings = {
+  seo?: SearchOverrides;
   title: string; heading: string; subtitle: string; intro: string; signature: string;
   description: string; empty: string; photo: string; indexable: boolean;
 };
@@ -250,6 +257,7 @@ const actions = {
   kontakty: "map",
 } as const;
 const seo = {
+  seo: searchOverridesSchema,
   title: text(140),
   description: text(320),
   indexable: z.boolean(),
@@ -344,6 +352,8 @@ const socialHosts = [
   "youtube.com",
 ];
 const contactsSchema = z.object({
+  mapSeo: searchOverridesSchema,
+  rulesSeo: searchOverridesSchema,
   guestInformation: guestInformation.optional(),
   phone: z
     .string()
@@ -462,6 +472,7 @@ export function parseSiteData<K extends CmsDocumentKey>(
   }
   if (key === "blog") {
     const result = z.strictObject({
+      seo: searchOverridesSchema,
       title: text(160), heading: text(180), subtitle: text(300), intro: text(8000),
       signature: text(300), description: text(500), empty: text(800), photo: z.string().max(100),
       indexable: z.boolean(),

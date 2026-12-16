@@ -6,6 +6,7 @@ import { isObjectGuideSection, sectionIds, sections, type SectionId } from "@/co
 import { Field, MoveButtons, moveAt } from "./fields";
 import { PhotosField } from "./photo-field";
 import { ASSISTANT_KNOWLEDGE_HINT, ASSISTANT_KNOWLEDGE_LABEL, ASSISTANT_KNOWLEDGE_LIMIT } from "../../../events-original/lib/shared/assistant-knowledge";
+import { searchMetadata, type SearchOverrides } from "../../../events-original/lib/shared/search-metadata";
 
 type SpareMedia = {
   items: Readonly<SiteData["media"]["items"]>;
@@ -13,7 +14,6 @@ type SpareMedia = {
   uploadPhoto: (file: File, currentId?: string) => Promise<string>;
 };
 type Change<T> = { value: T; change: (value: T) => void };
-type MetadataFields = { title: string; description: string; indexable: boolean };
 type Guide = SiteData[SectionId];
 type Book = SiteData["book"];
 type Contacts = SiteData["contacts"];
@@ -70,20 +70,29 @@ function AssistantKnowledgeField({ value, onChange }: { value?: string; onChange
 }
 
 export function SeoFields({
-  value, change, canonical,
-}: Change<MetadataFields> & { canonical: string }) {
+  value, change, canonical, fallback, descriptionLimit = 320,
+}: Change<SearchOverrides> & { canonical: string; fallback: { title: string; description?: string; indexable?: boolean }; descriptionLimit?: number }) {
+  const snippet = searchMetadata(value, fallback);
   return (
     <section className="sa-panel">
       <h2>Поисковая выдача</h2>
-      <Field label="SEO title" value={value.title} onChange={(title) => change({ ...value, title })} />
-      <Field label="SEO description" multiline value={value.description}
+      <Field label="SEO-заголовок" value={value.title} maxLength={160} onChange={(title) => change({ ...value, title })}
+        hint={`${[...(value.title ?? "")].length} симв. Рекомендуется около 50–60.`} />
+      <Field label="SEO-описание" multiline value={value.description} maxLength={descriptionLimit}
+        hint={`${[...(value.description ?? "")].length} симв. Рекомендуется до 160.`}
         onChange={(description) => change({ ...value, description })} />
       <label className="sa-check">
-        <input type="checkbox" checked={value.indexable}
+        <input type="checkbox" checked={value.indexable ?? fallback.indexable ?? true}
           onChange={(event) => change({ ...value, indexable: event.target.checked })} />
-        Разрешить индексацию на публичном сайте
+        Разрешить индексацию после официального запуска
       </label>
-      <p className="sa-hint">Canonical <code>{canonical}</code></p>
+      <p className="sa-hint">Глобальный запрет на staging действует при любом выборе. Для карточек также действует запрет родительского раздела.</p>
+      <p className="sa-hint">Пустые поля используют опубликованные значения страницы. Предпросмотр показывает текущий черновик. Поисковая система может сформировать другой сниппет.</p>
+      <div aria-label="Примерный поисковый сниппет">
+        <p><code>{canonical}</code></p>
+        <p><strong>{snippet.title}</strong></p>
+        <p>{snippet.description}</p>
+      </div>
     </section>
   );
 }

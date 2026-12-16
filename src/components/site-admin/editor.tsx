@@ -12,6 +12,7 @@ import { Field, Photo, Status } from "./fields";
 import { MediaLibrary } from "./media-library";
 import { requestPhotoUpload } from "./photo-upload";
 import { ContentPreview } from "./preview";
+import { mapSearchFallback, rulesSearchFallback } from "@/content/search-fallbacks";
 
 const messages: Record<ContentCommand, string> = {
   save: "Черновик сохранён.",
@@ -25,7 +26,7 @@ const date = new Intl.DateTimeFormat("ru-RU", {
 });
 
 export function ContentEditor({
-  documentKey, initial, mediaInitial, initialMediaLinked, draftMedia, canPublish, canonical, seoOnly, selectedItem,
+  documentKey, initial, mediaInitial, initialMediaLinked, draftMedia, canPublish, canonical, seoOnly, selectedItem, seoPage,
 }: {
   documentKey: SiteKey;
   initial: EditorSnapshot;
@@ -36,6 +37,7 @@ export function ContentEditor({
   canonical: string;
   seoOnly: boolean;
   selectedItem?: string;
+  seoPage?: "karta" | "pravila";
 }) {
   const [saved, setSaved] = useState(initial);
   const [value, setValue] = useState(initial.draft);
@@ -255,10 +257,20 @@ export function ContentEditor({
               ))}
             </section>
           )}
-          {(metadata || documentKey === "book" || documentKey === "partnery" || documentKey === "blog") && (
-            <SeoFields canonical={canonical} value={metadata ?? value as SiteData["book"] | SiteData["partnery"] | SiteData["blog"]}
-              change={(fields) => setValue({ ...value, ...fields })} />
-          )}
+          {seoOnly && selectedItem && metadata?.items.filter(({ id }) => id === selectedItem).map((item) =>
+            <SeoFields key={item.id} canonical={canonical} value={item.seo ?? {}}
+              fallback={{ title: item.name, description: item.publicDescription || item.description }}
+              change={(seo) => setValue({ ...metadata, items: metadata.items.map((row) =>
+                row.id === item.id ? { ...row, seo } : row) })} />)}
+          {seoPage && <SeoFields canonical={canonical}
+            fallback={seoPage === "karta" ? mapSearchFallback : rulesSearchFallback}
+            value={(value as SiteData["contacts"])[seoPage === "karta" ? "mapSeo" : "rulesSeo"] ?? {}}
+            change={(seo) => setValue({ ...value, [seoPage === "karta" ? "mapSeo" : "rulesSeo"]: seo })} />}
+          {(!seoOnly || !selectedItem) && (metadata || documentKey === "book" || documentKey === "partnery" || documentKey === "blog") && (() => {
+            const page = metadata ?? value as SiteData["book"] | SiteData["partnery"] | SiteData["blog"];
+            return <SeoFields canonical={canonical} value={page.seo ?? {}} fallback={page}
+              change={(seo) => setValue({ ...page, seo })} />;
+          })()}
         </fieldset>
       </div>
       <aside id="site-publish" className="sa-panel sa-publish sa-stack" aria-label="Публикация">
@@ -272,7 +284,7 @@ export function ContentEditor({
           {message.text}
         </p>}
         {!!metadata?.items.length && !seoOnly && <a href="#site-objects" className="sa-button">К карточкам объектов</a>}
-        {documentKey !== "media" && <button className="sa-button" type="button"
+        {documentKey !== "media" && !seoOnly && <button className="sa-button" type="button"
           aria-pressed={preview} onClick={() => setPreview(!preview)}>
           {preview ? "Скрыть предпросмотр" : "Предпросмотр"}
         </button>}

@@ -30,16 +30,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const href = (path: string) => new URL(path, siteUrl).href;
   const lodging = pages[sectionIds.indexOf("prozhivanie")];
   const entries = [
-    { url: href("/karta") },
+    ...(contacts.mapSeo?.indexable !== false ? [{ url: href("/karta") }] : []),
     ...events.map((path) => ({ url: href(path) })),
-    ...(blog?.indexable ? [{ url: href(blogPath) }] : []),
+    ...((blog?.seo?.indexable ?? blog?.indexable) ? [{ url: href(blogPath) }] : []),
     ...notes.map(({ slug, lastModified }) => ({
       url: href(blogPath + "/" + slug),
       ...(lastModified ? { lastModified } : {}),
     })),
-    ...(partners.indexable ? [{ url: href(partnersPath) }] : []),
-    ...(hasGuestRules(contacts.guestInformation) ? [{ url: href(guestRulesHref) }] : []),
-    ...(book.indexable
+    ...((partners.seo?.indexable ?? partners.indexable) ? [{ url: href(partnersPath) }] : []),
+    ...(contacts.rulesSeo?.indexable !== false && hasGuestRules(contacts.guestInformation) ? [{ url: href(guestRulesHref) }] : []),
+    ...((book.seo?.indexable ?? book.indexable)
       ? [
           {
             url: siteUrl.origin,
@@ -49,14 +49,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         ]
       : []),
     ...sectionIds
-      .filter((_, index) => pages[index].indexable)
+      .filter((_, index) => pages[index].seo?.indexable ?? pages[index].indexable)
       .map((id) => ({ url: href("/" + id) })),
-    ...(lodging.indexable ? lodging.items.flatMap((item) =>
+    ...((lodging.seo?.indexable ?? lodging.indexable) ? lodging.items.flatMap((item) =>
       item.room && item.seo?.indexable !== false && isPublishedAccommodation(item)
         ? [{ url: href(accommodationHref(item.room)) }] : []) : []),
     ...sectionIds.flatMap((section, index) =>
-      isObjectGuideSection(section) && pages[index].indexable
-        ? pages[index].items.filter(({ visible }) => visible).map(({ id }) =>
+      isObjectGuideSection(section) && (pages[index].seo?.indexable ?? pages[index].indexable)
+        ? pages[index].items.filter(({ visible, seo }) => visible && seo?.indexable !== false).map(({ id }) =>
             ({ url: href(guideObjectHref(section, id)) }))
         : []),
   ];

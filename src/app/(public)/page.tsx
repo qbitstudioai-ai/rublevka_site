@@ -3,21 +3,14 @@ import type { Metadata } from "next";
 
 import { HomeStory } from "@/components/home/home-story";
 import { publicContent } from "@/server/cms/public";
-import { getSiteUrl, isIndexingEnabled } from "@/server/site-url";
+import { getSiteUrl } from "@/server/site-url";
+import { pageSearchMetadata } from "@/server/cms/search-metadata";
 
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const book = await publicContent("book");
-  return {
-    title: book.title,
-    description: book.description,
-    alternates: { canonical: "/" },
-    robots: {
-      index: isIndexingEnabled && book.indexable,
-      follow: isIndexingEnabled,
-    },
-  };
+  return pageSearchMetadata("/", book.seo, book, book.seo?.indexable ?? book.indexable);
 }
 
 export default function HomePage() {

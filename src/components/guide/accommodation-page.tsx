@@ -7,6 +7,7 @@ import { accommodationHref, roomIds } from "@/content/stay-request";
 import { isPublishedAccommodation } from "@/server/cms/model";
 import { catalogAsset } from "@/server/cms/public";
 import { getSiteUrl, isIndexingEnabled } from "@/server/site-url";
+import { pageSearchMetadata } from "@/server/cms/search-metadata";
 import { GuideFooter, GuideHeader } from "./guide-page";
 import { guideSection } from "./section-content";
 import { PhotoGallery } from "./gallery";
@@ -19,7 +20,7 @@ const loadAccommodation = cache(async (id: string) => {
   const item = page.items.find((candidate) => candidate.room === room && isPublishedAccommodation(candidate));
   if (!item) notFound();
   return {
-    item, room, contact, indexable: page.indexable && item.seo?.indexable !== false,
+    item, room, contact, indexable: (page.seo?.indexable ?? page.indexable) && item.seo?.indexable !== false,
     description: item.publicDescription || item.description,
     cover: item.photo ? catalogAsset(catalog, item.photo) : undefined,
     photos: (item.gallery ?? []).map((photo) => catalogAsset(catalog, photo)),
@@ -28,6 +29,9 @@ const loadAccommodation = cache(async (id: string) => {
 
 export async function accommodationMetadata(id: string, mini = false): Promise<Metadata> {
   const { item, room, description, indexable } = await loadAccommodation(id);
+  if (!mini) return pageSearchMetadata(accommodationHref(room), item.seo, {
+    title: item.name, description,
+  }, indexable);
   return {
     title: item.seo?.title || item.name,
     description: item.seo?.description || description.replace(/\s+/gu, " ").slice(0, 160).trimEnd(),

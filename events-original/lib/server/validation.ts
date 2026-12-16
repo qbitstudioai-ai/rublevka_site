@@ -2,6 +2,7 @@ import { z } from "zod";
 import { parseRublesToKopecks } from "../money";
 import { SLUG_PATTERN } from "../slug";
 import { ASSISTANT_KNOWLEDGE_LIMIT, normalizeAssistantKnowledge } from "../shared/assistant-knowledge";
+import { searchInput } from "./event-search";
 
 /** Все данные из браузера и админпанели считаются недоверенными и проходят эти схемы. */
 
@@ -132,6 +133,7 @@ export const eventSchema = z
     // Стоимость участия в рублях; пустое поле — участие бесплатное.
     price: z.string().trim().max(20, "Слишком длинная сумма.").default(""),
     status: eventStatusSchema,
+    ...searchInput.shape,
   })
   .superRefine((value, ctx) => {
     if (value.price !== "" && !parseRublesToKopecks(value.price)) {

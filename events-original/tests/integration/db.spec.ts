@@ -29,7 +29,7 @@ test.describe("SQLite: миграции и seed", () => {
     expect(tables).toEqual(
       expect.arrayContaining(["activities", "activity_images", "app_settings", "events", "registration_activities", "registrations", "schema_migrations", "telegram_notification_outbox"]),
     );
-    expect(db.prepare("SELECT COUNT(*) AS c FROM schema_migrations").get()).toEqual({ c: 13 });
+    expect(db.prepare("SELECT COUNT(*) AS c FROM schema_migrations").get()).toEqual({ c: 14 });
     expect(db.pragma("journal_mode", { simple: true })).toBe("wal");
     expect(db.pragma("foreign_keys", { simple: true })).toBe(1);
     db.close();
@@ -91,6 +91,7 @@ test.describe("SQLite: миграции и seed", () => {
       "011_event_hero_gallery.sql",
       "012_registration_referral_source.sql",
       "013_event_tickets.sql",
+      "014_search_metadata.sql",
     ]);
     db.close();
 
@@ -117,7 +118,7 @@ test.describe("SQLite: миграции и seed", () => {
     edited
       .prepare("UPDATE app_settings SET community_title = 'Наш клуб', community_description = 'Свой текст', community_target_url = 'https://t.me/own'")
       .run();
-    for (const db of [defaults, edited]) expect(runMigrations(db).applied).toEqual(["005_community_platforms.sql", "006_event_end_and_hero_fit.sql", "007_event_price.sql", "008_event_extra_info.sql", "009_event_long_description.sql", "010_event_assistant_knowledge.sql", "011_event_hero_gallery.sql", "012_registration_referral_source.sql", "013_event_tickets.sql"]);
+    for (const db of [defaults, edited]) expect(runMigrations(db).applied).toEqual(["005_community_platforms.sql", "006_event_end_and_hero_fit.sql", "007_event_price.sql", "008_event_extra_info.sql", "009_event_long_description.sql", "010_event_assistant_knowledge.sql", "011_event_hero_gallery.sql", "012_registration_referral_source.sql", "013_event_tickets.sql", "014_search_metadata.sql"]);
 
     const select = "SELECT community_title, community_description, community_target_url, community_vk_url, community_max_url FROM app_settings";
     expect(defaults.prepare(select).get()).toEqual({
@@ -170,6 +171,7 @@ test.describe("SQLite: миграции и seed", () => {
       "011_event_hero_gallery.sql",
       "012_registration_referral_source.sql",
       "013_event_tickets.sql",
+      "014_search_metadata.sql",
     ]);
 
     expect(db.prepare("SELECT id, public_id, messenger, referral_source, fixed_total_kopecks, created_at FROM registrations ORDER BY id").all()).toEqual([

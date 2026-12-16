@@ -2,19 +2,20 @@ import type { Metadata } from "next";
 
 import { GuideFooter, GuideHeader } from "@/components/guide/guide-page";
 import { TerritoryContent, mapTitle as title } from "@/components/territory-map/territory-content";
-import { getSiteUrl, isIndexingEnabled } from "@/server/site-url";
+import { getSiteUrl } from "@/server/site-url";
+import { pageSearchMetadata } from "@/server/cms/search-metadata";
+import { publicContent } from "@/server/cms/public";
+import { mapSearchFallback } from "@/content/search-fallbacks";
 
 import "../[section]/guide.css";
 import "./territory.css";
 
-const description = "Интерактивная карта Рублевки. Найдите дома, беседки, банкетные залы, бассейны и другие объекты на территории комплекса.";
+const { description } = mapSearchFallback;
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/karta" },
-  robots: { index: isIndexingEnabled, follow: isIndexingEnabled },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { mapSeo } = await publicContent("contacts");
+  return pageSearchMetadata("/karta", mapSeo, mapSearchFallback);
+}
 
 export default function MapPage() {
   const url = new URL("/karta", getSiteUrl()).href;

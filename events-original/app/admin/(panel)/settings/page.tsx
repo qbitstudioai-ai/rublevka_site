@@ -1,4 +1,8 @@
 import { SettingsForm } from "@/components/admin/SettingsForm";
+import { AgendaSearchForm } from "@/components/admin/SearchFields";
+import { agendaSearchFallback, searchValues } from "@/lib/server/event-search";
+import { eventsPath } from "@/lib/shared/events-index";
+import { eventsIndexing } from "@/lib/shared/site-indexing";
 import { TelegramRetry, TelegramTest } from "@/components/admin/TelegramTest";
 import { mediaUrl } from "@/lib/media";
 import { requireAdmin } from "@/lib/server/admin-auth";
@@ -54,6 +58,8 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
         )}
       </section>
 
+      <AgendaSearchForm initial={searchValues(settings)} fallback={agendaSearchFallback}
+        canonical={new URL(eventsPath, eventsIndexing().origin).href} />
       <SettingsForm
         key={settings.updated_at}
         initial={{

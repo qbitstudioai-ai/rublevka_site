@@ -2,11 +2,15 @@
 
 import { useActionState, useState } from "react";
 import type { ActionState } from "@/app/admin/actions";
+import { eventCanonicalPath } from "@/lib/shared/events-index";
+import type { SearchOverrides } from "@/lib/shared/search-metadata";
+import { SearchFields } from "./SearchFields";
 import { suggestSlug } from "@/lib/slug";
 import { ASSISTANT_KNOWLEDGE_HINT, ASSISTANT_KNOWLEDGE_LABEL, ASSISTANT_KNOWLEDGE_LIMIT } from "@/lib/shared/assistant-knowledge";
 import { FieldError, FormMessage, ImageInput, submitWithoutReset, SubmitButton, uploadFormError } from "./FormParts";
 
 export type EventFormValues = {
+  seo?: SearchOverrides;
   title: string;
   slug: string;
   eventDate: string;
@@ -379,6 +383,9 @@ export function EventForm({ mode, initial, origin, action }: Props) {
         <FieldError id="status-error" message={errors.status} />
       </fieldset>
 
+      <SearchFields initial={initial.seo}
+        fallback={{ title: values.title, description: values.shortDescription || values.longDescription }}
+        canonical={new URL(eventCanonicalPath(values.slug), origin).href} errors={errors} />
       <FormMessage state={uploadError ? { message: uploadError } : state} />
       <div className="a-form-actions">
         <SubmitButton pendingText="Сохраняем…" pending={pending}>{mode === "create" ? "Создать мероприятие" : "Сохранить изменения"}</SubmitButton>

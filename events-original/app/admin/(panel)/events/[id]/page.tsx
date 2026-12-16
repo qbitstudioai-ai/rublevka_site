@@ -12,6 +12,7 @@ import {
 } from "@/app/admin/actions";
 import { DeleteEventForm, DeleteRegistrationsForm } from "@/components/admin/DangerZone";
 import { EventForm } from "@/components/admin/EventForm";
+import { searchValues } from "@/lib/server/event-search";
 import { ConfirmSubmit, CopyLinkButton } from "@/components/admin/FormParts";
 import { StatusBadge } from "@/components/admin/StatusBadge";
 import { formatDateTime, isPastEvent } from "@/lib/format";
@@ -127,6 +128,7 @@ export default async function AdminEventPage({ params, searchParams }: PageProps
             origin={origin}
             action={updateEventAction.bind(null, event.id)}
             initial={{
+              seo: searchValues(event),
               title: event.title,
               slug: event.slug,
               eventDate: event.event_date,

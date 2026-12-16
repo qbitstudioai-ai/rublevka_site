@@ -12,14 +12,17 @@ import { getPublicSettings, toEventCardView } from "@/lib/server/public-data";
 import { listUpcomingPublishedEvents } from "@/lib/server/repo/events";
 import { eventsPath } from "@/lib/shared/events-index";
 import { eventsIndexing } from "@/lib/shared/site-indexing";
+import { agendaSearchFallback, eventSearchMetadata } from "@/lib/server/event-search";
+import { getSettings } from "@/lib/server/repo/settings";
 
-export function generateMetadata(): Metadata {
+export async function generateMetadata(): Promise<Metadata> {
+  await connection();
   const { enabled, origin } = eventsIndexing();
+  const settings = getSettings(getDb());
   return {
-    title: "Мероприятия — загородный комплекс «Рублёвка»",
-    description: "Ближайшие мероприятия загородного комплекса «Рублёвка»: выберите мероприятие и зарегистрируйтесь.",
+    ...eventSearchMetadata(settings, agendaSearchFallback),
     alternates: { canonical: new URL(eventsPath, origin).href },
-    robots: { index: enabled, follow: enabled },
+    robots: { index: enabled && settings.seo_indexable === 1, follow: enabled },
   };
 }
 

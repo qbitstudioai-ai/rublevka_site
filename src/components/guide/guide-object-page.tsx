@@ -6,6 +6,7 @@ import { miniAppHref } from "@/content/miniapp";
 import { guideObjectHref, isObjectGuideSection } from "@/content/sections";
 import { catalogAsset } from "@/server/cms/public";
 import { getSiteUrl, isIndexingEnabled } from "@/server/site-url";
+import { pageSearchMetadata } from "@/server/cms/search-metadata";
 import { PhotoGallery } from "./gallery";
 import { GuestAction, GuideFooter, GuideHeader } from "./guide-page";
 import { guideSection } from "./section-content";
@@ -27,6 +28,9 @@ const loadObject = cache(async (section: string, id: string) => {
 
 export async function guideObjectMetadata({ section, id }: ObjectRoute, mini = false): Promise<Metadata> {
   const object = await loadObject(section, id);
+  if (!mini) return pageSearchMetadata(guideObjectHref(object.section, id), object.item.seo, {
+    title: object.item.name, description: object.description,
+  }, object.page.seo?.indexable ?? object.page.indexable);
   return {
     title: object.item.name,
     description: object.description.replace(/\s+/gu, " ").slice(0, 160).trimEnd(),

@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { blogBanner, blogExcerpt, blogPath, blogPhotos, blogTitle, resolveBlogBanner } from "@/content/blog";
 import { getCurrentSeason } from "./season";
 import { getSeasonBlogBanner } from "../../../events-original/lib/shared/season-assets";
-import { isIndexingEnabled } from "@/server/site-url";
+import { pageSearchMetadata } from "./search-metadata";
 import { blogMediaCatalog, blogNeighbours, publicBlogNote, publicBlogPage } from "./blog";
 import { catalogFor, cmsEnabled, publicContent } from "./public";
 
@@ -44,8 +44,9 @@ export async function blogIndexMetadata(query?: string, mini = false): Promise<M
   const canonical = page > 1 ? blogPath + "?page=" + page : blogPath;
   const title = page > 1 ? settings.title + " · страница " + page : settings.title;
   return {
-    title, description: settings.description, alternates: { canonical },
-    robots: { index: cmsEnabled() && isIndexingEnabled && settings.indexable && page === 1, follow: isIndexingEnabled },
+    ...pageSearchMetadata(canonical, {
+      ...settings.seo, title: settings.seo?.title && page > 1 ? settings.seo.title + " · " + page : settings.seo?.title,
+    }, { title, description: settings.description }, cmsEnabled() && page === 1 && (settings.seo?.indexable ?? settings.indexable)),
     openGraph: { type: "website", title, description: settings.description, url: canonical,
       images },
   };
@@ -60,8 +61,9 @@ export async function blogNoteMetadata(slug: string, mini = false): Promise<Meta
   const description = content.seoDescription || blogExcerpt(content);
   const canonical = blogPath + "/" + note.slug;
   return {
-    title, description, alternates: { canonical },
-    robots: { index: !mini && isIndexingEnabled && content.indexable, follow: !mini && isIndexingEnabled },
+    ...(mini ? { title, description, alternates: { canonical }, robots: { index: false, follow: false } }
+      : pageSearchMetadata(canonical, { title: content.seoTitle, description: content.seoDescription },
+          { title: content.title, description: blogExcerpt(content) }, content.indexable)),
     openGraph: { type: "article", title, description, url: canonical,
       publishedTime: note.publishedAt?.toISOString(),
       images: [{ url: image.src, width: image.width, height: image.height, alt: content.cover?.alt || image.alt }] },

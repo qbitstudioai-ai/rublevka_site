@@ -2,6 +2,9 @@ import type Database from "better-sqlite3";
 import type { SettingsInput } from "../validation";
 
 export type SettingsRow = {
+  seo_title: string;
+  seo_description: string;
+  seo_indexable: number;
   payment_method: "qr" | "phone" | "both";
   payment_phone: string | null;
   payment_recipient: string | null;

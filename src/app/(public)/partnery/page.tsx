@@ -4,7 +4,8 @@ import { PartnersPage } from "@/components/guide/partners-page";
 import { catalogAsset, catalogFor, contactLinks, publicContent } from "@/server/cms/public";
 import { getSeasonMedia } from "@/server/cms/season";
 import { partnersPath } from "@/server/cms/partners";
-import { getSiteUrl, isIndexingEnabled } from "@/server/site-url";
+import { getSiteUrl } from "@/server/site-url";
+import { pageSearchMetadata } from "@/server/cms/search-metadata";
 import "../[section]/guide.css";
 import "../[section]/lodging.css";
 import "./partners.css";
@@ -23,10 +24,7 @@ const getPage = cache(async () => {
 export async function generateMetadata(): Promise<Metadata> {
   const { page, photo } = await getPage();
   return {
-    title: page.title,
-    description: page.description,
-    alternates: { canonical: partnersPath },
-    robots: { index: isIndexingEnabled && page.indexable, follow: isIndexingEnabled },
+    ...pageSearchMetadata(partnersPath, page.seo, page, page.seo?.indexable ?? page.indexable),
     openGraph: {
       type: "website",
       title: page.title,

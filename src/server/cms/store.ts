@@ -2,6 +2,7 @@ import { fitsMapSource, mapSizeError, seasonalMediaIds, type SeasonMedia } from 
 import { eq, sql } from "drizzle-orm";
 import { db } from "../events/db";
 import { cmsSiteStaff } from "./auth-schema";
+import { searchMetadata } from "../../../events-original/lib/shared/search-metadata";
 import { siteDefaults } from "./defaults";
 import { cmsImageMetadata, hasCmsImage } from "./image";
 import {
@@ -215,7 +216,7 @@ async function checkPublication(
       continue;
     const data = published[documentKey];
     if (!data) throw new CmsError("Опубликованный раздел CMS отсутствует.");
-    const title = data.title.toLocaleLowerCase("ru-RU").replace(/\s+/g, " ");
+    const title = searchMetadata(data.seo, data).title.toLocaleLowerCase("ru-RU");
     if (titles.has(title))
       throw new CmsError("SEO-заголовок уже используется на другой странице.");
     titles.add(title);

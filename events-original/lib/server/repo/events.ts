@@ -25,13 +25,16 @@ export type EventRow = {
   /** Подробное описание — свиток «Подробнее» в шапке; '' — свитка нет. */
   long_description: string;
   assistant_knowledge: string;
+  seo_title: string;
+  seo_description: string;
+  seo_indexable: number;
   status: EventStatus;
   created_at: string;
   updated_at: string;
 };
 
 export type EventListRow = EventRow & { registrations_count: number };
-export type PublicEventRow = Omit<EventRow, "assistant_knowledge">;
+export type PublicEventRow = Omit<EventRow, "assistant_knowledge" | "seo_title" | "seo_description" | "seo_indexable">;
 
 export const publicEventColumns = `id, slug, title, event_date, start_time, end_date, end_time,
   short_description, location_text, hero_image, hero_gallery, hero_fit, price_kopecks, extra_info,
@@ -67,8 +70,9 @@ export function getPublishedEventBySlug(db: Database.Database, slug: string): Ev
   return (db.prepare("SELECT * FROM events WHERE slug = ? AND status = 'published'").get(slug) as EventRow | undefined) ?? null;
 }
 
-export function listPublishedEventSlugs(db: Database.Database) {
-  return (db.prepare("SELECT slug FROM events WHERE status = 'published' ORDER BY slug").all() as { slug: string }[])
+export function listPublishedEventSlugs(db: Database.Database, indexableOnly = false) {
+  return (db.prepare("SELECT slug FROM events WHERE status = 'published' AND (? = 0 OR seo_indexable = 1) ORDER BY slug")
+    .all(Number(indexableOnly)) as { slug: string }[])
     .map(({ slug }) => slug);
 }
 
@@ -90,10 +94,13 @@ export function createEvent(db: Database.Database, input: EventInput, heroImage:
   try {
     const result = db
       .prepare(
-        `INSERT INTO events (slug, title, event_date, start_time, end_date, end_time, short_description, location_text, hero_image, hero_gallery, hero_fit, price_kopecks, extra_info, long_description, assistant_knowledge, status)
-         VALUES (@slug, @title, @eventDate, @startTime, @endDate, @endTime, @shortDescription, @locationText, @heroImage, @heroGallery, @heroFit, @priceKopecks, @extraInfo, @longDescription, @assistantKnowledge, @status)`,
+        `INSERT INTO events (slug, title, event_date, start_time, end_date, end_time, short_description, location_text, hero_image, hero_gallery, hero_fit, price_kopecks, extra_info, long_description, assistant_knowledge, seo_title, seo_description, seo_indexable, status)
+         VALUES (@slug, @title, @eventDate, @startTime, @endDate, @endTime, @shortDescription, @locationText, @heroImage, @heroGallery, @heroFit, @priceKopecks, @extraInfo, @longDescription, @assistantKnowledge, @seoTitle, @seoDescription, @seoIndexable, @status)`,
       )
-      .run({ ...input, heroImage, heroGallery: JSON.stringify(gallery), assistantKnowledge: input.assistantKnowledge ?? "" });
+      .run({
+        ...input, heroImage, heroGallery: JSON.stringify(gallery), assistantKnowledge: input.assistantKnowledge ?? "",
+        seoTitle: input.seoTitle ?? "", seoDescription: input.seoDescription ?? "", seoIndexable: Number(input.seoIndexable ?? true),
+      });
     return Number(result.lastInsertRowid);
   } catch (error) {
     if (isUniqueSlugViolation(error)) throw new SlugTakenError();
@@ -123,11 +130,14 @@ export function updateEvent(
            end_date = @endDate, end_time = @endTime, short_description = @shortDescription, location_text = @locationText,
            hero_image = @heroImage, hero_gallery = @heroGallery, hero_fit = @heroFit, price_kopecks = @priceKopecks,
            extra_info = @extraInfo, long_description = @longDescription, assistant_knowledge = @assistantKnowledge,
+           seo_title = @seoTitle, seo_description = @seoDescription, seo_indexable = @seoIndexable,
            status = @status, updated_at = ${NOW}
          WHERE id = @id`,
       ).run({
         ...input, heroImage: nextHero, heroGallery: JSON.stringify(nextGallery),
         assistantKnowledge: input.assistantKnowledge ?? current.assistant_knowledge, id,
+        seoTitle: input.seoTitle ?? current.seo_title, seoDescription: input.seoDescription ?? current.seo_description,
+        seoIndexable: input.seoIndexable === undefined ? current.seo_indexable : Number(input.seoIndexable),
       });
       return {
         replacedHero: current.hero_image !== nextHero ? current.hero_image : null,

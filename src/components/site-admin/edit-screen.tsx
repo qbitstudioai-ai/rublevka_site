@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { sectionIds, sections, type SectionId } from "@/content/sections";
+import { guideObjectHref, isObjectGuideSection, sectionIds, sections, type SectionId } from "@/content/sections";
+import { accommodationHref } from "@/content/stay-request";
 import { requireSiteUser } from "@/server/cms/auth";
 import { photoReferences, type CmsGuide, type SiteKey } from "@/server/cms/model";
 import { readDocument } from "@/server/cms/store";
@@ -19,17 +20,26 @@ function getTitle(key: SiteKey) {
 }
 
 export async function SiteEditScreen({
-  documentKey, seoOnly = false, selectedItem,
+  documentKey, seoOnly = false, selectedItem, seoPage,
 }: {
   documentKey: SiteKey;
   seoOnly?: boolean;
   selectedItem?: string;
+  seoPage?: "karta" | "pravila";
 }) {
   const user = await requireSiteUser();
   if (documentKey === "blog" && user.role !== "admin") notFound();
   const [record, media] = await Promise.all([readDocument(documentKey), readDocument("media")]);
-  const path = documentKey === "book" ? "/" : documentKey === "contacts" ? "/kontakty" : `/${documentKey}`;
-  const title = getTitle(documentKey);
+  const path = seoPage ? `/${seoPage}` : documentKey === "book" ? "/" : documentKey === "contacts" ? "/kontakty" : `/${documentKey}`;
+  const title = seoPage === "karta" ? "Карта комплекса" : seoPage === "pravila" ? "Правила посещения" : getTitle(documentKey);
+  const seoGuide = seoOnly && (documentKey === "prozhivanie" || isObjectGuideSection(documentKey)) ? record.draft as CmsGuide : undefined;
+  const objectLinks = seoGuide?.items.flatMap((item) => {
+    const url = documentKey === "prozhivanie" && item.room ? accommodationHref(item.room)
+      : isObjectGuideSection(documentKey) ? guideObjectHref(documentKey, item.id) : undefined;
+    return url ? [{ item, url }] : [];
+  }) ?? [];
+  const selected = seoOnly && selectedItem ? objectLinks.find(({ item }) => item.id === selectedItem) : undefined;
+  if (seoOnly && selectedItem && !selected) notFound();
   const guide = sectionIds.includes(documentKey as SectionId) && !seoOnly
     ? record.draft as CmsGuide
     : undefined;
@@ -50,11 +60,11 @@ export async function SiteEditScreen({
         <Link className="sa-back" href={seoOnly ? "/admin/site/seo" : "/admin/site"}>
           ← {seoOnly ? "Все страницы SEO" : "Обзор сайта"}
         </Link>
-        <h1>{seoOnly ? `SEO · ${title}` : title}</h1>
+        <h1>{seoOnly ? `SEO · ${selected?.item.name ?? title}` : title}</h1>
         <p>{documentKey === "media"
           ? "Управляйте фотографиями, которые можно назначать страницам, объектам и главам книги."
           : "Сохраните черновик, чтобы продолжить редактирование или передать изменения на публикацию."}</p>
-        {documentKey === "contacts" && <Link href="/admin/site/kontakty">Редактировать текст страницы контактов →</Link>}
+        {!seoOnly && documentKey === "contacts" && <Link href="/admin/site/kontakty">Редактировать текст страницы контактов →</Link>}
       </div>
       {guide && documentKey === "prozhivanie" && <section className="sa-panel sa-objects">
         <h2>Дома и номера</h2>
@@ -68,8 +78,16 @@ export async function SiteEditScreen({
           ))}
         </ul>
       </section>}
+      {objectLinks.length > 0 && <section className="sa-panel">
+        <h2>Карточки объектов</h2>
+        <ul className="sa-list">{objectLinks.map(({ item, url }) => <li key={item.id}>
+          <Link href={`/admin/site/seo/${documentKey}?item=${encodeURIComponent(item.id)}`}>
+            <span>{item.name}</span><small>{url}</small>
+          </Link>
+        </li>)}</ul>
+      </section>}
       <ContentEditor
-        key={`${documentKey}-${selectedItem ?? ""}-${seoOnly}`}
+        key={`${documentKey}-${selectedItem ?? seoPage ?? ""}-${seoOnly}`}
         documentKey={documentKey}
         initial={{
           draft: record.draft,
@@ -90,7 +108,8 @@ export async function SiteEditScreen({
         initialMediaLinked={initialMediaLinked}
         draftMedia={[...changedMedia]}
         canPublish={user.role === "admin"}
-        canonical={new URL(path, getSiteUrl()).href}
+        canonical={new URL(selected?.url ?? path, getSiteUrl()).href}
+        seoPage={seoPage}
         seoOnly={seoOnly}
         selectedItem={selectedItem}
       />

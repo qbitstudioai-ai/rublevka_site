@@ -13,6 +13,7 @@ import { getPublishedEventBySlug } from "@/lib/server/repo/events";
 import { SLUG_PATTERN } from "@/lib/slug";
 import { eventCanonicalPath } from "@/lib/shared/events-index";
 import { eventsIndexing } from "@/lib/shared/site-indexing";
+import { eventSearchMetadata } from "@/lib/server/event-search";
 
 import { registerParticipant } from "./actions";
 
@@ -32,10 +33,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!event) notFound();
   const { enabled, origin } = eventsIndexing();
   return {
-    title: isPastEvent(event.event_date) ? `Регистрация закрыта — ${event.title}` : `Регистрация участников — ${event.title}`,
-    description: event.short_description || "Анкета регистрации участников мероприятия загородного комплекса «Рублёвка».",
+    ...eventSearchMetadata(event, { title: event.title, description: event.short_description || event.long_description }),
     alternates: { canonical: new URL(eventCanonicalPath(event.slug), origin).href },
-    robots: { index: enabled, follow: enabled },
+    robots: { index: enabled && event.seo_indexable === 1, follow: enabled },
   };
 }
 

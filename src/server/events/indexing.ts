@@ -5,6 +5,7 @@ import { SLUG_PATTERN } from "../../../events-original/lib/slug";
 const eventIndex = z.strictObject({
   origin: z.string(),
   slugs: z.array(z.string().regex(SLUG_PATTERN)),
+  indexable: z.boolean().optional(),
 });
 
 export async function eventsSitemapPaths(siteUrl: URL) {
@@ -23,5 +24,5 @@ export async function eventsSitemapPaths(siteUrl: URL) {
   const result = eventIndex.safeParse(await response.json().catch(() => null));
   if (!result.success) throw new Error("SEO sitemap: invalid events manifest");
   if (result.data.origin !== siteUrl.origin) throw new Error("SEO sitemap: events origin does not match SITE_URL");
-  return [eventsPath, ...new Set(result.data.slugs.map(eventCanonicalPath))];
+  return [...(result.data.indexable === false ? [] : [eventsPath]), ...new Set(result.data.slugs.map(eventCanonicalPath))];
 }

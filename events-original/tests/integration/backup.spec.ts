@@ -78,7 +78,7 @@ test.describe("резервное копирование", () => {
     expect(copy.pragma("journal_mode", { simple: true })).toBe("delete");
     expect(copy.prepare("SELECT full_name FROM registrations WHERE public_id = 'wal-only'").get()).toEqual({ full_name: "Иванов Иван" });
     expect(copy.prepare("SELECT assistant_knowledge FROM events WHERE id = 1").get()).toEqual({ assistant_knowledge: note });
-    expect(copy.prepare("SELECT COUNT(*) AS c FROM schema_migrations").get()).toEqual({ c: 13 });
+    expect(copy.prepare("SELECT COUNT(*) AS c FROM schema_migrations").get()).toEqual({ c: 14 });
     expect(copy.prepare("SELECT ticket_key FROM registrations WHERE public_id = 'wal-only'").get()).toEqual({
       ticket_key: db.prepare("SELECT ticket_key FROM registrations WHERE public_id = 'wal-only'").pluck().get(),
     });

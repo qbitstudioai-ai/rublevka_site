@@ -17,6 +17,7 @@ import {
 import { createEvent, deleteEvent, getEventById, setEventStatus, SlugTakenError, updateEvent } from "@/lib/server/repo/events";
 import { countRegistrations, deleteRegistrationsForEvent } from "@/lib/server/repo/registrations";
 import { getSettings, updateSettings } from "@/lib/server/repo/settings";
+import { searchInput } from "@/lib/server/event-search";
 import { checkCredentials, readAdminConfig } from "@/lib/server/session";
 import { describeTestResult, readTelegramConfig, sendTelegramMessage, TEST_MESSAGE } from "@/lib/server/telegram.mjs";
 import { processPendingTelegramNotifications } from "@/lib/server/telegram-outbox.mjs";
@@ -87,6 +88,9 @@ export async function logoutAction() {
 
 const parseEventForm = (formData: FormData) =>
   eventSchema.safeParse({
+    seoTitle: formData.has("seoFields") ? text(formData, "seoTitle") : undefined,
+    seoDescription: formData.has("seoFields") ? text(formData, "seoDescription") : undefined,
+    seoIndexable: formData.has("seoFields") ? formData.has("seoIndexable") : undefined,
     title: text(formData, "title"),
     slug: text(formData, "slug"),
     eventDate: text(formData, "eventDate"),
@@ -351,6 +355,20 @@ export async function retryNotificationsAction(): Promise<ActionState> {
 }
 
 // ---------- Общие настройки ----------
+
+export async function saveAgendaSearchAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  await requireAdmin();
+  const parsed = searchInput.safeParse({
+    seoTitle: text(formData, "seoTitle"),
+    seoDescription: text(formData, "seoDescription"),
+    seoIndexable: formData.has("seoIndexable"),
+  });
+  if (!parsed.success) return { errors: toFieldErrors(parsed.error), message: "Проверьте поля SEO." };
+  getDb().prepare("UPDATE app_settings SET seo_title = ?, seo_description = ?, seo_indexable = ? WHERE id = 1")
+    .run(parsed.data.seoTitle, parsed.data.seoDescription, Number(parsed.data.seoIndexable));
+  refreshAll();
+  return { ok: true, message: "SEO-настройки афиши сохранены." };
+}
 
 export async function saveSettingsAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   await requireAdmin();
