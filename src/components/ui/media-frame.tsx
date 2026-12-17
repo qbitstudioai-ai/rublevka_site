@@ -23,6 +23,8 @@ export function MediaFrame({
 }: MediaFrameProps) {
   const asset = supplied ?? resolveMedia(mediaId!);
   const cmsPhoto = asset.src.startsWith("/cms-media/") && !asset.src.startsWith("/cms-media/blog/");
+  // Keep the original detail in the full-size CMS hero, especially foliage and textures.
+  const fullSize = original || (cmsPhoto && fetchPriority === "high");
 
   return (
     <figure
@@ -36,7 +38,7 @@ export function MediaFrame({
         width={asset.width}
         height={asset.height}
         sizes={sizes}
-        unoptimized={original || asset.src.startsWith("/cms-media/blog/") || asset.src.startsWith("/admin/site/blog/media/")}
+        unoptimized={fullSize || asset.src.startsWith("/cms-media/blog/") || asset.src.startsWith("/admin/site/blog/media/")}
         quality={cmsPhoto ? 82 : 75}
         loading={eager ? "eager" : "lazy"}
         fetchPriority={fetchPriority}
