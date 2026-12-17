@@ -8,7 +8,7 @@ import { PublicSiteHeader } from "@/components/PublicSiteHeader";
 import { GroveFooter } from "@/components/GroveFooter";
 import { isPastEvent } from "@/lib/format";
 import { getDb } from "@/lib/server/db";
-import { getPublicActivities, getPublicSettings, toEventView } from "@/lib/server/public-data";
+import { getPublicActivities, getPublicSettings, sizeEventImages, toEventView } from "@/lib/server/public-data";
 import { getPublishedEventBySlug } from "@/lib/server/repo/events";
 import { SLUG_PATTERN } from "@/lib/slug";
 import { eventCanonicalPath } from "@/lib/shared/events-index";
@@ -53,14 +53,17 @@ export default async function EventPage({ params }: PageProps) {
   const { community } = getPublicSettings(db);
   const { enabled, origin } = eventsIndexing();
   const path = eventCanonicalPath(event.slug);
-  const photo = enabled && event.seo_indexable === 1 ? await eventShareImage(event.hero_image, event.title) : undefined;
+  const [view, photo] = await Promise.all([
+    sizeEventImages(toEventView(event), event),
+    enabled && event.seo_indexable === 1 ? eventShareImage(event.hero_image, event.title) : undefined,
+  ]);
   const schema = photo ? publishedEventSchema(event, origin, new URL(path, origin).href, photo) : undefined;
 
   return (
     <div className="public-site-shell">
       <PublicSiteHeader />
       <main>
-        <RegistrationExperience event={toEventView(event)} activities={activities} closed={closed} registerAction={registerParticipant} />
+        <RegistrationExperience event={view} activities={activities} closed={closed} registerAction={registerParticipant} />
         <CommunitySection community={community} />
       </main>
       <GroveFooter />

@@ -55,6 +55,10 @@
       calc(var(--cover-duration) * 0.12);
 }
 
+.entry[data-entry="closed"]:not([data-prepare]) :global(.binding) {
+  display: none;
+}
+
 .entry[data-entry="opening"] :global(.binding),
 .entry[data-entry="open"] :global(.binding) {
   opacity: 1;
@@ -132,6 +136,12 @@
 .entry[data-entry="opening"] :global(.book-front-cover) {
   animation: open-cover var(--cover-duration) var(--cover-ease) both;
   pointer-events: none;
+}
+
+@media (max-width: 760px) and (max-resolution: 2dppx) {
+  .entry :global(.book-front-cover) {
+    background-image: var(--book-mobile-cover, var(--season-book-cover, url("/art/book/cover-oak.webp")));
+  }
 }
 
 .entry :global(.book-cover-copy) {

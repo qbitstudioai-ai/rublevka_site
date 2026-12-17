@@ -5,16 +5,16 @@ import { readPublished, readPublishedSite } from "./store";
 
 export const cmsEnabled = () => process.env.CMS_ENABLED === "true";
 
-export async function publishedSite(): Promise<SiteData> {
+export const publishedSite = cache(async (): Promise<SiteData> => {
   if (!cmsEnabled()) return siteDefaults;
   return readPublishedSite();
-}
+});
 
-export async function publicContent<K extends SiteKey>(
+export const publicContent = cache(async <K extends SiteKey>(
   key: K,
-): Promise<SiteData[K]> {
+): Promise<SiteData[K]> => {
   return cmsEnabled() ? readPublished(key, true) : siteDefaults[key];
-}
+});
 
 export type MediaCatalog = Readonly<Record<string, MediaAsset>>;
 
@@ -36,3 +36,4 @@ export function contactLinks(contact: SiteData["contacts"]) {
     mapHref: `https://yandex.ru/maps/?pt=${contact.longitude},${contact.latitude}&z=16&l=map`,
   };
 }
+import { cache } from "react";

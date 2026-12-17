@@ -10,6 +10,17 @@ const nextConfig: NextConfig = {
   basePath: "/meropriyatiya",
   // Минимальная сборка для Docker: .next/standalone/server.js с нужными node_modules.
   output: "standalone",
+  images: {
+    localPatterns: [
+      { pathname: "/meropriyatiya/brand/*", search: "" },
+      { pathname: "/meropriyatiya/catalog/*", search: "" },
+      { pathname: "/meropriyatiya/media/*", search: "" },
+    ],
+    remotePatterns: [],
+    qualities: [75, 85],
+    maximumDiskCacheSize: 64 * 1024 * 1024,
+    minimumCacheTTL: 300,
+  },
   serverExternalPackages: ["pdfkit"],
   async headers() {
     const headers = Object.entries(ticketPrivateHeaders).map(([key, value]) => ({ key, value }));

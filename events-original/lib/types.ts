@@ -6,6 +6,8 @@
 import type { PricingType } from "./money";
 
 export type ImageAsset = {
+  width?: number;
+  height?: number;
   src: string;
   alt: string;
 };

@@ -127,6 +127,14 @@
   margin-top: calc(-1 * var(--map-gutter));
   background: var(--map-forest);
 }
+.territory-frame {
+  --map-terrain-image: var(--map-season-terrain, var(--map-grove));
+}
+@media (max-width: 670px) and (max-resolution: 2dppx) {
+  .territory-frame {
+    --map-terrain-image: var(--map-season-overview, var(--map-grove));
+  }
+}
 .territory-stage::before {
   position: absolute;
   z-index: -1;
@@ -134,7 +142,7 @@
   content: "";
   background:
     var(--season-map-layer, none) center / cover no-repeat,
-    linear-gradient(#1a27114d, #172013a6), var(--map-grove) center / cover;
+    linear-gradient(#1a27114d, #172013a6), var(--map-terrain-image, var(--map-grove)) center / cover;
 }
 @media (max-width: 1199px) {
   /* The fixed public card must sit above the sticky header. */
@@ -142,7 +150,7 @@
     isolation: auto;
     background:
       var(--season-map-layer, none) center / cover no-repeat,
-      linear-gradient(#1a27114d, #172013a6), var(--map-grove) center / cover;
+      linear-gradient(#1a27114d, #172013a6), var(--map-terrain-image, var(--map-grove)) center / cover;
   }
   .storybook .territory-stage::before { content: none; }
 }

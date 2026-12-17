@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { connection } from "next/server";
 import { CommunitySection } from "@/components/CommunitySection";
 import { EventCard } from "@/components/EventCard";
@@ -8,7 +9,7 @@ import { GroveFooter } from "@/components/GroveFooter";
 import { BRAND_LOGO, MAIN_SITE_URL } from "@/lib/brand";
 import { todayIso } from "@/lib/format";
 import { getDb } from "@/lib/server/db";
-import { getPublicSettings, toEventCardView } from "@/lib/server/public-data";
+import { getPublicSettings, sizeEventImages, toEventCardView } from "@/lib/server/public-data";
 import { listUpcomingPublishedEvents } from "@/lib/server/repo/events";
 import { eventsPath } from "@/lib/shared/events-index";
 import { eventsIndexing } from "@/lib/shared/site-indexing";
@@ -37,7 +38,8 @@ export default async function Home() {
   await connection();
   const db = getDb();
   const today = todayIso();
-  const events = listUpcomingPublishedEvents(db, today).map((event) => toEventCardView(event, today));
+  const events = await Promise.all(listUpcomingPublishedEvents(db, today)
+    .map((event) => sizeEventImages(toEventCardView(event, today), event)));
   const { community } = getPublicSettings(db);
   const { enabled, origin } = eventsIndexing();
   const indexable = enabled && getSettings(db).seo_indexable === 1;
@@ -50,8 +52,8 @@ export default async function Home() {
           <div className="events-hero-inner">
             <div className="events-hero-top">
               <a className="events-logo-link" href={MAIN_SITE_URL}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="events-logo" src={BRAND_LOGO.src} alt={`${BRAND_LOGO.alt} — основной сайт`} />
+                <Image className="events-logo" src={BRAND_LOGO.src} alt={`${BRAND_LOGO.alt} — основной сайт`}
+                  width={360} height={303} sizes="(max-width: 760px) 60px, 92px" loading="eager" />
               </a>
               {/* Вход защищён паролем: без сессии /admin ведёт на страницу входа. */}
               <Link className="admin-link" href="/admin" prefetch={false}>

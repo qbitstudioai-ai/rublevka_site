@@ -13,8 +13,8 @@ function GalleryNavigation({ move, children }: {
   </div>;
 }
 
-export function PhotoGallery({ photos, cover = false, captions, carousel = false }: {
-  photos: readonly MediaAsset[]; cover?: boolean; captions?: Readonly<Record<string, string>>; carousel?: boolean;
+export function PhotoGallery({ photos, cover = false, priority = cover, captions, carousel = false }: {
+  photos: readonly MediaAsset[]; cover?: boolean; priority?: boolean; captions?: Readonly<Record<string, string>>; carousel?: boolean;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
@@ -96,7 +96,8 @@ export function PhotoGallery({ photos, cover = false, captions, carousel = false
                   asset={photo}
                   sizes={carousel ? "(max-width: 760px) 88vw, 22vw"
                     : cover ? "(max-width: 760px) 94vw, 68rem" : "(max-width: 700px) 92vw, 32vw"}
-                  eager={cover}
+                  eager={priority}
+                  fetchPriority={priority ? "high" : undefined}
                 />
                 {!cover && !carousel && <span>
                   {captions?.[photo.id] || photo.alt}
@@ -131,7 +132,7 @@ export function PhotoGallery({ photos, cover = false, captions, carousel = false
         {active && <div className="viewer-image"
           onTouchStart={startSwipe} onTouchCancel={cancelSwipe}
           onTouchEnd={(event) => finishSwipe(event, move)}>
-          <MediaFrame asset={active} sizes="90vw" eager />
+          <MediaFrame asset={active} sizes="90vw" eager original />
         </div>}
         {active && <GalleryNavigation move={canNavigate ? move : undefined}>
           {`${canNavigate ? `${(index ?? 0) + 1} / ${photos.length} · ` : ""}${active.alt}`}

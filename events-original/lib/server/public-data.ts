@@ -8,6 +8,7 @@ import { getEventById, readEventGallery, type PublicEventRow } from "./repo/even
 import { getRegistrationByPublicId, type RegistrationWithActivities } from "./repo/registrations";
 import { getSettings } from "./repo/settings";
 import { usesPhone, usesQr } from "./validation";
+import { eventImageSize } from "./event-schema";
 
 /** Преобразование записей БД в модели публичных страниц. */
 
@@ -44,6 +45,18 @@ export function toEventCardView(event: PublicEventRow, today: string): EventCard
   const { weekday } = eventDateParts(event.event_date);
   const soonLabel = event.event_date === today ? "Сегодня" : event.event_date === nextIsoDate(today) ? "Завтра" : null;
   return { ...toEventView(event), isoDate: event.event_date, weekday, soonLabel };
+}
+
+export async function sizeEventImages<T extends EventView>(view: T, event: PublicEventRow): Promise<T> {
+  const [cover, ...gallery] = await Promise.all([
+    eventImageSize(event.hero_image),
+    ...readEventGallery(event).filter((ref) => mediaUrl(ref)).map((ref) => eventImageSize(ref)),
+  ]);
+  return {
+    ...view,
+    heroImage: view.heroImage ? { ...view.heroImage, ...cover } : null,
+    heroGallery: view.heroGallery?.map((image, index) => ({ ...image, ...gallery[index] })),
+  };
 }
 
 /** Только активные услуги мероприятия, в порядке, заданном администратором. */

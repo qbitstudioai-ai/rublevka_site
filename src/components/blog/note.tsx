@@ -28,11 +28,13 @@ function blogPhotoAsset(photo: BlogPhoto, assets: BlogMedia) {
   return asset && { ...asset, alt: photo.alt };
 }
 
-function Picture({ photo, assets, cover = false }: { photo: BlogPhoto; assets: BlogMedia; cover?: boolean }) {
+function Picture({ photo, assets, cover = false, priority = false }: {
+  photo: BlogPhoto; assets: BlogMedia; cover?: boolean; priority?: boolean;
+}) {
   const asset = blogPhotoAsset(photo, assets);
   if (!asset) return null;
   return <figure className="blog-picture">
-    <PhotoGallery photos={[asset]} cover={cover} />
+    <PhotoGallery photos={[asset]} cover={cover} priority={priority} />
     {photo.caption && <figcaption>{photo.caption}</figcaption>}
   </figure>;
 }
@@ -52,7 +54,7 @@ export function BlogArticle({ content, displayTitle, date, signature, assets, mi
         <h1 aria-label={displayTitle ? content.title : undefined}>{displayTitle || content.title || "Записка без названия"}</h1>
         <div className="guide-divider" aria-hidden="true" />
       </header>
-      {content.cover && <Picture photo={content.cover} assets={assets} cover />}
+      {content.cover && <Picture photo={content.cover} assets={assets} cover priority />}
       <div className="blog-prose">
         {content.blocks.map((block, index) => {
           if (block.kind === "photo") return <Picture key={index} photo={block.photo} assets={assets} cover />;

@@ -30,7 +30,13 @@ function viewBox({ x, y, width, height }: MapView): string {
 
 function renderView(svg: SVGSVGElement, view: MapView) {
   svg.setAttribute("viewBox", viewBox(view));
-  svg.toggleAttribute("data-zoomed", view.width < fullView.width);
+  const zoomed = view.width < fullView.width;
+  if (zoomed !== svg.hasAttribute("data-zoomed")) {
+    svg.toggleAttribute("data-zoomed", zoomed);
+    for (const source of svg.querySelectorAll<HTMLSourceElement>("source[data-map-overview]")) {
+      source.media = zoomed ? "not all" : source.dataset.mapOverview!;
+    }
+  }
 }
 
 export function useMapView(svgRef: RefObject<SVGSVGElement | null>, active = true) {

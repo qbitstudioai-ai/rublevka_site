@@ -30,8 +30,7 @@ export function EventMedia({ cover, gallery = [], fit, title, detail }: Props) {
       : (
         <figure className="event-card-poster">
           <span className="poster-sheet">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="poster-image" src={image.src} alt="" loading="lazy" />
+            <EventPhoto className="poster-image" image={image} decorative lazy />
           </span>
         </figure>
       )

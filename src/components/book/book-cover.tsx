@@ -6,10 +6,12 @@ export function BookCover({
   entry,
   open,
   opened,
+  prepare,
 }: {
   entry: BookEntryState;
   open: () => void;
   opened: () => void;
+  prepare: () => void;
 }) {
   const bookOpen = entry === "open";
   const finishOpening = (event: AnimationEvent<HTMLDivElement>) => {
@@ -41,6 +43,9 @@ export function BookCover({
               className="book-open-button"
               type="button"
               onClick={open}
+              onPointerEnter={prepare}
+              onPointerDown={prepare}
+              onFocus={prepare}
               disabled={entry !== "closed"}
             >
               <span aria-hidden="true">◆</span>

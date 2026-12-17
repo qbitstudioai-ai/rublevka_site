@@ -35,7 +35,7 @@ export function ChapterLinks({ chapter, onNavigate }: { chapter: BookChapter; on
   );
 }
 
-export function ManifestoIllustration({ chapter }: { chapter: ManifestoChapter }) {
+export function ManifestoIllustration({ chapter, eager = false }: { chapter: ManifestoChapter; eager?: boolean }) {
   return (
     <figure className="manifesto-engraving">
       <Image
@@ -44,6 +44,7 @@ export function ManifestoIllustration({ chapter }: { chapter: ManifestoChapter }
         width={1150}
         height={1150}
         sizes="(max-width: 640px) 80vw, 36vw"
+        loading={eager ? "eager" : "lazy"}
       />
       <span className="rule" aria-hidden="true" />
       <blockquote>{chapter.quote}</blockquote>

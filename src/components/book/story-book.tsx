@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState, useEffect } from "react";
+import { useCallback, useRef, useState, useEffect, type CSSProperties } from "react";
 import type { BookChapter } from "./chapter-content";
 import { PublicNavigation } from "../../../events-original/components/PublicNavigation";
 import { rememberChapter } from "../guide/book-return";
@@ -10,22 +10,78 @@ import { BookPage, roman } from "./book-page";
 import { useBook } from "./use-book";
 import styles from "./story-book.module.css";
 
-export function StoryBook({ chapters }: { chapters: readonly BookChapter[] }) {
+function decodeArtwork(src: string, responsive?: HTMLImageElement) {
+  const image = new Image();
+  image.sizes = responsive?.sizes ?? "";
+  image.srcset = responsive?.srcset ?? "";
+  image.src = src;
+  return image.decode().catch(() => undefined);
+}
+
+export function StoryBook({ chapters, mobileCover }: { chapters: readonly BookChapter[]; mobileCover?: string }) {
   const [panel, setPanel] = useState(false);
   const [entry, setEntry] = useState<BookEntryState>("closed");
+  const [preparing, setPreparing] = useState(false);
+  const openingRequested = useRef(false);
+  const turning = useRef(false);
+  const artwork = useRef(new Map<number, Promise<unknown>>());
+  const paper = useRef<Promise<unknown> | undefined>(undefined);
   const closePanel = useCallback(() => setPanel(false), []);
-  const { current, previous, book, select } = useBook(chapters, closePanel);
+  const { current, previous, book, select: turn } = useBook(chapters, closePanel);
   const touch = useRef<{ x: number; y: number; id: number } | null>(null);
   const bookOpen = entry === "open";
 
-  const openBook = useCallback(() => {
-    if (entry !== "closed") return;
+  const preparePage = useCallback((index: number) => {
+    const pending = artwork.current.get(index);
+    if (pending) return pending;
+    const image = book.current?.querySelector<HTMLImageElement>(`[data-book-page="${index}"] img`);
+    const decoded = image ? decodeArtwork(image.src, image) : Promise.resolve();
+    artwork.current.set(index, decoded);
+    return decoded;
+  }, [book]);
+
+  const prepareBook = useCallback(() => {
+    setPreparing(true);
+    if (!paper.current && book.current) {
+      const style = getComputedStyle(book.current);
+      const textures = ["--binding", "--folio", "--carving"].flatMap((token) => {
+        const url = style.getPropertyValue(token).trim().match(/^url\(["']?(.*?)["']?\)$/)?.[1];
+        return url ? [url] : [];
+      });
+      const decoration = style.getPropertyValue("--season-book-decoration").trim();
+      const birds = decoration.match(/^url\(["']?(.*?)["']?\)$/)?.[1] ?? "/art/book/birds.webp";
+      paper.current = Promise.all([...textures, birds, "/art/book/seal.webp"].map((url) => decodeArtwork(url)));
+    }
+    return Promise.all([paper.current, preparePage(current)]);
+  }, [book, current, preparePage]);
+
+  const openBook = useCallback(async () => {
+    if (entry !== "closed" || openingRequested.current) return;
+    openingRequested.current = true;
+    await prepareBook();
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setEntry("open");
       return;
     }
     setEntry("opening");
-  }, [entry]);
+  }, [entry, prepareBook]);
+
+  const select = useCallback(async (next: number) => {
+    if (next === current || next < 0 || next >= chapters.length || previous !== null || turning.current) return;
+    turning.current = true;
+    try {
+      await preparePage(next);
+      turn(next);
+    } finally {
+      turning.current = false;
+    }
+  }, [chapters.length, current, preparePage, previous, turn]);
+
+  useEffect(() => {
+    if (entry === "closed") return;
+    if (current + 1 < chapters.length) void preparePage(current + 1);
+    if (current > 0) void preparePage(current - 1);
+  }, [chapters.length, current, entry, preparePage]);
 
   useEffect(() => {
     function key(e: KeyboardEvent) {
@@ -79,6 +135,8 @@ export function StoryBook({ chapters }: { chapters: readonly BookChapter[] }) {
       className={`library ${styles.entry}`}
       aria-label="Сказочная книга Рублевки"
       data-entry={entry}
+      data-prepare={preparing || undefined}
+      style={mobileCover ? { "--book-mobile-cover": `url(${JSON.stringify(mobileCover)})` } as CSSProperties : undefined}
       ref={book}
     >
       <div
@@ -130,6 +188,7 @@ export function StoryBook({ chapters }: { chapters: readonly BookChapter[] }) {
             active={i === current}
             departing={i === previous}
             primaryHeading={bookOpen && i === current}
+            artworkReady={preparing && (i === current || i === previous)}
             select={select}
           />
         ))}
@@ -137,6 +196,7 @@ export function StoryBook({ chapters }: { chapters: readonly BookChapter[] }) {
       <BookCover
         entry={entry}
         open={openBook}
+        prepare={prepareBook}
         opened={() => setEntry("open")}
       />
       {panel && (

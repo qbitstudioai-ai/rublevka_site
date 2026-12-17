@@ -10,7 +10,7 @@ import { BookReading } from "./book-reading";
 
 test("the closed cover presents the exact Rublevka invitation", () => {
   const markup = renderToStaticMarkup(
-    <BookCover entry="closed" open={() => {}} opened={() => {}} />,
+    <BookCover entry="closed" open={() => {}} opened={() => {}} prepare={() => {}} />,
   );
   const visibleText = markup.replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
 

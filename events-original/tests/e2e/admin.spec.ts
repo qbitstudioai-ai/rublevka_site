@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import ExcelJS from "exceljs";
 import fs from "node:fs";
 import path from "node:path";
@@ -85,6 +85,16 @@ async function createEvent(page: Page, title: string, eventDate?: string, assist
   return { id, slug };
 }
 
+async function expectOptimizedPhoto(photo: Locator, original: string | RegExp) {
+  await photo.scrollIntoViewIfNeeded();
+  await expect(photo).toHaveAttribute("srcset", /\/_next\/image\?/);
+  await expect.poll(() => photo.evaluate((img: HTMLImageElement) => {
+    if (!img.complete || !img.naturalWidth) return null;
+    return new URL(img.currentSrc).searchParams.get("url");
+  })).toEqual(typeof original === "string" ? original : expect.stringMatching(original));
+  return new URL((await photo.getAttribute("src"))!, "http://127.0.0.1").searchParams.get("url")!;
+}
+
 test("фотографии афиши загружаются пачкой, листаются и удаляются отдельно", async ({ page, browser }, testInfo) => {
   await login(page);
   const title = uniqueName("Карусель афиши");
@@ -107,12 +117,12 @@ test("фотографии афиши загружаются пачкой, ли�
     await visitor.goto("/meropriyatiya");
     const card = visitor.getByTestId("event-card").filter({ has: visitor.getByRole("heading", { name: title }) });
     const carousel = card.getByRole("group", { name: `Фотографии «${title}»` });
-    await expect(carousel.locator("img")).toHaveAttribute("src", url(record.hero_image));
+    await expectOptimizedPhoto(carousel.locator("img"), url(record.hero_image));
     await carousel.getByRole("button", { name: "Следующее фото" }).click();
     await expect(carousel.getByText("Фото 2 из 3")).toBeVisible();
-    await expect(carousel.locator("img")).toHaveAttribute("src", url(first));
+    await expectOptimizedPhoto(carousel.locator("img"), url(first));
     await carousel.getByRole("button", { name: "Следующее фото" }).click();
-    await expect(carousel.locator("img")).toHaveAttribute("src", url(second));
+    await expectOptimizedPhoto(carousel.locator("img"), url(second));
     await expectNoHorizontalOverflow(visitor);
 
     await card.getByRole("link", { name: /Зарегистрироваться/ }).click();
@@ -120,7 +130,7 @@ test("фотографии афиши загружаются пачкой, ли�
     const detail = visitor.getByRole("group", { name: `Фотографии «${title}»` });
     await expect(detail.getByText("Фото 1 из 3")).toBeVisible();
     await detail.getByRole("button", { name: "Предыдущее фото" }).click();
-    await expect(detail.locator("img")).toHaveAttribute("src", url(second));
+    await expectOptimizedPhoto(detail.locator("img"), url(second));
     await expectNoHorizontalOverflow(visitor);
 
     await page.getByRole("checkbox", { name: "Удалить фото 1" }).check();
@@ -130,7 +140,7 @@ test("фотографии афиши загружаются пачкой, ли�
     await visitor.reload();
     await expect(detail.getByText("Фото 1 из 2")).toBeVisible();
     await detail.getByRole("button", { name: "Следующее фото" }).click();
-    await expect(detail.locator("img")).toHaveAttribute("src", url(second));
+    await expectOptimizedPhoto(detail.locator("img"), url(second));
     expect(uploadFileExists(url(first))).toBe(false);
     expect(uploadFileExists(url(second))).toBe(true);
 
@@ -139,7 +149,7 @@ test("фотографии афиши загружаются пачкой, ли�
     await expect(page.getByRole("checkbox", { name: /Удалить фото/ })).toHaveCount(0);
     await visitor.reload();
     await expect(detail).toHaveCount(0);
-    await expect(visitor.locator(".hero-photo img")).toHaveAttribute("src", url(record.hero_image));
+    await expectOptimizedPhoto(visitor.locator(".hero-photo img"), url(record.hero_image));
   } finally {
     await visitor.close();
   }
@@ -232,8 +242,7 @@ test.describe("управление мероприятием", () => {
     await expect(page.getByText("Опубликовано").first()).toBeVisible();
     expect((await publicPage.goto(`/meropriyatiya/event/${slug}`))?.status()).toBe(200);
     await expect(publicPage.locator(".activity-card h3")).toHaveText(["Мастер-класс", "Ночёвка"]);
-    await expect(publicPage.locator(".hero-photo img")).toHaveAttribute("src", /^\/meropriyatiya\/media\/[0-9a-f-]{36}\.webp$/);
-    const heroSrc = (await publicPage.locator(".hero-photo img").getAttribute("src"))!;
+    const heroSrc = await expectOptimizedPhoto(publicPage.locator(".hero-photo img"), /^\/meropriyatiya\/media\/[0-9a-f-]{36}\.webp$/);
     const cardSrc = (await publicPage.locator(".activity-card img").first().getAttribute("src"))!;
     expect(uploadFileExists(heroSrc)).toBe(true);
     expect(uploadFileExists(cardSrc)).toBe(true);

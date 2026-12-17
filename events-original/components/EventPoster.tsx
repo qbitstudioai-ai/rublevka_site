@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { ImageAsset } from "../lib/types";
+import { EventPhoto } from "./EventPhoto";
 
 type Props = {
   image: ImageAsset;
@@ -27,8 +28,7 @@ export function EventPoster({ image, title, dateBadge, caption, closed = false }
   return (
     <div className="hero-poster" data-testid="hero-poster">
       <div className="poster-sheet">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="poster-image" src={image.src} alt={image.alt} />
+        <EventPhoto className="poster-image" image={image} />
         {dateBadge && (
           <span className="event-leaf" aria-hidden="true">
             <span className="event-leaf-day">{dateBadge.day}</span>
@@ -60,8 +60,7 @@ export function EventPoster({ image, title, dateBadge, caption, closed = false }
             <span aria-hidden="true">×</span>
           </button>
         </div>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="poster-dialog-image" src={image.src} alt={image.alt} />
+        {open && <EventPhoto className="poster-dialog-image" image={image} original />}
         {/* Подсказка только для сенсорных экранов: на компьютере афиша и так крупная. */}
         <p className="poster-dialog-hint">Чтобы рассмотреть детали, увеличьте двумя пальцами</p>
         <button className="button-secondary poster-dialog-back" type="button" onClick={() => setOpen(false)}>

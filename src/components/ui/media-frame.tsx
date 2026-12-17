@@ -7,6 +7,7 @@ type MediaFrameProps = {
   className?: string;
   eager?: boolean;
   fetchPriority?: "high";
+  original?: boolean;
 } & (
   { asset: MediaAsset; mediaId?: never } | { mediaId: MediaId; asset?: never }
 );
@@ -18,8 +19,10 @@ export function MediaFrame({
   className = "",
   eager = false,
   fetchPriority,
+  original = false,
 }: MediaFrameProps) {
   const asset = supplied ?? resolveMedia(mediaId!);
+  const cmsPhoto = asset.src.startsWith("/cms-media/") && !asset.src.startsWith("/cms-media/blog/");
 
   return (
     <figure
@@ -33,7 +36,8 @@ export function MediaFrame({
         width={asset.width}
         height={asset.height}
         sizes={sizes}
-        unoptimized={asset.src.startsWith("/cms-media/") || asset.src.startsWith("/admin/site/blog/media/")}
+        unoptimized={original || asset.src.startsWith("/cms-media/blog/") || asset.src.startsWith("/admin/site/blog/media/")}
+        quality={cmsPhoto ? 82 : 75}
         loading={eager ? "eager" : "lazy"}
         fetchPriority={fetchPriority}
         style={{ objectPosition: asset.focalPoint }}

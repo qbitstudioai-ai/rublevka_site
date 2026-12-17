@@ -8,19 +8,24 @@ import { complexAddress, complexName, complexRef, publishedImage, type ShareImag
 import { resolveUploadPath } from "./uploads";
 import type { EventRow } from "./repo/events";
 
-export const eventShareImage = cache(async (ref: string | null, title: string): Promise<ShareImage | undefined> => {
-  const src = mediaUrl(ref);
-  if (!src || !ref) return undefined;
+export const eventImageSize = cache(async (ref: string | null) => {
+  if (!ref) return undefined;
   const filename = isUploadRef(ref) ? resolveUploadPath(ref.slice(UPLOAD_REF_PREFIX.length))
     : /^\/catalog\/[a-z\d][a-z\d._-]*\.(?:webp|png|jpe?g)$/iu.test(ref)
       ? path.join(process.cwd(), "public", ref) : null;
   if (!filename) return undefined;
   try {
     const { width, height } = await sharp(await readFile(filename)).metadata();
-    return width && height ? { src, width, height, alt: `Афиша мероприятия «${title}»` } : undefined;
+    return width && height ? { width, height } : undefined;
   } catch {
     return undefined;
   }
+});
+
+export const eventShareImage = cache(async (ref: string | null, title: string): Promise<ShareImage | undefined> => {
+  const src = mediaUrl(ref);
+  const dimensions = await eventImageSize(ref);
+  return src && dimensions ? { src, ...dimensions, alt: `Афиша мероприятия «${title}»` } : undefined;
 });
 
 const timeOffset = new Intl.DateTimeFormat("en-US", { timeZone: APP_TIME_ZONE, timeZoneName: "longOffset" });

@@ -27,6 +27,7 @@ type Props = {
   active: boolean;
   departing: boolean;
   primaryHeading?: boolean;
+  artworkReady?: boolean;
   select: (n: number) => void;
 };
 export function BookPage({
@@ -36,6 +37,7 @@ export function BookPage({
   active,
   departing,
   primaryHeading = false,
+  artworkReady = false,
   select,
 }: Props) {
   const opening = chapter.layout === "opening";
@@ -47,6 +49,7 @@ export function BookPage({
     <section
       className={"spread " + chapter.layout}
       hidden={!active && !departing}
+      data-book-page={index}
       data-active={active || undefined}
       data-departing={departing || undefined}
       inert={!active}
@@ -101,7 +104,7 @@ export function BookPage({
       </div>
       <div className="leaf recto-photo">
         {manifesto ? (
-          <ManifestoIllustration chapter={chapter} />
+          <ManifestoIllustration chapter={chapter} eager={artworkReady} />
         ) : (
           <div
             className={`carving${chapter.image ? "" : " carving-empty"}`}
@@ -111,7 +114,7 @@ export function BookPage({
               <MediaFrame
                 asset={chapter.image}
                 sizes="(max-width: 800px) 80vw, 42vw"
-                eager={opening}
+                eager={artworkReady}
               />
             ) : (
               <span className="carving-empty-paper" />
