@@ -2,12 +2,16 @@ import "../../../events-original/app/season.css";
 import "./[section]/storybook.css";
 import { cookies, headers } from "next/headers";
 import { getCurrentSeason } from "@/server/cms/season";
-import { getSeasonAttributes } from "../../../events-original/lib/shared/season-assets";
+import { getSeasonAttributes, getSeasonSectionBackground } from "../../../events-original/lib/shared/season-assets";
 import { PublicAssistant } from "@/components/guide/public-assistant";
 import { PrivacyBanner } from "../../../events-original/components/PrivacyBanner";
 import { isPrivacyPreference, privacyPreferenceCookie } from "@/server/privacy-preference";
 import { privacyReturnHeader } from "../../../events-original/lib/shared/privacy-preference";
 import { miniAppPath } from "@/content/miniapp";
+
+const mobileBackgroundLcpRoutes = new Set([
+  "/karta", "/galereya", "/prozhivanie", "/prozhivanie/cottage", "/banketnye-zaly",
+]);
 
 export default async function PublicLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const [cookieStore, requestHeaders, season] = await Promise.all([cookies(), headers(), getCurrentSeason()]);
@@ -19,6 +23,10 @@ export default async function PublicLayout({ children }: Readonly<{ children: Re
 
   return (
     <>
+      {mobileBackgroundLcpRoutes.has(pathname) && (
+        <link rel="preload" as="image" href={getSeasonSectionBackground(season.season)}
+          media="(max-width: 760px)" fetchPriority="high" />
+      )}
       <div {...seasonAttributes} className={seasonAttributes.className + " public-privacy-surface"}>
         {children}
         {!miniApp && <PrivacyBanner pending={!hasPreference} returnTo={returnTo} />}

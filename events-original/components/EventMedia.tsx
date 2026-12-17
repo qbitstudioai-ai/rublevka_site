@@ -30,7 +30,7 @@ export function EventMedia({ cover, gallery = [], fit, title, detail }: Props) {
       : (
         <figure className="event-card-poster">
           <span className="poster-sheet">
-            <EventPhoto className="poster-image" image={image} decorative lazy />
+            <EventPhoto key={image.src} className="poster-image" image={image} decorative lazy />
           </span>
         </figure>
       )

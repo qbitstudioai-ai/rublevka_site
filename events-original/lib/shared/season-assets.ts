@@ -8,6 +8,15 @@ type SiteArtworkSlot = SharedArtworkSlot | "book-background" | "book-cover" | "b
 
 type ArtworkSurface = "site" | "events";
 
+function artworkPath(season: Season, surface: ArtworkSurface, slot: SiteArtworkSlot) {
+  const prefix = surface === "events" ? "/meropriyatiya" : "";
+  return `${prefix}/art/seasons/${season}/${slot}.webp`;
+}
+
+export function getSeasonSectionBackground(season: Season) {
+  return artworkPath(season, "site", "section-background");
+}
+
 type SeasonArtwork = {
   blogBanner?: { alt: string; width: number; height: number };
   site?: readonly SiteArtworkSlot[];
@@ -69,11 +78,10 @@ export function seasonArtworkVariables(
   surface: ArtworkSurface,
   entry = artwork[season],
 ): ArtworkStyle {
-  const prefix = surface === "events" ? "/meropriyatiya" : "";
   const slots = entry[surface] ?? [];
   return Object.fromEntries(slots.map((slot) => [
     `--season-${slot}`,
-    `url("${prefix}/art/seasons/${season}/${slot}.webp")`,
+    `url("${artworkPath(season, surface, slot)}")`,
   ]));
 }
 

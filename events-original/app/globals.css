@@ -644,6 +644,11 @@ h1 { margin: 0; font-weight: 400; }
   background: var(--peach-light);
 }
 .event-card-poster .poster-sheet { padding: 10px; border-radius: 8px; box-shadow: 0 20px 44px rgba(70, 35, 20, 0.22); }
+.event-card-poster .poster-image[data-reserve-poster] {
+  /* The lazy image has no intrinsic size until it loads. Reserve its fitted box. */
+  width: min(var(--poster-source-width), calc(var(--poster-height, 700px) * var(--poster-source-ratio)));
+  aspect-ratio: var(--poster-source-ratio);
+}
 /* Reserve the poster slot before lazy image decoding, including unknown uploads. */
 .event-card-poster { min-height: calc(var(--poster-height, 700px) + 40px); }
 .event-carousel {
