@@ -1,0 +1,124 @@
+{
+  "sha": "9cd91b2f6abf560c8db97d7cd3bd3706942bb6ab",
+  "cls": {
+    "before": [
+      0.1012580171598357,
+      0.1012580171598357,
+      0.1012580171598357
+    ],
+    "after": [
+      0.0003380864431128513,
+      0.0003380864431128513,
+      0.0003380864431128513
+    ]
+  },
+  "photoStats": [
+    {
+      "dpr": 1,
+      "files": [
+        "gallery-1-base.webp",
+        "gallery-1-candidate.webp"
+      ],
+      "name": "gallery-1-difference.webp",
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "dpr": 2,
+      "files": [
+        "gallery-2-base.webp",
+        "gallery-2-candidate.webp"
+      ],
+      "name": "gallery-2-difference.webp",
+      "max": 4,
+      "mae": 0.2561527503835196
+    },
+    {
+      "dpr": 3,
+      "files": [
+        "gallery-3-base.webp",
+        "gallery-3-candidate.webp"
+      ],
+      "name": "gallery-3-difference.webp",
+      "max": 0,
+      "mae": 0
+    }
+  ],
+  "numbers": [
+    {
+      "route": "/karta",
+      "control": {
+        "lcp": 8804,
+        "fcp": 1388,
+        "start": 642.2999999523163,
+        "bytes": 310864
+      },
+      "compiled": {
+        "lcp": 8664,
+        "fcp": 1312,
+        "start": 232.80000001192093,
+        "bytes": 310864
+      }
+    },
+    {
+      "route": "/galereya",
+      "control": {
+        "lcp": 8832,
+        "fcp": 1284,
+        "start": 672.8999999761581,
+        "bytes": 310864
+      },
+      "compiled": {
+        "lcp": 8604,
+        "fcp": 1264,
+        "start": 260.39999997615814,
+        "bytes": 310864
+      }
+    },
+    {
+      "route": "/prozhivanie",
+      "control": {
+        "lcp": 7300,
+        "fcp": 1096,
+        "start": 625.7999999523163,
+        "bytes": 310864
+      },
+      "compiled": {
+        "lcp": 7156,
+        "fcp": 1072,
+        "start": 251.5999999642372,
+        "bytes": 310864
+      }
+    },
+    {
+      "route": "/banketnye-zaly",
+      "control": {
+        "lcp": 6124,
+        "fcp": 1192,
+        "start": 701,
+        "bytes": 310864
+      },
+      "compiled": {
+        "lcp": 5960,
+        "fcp": 1180,
+        "start": 237.9000000357628,
+        "bytes": 310864
+      }
+    },
+    {
+      "route": "/prozhivanie/cottage",
+      "control": {
+        "lcp": 5768,
+        "fcp": 1200,
+        "start": 685,
+        "bytes": 310864
+      },
+      "compiled": {
+        "lcp": 5636,
+        "fcp": 1192,
+        "start": 245.69999998807907,
+        "bytes": 310864
+      }
+    }
+  ]
+}

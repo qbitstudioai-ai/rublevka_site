@@ -1,0 +1,426 @@
+{
+  "cls": 0.1012580171598357,
+  "causes": {
+    "type": "list",
+    "items": [
+      {
+        "type": "table",
+        "headings": [
+          {
+            "key": "node",
+            "valueType": "node",
+            "subItemsHeading": {
+              "key": "extra"
+            },
+            "label": "Element"
+          },
+          {
+            "key": "score",
+            "valueType": "numeric",
+            "subItemsHeading": {
+              "key": "cause",
+              "valueType": "text"
+            },
+            "granularity": 0.001,
+            "label": "Layout shift score"
+          }
+        ],
+        "items": [
+          {
+            "node": {
+              "type": "text",
+              "value": "Total"
+            },
+            "score": 0.1012580171598357
+          },
+          {
+            "node": {
+              "type": "node",
+              "lhId": "page-5-SPAN",
+              "path": "1,HTML,1,BODY,1,DIV,0,DIV,1,MAIN,1,SECTION,0,UL,0,LI,0,ARTICLE,0,FIGURE,0,SPAN",
+              "selector": "li > article.event-card > figure.event-card-poster > span.poster-sheet",
+              "boundingRect": {
+                "top": 502,
+                "bottom": 959,
+                "left": 74,
+                "right": 338,
+                "width": 264,
+                "height": 457
+              },
+              "snippet": "<span class=\"poster-sheet\">",
+              "nodeLabel": "li > article.event-card > figure.event-card-poster > span.poster-sheet"
+            },
+            "score": 0.1012580171598357,
+            "subItems": {
+              "type": "subitems",
+              "items": [
+                {
+                  "extra": {
+                    "type": "url",
+                    "value": "http://127.0.0.1:39783/meropriyatiya/_next/static/media/montserrat-latin-400-normal.2pd8xj29-n0_9.woff2"
+                  },
+                  "cause": "Web font"
+                },
+                {
+                  "extra": {
+                    "type": "url",
+                    "value": "http://127.0.0.1:39783/meropriyatiya/_next/static/media/montserrat-cyrillic-600-normal.3b3h2e58lv6ry.woff2"
+                  },
+                  "cause": "Web font"
+                },
+                {
+                  "extra": {
+                    "type": "url",
+                    "value": "http://127.0.0.1:39783/meropriyatiya/_next/static/media/montserrat-latin-600-normal.1-yd62cz1txzx.woff2"
+                  },
+                  "cause": "Web font"
+                },
+                {
+                  "extra": {
+                    "type": "url",
+                    "value": "http://127.0.0.1:39783/meropriyatiya/_next/static/media/montserrat-cyrillic-500-normal.14bz1dq6x875s.woff2"
+                  },
+                  "cause": "Web font"
+                },
+                {
+                  "extra": {
+                    "type": "url",
+                    "value": "http://127.0.0.1:39783/meropriyatiya/_next/static/media/montserrat-cyrillic-400-normal.0mj-hhmu-dpu3.woff2"
+                  },
+                  "cause": "Web font"
+                },
+                {
+                  "extra": {
+                    "type": "url",
+                    "value": "http://127.0.0.1:39783/meropriyatiya/_next/static/media/montserrat-latin-ext-600-normal.09_5_ciaxb117.woff2"
+                  },
+                  "cause": "Web font"
+                },
+                {
+                  "extra": {
+                    "type": "url",
+                    "value": "http://127.0.0.1:39783/meropriyatiya/_next/static/media/montserrat-latin-500-normal.09u00g3252wjk.woff2"
+                  },
+                  "cause": "Web font"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "shifts": {
+    "type": "table",
+    "headings": [
+      {
+        "key": "node",
+        "valueType": "node",
+        "subItemsHeading": {
+          "key": "extra"
+        },
+        "label": "Element"
+      },
+      {
+        "key": "score",
+        "valueType": "numeric",
+        "subItemsHeading": {
+          "key": "cause",
+          "valueType": "text"
+        },
+        "granularity": 0.001,
+        "label": "Layout shift score"
+      }
+    ],
+    "items": [
+      {
+        "node": {
+          "type": "node",
+          "lhId": "page-5-SPAN",
+          "path": "1,HTML,1,BODY,1,DIV,0,DIV,1,MAIN,1,SECTION,0,UL,0,LI,0,ARTICLE,0,FIGURE,0,SPAN",
+          "selector": "li > article.event-card > figure.event-card-poster > span.poster-sheet",
+          "boundingRect": {
+            "top": 502,
+            "bottom": 959,
+            "left": 74,
+            "right": 338,
+            "width": 264,
+            "height": 457
+          },
+          "snippet": "<span class=\"poster-sheet\">",
+          "nodeLabel": "li > article.event-card > figure.event-card-poster > span.poster-sheet"
+        },
+        "score": 0.1012580171598357,
+        "subItems": {
+          "type": "subitems",
+          "items": [
+            {
+              "extra": {
+                "type": "url",
+                "value": "http://127.0.0.1:39783/meropriyatiya/_next/static/media/montserrat-latin-400-normal.2pd8xj29-n0_9.woff2"
+              },
+              "cause": "Web font loaded"
+            },
+            {
+              "extra": {
+                "type": "url",
+                "value": "http://127.0.0.1:39783/meropriyatiya/_next/static/media/montserrat-cyrillic-600-normal.3b3h2e58lv6ry.woff2"
+              },
+              "cause": "Web font loaded"
+            },
+            {
+              "extra": {
+                "type": "url",
+                "value": "http://127.0.0.1:39783/meropriyatiya/_next/static/media/montserrat-latin-600-normal.1-yd62cz1txzx.woff2"
+              },
+              "cause": "Web font loaded"
+            },
+            {
+              "extra": {
+                "type": "url",
+                "value": "http://127.0.0.1:39783/meropriyatiya/_next/static/media/montserrat-cyrillic-500-normal.14bz1dq6x875s.woff2"
+              },
+              "cause": "Web font loaded"
+            },
+            {
+              "extra": {
+                "type": "url",
+                "value": "http://127.0.0.1:39783/meropriyatiya/_next/static/media/montserrat-cyrillic-400-normal.0mj-hhmu-dpu3.woff2"
+              },
+              "cause": "Web font loaded"
+            },
+            {
+              "extra": {
+                "type": "url",
+                "value": "http://127.0.0.1:39783/meropriyatiya/_next/static/media/montserrat-latin-ext-600-normal.09_5_ciaxb117.woff2"
+              },
+              "cause": "Web font loaded"
+            },
+            {
+              "extra": {
+                "type": "url",
+                "value": "http://127.0.0.1:39783/meropriyatiya/_next/static/media/montserrat-latin-500-normal.09u00g3252wjk.woff2"
+              },
+              "cause": "Web font loaded"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "events": [
+    [
+      485462921638,
+      {
+        "cumulative_score": 0,
+        "frame_max_distance": 211.625,
+        "had_recent_input": true,
+        "impacted_nodes": [
+          {
+            "new_rect": [
+              20,
+              482,
+              372,
+              341
+            ],
+            "node_id": 43,
+            "old_rect": [
+              132,
+              668,
+              148,
+              148
+            ]
+          },
+          {
+            "new_rect": [
+              236,
+              113,
+              139,
+              48
+            ],
+            "node_id": 29,
+            "old_rect": [
+              250,
+              113,
+              125,
+              48
+            ]
+          }
+        ],
+        "is_main_frame": true,
+        "last_input_timestamp": 232,
+        "overall_max_distance": 211.625,
+        "region_rects": [
+          [
+            236,
+            113,
+            139,
+            48
+          ],
+          [
+            20,
+            482,
+            372,
+            341
+          ]
+        ],
+        "score": 0.1012580171598357,
+        "weighted_score_delta": 0.1012580171598357
+      }
+    ]
+  ],
+  "fonts": [
+    {
+      "url": "http://127.0.0.1:39783/meropriyatiya/fonts/BalkaraFreeCond.ttf",
+      "sessionTargetType": "page",
+      "protocol": "http/1.1",
+      "cache": "none",
+      "rendererStartTime": 79.7720000743866,
+      "networkRequestTime": 80.7600000500679,
+      "networkEndTime": 111.86200004816055,
+      "finished": true,
+      "transferSize": 17739,
+      "resourceSize": 47200,
+      "statusCode": 200,
+      "mimeType": "font/ttf",
+      "resourceType": "Font",
+      "priority": "High",
+      "isLinkPreload": true,
+      "experimentalFromMainFrame": true,
+      "entity": "127.0.0.1"
+    },
+    {
+      "url": "http://127.0.0.1:39783/meropriyatiya/_next/static/media/montserrat-latin-400-normal.2pd8xj29-n0_9.woff2",
+      "sessionTargetType": "page",
+      "protocol": "http/1.1",
+      "cache": "none",
+      "rendererStartTime": 119.53800004720688,
+      "networkRequestTime": 234.22500002384186,
+      "networkEndTime": 249.98700004816055,
+      "finished": true,
+      "transferSize": 19080,
+      "resourceSize": 18780,
+      "statusCode": 200,
+      "mimeType": "font/woff2",
+      "resourceType": "Font",
+      "priority": "VeryHigh",
+      "experimentalFromMainFrame": true,
+      "entity": "127.0.0.1"
+    },
+    {
+      "url": "http://127.0.0.1:39783/meropriyatiya/_next/static/media/montserrat-cyrillic-600-normal.3b3h2e58lv6ry.woff2",
+      "sessionTargetType": "page",
+      "protocol": "http/1.1",
+      "cache": "none",
+      "rendererStartTime": 133.28000003099442,
+      "networkRequestTime": 234.51899999380112,
+      "networkEndTime": 250.1800000667572,
+      "finished": true,
+      "transferSize": 11420,
+      "resourceSize": 11120,
+      "statusCode": 200,
+      "mimeType": "font/woff2",
+      "resourceType": "Font",
+      "priority": "VeryHigh",
+      "experimentalFromMainFrame": true,
+      "entity": "127.0.0.1"
+    },
+    {
+      "url": "http://127.0.0.1:39783/meropriyatiya/_next/static/media/montserrat-latin-600-normal.1-yd62cz1txzx.woff2",
+      "sessionTargetType": "page",
+      "protocol": "http/1.1",
+      "cache": "none",
+      "rendererStartTime": 133.5350000858307,
+      "networkRequestTime": 234.69400000572205,
+      "networkEndTime": 250.5590000152588,
+      "finished": true,
+      "transferSize": 18988,
+      "resourceSize": 18688,
+      "statusCode": 200,
+      "mimeType": "font/woff2",
+      "resourceType": "Font",
+      "priority": "VeryHigh",
+      "experimentalFromMainFrame": true,
+      "entity": "127.0.0.1"
+    },
+    {
+      "url": "http://127.0.0.1:39783/meropriyatiya/_next/static/media/montserrat-cyrillic-500-normal.14bz1dq6x875s.woff2",
+      "sessionTargetType": "page",
+      "protocol": "http/1.1",
+      "cache": "none",
+      "rendererStartTime": 133.9000000357628,
+      "networkRequestTime": 236.28500002622604,
+      "networkEndTime": 250.85800004005432,
+      "finished": true,
+      "transferSize": 11428,
+      "resourceSize": 11128,
+      "statusCode": 200,
+      "mimeType": "font/woff2",
+      "resourceType": "Font",
+      "priority": "VeryHigh",
+      "experimentalFromMainFrame": true,
+      "entity": "127.0.0.1"
+    },
+    {
+      "url": "http://127.0.0.1:39783/meropriyatiya/_next/static/media/montserrat-cyrillic-400-normal.0mj-hhmu-dpu3.woff2",
+      "sessionTargetType": "page",
+      "protocol": "http/1.1",
+      "cache": "none",
+      "rendererStartTime": 159.3050000667572,
+      "networkRequestTime": 242.30200004577637,
+      "networkEndTime": 257.73900002241135,
+      "finished": true,
+      "transferSize": 11280,
+      "resourceSize": 10980,
+      "statusCode": 200,
+      "mimeType": "font/woff2",
+      "resourceType": "Font",
+      "priority": "VeryHigh",
+      "experimentalFromMainFrame": true,
+      "entity": "127.0.0.1"
+    },
+    {
+      "url": "http://127.0.0.1:39783/meropriyatiya/_next/static/media/montserrat-latin-ext-600-normal.09_5_ciaxb117.woff2",
+      "sessionTargetType": "page",
+      "protocol": "http/1.1",
+      "cache": "none",
+      "rendererStartTime": 186.77200001478195,
+      "networkRequestTime": 242.52600002288818,
+      "networkEndTime": 257.9360000491142,
+      "finished": true,
+      "transferSize": 33492,
+      "resourceSize": 33192,
+      "statusCode": 200,
+      "mimeType": "font/woff2",
+      "resourceType": "Font",
+      "priority": "VeryHigh",
+      "experimentalFromMainFrame": true,
+      "entity": "127.0.0.1"
+    },
+    {
+      "url": "http://127.0.0.1:39783/meropriyatiya/_next/static/media/montserrat-latin-500-normal.09u00g3252wjk.woff2",
+      "sessionTargetType": "page",
+      "protocol": "http/1.1",
+      "cache": "none",
+      "rendererStartTime": 216.26200008392334,
+      "networkRequestTime": 242.67500001192093,
+      "networkEndTime": 258.1350000500679,
+      "finished": true,
+      "transferSize": 19048,
+      "resourceSize": 18748,
+      "statusCode": 200,
+      "mimeType": "font/woff2",
+      "resourceType": "Font",
+      "priority": "VeryHigh",
+      "experimentalFromMainFrame": true,
+      "entity": "127.0.0.1"
+    }
+  ],
+  "screen": {
+    "mobile": true,
+    "width": 412,
+    "height": 823,
+    "deviceScaleFactor": 1.75,
+    "disabled": false
+  }
+}

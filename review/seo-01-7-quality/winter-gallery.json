@@ -1,0 +1,3014 @@
+[
+  {
+    "chrome": "158.0.8127.108",
+    "software": false,
+    "dpr": 1,
+    "trial": 0,
+    "frame": {
+      "pixels": 329160,
+      "changed": 2702,
+      "over20": 210,
+      "mae": 0.05168104670474339
+    },
+    "hero": {
+      "pixels": 76050,
+      "changed": 0,
+      "over20": 0,
+      "mae": 0
+    },
+    "stats": {
+      "base": {
+        "src": "http://127.0.0.1:39781/cms-media/2cca3d70fe24aafde9854f22ed6cbb6a700dd35246d8980c33e58111536d461b.webp",
+        "width": 1663,
+        "height": 946,
+        "decode": "d5329c10c8f0f14a294d193771a3ef5521dfea75d558e26348f11402e88fb415",
+        "dpr": 1,
+        "scale": 1,
+        "scroll": [
+          0,
+          0
+        ],
+        "season": "winter",
+        "hit": "media-frame__image",
+        "css": [
+          {
+            "name": "media-frame__image",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 234,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 307.59375,
+              "left": 0
+            },
+            "objectFit": "cover",
+            "imageRendering": "auto",
+            "position": "static",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "media-frame",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 234,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 307.59375,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "absolute",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guide-plate",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 234,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 307.59375,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guide-hero guide-hero--standard guide-hero--section",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 401.1875,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 474.78125,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guide-body",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 6041.28125,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 6114.875,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guest-guide guide-galereya storybook",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 390,
+              "height": 6760.40625,
+              "top": 0,
+              "right": 390,
+              "bottom": 6760.40625,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "url(\"http://127.0.0.1:39781/art/seasons/winter/section-background.webp\")",
+              "1",
+              "linear-gradient(rgb(0, 0, 0) 10%, rgba(0, 0, 0, 0))"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "season-scope public-privacy-surface",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "static",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          }
+        ],
+        "source": "2cca3d70fe24aafde9854f22ed6cbb6a700dd35246d8980c33e58111536d461b"
+      },
+      "candidate": {
+        "src": "http://127.0.0.1:39783/cms-media/2cca3d70fe24aafde9854f22ed6cbb6a700dd35246d8980c33e58111536d461b.webp",
+        "width": 1663,
+        "height": 946,
+        "decode": "d5329c10c8f0f14a294d193771a3ef5521dfea75d558e26348f11402e88fb415",
+        "dpr": 1,
+        "scale": 1,
+        "scroll": [
+          0,
+          0
+        ],
+        "season": "winter",
+        "hit": "media-frame__image",
+        "css": [
+          {
+            "name": "media-frame__image",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 234,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 307.59375,
+              "left": 0
+            },
+            "objectFit": "cover",
+            "imageRendering": "auto",
+            "position": "static",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "media-frame",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 234,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 307.59375,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "absolute",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guide-plate",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 234,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 307.59375,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guide-hero guide-hero--standard guide-hero--section",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 401.1875,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 474.78125,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guide-body",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 6041.28125,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 6114.875,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guest-guide guide-galereya storybook",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 390,
+              "height": 6760.40625,
+              "top": 0,
+              "right": 390,
+              "bottom": 6760.40625,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "url(\"http://127.0.0.1:39783/art/seasons/winter/section-background.webp\")",
+              "1",
+              "linear-gradient(rgb(0, 0, 0) 10%, rgba(0, 0, 0, 0))"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "season-scope public-privacy-surface",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "static",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          }
+        ],
+        "source": "2cca3d70fe24aafde9854f22ed6cbb6a700dd35246d8980c33e58111536d461b"
+      }
+    }
+  },
+  {
+    "chrome": "158.0.8127.108",
+    "software": false,
+    "dpr": 1,
+    "trial": 1,
+    "frame": {
+      "pixels": 329160,
+      "changed": 2698,
+      "over20": 211,
+      "mae": 0.05155547454125653
+    },
+    "hero": {
+      "pixels": 76050,
+      "changed": 0,
+      "over20": 0,
+      "mae": 0
+    },
+    "stats": {
+      "candidate": {
+        "src": "http://127.0.0.1:39783/cms-media/2cca3d70fe24aafde9854f22ed6cbb6a700dd35246d8980c33e58111536d461b.webp",
+        "width": 1663,
+        "height": 946,
+        "decode": "d5329c10c8f0f14a294d193771a3ef5521dfea75d558e26348f11402e88fb415",
+        "dpr": 1,
+        "scale": 1,
+        "scroll": [
+          0,
+          0
+        ],
+        "season": "winter",
+        "hit": "media-frame__image",
+        "css": [
+          {
+            "name": "media-frame__image",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 234,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 307.59375,
+              "left": 0
+            },
+            "objectFit": "cover",
+            "imageRendering": "auto",
+            "position": "static",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "media-frame",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 234,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 307.59375,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "absolute",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guide-plate",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 234,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 307.59375,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guide-hero guide-hero--standard guide-hero--section",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 401.1875,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 474.78125,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guide-body",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 6041.28125,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 6114.875,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guest-guide guide-galereya storybook",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 390,
+              "height": 6760.40625,
+              "top": 0,
+              "right": 390,
+              "bottom": 6760.40625,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "url(\"http://127.0.0.1:39783/art/seasons/winter/section-background.webp\")",
+              "1",
+              "linear-gradient(rgb(0, 0, 0) 10%, rgba(0, 0, 0, 0))"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "season-scope public-privacy-surface",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "static",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          }
+        ],
+        "source": "2cca3d70fe24aafde9854f22ed6cbb6a700dd35246d8980c33e58111536d461b"
+      },
+      "base": {
+        "src": "http://127.0.0.1:39781/cms-media/2cca3d70fe24aafde9854f22ed6cbb6a700dd35246d8980c33e58111536d461b.webp",
+        "width": 1663,
+        "height": 946,
+        "decode": "d5329c10c8f0f14a294d193771a3ef5521dfea75d558e26348f11402e88fb415",
+        "dpr": 1,
+        "scale": 1,
+        "scroll": [
+          0,
+          0
+        ],
+        "season": "winter",
+        "hit": "media-frame__image",
+        "css": [
+          {
+            "name": "media-frame__image",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 234,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 307.59375,
+              "left": 0
+            },
+            "objectFit": "cover",
+            "imageRendering": "auto",
+            "position": "static",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "media-frame",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 234,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 307.59375,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "absolute",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guide-plate",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 234,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 307.59375,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guide-hero guide-hero--standard guide-hero--section",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 401.1875,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 474.78125,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guide-body",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 6041.28125,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 6114.875,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guest-guide guide-galereya storybook",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 390,
+              "height": 6760.40625,
+              "top": 0,
+              "right": 390,
+              "bottom": 6760.40625,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "url(\"http://127.0.0.1:39781/art/seasons/winter/section-background.webp\")",
+              "1",
+              "linear-gradient(rgb(0, 0, 0) 10%, rgba(0, 0, 0, 0))"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "season-scope public-privacy-surface",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "static",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          }
+        ],
+        "source": "2cca3d70fe24aafde9854f22ed6cbb6a700dd35246d8980c33e58111536d461b"
+      }
+    }
+  },
+  {
+    "chrome": "158.0.8127.108",
+    "software": false,
+    "dpr": 2,
+    "trial": 0,
+    "frame": {
+      "pixels": 1316640,
+      "changed": 147838,
+      "over20": 132,
+      "mae": 0.10917259083728278
+    },
+    "hero": {
+      "pixels": 304200,
+      "changed": 93527,
+      "over20": 0,
+      "mae": 0.2561527503835196
+    },
+    "stats": {
+      "base": {
+        "src": "http://127.0.0.1:39781/cms-media/2cca3d70fe24aafde9854f22ed6cbb6a700dd35246d8980c33e58111536d461b.webp",
+        "width": 1663,
+        "height": 946,
+        "decode": "d5329c10c8f0f14a294d193771a3ef5521dfea75d558e26348f11402e88fb415",
+        "dpr": 2,
+        "scale": 1,
+        "scroll": [
+          0,
+          0
+        ],
+        "season": "winter",
+        "hit": "media-frame__image",
+        "css": [
+          {
+            "name": "media-frame__image",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 234,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 307.59375,
+              "left": 0
+            },
+            "objectFit": "cover",
+            "imageRendering": "auto",
+            "position": "static",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "media-frame",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 234,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 307.59375,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "absolute",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guide-plate",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 234,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 307.59375,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guide-hero guide-hero--standard guide-hero--section",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 401.1875,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 474.78125,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guide-body",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 6041.28125,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 6114.875,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guest-guide guide-galereya storybook",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 390,
+              "height": 6760.40625,
+              "top": 0,
+              "right": 390,
+              "bottom": 6760.40625,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "url(\"http://127.0.0.1:39781/art/seasons/winter/section-background.webp\")",
+              "1",
+              "linear-gradient(rgb(0, 0, 0) 10%, rgba(0, 0, 0, 0))"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "season-scope public-privacy-surface",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "static",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          }
+        ],
+        "source": "2cca3d70fe24aafde9854f22ed6cbb6a700dd35246d8980c33e58111536d461b"
+      },
+      "candidate": {
+        "src": "http://127.0.0.1:39783/cms-media/2cca3d70fe24aafde9854f22ed6cbb6a700dd35246d8980c33e58111536d461b.webp",
+        "width": 1663,
+        "height": 946,
+        "decode": "d5329c10c8f0f14a294d193771a3ef5521dfea75d558e26348f11402e88fb415",
+        "dpr": 2,
+        "scale": 1,
+        "scroll": [
+          0,
+          0
+        ],
+        "season": "winter",
+        "hit": "media-frame__image",
+        "css": [
+          {
+            "name": "media-frame__image",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 234,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 307.59375,
+              "left": 0
+            },
+            "objectFit": "cover",
+            "imageRendering": "auto",
+            "position": "static",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "media-frame",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 234,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 307.59375,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "absolute",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guide-plate",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 234,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 307.59375,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guide-hero guide-hero--standard guide-hero--section",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 401.1875,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 474.78125,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guide-body",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 6041.28125,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 6114.875,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guest-guide guide-galereya storybook",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 390,
+              "height": 6760.40625,
+              "top": 0,
+              "right": 390,
+              "bottom": 6760.40625,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "url(\"http://127.0.0.1:39783/art/seasons/winter/section-background.webp\")",
+              "1",
+              "linear-gradient(rgb(0, 0, 0) 10%, rgba(0, 0, 0, 0))"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "season-scope public-privacy-surface",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "static",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          }
+        ],
+        "source": "2cca3d70fe24aafde9854f22ed6cbb6a700dd35246d8980c33e58111536d461b"
+      }
+    }
+  },
+  {
+    "chrome": "158.0.8127.108",
+    "software": false,
+    "dpr": 2,
+    "trial": 1,
+    "frame": {
+      "pixels": 1316640,
+      "changed": 139827,
+      "over20": 132,
+      "mae": 0.10593682910033621
+    },
+    "hero": {
+      "pixels": 304200,
+      "changed": 93527,
+      "over20": 0,
+      "mae": 0.2561527503835196
+    },
+    "stats": {
+      "candidate": {
+        "src": "http://127.0.0.1:39783/cms-media/2cca3d70fe24aafde9854f22ed6cbb6a700dd35246d8980c33e58111536d461b.webp",
+        "width": 1663,
+        "height": 946,
+        "decode": "d5329c10c8f0f14a294d193771a3ef5521dfea75d558e26348f11402e88fb415",
+        "dpr": 2,
+        "scale": 1,
+        "scroll": [
+          0,
+          0
+        ],
+        "season": "winter",
+        "hit": "media-frame__image",
+        "css": [
+          {
+            "name": "media-frame__image",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 234,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 307.59375,
+              "left": 0
+            },
+            "objectFit": "cover",
+            "imageRendering": "auto",
+            "position": "static",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "media-frame",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 234,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 307.59375,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "absolute",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guide-plate",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 234,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 307.59375,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guide-hero guide-hero--standard guide-hero--section",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 401.1875,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 474.78125,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guide-body",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 6041.28125,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 6114.875,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guest-guide guide-galereya storybook",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 390,
+              "height": 6760.40625,
+              "top": 0,
+              "right": 390,
+              "bottom": 6760.40625,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "url(\"http://127.0.0.1:39783/art/seasons/winter/section-background.webp\")",
+              "1",
+              "linear-gradient(rgb(0, 0, 0) 10%, rgba(0, 0, 0, 0))"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "season-scope public-privacy-surface",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "static",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          }
+        ],
+        "source": "2cca3d70fe24aafde9854f22ed6cbb6a700dd35246d8980c33e58111536d461b"
+      },
+      "base": {
+        "src": "http://127.0.0.1:39781/cms-media/2cca3d70fe24aafde9854f22ed6cbb6a700dd35246d8980c33e58111536d461b.webp",
+        "width": 1663,
+        "height": 946,
+        "decode": "d5329c10c8f0f14a294d193771a3ef5521dfea75d558e26348f11402e88fb415",
+        "dpr": 2,
+        "scale": 1,
+        "scroll": [
+          0,
+          0
+        ],
+        "season": "winter",
+        "hit": "media-frame__image",
+        "css": [
+          {
+            "name": "media-frame__image",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 234,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 307.59375,
+              "left": 0
+            },
+            "objectFit": "cover",
+            "imageRendering": "auto",
+            "position": "static",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "media-frame",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 234,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 307.59375,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "absolute",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guide-plate",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 234,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 307.59375,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guide-hero guide-hero--standard guide-hero--section",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 401.1875,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 474.78125,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guide-body",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 6041.28125,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 6114.875,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guest-guide guide-galereya storybook",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 390,
+              "height": 6760.40625,
+              "top": 0,
+              "right": 390,
+              "bottom": 6760.40625,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "url(\"http://127.0.0.1:39781/art/seasons/winter/section-background.webp\")",
+              "1",
+              "linear-gradient(rgb(0, 0, 0) 10%, rgba(0, 0, 0, 0))"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "season-scope public-privacy-surface",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "static",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          }
+        ],
+        "source": "2cca3d70fe24aafde9854f22ed6cbb6a700dd35246d8980c33e58111536d461b"
+      }
+    }
+  },
+  {
+    "chrome": "158.0.8127.108",
+    "software": false,
+    "dpr": 3,
+    "trial": 0,
+    "frame": {
+      "pixels": 2962440,
+      "changed": 23553,
+      "over20": 82,
+      "mae": 0.0211849016351386
+    },
+    "hero": {
+      "pixels": 684450,
+      "changed": 0,
+      "over20": 0,
+      "mae": 0
+    },
+    "stats": {
+      "base": {
+        "src": "http://127.0.0.1:39781/cms-media/2cca3d70fe24aafde9854f22ed6cbb6a700dd35246d8980c33e58111536d461b.webp",
+        "width": 1663,
+        "height": 946,
+        "decode": "d5329c10c8f0f14a294d193771a3ef5521dfea75d558e26348f11402e88fb415",
+        "dpr": 3,
+        "scale": 1,
+        "scroll": [
+          0,
+          0
+        ],
+        "season": "winter",
+        "hit": "media-frame__image",
+        "css": [
+          {
+            "name": "media-frame__image",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 234,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 307.59375,
+              "left": 0
+            },
+            "objectFit": "cover",
+            "imageRendering": "auto",
+            "position": "static",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "media-frame",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 234,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 307.59375,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "absolute",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guide-plate",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 234,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 307.59375,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guide-hero guide-hero--standard guide-hero--section",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 401.1875,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 474.78125,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guide-body",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 6041.28125,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 6114.875,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guest-guide guide-galereya storybook",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 390,
+              "height": 6760.40625,
+              "top": 0,
+              "right": 390,
+              "bottom": 6760.40625,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "url(\"http://127.0.0.1:39781/art/seasons/winter/section-background.webp\")",
+              "1",
+              "linear-gradient(rgb(0, 0, 0) 10%, rgba(0, 0, 0, 0))"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "season-scope public-privacy-surface",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "static",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          }
+        ],
+        "source": "2cca3d70fe24aafde9854f22ed6cbb6a700dd35246d8980c33e58111536d461b"
+      },
+      "candidate": {
+        "src": "http://127.0.0.1:39783/cms-media/2cca3d70fe24aafde9854f22ed6cbb6a700dd35246d8980c33e58111536d461b.webp",
+        "width": 1663,
+        "height": 946,
+        "decode": "d5329c10c8f0f14a294d193771a3ef5521dfea75d558e26348f11402e88fb415",
+        "dpr": 3,
+        "scale": 1,
+        "scroll": [
+          0,
+          0
+        ],
+        "season": "winter",
+        "hit": "media-frame__image",
+        "css": [
+          {
+            "name": "media-frame__image",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 234,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 307.59375,
+              "left": 0
+            },
+            "objectFit": "cover",
+            "imageRendering": "auto",
+            "position": "static",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "media-frame",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 234,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 307.59375,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "absolute",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guide-plate",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 234,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 307.59375,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guide-hero guide-hero--standard guide-hero--section",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 401.1875,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 474.78125,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guide-body",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 6041.28125,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 6114.875,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guest-guide guide-galereya storybook",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 390,
+              "height": 6760.40625,
+              "top": 0,
+              "right": 390,
+              "bottom": 6760.40625,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "url(\"http://127.0.0.1:39783/art/seasons/winter/section-background.webp\")",
+              "1",
+              "linear-gradient(rgb(0, 0, 0) 10%, rgba(0, 0, 0, 0))"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "season-scope public-privacy-surface",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "static",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          }
+        ],
+        "source": "2cca3d70fe24aafde9854f22ed6cbb6a700dd35246d8980c33e58111536d461b"
+      }
+    }
+  },
+  {
+    "chrome": "158.0.8127.108",
+    "software": false,
+    "dpr": 3,
+    "trial": 1,
+    "frame": {
+      "pixels": 2962440,
+      "changed": 247250,
+      "over20": 82,
+      "mae": 0.07076722791572712
+    },
+    "hero": {
+      "pixels": 684450,
+      "changed": 169390,
+      "over20": 0,
+      "mae": 0.17034553290963547
+    },
+    "stats": {
+      "candidate": {
+        "src": "http://127.0.0.1:39783/cms-media/2cca3d70fe24aafde9854f22ed6cbb6a700dd35246d8980c33e58111536d461b.webp",
+        "width": 1663,
+        "height": 946,
+        "decode": "d5329c10c8f0f14a294d193771a3ef5521dfea75d558e26348f11402e88fb415",
+        "dpr": 3,
+        "scale": 1,
+        "scroll": [
+          0,
+          0
+        ],
+        "season": "winter",
+        "hit": "media-frame__image",
+        "css": [
+          {
+            "name": "media-frame__image",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 234,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 307.59375,
+              "left": 0
+            },
+            "objectFit": "cover",
+            "imageRendering": "auto",
+            "position": "static",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "media-frame",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 234,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 307.59375,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "absolute",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guide-plate",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 234,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 307.59375,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guide-hero guide-hero--standard guide-hero--section",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 401.1875,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 474.78125,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guide-body",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 6041.28125,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 6114.875,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guest-guide guide-galereya storybook",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 390,
+              "height": 6760.40625,
+              "top": 0,
+              "right": 390,
+              "bottom": 6760.40625,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "url(\"http://127.0.0.1:39783/art/seasons/winter/section-background.webp\")",
+              "1",
+              "linear-gradient(rgb(0, 0, 0) 10%, rgba(0, 0, 0, 0))"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "season-scope public-privacy-surface",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "static",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          }
+        ],
+        "source": "2cca3d70fe24aafde9854f22ed6cbb6a700dd35246d8980c33e58111536d461b"
+      },
+      "base": {
+        "src": "http://127.0.0.1:39781/cms-media/2cca3d70fe24aafde9854f22ed6cbb6a700dd35246d8980c33e58111536d461b.webp",
+        "width": 1663,
+        "height": 946,
+        "decode": "d5329c10c8f0f14a294d193771a3ef5521dfea75d558e26348f11402e88fb415",
+        "dpr": 3,
+        "scale": 1,
+        "scroll": [
+          0,
+          0
+        ],
+        "season": "winter",
+        "hit": "media-frame__image",
+        "css": [
+          {
+            "name": "media-frame__image",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 234,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 307.59375,
+              "left": 0
+            },
+            "objectFit": "cover",
+            "imageRendering": "auto",
+            "position": "static",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "media-frame",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 234,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 307.59375,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "absolute",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guide-plate",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 234,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 307.59375,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guide-hero guide-hero--standard guide-hero--section",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 401.1875,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 474.78125,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guide-body",
+            "box": {
+              "x": 0,
+              "y": 73.59375,
+              "width": 390,
+              "height": 6041.28125,
+              "top": 73.59375,
+              "right": 390,
+              "bottom": 6114.875,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "guest-guide guide-galereya storybook",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 390,
+              "height": 6760.40625,
+              "top": 0,
+              "right": 390,
+              "bottom": 6760.40625,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "relative",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "url(\"http://127.0.0.1:39781/art/seasons/winter/section-background.webp\")",
+              "1",
+              "linear-gradient(rgb(0, 0, 0) 10%, rgba(0, 0, 0, 0))"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          },
+          {
+            "name": "season-scope public-privacy-surface",
+            "box": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "objectFit": "fill",
+            "imageRendering": "auto",
+            "position": "static",
+            "filter": "none",
+            "transform": "none",
+            "clip": "none",
+            "mask": "none",
+            "opacity": "1",
+            "willChange": "auto",
+            "before": [
+              "none",
+              "1",
+              "none"
+            ],
+            "after": [
+              "none",
+              "1",
+              "none"
+            ]
+          }
+        ],
+        "source": "2cca3d70fe24aafde9854f22ed6cbb6a700dd35246d8980c33e58111536d461b"
+      }
+    }
+  }
+]

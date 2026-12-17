@@ -1,0 +1,1335 @@
+[
+  {
+    "path": "/karta",
+    "i": 0,
+    "variant": "control",
+    "priority": [
+      "Low"
+    ],
+    "lcp": [
+      {
+        "t": 2372,
+        "url": "/karta",
+        "render": 2372,
+        "load": 0,
+        "selector": ""
+      },
+      {
+        "t": 3104,
+        "url": "/art/territory/paper.webp",
+        "render": 3104,
+        "load": 3042.7999999523163,
+        "selector": "guide-bar"
+      },
+      {
+        "t": 7272,
+        "url": "/_next/image",
+        "render": 7272,
+        "load": 7234.899999976158,
+        "selector": "territory-stage"
+      },
+      {
+        "t": 9588,
+        "url": "/art/seasons/winter/section-background.webp",
+        "render": 9588,
+        "load": 9536.899999976158,
+        "selector": "guest-guide territory-page storybook"
+      }
+    ],
+    "shift": [],
+    "fcp": 2372,
+    "background": [
+      [
+        1389.7999999523163,
+        9532.799999952316,
+        310864,
+        "css"
+      ]
+    ],
+    "document": 958.5999999642372
+  },
+  {
+    "path": "/karta",
+    "i": 0,
+    "variant": "compiled",
+    "priority": [
+      "High"
+    ],
+    "lcp": [
+      {
+        "t": 1400,
+        "url": "/karta",
+        "render": 1400,
+        "load": 0,
+        "selector": ""
+      },
+      {
+        "t": 2416,
+        "url": "/art/territory/paper.webp",
+        "render": 2416,
+        "load": 2375.800000011921,
+        "selector": "guide-bar"
+      },
+      {
+        "t": 5416,
+        "url": "/_next/image",
+        "render": 5416,
+        "load": 5380,
+        "selector": "territory-stage"
+      },
+      {
+        "t": 8664,
+        "url": "/art/seasons/winter/section-background.webp",
+        "render": 8664,
+        "load": 8623.800000011921,
+        "selector": "guest-guide territory-page storybook"
+      }
+    ],
+    "shift": [],
+    "fcp": 1400,
+    "background": [
+      [
+        209.80000001192093,
+        8620.400000035763,
+        310864,
+        "link"
+      ]
+    ],
+    "document": 157.4000000357628
+  },
+  {
+    "path": "/karta",
+    "i": 1,
+    "variant": "compiled",
+    "priority": [
+      "High"
+    ],
+    "lcp": [
+      {
+        "t": 1280,
+        "url": "/karta",
+        "render": 1280,
+        "load": 0,
+        "selector": ""
+      },
+      {
+        "t": 2380,
+        "url": "/art/territory/paper.webp",
+        "render": 2380,
+        "load": 2348,
+        "selector": "guide-bar"
+      },
+      {
+        "t": 5416,
+        "url": "/_next/image",
+        "render": 5416,
+        "load": 5365.900000035763,
+        "selector": "territory-stage"
+      },
+      {
+        "t": 8632,
+        "url": "/art/seasons/winter/section-background.webp",
+        "render": 8632,
+        "load": 8594.800000011921,
+        "selector": "guest-guide territory-page storybook"
+      }
+    ],
+    "shift": [],
+    "fcp": 1280,
+    "background": [
+      [
+        232.80000001192093,
+        8589.5,
+        310864,
+        "link"
+      ]
+    ],
+    "document": 155.10000002384186
+  },
+  {
+    "path": "/karta",
+    "i": 1,
+    "variant": "control",
+    "priority": [
+      "Low"
+    ],
+    "lcp": [
+      {
+        "t": 1388,
+        "url": "/karta",
+        "render": 1388,
+        "load": 0,
+        "selector": ""
+      },
+      {
+        "t": 2820,
+        "url": "/art/territory/paper.webp",
+        "render": 2820,
+        "load": 2783.699999988079,
+        "selector": "guide-bar"
+      },
+      {
+        "t": 5320,
+        "url": "/_next/image",
+        "render": 5320,
+        "load": 5281.399999976158,
+        "selector": "territory-stage"
+      },
+      {
+        "t": 8772,
+        "url": "/art/seasons/winter/section-background.webp",
+        "render": 8772,
+        "load": 8727.099999964237,
+        "selector": "guest-guide territory-page storybook"
+      }
+    ],
+    "shift": [],
+    "fcp": 1388,
+    "background": [
+      [
+        625.8000000119209,
+        8722.899999976158,
+        310864,
+        "css"
+      ]
+    ],
+    "document": 153.5
+  },
+  {
+    "path": "/karta",
+    "i": 2,
+    "variant": "control",
+    "priority": [
+      "Low"
+    ],
+    "lcp": [
+      {
+        "t": 1372,
+        "url": "/karta",
+        "render": 1372,
+        "load": 0,
+        "selector": ""
+      },
+      {
+        "t": 2536,
+        "url": "/art/territory/paper.webp",
+        "render": 2536,
+        "load": 2495.7999999523163,
+        "selector": "guide-bar"
+      },
+      {
+        "t": 5252,
+        "url": "/_next/image",
+        "render": 5252,
+        "load": 5218,
+        "selector": "territory-stage"
+      },
+      {
+        "t": 8804,
+        "url": "/art/seasons/winter/section-background.webp",
+        "render": 8804,
+        "load": 8756.699999988079,
+        "selector": "guest-guide territory-page storybook"
+      }
+    ],
+    "shift": [],
+    "fcp": 1372,
+    "background": [
+      [
+        642.2999999523163,
+        8748.399999976158,
+        310864,
+        "css"
+      ]
+    ],
+    "document": 154.19999998807907
+  },
+  {
+    "path": "/karta",
+    "i": 2,
+    "variant": "compiled",
+    "priority": [
+      "High"
+    ],
+    "lcp": [
+      {
+        "t": 1312,
+        "url": "/karta",
+        "render": 1312,
+        "load": 0,
+        "selector": ""
+      },
+      {
+        "t": 2428,
+        "url": "/art/territory/paper.webp",
+        "render": 2428,
+        "load": 2364.300000011921,
+        "selector": "guide-bar"
+      },
+      {
+        "t": 5428,
+        "url": "/_next/image",
+        "render": 5428,
+        "load": 5394.5,
+        "selector": "territory-stage"
+      },
+      {
+        "t": 8692,
+        "url": "/art/seasons/winter/section-background.webp",
+        "render": 8692,
+        "load": 8664.5,
+        "selector": "guest-guide territory-page storybook"
+      }
+    ],
+    "shift": [],
+    "fcp": 1312,
+    "background": [
+      [
+        237,
+        8658.600000023842,
+        310864,
+        "link"
+      ]
+    ],
+    "document": 153.4000000357628
+  },
+  {
+    "path": "/galereya",
+    "i": 0,
+    "variant": "control",
+    "priority": [
+      "Low"
+    ],
+    "lcp": [
+      {
+        "t": 1284,
+        "url": "/galereya",
+        "render": 1284,
+        "load": 0,
+        "selector": ""
+      },
+      {
+        "t": 2068,
+        "url": "/art/territory/paper.webp",
+        "render": 2068,
+        "load": 2040.199999988079,
+        "selector": "guide-bar"
+      },
+      {
+        "t": 8832,
+        "url": "/art/seasons/winter/section-background.webp",
+        "render": 8832,
+        "load": 8810.599999964237,
+        "selector": "guest-guide guide-galereya storybook"
+      }
+    ],
+    "shift": [
+      0.05402858239149016
+    ],
+    "fcp": 1284,
+    "background": [
+      [
+        672.8999999761581,
+        8805.5,
+        310864,
+        "css"
+      ]
+    ],
+    "document": 197.69999998807907
+  },
+  {
+    "path": "/galereya",
+    "i": 0,
+    "variant": "compiled",
+    "priority": [
+      "High"
+    ],
+    "lcp": [
+      {
+        "t": 1240,
+        "url": "/galereya",
+        "render": 1240,
+        "load": 0,
+        "selector": ""
+      },
+      {
+        "t": 2356,
+        "url": "/art/territory/paper.webp",
+        "render": 2356,
+        "load": 2322.900000035763,
+        "selector": "guide-bar"
+      },
+      {
+        "t": 8604,
+        "url": "/art/seasons/winter/section-background.webp",
+        "render": 8604,
+        "load": 8576.400000035763,
+        "selector": "guest-guide guide-galereya storybook"
+      }
+    ],
+    "shift": [
+      0.05402858239149016
+    ],
+    "fcp": 1240,
+    "background": [
+      [
+        252.4000000357628,
+        8571.600000023842,
+        310864,
+        "link"
+      ]
+    ],
+    "document": 153.4000000357628
+  },
+  {
+    "path": "/galereya",
+    "i": 1,
+    "variant": "compiled",
+    "priority": [
+      "High"
+    ],
+    "lcp": [
+      {
+        "t": 1312,
+        "url": "/galereya",
+        "render": 1312,
+        "load": 0,
+        "selector": ""
+      },
+      {
+        "t": 2396,
+        "url": "/art/territory/paper.webp",
+        "render": 2396,
+        "load": 2294.5,
+        "selector": "guide-bar"
+      },
+      {
+        "t": 8664,
+        "url": "/art/seasons/winter/section-background.webp",
+        "render": 8664,
+        "load": 8633.400000035763,
+        "selector": "guest-guide guide-galereya storybook"
+      }
+    ],
+    "shift": [
+      0.05402858239149016
+    ],
+    "fcp": 1312,
+    "background": [
+      [
+        280.69999998807907,
+        8625.699999988079,
+        310864,
+        "link"
+      ]
+    ],
+    "document": 153.30000001192093
+  },
+  {
+    "path": "/galereya",
+    "i": 1,
+    "variant": "control",
+    "priority": [
+      "Low"
+    ],
+    "lcp": [
+      {
+        "t": 1364,
+        "url": "/galereya",
+        "render": 1364,
+        "load": 0,
+        "selector": ""
+      },
+      {
+        "t": 2032,
+        "url": "/art/territory/paper.webp",
+        "render": 2032,
+        "load": 2005.0999999642372,
+        "selector": "guide-bar"
+      },
+      {
+        "t": 8880,
+        "url": "/art/seasons/winter/section-background.webp",
+        "render": 8880,
+        "load": 8854.199999988079,
+        "selector": "guest-guide guide-galereya storybook"
+      }
+    ],
+    "shift": [
+      0.05402858239149016
+    ],
+    "fcp": 1364,
+    "background": [
+      [
+        738,
+        8847.300000011921,
+        310864,
+        "css"
+      ]
+    ],
+    "document": 155.0999999642372
+  },
+  {
+    "path": "/galereya",
+    "i": 2,
+    "variant": "control",
+    "priority": [
+      "Low"
+    ],
+    "lcp": [
+      {
+        "t": 1144,
+        "url": "/galereya",
+        "render": 1144,
+        "load": 0,
+        "selector": ""
+      },
+      {
+        "t": 2060,
+        "url": "/art/territory/paper.webp",
+        "render": 2060,
+        "load": 2039.9000000357628,
+        "selector": "guide-bar"
+      },
+      {
+        "t": 8776,
+        "url": "/art/seasons/winter/section-background.webp",
+        "render": 8776,
+        "load": 8748.200000047684,
+        "selector": "guest-guide guide-galereya storybook"
+      }
+    ],
+    "shift": [
+      0.05402858239149016
+    ],
+    "fcp": 1144,
+    "background": [
+      [
+        605.6000000238419,
+        8741.200000047684,
+        310864,
+        "css"
+      ]
+    ],
+    "document": 153.4000000357628
+  },
+  {
+    "path": "/galereya",
+    "i": 2,
+    "variant": "compiled",
+    "priority": [
+      "High"
+    ],
+    "lcp": [
+      {
+        "t": 1264,
+        "url": "/galereya",
+        "render": 1264,
+        "load": 0,
+        "selector": ""
+      },
+      {
+        "t": 2332,
+        "url": "/art/territory/paper.webp",
+        "render": 2332,
+        "load": 2290.2999999523163,
+        "selector": "guide-bar"
+      },
+      {
+        "t": 8580,
+        "url": "/art/seasons/winter/section-background.webp",
+        "render": 8580,
+        "load": 8566.899999976158,
+        "selector": "guest-guide guide-galereya storybook"
+      }
+    ],
+    "shift": [
+      0.05402858239149016
+    ],
+    "fcp": 1264,
+    "background": [
+      [
+        260.39999997615814,
+        8562.299999952316,
+        310864,
+        "link"
+      ]
+    ],
+    "document": 156.29999995231628
+  },
+  {
+    "path": "/prozhivanie",
+    "i": 0,
+    "variant": "control",
+    "priority": [
+      "Low"
+    ],
+    "lcp": [
+      {
+        "t": 1096,
+        "url": "/prozhivanie",
+        "render": 1096,
+        "load": 0,
+        "selector": ""
+      },
+      {
+        "t": 2012,
+        "url": "/art/territory/paper.webp",
+        "render": 2012,
+        "load": 1992.300000011921,
+        "selector": "guide-bar"
+      },
+      {
+        "t": 5096,
+        "url": "/_next/image",
+        "render": 5096,
+        "load": 5071.400000035763,
+        "selector": "media-frame__image"
+      },
+      {
+        "t": 7280,
+        "url": "/art/seasons/winter/section-background.webp",
+        "render": 7280,
+        "load": 7249.5,
+        "selector": "guest-guide guide-prozhivanie storybook"
+      }
+    ],
+    "shift": [],
+    "fcp": 1096,
+    "background": [
+      [
+        619.8000000119209,
+        7244,
+        310864,
+        "css"
+      ]
+    ],
+    "document": 153
+  },
+  {
+    "path": "/prozhivanie",
+    "i": 0,
+    "variant": "compiled",
+    "priority": [
+      "High"
+    ],
+    "lcp": [
+      {
+        "t": 1072,
+        "url": "/prozhivanie",
+        "render": 1072,
+        "load": 0,
+        "selector": ""
+      },
+      {
+        "t": 1972,
+        "url": "/art/territory/paper.webp",
+        "render": 1972,
+        "load": 1934.5,
+        "selector": "guide-bar"
+      },
+      {
+        "t": 5040,
+        "url": "/_next/image",
+        "render": 5040,
+        "load": 5008.5,
+        "selector": "media-frame__image"
+      },
+      {
+        "t": 7156,
+        "url": "/art/seasons/winter/section-background.webp",
+        "render": 7156,
+        "load": 7121.600000023842,
+        "selector": "guest-guide guide-prozhivanie storybook"
+      }
+    ],
+    "shift": [],
+    "fcp": 1072,
+    "background": [
+      [
+        265.10000002384186,
+        7120.199999988079,
+        310864,
+        "link"
+      ]
+    ],
+    "document": 153.4000000357628
+  },
+  {
+    "path": "/prozhivanie",
+    "i": 1,
+    "variant": "compiled",
+    "priority": [
+      "High"
+    ],
+    "lcp": [
+      {
+        "t": 1032,
+        "url": "/prozhivanie",
+        "render": 1032,
+        "load": 0,
+        "selector": ""
+      },
+      {
+        "t": 1848,
+        "url": "/art/territory/paper.webp",
+        "render": 1848,
+        "load": 1833.5999999642372,
+        "selector": "guide-bar"
+      },
+      {
+        "t": 5032,
+        "url": "/_next/image",
+        "render": 5032,
+        "load": 5018,
+        "selector": "media-frame__image"
+      },
+      {
+        "t": 7148,
+        "url": "/art/seasons/winter/section-background.webp",
+        "render": 7148,
+        "load": 7121.5,
+        "selector": "guest-guide guide-prozhivanie storybook"
+      }
+    ],
+    "shift": [],
+    "fcp": 1032,
+    "background": [
+      [
+        251.5999999642372,
+        7116.099999964237,
+        310864,
+        "link"
+      ]
+    ],
+    "document": 154.39999997615814
+  },
+  {
+    "path": "/prozhivanie",
+    "i": 1,
+    "variant": "control",
+    "priority": [
+      "Low"
+    ],
+    "lcp": [
+      {
+        "t": 1068,
+        "url": "/prozhivanie",
+        "render": 1068,
+        "load": 0,
+        "selector": ""
+      },
+      {
+        "t": 2448,
+        "url": "/art/territory/paper.webp",
+        "render": 2448,
+        "load": 2420,
+        "selector": "guide-bar"
+      },
+      {
+        "t": 5116,
+        "url": "/_next/image",
+        "render": 5116,
+        "load": 5087.899999976158,
+        "selector": "media-frame__image"
+      },
+      {
+        "t": 7300,
+        "url": "/art/seasons/winter/section-background.webp",
+        "render": 7300,
+        "load": 7256.799999952316,
+        "selector": "guest-guide guide-prozhivanie storybook"
+      }
+    ],
+    "shift": [],
+    "fcp": 1068,
+    "background": [
+      [
+        625.7999999523163,
+        7247.399999976158,
+        310864,
+        "css"
+      ]
+    ],
+    "document": 154.79999995231628
+  },
+  {
+    "path": "/prozhivanie",
+    "i": 2,
+    "variant": "control",
+    "priority": [
+      "Low"
+    ],
+    "lcp": [
+      {
+        "t": 1116,
+        "url": "/prozhivanie",
+        "render": 1116,
+        "load": 0,
+        "selector": ""
+      },
+      {
+        "t": 2068,
+        "url": "/art/territory/paper.webp",
+        "render": 2068,
+        "load": 2034,
+        "selector": "guide-bar"
+      },
+      {
+        "t": 5100,
+        "url": "/_next/image",
+        "render": 5100,
+        "load": 5080.799999952316,
+        "selector": "media-frame__image"
+      },
+      {
+        "t": 7316,
+        "url": "/art/seasons/winter/section-background.webp",
+        "render": 7316,
+        "load": 7281.599999964237,
+        "selector": "guest-guide guide-prozhivanie storybook"
+      }
+    ],
+    "shift": [],
+    "fcp": 1116,
+    "background": [
+      [
+        706.5,
+        7278.199999988079,
+        310864,
+        "css"
+      ]
+    ],
+    "document": 156.0999999642372
+  },
+  {
+    "path": "/prozhivanie",
+    "i": 2,
+    "variant": "compiled",
+    "priority": [
+      "High"
+    ],
+    "lcp": [
+      {
+        "t": 1104,
+        "url": "/prozhivanie",
+        "render": 1104,
+        "load": 0,
+        "selector": ""
+      },
+      {
+        "t": 2204,
+        "url": "/art/territory/paper.webp",
+        "render": 2204,
+        "load": 2174.199999988079,
+        "selector": "guide-bar"
+      },
+      {
+        "t": 5204,
+        "url": "/_next/image",
+        "render": 5204,
+        "load": 5179.899999976158,
+        "selector": "media-frame__image"
+      },
+      {
+        "t": 7156,
+        "url": "/art/seasons/winter/section-background.webp",
+        "render": 7156,
+        "load": 7110.300000011921,
+        "selector": "guest-guide guide-prozhivanie storybook"
+      }
+    ],
+    "shift": [],
+    "fcp": 1104,
+    "background": [
+      [
+        230.69999998807907,
+        7100.099999964237,
+        310864,
+        "link"
+      ]
+    ],
+    "document": 153.5
+  },
+  {
+    "path": "/banketnye-zaly",
+    "i": 0,
+    "variant": "control",
+    "priority": [
+      "Low"
+    ],
+    "lcp": [
+      {
+        "t": 1192,
+        "url": "/banketnye-zaly",
+        "render": 1192,
+        "load": 0,
+        "selector": ""
+      },
+      {
+        "t": 6124,
+        "url": "/art/seasons/winter/section-background.webp",
+        "render": 6124,
+        "load": 6096.5,
+        "selector": "guest-guide guide-banketnye-zaly storybook"
+      }
+    ],
+    "shift": [
+      0.015631533663739754
+    ],
+    "fcp": 1192,
+    "background": [
+      [
+        701,
+        6090.199999988079,
+        310864,
+        "css"
+      ]
+    ],
+    "document": 202.39999997615814
+  },
+  {
+    "path": "/banketnye-zaly",
+    "i": 0,
+    "variant": "compiled",
+    "priority": [
+      "High"
+    ],
+    "lcp": [
+      {
+        "t": 1248,
+        "url": "/banketnye-zaly",
+        "render": 1248,
+        "load": 0,
+        "selector": ""
+      },
+      {
+        "t": 5964,
+        "url": "/art/seasons/winter/section-background.webp",
+        "render": 5964,
+        "load": 5920.899999976158,
+        "selector": "guest-guide guide-banketnye-zaly storybook"
+      }
+    ],
+    "shift": [
+      0.015631533663739754
+    ],
+    "fcp": 1248,
+    "background": [
+      [
+        233.19999998807907,
+        5911.800000011921,
+        310864,
+        "link"
+      ]
+    ],
+    "document": 156
+  },
+  {
+    "path": "/banketnye-zaly",
+    "i": 1,
+    "variant": "compiled",
+    "priority": [
+      "High"
+    ],
+    "lcp": [
+      {
+        "t": 1180,
+        "url": "/banketnye-zaly",
+        "render": 1180,
+        "load": 0,
+        "selector": ""
+      },
+      {
+        "t": 5948,
+        "url": "/art/seasons/winter/section-background.webp",
+        "render": 5948,
+        "load": 5919.100000023842,
+        "selector": "guest-guide guide-banketnye-zaly storybook"
+      }
+    ],
+    "shift": [
+      0.015631533663739754
+    ],
+    "fcp": 1180,
+    "background": [
+      [
+        237.9000000357628,
+        5913.800000011921,
+        310864,
+        "link"
+      ]
+    ],
+    "document": 155.60000002384186
+  },
+  {
+    "path": "/banketnye-zaly",
+    "i": 1,
+    "variant": "control",
+    "priority": [
+      "Low"
+    ],
+    "lcp": [
+      {
+        "t": 1216,
+        "url": "/banketnye-zaly",
+        "render": 1216,
+        "load": 0,
+        "selector": ""
+      },
+      {
+        "t": 6132,
+        "url": "/cms-media/2e02cdd8b5f1ed8c5fc3bedc4b867579a1e31786a973ab9ee848247800267950.webp",
+        "render": 6132,
+        "load": 6091.699999988079,
+        "selector": "media-frame__image"
+      },
+      {
+        "t": 6164,
+        "url": "/art/seasons/winter/section-background.webp",
+        "render": 6164,
+        "load": 6115.599999964237,
+        "selector": "guest-guide guide-banketnye-zaly storybook"
+      }
+    ],
+    "shift": [
+      0.015631533663739754
+    ],
+    "fcp": 1216,
+    "background": [
+      [
+        727.3999999761581,
+        6107.800000011921,
+        310864,
+        "css"
+      ]
+    ],
+    "document": 154.89999997615814
+  },
+  {
+    "path": "/banketnye-zaly",
+    "i": 2,
+    "variant": "control",
+    "priority": [
+      "Low"
+    ],
+    "lcp": [
+      {
+        "t": 1156,
+        "url": "/banketnye-zaly",
+        "render": 1156,
+        "load": 0,
+        "selector": ""
+      },
+      {
+        "t": 6120,
+        "url": "/art/seasons/winter/section-background.webp",
+        "render": 6120,
+        "load": 6075,
+        "selector": "guest-guide guide-banketnye-zaly storybook"
+      }
+    ],
+    "shift": [
+      0.015631533663739754
+    ],
+    "fcp": 1156,
+    "background": [
+      [
+        681.8000000119209,
+        6069.5,
+        310864,
+        "css"
+      ]
+    ],
+    "document": 153.30000001192093
+  },
+  {
+    "path": "/banketnye-zaly",
+    "i": 2,
+    "variant": "compiled",
+    "priority": [
+      "High"
+    ],
+    "lcp": [
+      {
+        "t": 1144,
+        "url": "/banketnye-zaly",
+        "render": 1144,
+        "load": 0,
+        "selector": ""
+      },
+      {
+        "t": 5960,
+        "url": "/art/seasons/winter/section-background.webp",
+        "render": 5960,
+        "load": 5933.200000047684,
+        "selector": "guest-guide guide-banketnye-zaly storybook"
+      }
+    ],
+    "shift": [
+      0.015631533663739754
+    ],
+    "fcp": 1144,
+    "background": [
+      [
+        248.30000001192093,
+        5927.5,
+        310864,
+        "link"
+      ]
+    ],
+    "document": 153.20000004768372
+  },
+  {
+    "path": "/prozhivanie/cottage",
+    "i": 0,
+    "variant": "control",
+    "priority": [
+      "Low"
+    ],
+    "lcp": [
+      {
+        "t": 1200,
+        "url": "/prozhivanie/cottage",
+        "render": 1200,
+        "load": 0,
+        "selector": ""
+      },
+      {
+        "t": 2132,
+        "url": "/art/territory/paper.webp",
+        "render": 2132,
+        "load": 2098,
+        "selector": "guide-bar"
+      },
+      {
+        "t": 5784,
+        "url": "/art/seasons/winter/section-background.webp",
+        "render": 5784,
+        "load": 5753.099999964237,
+        "selector": "guest-guide storybook"
+      }
+    ],
+    "shift": [],
+    "fcp": 1200,
+    "background": [
+      [
+        717.5999999642372,
+        5747.099999964237,
+        310864,
+        "css"
+      ]
+    ],
+    "document": 194
+  },
+  {
+    "path": "/prozhivanie/cottage",
+    "i": 0,
+    "variant": "compiled",
+    "priority": [
+      "High"
+    ],
+    "lcp": [
+      {
+        "t": 1288,
+        "url": "/prozhivanie/cottage",
+        "render": 1288,
+        "load": 0,
+        "selector": ""
+      },
+      {
+        "t": 2368,
+        "url": "/art/territory/paper.webp",
+        "render": 2368,
+        "load": 2345.100000023842,
+        "selector": "guide-bar"
+      },
+      {
+        "t": 5636,
+        "url": "/art/seasons/winter/section-background.webp",
+        "render": 5636,
+        "load": 5609.100000023842,
+        "selector": "guest-guide storybook"
+      }
+    ],
+    "shift": [],
+    "fcp": 1288,
+    "background": [
+      [
+        245.69999998807907,
+        5604.800000011921,
+        310864,
+        "link"
+      ]
+    ],
+    "document": 155.19999998807907
+  },
+  {
+    "path": "/prozhivanie/cottage",
+    "i": 1,
+    "variant": "compiled",
+    "priority": [
+      "High"
+    ],
+    "lcp": [
+      {
+        "t": 1168,
+        "url": "/prozhivanie/cottage",
+        "render": 1168,
+        "load": 0,
+        "selector": ""
+      },
+      {
+        "t": 2384,
+        "url": "/art/territory/paper.webp",
+        "render": 2384,
+        "load": 2362.600000023842,
+        "selector": "guide-bar"
+      },
+      {
+        "t": 5620,
+        "url": "/art/seasons/winter/section-background.webp",
+        "render": 5620,
+        "load": 5573,
+        "selector": "guest-guide storybook"
+      }
+    ],
+    "shift": [],
+    "fcp": 1168,
+    "background": [
+      [
+        239.19999998807907,
+        5569.100000023842,
+        310864,
+        "link"
+      ]
+    ],
+    "document": 155.60000002384186
+  },
+  {
+    "path": "/prozhivanie/cottage",
+    "i": 1,
+    "variant": "control",
+    "priority": [
+      "Low"
+    ],
+    "lcp": [
+      {
+        "t": 1144,
+        "url": "/prozhivanie/cottage",
+        "render": 1144,
+        "load": 0,
+        "selector": ""
+      },
+      {
+        "t": 2040,
+        "url": "/art/territory/paper.webp",
+        "render": 2040,
+        "load": 2005.300000011921,
+        "selector": "guide-bar"
+      },
+      {
+        "t": 5760,
+        "url": "/art/seasons/winter/section-background.webp",
+        "render": 5760,
+        "load": 5726.100000023842,
+        "selector": "guest-guide storybook"
+      }
+    ],
+    "shift": [],
+    "fcp": 1144,
+    "background": [
+      [
+        685,
+        5723.300000011921,
+        310864,
+        "css"
+      ]
+    ],
+    "document": 153.30000001192093
+  },
+  {
+    "path": "/prozhivanie/cottage",
+    "i": 2,
+    "variant": "control",
+    "priority": [
+      "Low"
+    ],
+    "lcp": [
+      {
+        "t": 1200,
+        "url": "/prozhivanie/cottage",
+        "render": 1200,
+        "load": 0,
+        "selector": ""
+      },
+      {
+        "t": 2100,
+        "url": "/art/territory/paper.webp",
+        "render": 2100,
+        "load": 2056.599999964237,
+        "selector": "guide-bar"
+      },
+      {
+        "t": 5768,
+        "url": "/art/seasons/winter/section-background.webp",
+        "render": 5768,
+        "load": 5738.5,
+        "selector": "guest-guide storybook"
+      }
+    ],
+    "shift": [],
+    "fcp": 1200,
+    "background": [
+      [
+        661.1999999880791,
+        5731.399999976158,
+        310864,
+        "css"
+      ]
+    ],
+    "document": 155
+  },
+  {
+    "path": "/prozhivanie/cottage",
+    "i": 2,
+    "variant": "compiled",
+    "priority": [
+      "High"
+    ],
+    "lcp": [
+      {
+        "t": 1192,
+        "url": "/prozhivanie/cottage",
+        "render": 1192,
+        "load": 0,
+        "selector": ""
+      },
+      {
+        "t": 1860,
+        "url": "/art/territory/paper.webp",
+        "render": 1860,
+        "load": 1828.1000000238419,
+        "selector": "guide-bar"
+      },
+      {
+        "t": 5640,
+        "url": "/art/seasons/winter/section-background.webp",
+        "render": 5640,
+        "load": 5612.900000035763,
+        "selector": "guest-guide storybook"
+      }
+    ],
+    "shift": [],
+    "fcp": 1192,
+    "background": [
+      [
+        279.69999998807907,
+        5606.900000035763,
+        310864,
+        "link"
+      ]
+    ],
+    "document": 187.5
+  }
+]

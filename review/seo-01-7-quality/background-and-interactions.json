@@ -1,0 +1,172 @@
+[
+  {
+    "width": 390,
+    "path": "/karta",
+    "control": {
+      "hash": "349cf691edda4fc87cf7f5f55d50f194816057d54e4b9b3eb5a7c4c158b8ff71",
+      "image": "url(\"http://127.0.0.1:39821/art/seasons/winter/section-background.webp\")",
+      "geometry": [
+        "cover",
+        "50% 0%",
+        "linear-gradient(rgb(0, 0, 0) 10%, rgba(0, 0, 0, 0))",
+        "512px"
+      ],
+      "background": [
+        [
+          "/art/seasons/winter/section-background.webp",
+          "css",
+          310864
+        ]
+      ]
+    },
+    "final": {
+      "hash": "349cf691edda4fc87cf7f5f55d50f194816057d54e4b9b3eb5a7c4c158b8ff71",
+      "image": "url(\"http://127.0.0.1:39783/art/seasons/winter/section-background.webp\")",
+      "geometry": [
+        "cover",
+        "50% 0%",
+        "linear-gradient(rgb(0, 0, 0) 10%, rgba(0, 0, 0, 0))",
+        "512px"
+      ],
+      "background": [
+        [
+          "/art/seasons/winter/section-background.webp",
+          "link",
+          310864
+        ]
+      ],
+      "interaction": {
+        "sourceBefore": "http://127.0.0.1:39783/_next/image?url=%2Fcms-media%2F3afc979ad6828e82fc48c9d787edcbef2ec09511d6c88058a2bea5136cdd1600.webp&w=640&q=82",
+        "sourceAfter": "http://127.0.0.1:39783/cms-media/3afc979ad6828e82fc48c9d787edcbef2ec09511d6c88058a2bea5136cdd1600.webp",
+        "card": "Четырёхместный дом №6"
+      }
+    }
+  },
+  {
+    "width": 390,
+    "path": "/galereya",
+    "control": {
+      "hash": "349cf691edda4fc87cf7f5f55d50f194816057d54e4b9b3eb5a7c4c158b8ff71",
+      "image": "url(\"http://127.0.0.1:39821/art/seasons/winter/section-background.webp\")",
+      "geometry": [
+        "cover",
+        "50% 0%",
+        "linear-gradient(rgb(0, 0, 0) 10%, rgba(0, 0, 0, 0))",
+        "512px"
+      ],
+      "background": [
+        [
+          "/art/seasons/winter/section-background.webp",
+          "css",
+          310864
+        ]
+      ]
+    },
+    "final": {
+      "hash": "349cf691edda4fc87cf7f5f55d50f194816057d54e4b9b3eb5a7c4c158b8ff71",
+      "image": "url(\"http://127.0.0.1:39783/art/seasons/winter/section-background.webp\")",
+      "geometry": [
+        "cover",
+        "50% 0%",
+        "linear-gradient(rgb(0, 0, 0) 10%, rgba(0, 0, 0, 0))",
+        "512px"
+      ],
+      "background": [
+        [
+          "/art/seasons/winter/section-background.webp",
+          "link",
+          310864
+        ]
+      ],
+      "interaction": {
+        "original": "/cms-media/5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp",
+        "nextAndClose": true
+      }
+    }
+  },
+  {
+    "width": 1440,
+    "path": "/karta",
+    "control": {
+      "hash": "349cf691edda4fc87cf7f5f55d50f194816057d54e4b9b3eb5a7c4c158b8ff71",
+      "image": "url(\"http://127.0.0.1:39821/art/seasons/winter/section-background.webp\")",
+      "geometry": [
+        "cover",
+        "50% 0%",
+        "linear-gradient(rgb(0, 0, 0) 10%, rgba(0, 0, 0, 0))",
+        "792px"
+      ],
+      "background": [
+        [
+          "/art/seasons/winter/section-background.webp",
+          "css",
+          310864
+        ]
+      ]
+    },
+    "final": {
+      "hash": "349cf691edda4fc87cf7f5f55d50f194816057d54e4b9b3eb5a7c4c158b8ff71",
+      "image": "url(\"http://127.0.0.1:39783/art/seasons/winter/section-background.webp\")",
+      "geometry": [
+        "cover",
+        "50% 0%",
+        "linear-gradient(rgb(0, 0, 0) 10%, rgba(0, 0, 0, 0))",
+        "792px"
+      ],
+      "background": [
+        [
+          "/art/seasons/winter/section-background.webp",
+          "css",
+          310864
+        ]
+      ],
+      "interaction": {
+        "sourceBefore": "http://127.0.0.1:39783/cms-media/3afc979ad6828e82fc48c9d787edcbef2ec09511d6c88058a2bea5136cdd1600.webp",
+        "sourceAfter": "http://127.0.0.1:39783/cms-media/3afc979ad6828e82fc48c9d787edcbef2ec09511d6c88058a2bea5136cdd1600.webp",
+        "card": "Четырёхместный дом №6"
+      }
+    }
+  },
+  {
+    "width": 1440,
+    "path": "/galereya",
+    "control": {
+      "hash": "349cf691edda4fc87cf7f5f55d50f194816057d54e4b9b3eb5a7c4c158b8ff71",
+      "image": "url(\"http://127.0.0.1:39821/art/seasons/winter/section-background.webp\")",
+      "geometry": [
+        "cover",
+        "50% 0%",
+        "linear-gradient(rgb(0, 0, 0) 10%, rgba(0, 0, 0, 0))",
+        "792px"
+      ],
+      "background": [
+        [
+          "/art/seasons/winter/section-background.webp",
+          "css",
+          310864
+        ]
+      ]
+    },
+    "final": {
+      "hash": "349cf691edda4fc87cf7f5f55d50f194816057d54e4b9b3eb5a7c4c158b8ff71",
+      "image": "url(\"http://127.0.0.1:39783/art/seasons/winter/section-background.webp\")",
+      "geometry": [
+        "cover",
+        "50% 0%",
+        "linear-gradient(rgb(0, 0, 0) 10%, rgba(0, 0, 0, 0))",
+        "792px"
+      ],
+      "background": [
+        [
+          "/art/seasons/winter/section-background.webp",
+          "css",
+          310864
+        ]
+      ],
+      "interaction": {
+        "original": "/cms-media/5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp",
+        "nextAndClose": true
+      }
+    }
+  }
+]
