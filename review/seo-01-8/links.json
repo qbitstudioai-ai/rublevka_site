@@ -1,0 +1,1884 @@
+{
+  "checked": [
+    {
+      "path": "/",
+      "from": [
+        "/",
+        "/banketnye-zaly",
+        "/banketnye-zaly/large-hall",
+        "/banketnye-zaly/small-hall",
+        "/banya",
+        "/banya/house-and-yard",
+        "/banya/steam-room",
+        "/besedki",
+        "/blog",
+        "/blog/zagolovok-zapisi",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/meropriyatiya/event/festival-bannogo-iskusstva",
+        "/meropriyatiya/event/lipovaya-svadba-v-stile-90-kh",
+        "/meropriyatiya/event/muzykalnoe-loto",
+        "/meropriyatiya/event/novogodnyaya-noch",
+        "/meropriyatiya/event/prednovogodnie-prazdniki-dlya-shkolnikov",
+        "/partnery",
+        "/pravila",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/prozhivanie/bedrooms",
+        "/prozhivanie/cottage",
+        "/prozhivanie/dom-banya",
+        "/prozhivanie/family",
+        "/prozhivanie/modular",
+        "/prozhivanie/room",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/",
+          "location": null
+        }
+      ],
+      "inventory": true
+    },
+    {
+      "path": "/admin/site/blog/new",
+      "from": [
+        "/blog"
+      ],
+      "chain": [
+        {
+          "status": 307,
+          "path": "/admin/site/blog/new",
+          "location": "/admin/site/login?next=blog"
+        },
+        {
+          "status": 200,
+          "path": "/admin/site/login",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/admin/site/login",
+      "from": [
+        "/banketnye-zaly",
+        "/banketnye-zaly/large-hall",
+        "/banketnye-zaly/small-hall",
+        "/banya",
+        "/banya/house-and-yard",
+        "/banya/steam-room",
+        "/besedki",
+        "/blog",
+        "/blog/zagolovok-zapisi",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/partnery",
+        "/pravila",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/prozhivanie/bedrooms",
+        "/prozhivanie/cottage",
+        "/prozhivanie/dom-banya",
+        "/prozhivanie/family",
+        "/prozhivanie/modular",
+        "/prozhivanie/room",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/admin/site/login",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/banketnye-zaly",
+      "from": [
+        "/",
+        "/banketnye-zaly",
+        "/banketnye-zaly/large-hall",
+        "/banketnye-zaly/small-hall",
+        "/banya",
+        "/banya/house-and-yard",
+        "/banya/steam-room",
+        "/besedki",
+        "/blog",
+        "/blog/zagolovok-zapisi",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/meropriyatiya/event/festival-bannogo-iskusstva",
+        "/meropriyatiya/event/lipovaya-svadba-v-stile-90-kh",
+        "/meropriyatiya/event/muzykalnoe-loto",
+        "/meropriyatiya/event/novogodnyaya-noch",
+        "/meropriyatiya/event/prednovogodnie-prazdniki-dlya-shkolnikov",
+        "/partnery",
+        "/pravila",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/prozhivanie/bedrooms",
+        "/prozhivanie/cottage",
+        "/prozhivanie/dom-banya",
+        "/prozhivanie/family",
+        "/prozhivanie/modular",
+        "/prozhivanie/room",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/banketnye-zaly",
+          "location": null
+        }
+      ],
+      "inventory": true
+    },
+    {
+      "path": "/banketnye-zaly/large-hall",
+      "from": [
+        "/banketnye-zaly"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/banketnye-zaly/large-hall",
+          "location": null
+        }
+      ],
+      "inventory": true
+    },
+    {
+      "path": "/banketnye-zaly/small-hall",
+      "from": [
+        "/banketnye-zaly"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/banketnye-zaly/small-hall",
+          "location": null
+        }
+      ],
+      "inventory": true
+    },
+    {
+      "path": "/banya",
+      "from": [
+        "/",
+        "/banketnye-zaly",
+        "/banketnye-zaly/large-hall",
+        "/banketnye-zaly/small-hall",
+        "/banya",
+        "/banya/house-and-yard",
+        "/banya/steam-room",
+        "/besedki",
+        "/blog",
+        "/blog/zagolovok-zapisi",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/meropriyatiya/event/festival-bannogo-iskusstva",
+        "/meropriyatiya/event/lipovaya-svadba-v-stile-90-kh",
+        "/meropriyatiya/event/muzykalnoe-loto",
+        "/meropriyatiya/event/novogodnyaya-noch",
+        "/meropriyatiya/event/prednovogodnie-prazdniki-dlya-shkolnikov",
+        "/partnery",
+        "/pravila",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/prozhivanie/bedrooms",
+        "/prozhivanie/cottage",
+        "/prozhivanie/dom-banya",
+        "/prozhivanie/family",
+        "/prozhivanie/modular",
+        "/prozhivanie/room",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/banya",
+          "location": null
+        }
+      ],
+      "inventory": true
+    },
+    {
+      "path": "/banya/house-and-yard",
+      "from": [
+        "/banya"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/banya/house-and-yard",
+          "location": null
+        }
+      ],
+      "inventory": true
+    },
+    {
+      "path": "/banya/steam-room",
+      "from": [
+        "/banya"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/banya/steam-room",
+          "location": null
+        }
+      ],
+      "inventory": true
+    },
+    {
+      "path": "/besedki",
+      "from": [
+        "/",
+        "/banketnye-zaly",
+        "/banketnye-zaly/large-hall",
+        "/banketnye-zaly/small-hall",
+        "/banya",
+        "/banya/house-and-yard",
+        "/banya/steam-room",
+        "/besedki",
+        "/blog",
+        "/blog/zagolovok-zapisi",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/meropriyatiya/event/festival-bannogo-iskusstva",
+        "/meropriyatiya/event/lipovaya-svadba-v-stile-90-kh",
+        "/meropriyatiya/event/muzykalnoe-loto",
+        "/meropriyatiya/event/novogodnyaya-noch",
+        "/meropriyatiya/event/prednovogodnie-prazdniki-dlya-shkolnikov",
+        "/partnery",
+        "/pravila",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/prozhivanie/bedrooms",
+        "/prozhivanie/cottage",
+        "/prozhivanie/dom-banya",
+        "/prozhivanie/family",
+        "/prozhivanie/modular",
+        "/prozhivanie/room",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/besedki",
+          "location": null
+        }
+      ],
+      "inventory": true
+    },
+    {
+      "path": "/blog",
+      "from": [
+        "/",
+        "/banketnye-zaly",
+        "/banketnye-zaly/large-hall",
+        "/banketnye-zaly/small-hall",
+        "/banya",
+        "/banya/house-and-yard",
+        "/banya/steam-room",
+        "/besedki",
+        "/blog",
+        "/blog/zagolovok-zapisi",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/meropriyatiya/event/festival-bannogo-iskusstva",
+        "/meropriyatiya/event/lipovaya-svadba-v-stile-90-kh",
+        "/meropriyatiya/event/muzykalnoe-loto",
+        "/meropriyatiya/event/novogodnyaya-noch",
+        "/meropriyatiya/event/prednovogodnie-prazdniki-dlya-shkolnikov",
+        "/partnery",
+        "/pravila",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/prozhivanie/bedrooms",
+        "/prozhivanie/cottage",
+        "/prozhivanie/dom-banya",
+        "/prozhivanie/family",
+        "/prozhivanie/modular",
+        "/prozhivanie/room",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/blog",
+          "location": null
+        }
+      ],
+      "inventory": true
+    },
+    {
+      "path": "/blog/zagolovok-zapisi",
+      "from": [
+        "/blog"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/blog/zagolovok-zapisi",
+          "location": null
+        }
+      ],
+      "inventory": true
+    },
+    {
+      "path": "/bronirovanie",
+      "from": [
+        "/",
+        "/banketnye-zaly",
+        "/banketnye-zaly/large-hall",
+        "/banketnye-zaly/small-hall",
+        "/banya",
+        "/banya/house-and-yard",
+        "/banya/steam-room",
+        "/besedki",
+        "/blog",
+        "/blog/zagolovok-zapisi",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/meropriyatiya/event/festival-bannogo-iskusstva",
+        "/meropriyatiya/event/lipovaya-svadba-v-stile-90-kh",
+        "/meropriyatiya/event/muzykalnoe-loto",
+        "/meropriyatiya/event/novogodnyaya-noch",
+        "/meropriyatiya/event/prednovogodnie-prazdniki-dlya-shkolnikov",
+        "/partnery",
+        "/pravila",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/prozhivanie/bedrooms",
+        "/prozhivanie/cottage",
+        "/prozhivanie/dom-banya",
+        "/prozhivanie/family",
+        "/prozhivanie/modular",
+        "/prozhivanie/room",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/bronirovanie",
+          "location": null
+        }
+      ],
+      "inventory": true
+    },
+    {
+      "path": "/bronirovanie?room=bedrooms",
+      "from": [
+        "/prozhivanie",
+        "/prozhivanie/bedrooms"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/bronirovanie",
+          "location": null
+        }
+      ],
+      "inventory": true
+    },
+    {
+      "path": "/bronirovanie?room=cottage",
+      "from": [
+        "/prozhivanie",
+        "/prozhivanie/cottage"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/bronirovanie",
+          "location": null
+        }
+      ],
+      "inventory": true
+    },
+    {
+      "path": "/bronirovanie?room=dom-banya",
+      "from": [
+        "/prozhivanie",
+        "/prozhivanie/dom-banya"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/bronirovanie",
+          "location": null
+        }
+      ],
+      "inventory": true
+    },
+    {
+      "path": "/bronirovanie?room=family",
+      "from": [
+        "/prozhivanie",
+        "/prozhivanie/family"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/bronirovanie",
+          "location": null
+        }
+      ],
+      "inventory": true
+    },
+    {
+      "path": "/bronirovanie?room=modular",
+      "from": [
+        "/prozhivanie",
+        "/prozhivanie/modular"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/bronirovanie",
+          "location": null
+        }
+      ],
+      "inventory": true
+    },
+    {
+      "path": "/bronirovanie?room=room",
+      "from": [
+        "/prozhivanie",
+        "/prozhivanie/room"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/bronirovanie",
+          "location": null
+        }
+      ],
+      "inventory": true
+    },
+    {
+      "path": "/cms-media/03c94cef925bded5aa495ed21c1e354bed73fe715d2ec3412414da347ffe2271.webp",
+      "from": [
+        "/prozhivanie/dom-banya"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/03c94cef925bded5aa495ed21c1e354bed73fe715d2ec3412414da347ffe2271.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/0bd36d01bb193a868f5a7c7ba21072b69cb81496bc3b89829cb1cd9787e32afe.webp",
+      "from": [
+        "/banketnye-zaly/small-hall"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/0bd36d01bb193a868f5a7c7ba21072b69cb81496bc3b89829cb1cd9787e32afe.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/136e242309cb46f9e9ddbaf430eae851b8600557ee3f49c3c1d8a815d481b931.webp",
+      "from": [
+        "/banya/house-and-yard",
+        "/prozhivanie/dom-banya"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/136e242309cb46f9e9ddbaf430eae851b8600557ee3f49c3c1d8a815d481b931.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/19ceb6aa0c8ba9b078c6d6fd563d7477c509c5c29fa6a8d947bc79880d2a7772.webp",
+      "from": [
+        "/banketnye-zaly/large-hall"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/19ceb6aa0c8ba9b078c6d6fd563d7477c509c5c29fa6a8d947bc79880d2a7772.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/1bfb31ccf41392885a030a3976536a9acc77f11c6ea4f578634e0da6bf56008e.webp",
+      "from": [
+        "/prozhivanie/cottage"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/1bfb31ccf41392885a030a3976536a9acc77f11c6ea4f578634e0da6bf56008e.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/212cb5f80480cc7a9460d3d29d0e18b0f9f7b4031493d7bce17fe65a59912c0b.webp",
+      "from": [
+        "/prozhivanie/bedrooms"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/212cb5f80480cc7a9460d3d29d0e18b0f9f7b4031493d7bce17fe65a59912c0b.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/2485acce0c49863e0ded71afcc4282f0c63f4e138f8e0b98d5f52acec295500c.webp",
+      "from": [
+        "/prozhivanie/family"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/2485acce0c49863e0ded71afcc4282f0c63f4e138f8e0b98d5f52acec295500c.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/2d3b5ed5f1f67a9f1d6c759fc83ab1ccf3cb5a9d6f3503afe3159ec019e1bc06.webp",
+      "from": [
+        "/banketnye-zaly/large-hall"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/2d3b5ed5f1f67a9f1d6c759fc83ab1ccf3cb5a9d6f3503afe3159ec019e1bc06.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/2edbc6ba710aaf5a0250f5ef279000dddf3296e45c0d666049753a4dfc141303.webp",
+      "from": [
+        "/prozhivanie/bedrooms"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/2edbc6ba710aaf5a0250f5ef279000dddf3296e45c0d666049753a4dfc141303.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/2f1942c9b5be9e45328a915ae5487bb829b3274a2ea07dd2270cddacdf842798.webp",
+      "from": [
+        "/banya/house-and-yard",
+        "/banya/steam-room"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/2f1942c9b5be9e45328a915ae5487bb829b3274a2ea07dd2270cddacdf842798.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/327010fc20fe78025755dbdbc2890c7bafc61d8b09677f6090cb26c165d69790.webp",
+      "from": [
+        "/banketnye-zaly/large-hall"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/327010fc20fe78025755dbdbc2890c7bafc61d8b09677f6090cb26c165d69790.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp",
+      "from": [
+        "/prozhivanie/cottage"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp",
+      "from": [
+        "/galereya"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp",
+      "from": [
+        "/prozhivanie/cottage"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/41c368a9ad9d842b6459ed17c0cfd335f98aeb943a71f5cea41e3bddc31bdfba.webp",
+      "from": [
+        "/prozhivanie/modular"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/41c368a9ad9d842b6459ed17c0cfd335f98aeb943a71f5cea41e3bddc31bdfba.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/47147ef688b45e947bfdb417a0a6be856ba029c3d419a86a31480abc6b27488b.webp",
+      "from": [
+        "/partnery"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/47147ef688b45e947bfdb417a0a6be856ba029c3d419a86a31480abc6b27488b.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/4886c1fdebd2fd6c029570bb1d093fc27a8c5d7d8ca60c07a01b77c85be885b2.webp",
+      "from": [
+        "/banya/house-and-yard"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/4886c1fdebd2fd6c029570bb1d093fc27a8c5d7d8ca60c07a01b77c85be885b2.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/497d804031dd9eb43b882f1976c310b1575509075cbcd412ed0d73cac94aaab8.webp",
+      "from": [
+        "/prozhivanie/family"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/497d804031dd9eb43b882f1976c310b1575509075cbcd412ed0d73cac94aaab8.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/4bd3314267184cf77bc480eafe8f060f5d3bb6aeddabd13bc94aed03697d9245.webp",
+      "from": [
+        "/banya/steam-room"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/4bd3314267184cf77bc480eafe8f060f5d3bb6aeddabd13bc94aed03697d9245.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/4d853deea47c43d5265aeadfdafa6844a2df6d34b5fb07346d2ccca04412760b.webp",
+      "from": [
+        "/prozhivanie/dom-banya"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/4d853deea47c43d5265aeadfdafa6844a2df6d34b5fb07346d2ccca04412760b.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp",
+      "from": [
+        "/galereya"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp",
+      "from": [
+        "/banketnye-zaly/large-hall",
+        "/galereya"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/62f0ed7992f52484c93ac4bef3eac15477286359b0c20973dcc80ce6c3cbc8c9.webp",
+      "from": [
+        "/prozhivanie/bedrooms"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/62f0ed7992f52484c93ac4bef3eac15477286359b0c20973dcc80ce6c3cbc8c9.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp",
+      "from": [
+        "/prozhivanie/cottage"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp",
+      "from": [
+        "/prozhivanie/cottage"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/6a175a0c34e69e4b334dfdb8aa428bc8191b6eb43b484c522a510aed327cd6a3.webp",
+      "from": [
+        "/prozhivanie/bedrooms"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/6a175a0c34e69e4b334dfdb8aa428bc8191b6eb43b484c522a510aed327cd6a3.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp",
+      "from": [
+        "/galereya"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp",
+      "from": [
+        "/galereya"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/7bdd770650c276ff0908b137d3a7218772427240edf38ec8e4aca19ebc2218a0.webp",
+      "from": [
+        "/prozhivanie/family"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/7bdd770650c276ff0908b137d3a7218772427240edf38ec8e4aca19ebc2218a0.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp",
+      "from": [
+        "/galereya"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/8fd6e286994fe81105a1f99609fcbd992e57fc4bb00308dadce3a33b429c77f2.webp",
+      "from": [
+        "/banketnye-zaly/large-hall"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/8fd6e286994fe81105a1f99609fcbd992e57fc4bb00308dadce3a33b429c77f2.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp",
+      "from": [
+        "/galereya"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/923e54127c84f5927d1e60f2a4acfe9464d3d0ca016ca1289e083c19ea0dda8f.webp",
+      "from": [
+        "/prozhivanie/family"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/923e54127c84f5927d1e60f2a4acfe9464d3d0ca016ca1289e083c19ea0dda8f.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp",
+      "from": [
+        "/galereya"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/a19327eeb6cb321e480a907e56af541f159aca19df90d9202c12db91c5824a13.webp",
+      "from": [
+        "/banya/house-and-yard"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/a19327eeb6cb321e480a907e56af541f159aca19df90d9202c12db91c5824a13.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/a8e923325e967b054065da7f67b0afcc5ec8efecf16d7434b713951016c210cd.webp",
+      "from": [
+        "/prozhivanie/bedrooms"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/a8e923325e967b054065da7f67b0afcc5ec8efecf16d7434b713951016c210cd.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/ad2090b9139a5f743fe4e27c8a6862642f4442c75b9b1a261bc013113ac26154.webp",
+      "from": [
+        "/banya/house-and-yard",
+        "/prozhivanie/dom-banya"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/ad2090b9139a5f743fe4e27c8a6862642f4442c75b9b1a261bc013113ac26154.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/b1979276a5e517682082093def6172f634e815c04f5afa15a5faae77c1e8c4dd.webp",
+      "from": [
+        "/prozhivanie/family"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/b1979276a5e517682082093def6172f634e815c04f5afa15a5faae77c1e8c4dd.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/b35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp",
+      "from": [
+        "/galereya"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/b35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/b35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp",
+      "from": [
+        "/galereya"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/b35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/bc38ee9df1800bd8b54948eeba9e3678f63d92c8d99deb5d50efd98986db7300.webp",
+      "from": [
+        "/prozhivanie/family"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/bc38ee9df1800bd8b54948eeba9e3678f63d92c8d99deb5d50efd98986db7300.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/bcd407588921d20112d9a975911638af961d4ca73f4a909f64da2137b28d7e68.webp",
+      "from": [
+        "/prozhivanie/dom-banya"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/bcd407588921d20112d9a975911638af961d4ca73f4a909f64da2137b28d7e68.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/blog/498815e05eb163e9fbdc5e774650a77f3bb0234e9311d57491c72e67af52e58a.webp",
+      "from": [
+        "/blog/zagolovok-zapisi"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/blog/498815e05eb163e9fbdc5e774650a77f3bb0234e9311d57491c72e67af52e58a.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/blog/4c9dde1b1a5807c4c6987d70012b9059b56bf2f0b3a9281e3942444e934cf23b.webp",
+      "from": [
+        "/blog/zagolovok-zapisi"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/blog/4c9dde1b1a5807c4c6987d70012b9059b56bf2f0b3a9281e3942444e934cf23b.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/c532d4a368ddc0bfbeb3972aa3830a1267b444ea69f8e5e225a2874b1354870c.webp",
+      "from": [
+        "/prozhivanie/room"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/c532d4a368ddc0bfbeb3972aa3830a1267b444ea69f8e5e225a2874b1354870c.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/d13b289e4a67823b613807cf6713716f864ca6188549cd6deb7c21dfd82f6f83.webp",
+      "from": [
+        "/banketnye-zaly/large-hall"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/d13b289e4a67823b613807cf6713716f864ca6188549cd6deb7c21dfd82f6f83.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/de4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp",
+      "from": [
+        "/galereya"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/de4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/e180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp",
+      "from": [
+        "/galereya"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/e180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/e550e1f33490e58bb522d31519436b834fb64c083c9466a496c1e559eab4649e.webp",
+      "from": [
+        "/banya/house-and-yard",
+        "/prozhivanie/dom-banya"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/e550e1f33490e58bb522d31519436b834fb64c083c9466a496c1e559eab4649e.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/ee46c1898c4f913a1ffcaaca2c8c731e1e7df5f0f7d75018221c25dd9563798d.webp",
+      "from": [
+        "/prozhivanie/family"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/ee46c1898c4f913a1ffcaaca2c8c731e1e7df5f0f7d75018221c25dd9563798d.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/f362c820c84022bc640f1f9fd0d6bbd29d89343d21e925c4455910a64f8985fb.webp",
+      "from": [
+        "/banya/house-and-yard",
+        "/prozhivanie/dom-banya"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/f362c820c84022bc640f1f9fd0d6bbd29d89343d21e925c4455910a64f8985fb.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/f7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp",
+      "from": [
+        "/galereya"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/f7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/f9671a9ba6109390a4eb8c16baa8526db9d00d54647ec5b80e6551b4e2183392.webp",
+      "from": [
+        "/banya/steam-room"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/f9671a9ba6109390a4eb8c16baa8526db9d00d54647ec5b80e6551b4e2183392.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/fafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp",
+      "from": [
+        "/galereya"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/fafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/fb517768618842bac2e40393310f63b601a7f6972b89c35ec373806249c54ea9.webp",
+      "from": [
+        "/banketnye-zaly/large-hall"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/fb517768618842bac2e40393310f63b601a7f6972b89c35ec373806249c54ea9.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/fe3e3b408200a41fb3fea3b31bdfee649d64c89cb77ea2cee77653b97ce3b174.webp",
+      "from": [
+        "/prozhivanie/dom-banya"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/fe3e3b408200a41fb3fea3b31bdfee649d64c89cb77ea2cee77653b97ce3b174.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/cms-media/ff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp",
+      "from": [
+        "/galereya"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/cms-media/ff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/galereya",
+      "from": [
+        "/",
+        "/banketnye-zaly",
+        "/banketnye-zaly/large-hall",
+        "/banketnye-zaly/small-hall",
+        "/banya",
+        "/banya/house-and-yard",
+        "/banya/steam-room",
+        "/besedki",
+        "/blog",
+        "/blog/zagolovok-zapisi",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/meropriyatiya/event/festival-bannogo-iskusstva",
+        "/meropriyatiya/event/lipovaya-svadba-v-stile-90-kh",
+        "/meropriyatiya/event/muzykalnoe-loto",
+        "/meropriyatiya/event/novogodnyaya-noch",
+        "/meropriyatiya/event/prednovogodnie-prazdniki-dlya-shkolnikov",
+        "/partnery",
+        "/pravila",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/prozhivanie/bedrooms",
+        "/prozhivanie/cottage",
+        "/prozhivanie/dom-banya",
+        "/prozhivanie/family",
+        "/prozhivanie/modular",
+        "/prozhivanie/room",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/galereya",
+          "location": null
+        }
+      ],
+      "inventory": true
+    },
+    {
+      "path": "/images/rublevka/bedrooms.webp",
+      "from": [
+        "/prozhivanie/bedrooms"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/images/rublevka/bedrooms.webp",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/karta",
+      "from": [
+        "/",
+        "/banketnye-zaly",
+        "/banketnye-zaly/large-hall",
+        "/banketnye-zaly/small-hall",
+        "/banya",
+        "/banya/house-and-yard",
+        "/banya/steam-room",
+        "/besedki",
+        "/blog",
+        "/blog/zagolovok-zapisi",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/meropriyatiya/event/festival-bannogo-iskusstva",
+        "/meropriyatiya/event/lipovaya-svadba-v-stile-90-kh",
+        "/meropriyatiya/event/muzykalnoe-loto",
+        "/meropriyatiya/event/novogodnyaya-noch",
+        "/meropriyatiya/event/prednovogodnie-prazdniki-dlya-shkolnikov",
+        "/partnery",
+        "/pravila",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/prozhivanie/bedrooms",
+        "/prozhivanie/cottage",
+        "/prozhivanie/dom-banya",
+        "/prozhivanie/family",
+        "/prozhivanie/modular",
+        "/prozhivanie/room",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/karta",
+          "location": null
+        }
+      ],
+      "inventory": true
+    },
+    {
+      "path": "/kontakty",
+      "from": [
+        "/",
+        "/banketnye-zaly",
+        "/banketnye-zaly/large-hall",
+        "/banketnye-zaly/small-hall",
+        "/banya",
+        "/banya/house-and-yard",
+        "/banya/steam-room",
+        "/besedki",
+        "/blog",
+        "/blog/zagolovok-zapisi",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/meropriyatiya/event/festival-bannogo-iskusstva",
+        "/meropriyatiya/event/lipovaya-svadba-v-stile-90-kh",
+        "/meropriyatiya/event/muzykalnoe-loto",
+        "/meropriyatiya/event/novogodnyaya-noch",
+        "/meropriyatiya/event/prednovogodnie-prazdniki-dlya-shkolnikov",
+        "/partnery",
+        "/pravila",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/prozhivanie/bedrooms",
+        "/prozhivanie/cottage",
+        "/prozhivanie/dom-banya",
+        "/prozhivanie/family",
+        "/prozhivanie/modular",
+        "/prozhivanie/room",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/kontakty",
+          "location": null
+        }
+      ],
+      "inventory": true
+    },
+    {
+      "path": "/meropriyatiya",
+      "from": [
+        "/",
+        "/banketnye-zaly",
+        "/banketnye-zaly/large-hall",
+        "/banketnye-zaly/small-hall",
+        "/banya",
+        "/banya/house-and-yard",
+        "/banya/steam-room",
+        "/besedki",
+        "/blog",
+        "/blog/zagolovok-zapisi",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/meropriyatiya/event/festival-bannogo-iskusstva",
+        "/meropriyatiya/event/lipovaya-svadba-v-stile-90-kh",
+        "/meropriyatiya/event/muzykalnoe-loto",
+        "/meropriyatiya/event/novogodnyaya-noch",
+        "/meropriyatiya/event/prednovogodnie-prazdniki-dlya-shkolnikov",
+        "/partnery",
+        "/pravila",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/prozhivanie/bedrooms",
+        "/prozhivanie/cottage",
+        "/prozhivanie/dom-banya",
+        "/prozhivanie/family",
+        "/prozhivanie/modular",
+        "/prozhivanie/room",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/meropriyatiya",
+          "location": null
+        }
+      ],
+      "inventory": true
+    },
+    {
+      "path": "/meropriyatiya/admin",
+      "from": [
+        "/meropriyatiya"
+      ],
+      "chain": [
+        {
+          "status": 307,
+          "path": "/meropriyatiya/admin",
+          "location": "/meropriyatiya/admin/login"
+        },
+        {
+          "status": 200,
+          "path": "/meropriyatiya/admin/login",
+          "location": null
+        }
+      ],
+      "inventory": false
+    },
+    {
+      "path": "/meropriyatiya/event/novogodnyaya-noch",
+      "from": [
+        "/meropriyatiya"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/meropriyatiya/event/novogodnyaya-noch",
+          "location": null
+        }
+      ],
+      "inventory": true
+    },
+    {
+      "path": "/partnery",
+      "from": [
+        "/",
+        "/banketnye-zaly",
+        "/banketnye-zaly/large-hall",
+        "/banketnye-zaly/small-hall",
+        "/banya",
+        "/banya/house-and-yard",
+        "/banya/steam-room",
+        "/besedki",
+        "/blog",
+        "/blog/zagolovok-zapisi",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/meropriyatiya/event/festival-bannogo-iskusstva",
+        "/meropriyatiya/event/lipovaya-svadba-v-stile-90-kh",
+        "/meropriyatiya/event/muzykalnoe-loto",
+        "/meropriyatiya/event/novogodnyaya-noch",
+        "/meropriyatiya/event/prednovogodnie-prazdniki-dlya-shkolnikov",
+        "/partnery",
+        "/pravila",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/prozhivanie/bedrooms",
+        "/prozhivanie/cottage",
+        "/prozhivanie/dom-banya",
+        "/prozhivanie/family",
+        "/prozhivanie/modular",
+        "/prozhivanie/room",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/partnery",
+          "location": null
+        }
+      ],
+      "inventory": true
+    },
+    {
+      "path": "/pravila",
+      "from": [
+        "/kontakty"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/pravila",
+          "location": null
+        }
+      ],
+      "inventory": true
+    },
+    {
+      "path": "/privacy-policy",
+      "from": [
+        "/",
+        "/banketnye-zaly",
+        "/banketnye-zaly/large-hall",
+        "/banketnye-zaly/small-hall",
+        "/banya",
+        "/banya/house-and-yard",
+        "/banya/steam-room",
+        "/besedki",
+        "/blog",
+        "/blog/zagolovok-zapisi",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/meropriyatiya/event/festival-bannogo-iskusstva",
+        "/meropriyatiya/event/lipovaya-svadba-v-stile-90-kh",
+        "/meropriyatiya/event/muzykalnoe-loto",
+        "/meropriyatiya/event/novogodnyaya-noch",
+        "/meropriyatiya/event/prednovogodnie-prazdniki-dlya-shkolnikov",
+        "/partnery",
+        "/pravila",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/prozhivanie/bedrooms",
+        "/prozhivanie/cottage",
+        "/prozhivanie/dom-banya",
+        "/prozhivanie/family",
+        "/prozhivanie/modular",
+        "/prozhivanie/room",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/privacy-policy",
+          "location": null
+        }
+      ],
+      "inventory": true
+    },
+    {
+      "path": "/prozhivanie",
+      "from": [
+        "/",
+        "/banketnye-zaly",
+        "/banketnye-zaly/large-hall",
+        "/banketnye-zaly/small-hall",
+        "/banya",
+        "/banya/house-and-yard",
+        "/banya/steam-room",
+        "/besedki",
+        "/blog",
+        "/blog/zagolovok-zapisi",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/meropriyatiya/event/festival-bannogo-iskusstva",
+        "/meropriyatiya/event/lipovaya-svadba-v-stile-90-kh",
+        "/meropriyatiya/event/muzykalnoe-loto",
+        "/meropriyatiya/event/novogodnyaya-noch",
+        "/meropriyatiya/event/prednovogodnie-prazdniki-dlya-shkolnikov",
+        "/partnery",
+        "/pravila",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/prozhivanie/bedrooms",
+        "/prozhivanie/cottage",
+        "/prozhivanie/dom-banya",
+        "/prozhivanie/family",
+        "/prozhivanie/modular",
+        "/prozhivanie/room",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/prozhivanie",
+          "location": null
+        }
+      ],
+      "inventory": true
+    },
+    {
+      "path": "/prozhivanie/bedrooms",
+      "from": [
+        "/prozhivanie"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/prozhivanie/bedrooms",
+          "location": null
+        }
+      ],
+      "inventory": true
+    },
+    {
+      "path": "/prozhivanie/cottage",
+      "from": [
+        "/prozhivanie"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/prozhivanie/cottage",
+          "location": null
+        }
+      ],
+      "inventory": true
+    },
+    {
+      "path": "/prozhivanie/dom-banya",
+      "from": [
+        "/prozhivanie"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/prozhivanie/dom-banya",
+          "location": null
+        }
+      ],
+      "inventory": true
+    },
+    {
+      "path": "/prozhivanie/family",
+      "from": [
+        "/prozhivanie"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/prozhivanie/family",
+          "location": null
+        }
+      ],
+      "inventory": true
+    },
+    {
+      "path": "/prozhivanie/modular",
+      "from": [
+        "/prozhivanie"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/prozhivanie/modular",
+          "location": null
+        }
+      ],
+      "inventory": true
+    },
+    {
+      "path": "/prozhivanie/room",
+      "from": [
+        "/prozhivanie"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/prozhivanie/room",
+          "location": null
+        }
+      ],
+      "inventory": true
+    },
+    {
+      "path": "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+      "from": [
+        "/",
+        "/banketnye-zaly",
+        "/banketnye-zaly/large-hall",
+        "/banketnye-zaly/small-hall",
+        "/banya",
+        "/banya/house-and-yard",
+        "/banya/steam-room",
+        "/besedki",
+        "/blog",
+        "/blog/zagolovok-zapisi",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/meropriyatiya/event/festival-bannogo-iskusstva",
+        "/meropriyatiya/event/lipovaya-svadba-v-stile-90-kh",
+        "/meropriyatiya/event/muzykalnoe-loto",
+        "/meropriyatiya/event/novogodnyaya-noch",
+        "/meropriyatiya/event/prednovogodnie-prazdniki-dlya-shkolnikov",
+        "/partnery",
+        "/pravila",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/prozhivanie/bedrooms",
+        "/prozhivanie/cottage",
+        "/prozhivanie/dom-banya",
+        "/prozhivanie/family",
+        "/prozhivanie/modular",
+        "/prozhivanie/room",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+          "location": null
+        }
+      ],
+      "inventory": true
+    },
+    {
+      "path": "/uslugi",
+      "from": [
+        "/",
+        "/banketnye-zaly",
+        "/banketnye-zaly/large-hall",
+        "/banketnye-zaly/small-hall",
+        "/banya",
+        "/banya/house-and-yard",
+        "/banya/steam-room",
+        "/besedki",
+        "/blog",
+        "/blog/zagolovok-zapisi",
+        "/bronirovanie",
+        "/galereya",
+        "/karta",
+        "/kontakty",
+        "/meropriyatiya",
+        "/meropriyatiya/event/festival-bannogo-iskusstva",
+        "/meropriyatiya/event/lipovaya-svadba-v-stile-90-kh",
+        "/meropriyatiya/event/muzykalnoe-loto",
+        "/meropriyatiya/event/novogodnyaya-noch",
+        "/meropriyatiya/event/prednovogodnie-prazdniki-dlya-shkolnikov",
+        "/partnery",
+        "/pravila",
+        "/privacy-policy",
+        "/prozhivanie",
+        "/prozhivanie/bedrooms",
+        "/prozhivanie/cottage",
+        "/prozhivanie/dom-banya",
+        "/prozhivanie/family",
+        "/prozhivanie/modular",
+        "/prozhivanie/room",
+        "/soglashenie-ob-obrabotke-personalnyh-dannyh",
+        "/uslugi"
+      ],
+      "chain": [
+        {
+          "status": 200,
+          "path": "/uslugi",
+          "location": null
+        }
+      ],
+      "inventory": true
+    }
+  ],
+  "old": [
+    {
+      "path": "/",
+      "status": 200,
+      "title": "Мероприятия — загородный комплекс «Рублёвка»"
+    },
+    {
+      "path": "/robots.txt",
+      "status": 404,
+      "robots": "noindex",
+      "title": "Регистрация участников — Встреча на Рублёвке"
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 404,
+      "robots": "noindex",
+      "title": "Регистрация участников — Встреча на Рублёвке"
+    },
+    {
+      "path": "/event/novogodnyaya-noch",
+      "status": 200,
+      "title": "Регистрация участников — Новогодняя ночь"
+    },
+    {
+      "path": "/event/prednovogodnie-prazdniki-dlya-shkolnikov",
+      "status": 200,
+      "title": "Регистрация закрыта — Предновогодние праздники для школьников"
+    },
+    {
+      "path": "/event/novogodnie-kariby-na-rublevke",
+      "status": 200,
+      "title": "Регистрация участников — Новогодние Карибы на Рублёвке"
+    },
+    {
+      "path": "/event/lagernaya-smena-dlya-vzroslykh",
+      "status": 200,
+      "title": "Регистрация участников — Лагерная смена для взрослых"
+    }
+  ]
+}

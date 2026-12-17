@@ -1,0 +1,172 @@
+{
+  "blogPhotos": [
+    {
+      "path": "/cms-media/blog/4c9dde1b1a5807c4c6987d70012b9059b56bf2f0b3a9281e3942444e934cf23b.webp",
+      "matches": true
+    },
+    {
+      "path": "/cms-media/blog/498815e05eb163e9fbdc5e774650a77f3bb0234e9311d57491c72e67af52e58a.webp",
+      "matches": true
+    }
+  ],
+  "failure": {
+    "503": {
+      "status": 500,
+      "entries": 0,
+      "tookMs": 15,
+      "mime": null,
+      "cache": null,
+      "home": 200
+    },
+    "none": {
+      "status": 200,
+      "entries": 28,
+      "tookMs": 233,
+      "mime": "application/xml",
+      "cache": "public, max-age=0, must-revalidate",
+      "home": 200
+    },
+    "drop": {
+      "status": 500,
+      "entries": 0,
+      "tookMs": 12,
+      "mime": null,
+      "cache": null,
+      "home": 200
+    },
+    "timeout": {
+      "status": 500,
+      "entries": 0,
+      "tookMs": 5012,
+      "mime": null,
+      "cache": null,
+      "home": 200
+    },
+    "json": {
+      "status": 500,
+      "entries": 0,
+      "tookMs": 7,
+      "mime": null,
+      "cache": null,
+      "home": 200
+    },
+    "slug": {
+      "status": 500,
+      "entries": 0,
+      "tookMs": 6,
+      "mime": null,
+      "cache": null,
+      "home": 200
+    },
+    "origin": {
+      "status": 500,
+      "entries": 0,
+      "tookMs": 9,
+      "mime": null,
+      "cache": null,
+      "home": 200
+    },
+    "none-restored": {
+      "status": 200,
+      "entries": 28,
+      "tookMs": 20,
+      "mime": "application/xml",
+      "cache": "public, max-age=0, must-revalidate",
+      "home": 200
+    }
+  },
+  "security": {
+    "internalWithoutKey": 401,
+    "hostDefense": {
+      "status": 200,
+      "robots": "noindex, nofollow, noarchive",
+      "method": "HTTP/1.1 with Host header, verified using curl"
+    },
+    "noConsentPost": 403,
+    "/meropriyatiya/event/seo-audit-draft": {
+      "status": 404,
+      "robots": "noindex",
+      "graph": []
+    },
+    "/blog/seo-audit-draft": {
+      "status": 404,
+      "robots": "noindex",
+      "graph": []
+    },
+    "/meropriyatiya/event/seo-audit-noindex": {
+      "status": 200,
+      "robots": "noindex, follow",
+      "graph": []
+    },
+    "/miniapp/meropriyatiya/event/seo-audit-draft": {
+      "status": 200,
+      "robots": "noindex, nofollow",
+      "graph": []
+    },
+    "syntheticInSitemap": false
+  },
+  "school": {
+    "before": {
+      "status": 200,
+      "robots": "index, follow",
+      "graph": []
+    },
+    "after": {
+      "status": 200,
+      "robots": "index, follow",
+      "graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://rublevka34.com/meropriyatiya/event/prednovogodnie-prazdniki-dlya-shkolnikov#webpage",
+          "url": "https://rublevka34.com/meropriyatiya/event/prednovogodnie-prazdniki-dlya-shkolnikov",
+          "name": "Предновогодние праздники для школьников",
+          "description": "Предновогодние мероприятия для школьников",
+          "inLanguage": "ru-RU",
+          "isPartOf": {
+            "@type": "WebSite",
+            "@id": "https://rublevka34.com/#website"
+          },
+          "about": {
+            "@type": "LodgingBusiness",
+            "@id": "https://rublevka34.com/#complex"
+          },
+          "mainEntity": {
+            "@id": "https://rublevka34.com/meropriyatiya/event/prednovogodnie-prazdniki-dlya-shkolnikov#event"
+          }
+        },
+        {
+          "@type": "Event",
+          "@id": "https://rublevka34.com/meropriyatiya/event/prednovogodnie-prazdniki-dlya-shkolnikov#event",
+          "name": "Предновогодние праздники для школьников",
+          "description": "Предновогодние мероприятия для школьников",
+          "url": "https://rublevka34.com/meropriyatiya/event/prednovogodnie-prazdniki-dlya-shkolnikov",
+          "image": "https://rublevka34.com/meropriyatiya/catalog/782e9147-4c66-48b2-a8fd-c88248b19b2d.webp",
+          "startDate": "2026-12-15T10:00:00+03:00",
+          "endDate": "2026-12-15",
+          "location": {
+            "@type": "LodgingBusiness",
+            "@id": "https://rublevka34.com/#complex",
+            "name": "Загородный комплекс «Рублевка»",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "ул. Турбаз, 5",
+              "addressLocality": "Краснослободск",
+              "addressRegion": "Волгоградская область",
+              "addressCountry": "RU"
+            }
+          },
+          "organizer": {
+            "@type": "LodgingBusiness",
+            "@id": "https://rublevka34.com/#complex"
+          },
+          "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode"
+        }
+      ]
+    },
+    "restored": {
+      "status": 200,
+      "robots": "index, follow",
+      "graph": []
+    }
+  }
+}

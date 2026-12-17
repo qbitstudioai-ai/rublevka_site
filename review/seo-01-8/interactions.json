@@ -1,0 +1,1784 @@
+{
+  "book": {
+    "390": {
+      "openFocused": true,
+      "stateBefore": "closed",
+      "stateAfter": "open",
+      "h1": [
+        "Рублевка"
+      ],
+      "main": 1,
+      "scripting": false
+    },
+    "1440": {
+      "openFocused": true,
+      "stateBefore": "closed",
+      "stateAfter": "open",
+      "h1": [
+        "Рублевка"
+      ],
+      "main": 1,
+      "scripting": false
+    }
+  },
+  "images": [
+    {
+      "width": 1440,
+      "dpr": 1,
+      "path": "/galereya",
+      "photos": [
+        {
+          "alt": "фото",
+          "src": "/cms-media/2cca3d70fe24aafde9854f22ed6cbb6a700dd35246d8980c33e58111536d461b.webp",
+          "current": "/cms-media/2cca3d70fe24aafde9854f22ed6cbb6a700dd35246d8980c33e58111536d461b.webp",
+          "set": null,
+          "sizes": null,
+          "width": 1663,
+          "height": 946,
+          "rendered": [
+            1440,
+            528
+          ],
+          "horizontalDensity": 1.1548611111111111,
+          "loading": "eager",
+          "priority": "high"
+        },
+        {
+          "alt": "Как ты думаешь, что они там делают?)",
+          "src": "/_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=3840&q=82",
+          "current": "/_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=640&q=82",
+          "set": "/_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 460,
+          "height": 614,
+          "rendered": [
+            894,
+            669
+          ],
+          "horizontalDensity": 0.5143526040847703,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Окунуться в детство, вспоминая золотые годы...",
+          "src": "/_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=3840&q=82",
+          "current": "/_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=640&q=82",
+          "set": "/_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 460,
+          "height": 614,
+          "rendered": [
+            421,
+            314
+          ],
+          "horizontalDensity": 1.0932046045302637,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Ах эта свадьба-свадьба... Может придумаем гостей? Или свидетели не узнают друг друга?",
+          "src": "/_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=3840&q=82",
+          "current": "/_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=640&q=82",
+          "set": "/_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 460,
+          "height": 614,
+          "rendered": [
+            421,
+            314
+          ],
+          "horizontalDensity": 1.0932046045302637,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Поиграть в музыку, чтобы сорвать голос )",
+          "src": "/_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=3840&q=82",
+          "current": "/_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=640&q=82",
+          "set": "/_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 460,
+          "height": 614,
+          "rendered": [
+            894,
+            669
+          ],
+          "horizontalDensity": 0.5143526040847703,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Гадания, девушки, предсказания...",
+          "src": "/_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            421,
+            314
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Новогодняя ночь. Пожалуй время волшебства пришло!",
+          "src": "/_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            421,
+            314
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Житель Рублевки",
+          "src": "/_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            421,
+            314
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Еще один",
+          "src": "/_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            421,
+            314
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "\"На вкус и цвет все фломастеры разные\" выбирай мероприятие под себя",
+          "src": "/_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            421,
+            314
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Притворяться тещей и женихом, чтобы повеселиться на всю катушку!",
+          "src": "/_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            421,
+            314
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Казачьи заводные песни",
+          "src": "/_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            421,
+            314
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "ну.... И такое бывает...",
+          "src": "/_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            421,
+            314
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "В ожидании жениха и невесты",
+          "src": "/_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            421,
+            314
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Тишина, покой, красота.",
+          "src": "/_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            421,
+            314
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Путь в ...",
+          "src": "/_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            421,
+            314
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "dpr": 1,
+      "path": "/prozhivanie/cottage",
+      "photos": [
+        {
+          "alt": "VIP",
+          "src": "/cms-media/1bfb31ccf41392885a030a3976536a9acc77f11c6ea4f578634e0da6bf56008e.webp",
+          "current": "/cms-media/1bfb31ccf41392885a030a3976536a9acc77f11c6ea4f578634e0da6bf56008e.webp",
+          "set": null,
+          "sizes": null,
+          "width": 1800,
+          "height": 1198,
+          "rendered": [
+            962,
+            640
+          ],
+          "horizontalDensity": 1.8714058286494037,
+          "loading": "eager",
+          "priority": "high"
+        },
+        {
+          "alt": "Сладкое место для \"парочки\"",
+          "src": "/_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            626,
+            468
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Может посидим?",
+          "src": "/_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            287,
+            213
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Или пиццу подогреем?",
+          "src": "/_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            287,
+            213
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Вид с боку",
+          "src": "/_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            626,
+            468
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "dpr": 1,
+      "path": "/meropriyatiya",
+      "photos": [
+        {
+          "alt": "Загородный комплекс «Рублёвка» — основной сайт",
+          "src": "/meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fbrand%2Frublevka-logo.webp&w=3840&q=75",
+          "current": "/meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fbrand%2Frublevka-logo.webp&w=96&q=75",
+          "set": "/meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fbrand%2Frublevka-logo.webp&w=32&q=75 32w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fbrand%2Frublevka-logo.webp&w=48&q=75 48w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fbrand%2Frublevka-logo.webp&w=64&q=75 64w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fbrand%2Frublevka-logo.webp&w=96&q=75 96w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fbrand%2Frublevka-logo.webp&w=128&q=75 128w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fbrand%2Frublevka-logo.webp&w=256&q=75 256w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fbrand%2Frublevka-logo.webp&w=384&q=75 384w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fbrand%2Frublevka-logo.webp&w=640&q=75 640w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fbrand%2Frublevka-logo.webp&w=750&q=75 750w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fbrand%2Frublevka-logo.webp&w=828&q=75 828w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fbrand%2Frublevka-logo.webp&w=1080&q=75 1080w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fbrand%2Frublevka-logo.webp&w=1200&q=75 1200w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fbrand%2Frublevka-logo.webp&w=1920&q=75 1920w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fbrand%2Frublevka-logo.webp&w=2048&q=75 2048w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fbrand%2Frublevka-logo.webp&w=3840&q=75 3840w",
+          "sizes": "(max-width: 760px) 60px, 92px",
+          "width": 92,
+          "height": 77,
+          "rendered": [
+            92,
+            77
+          ],
+          "horizontalDensity": 1,
+          "loading": "eager",
+          "priority": "auto"
+        },
+        {
+          "alt": "",
+          "src": "/meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=3840&q=85",
+          "current": "/meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=640&q=85",
+          "set": "/meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=32&q=85 32w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=48&q=85 48w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=64&q=85 64w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=96&q=85 96w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=128&q=85 128w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=256&q=85 256w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=384&q=85 384w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=640&q=85 640w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=750&q=85 750w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=828&q=85 828w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=1080&q=85 1080w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=1200&q=85 1200w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=1920&q=85 1920w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=2048&q=85 2048w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=3840&q=85 3840w",
+          "sizes": "(max-width: 760px) calc(100vw - 3rem), 32rem",
+          "width": 512,
+          "height": 910,
+          "rendered": [
+            257,
+            456
+          ],
+          "horizontalDensity": 1.996101364522417,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "QR-код Telegram-сообщества «Рублёвки»",
+          "src": "/meropriyatiya/media/14d80816-91c8-4d3d-a6fa-812460996a3a.png",
+          "current": "/meropriyatiya/media/14d80816-91c8-4d3d-a6fa-812460996a3a.png",
+          "set": null,
+          "sizes": null,
+          "width": 219,
+          "height": 220,
+          "rendered": [
+            200,
+            200
+          ],
+          "horizontalDensity": 1.095,
+          "loading": "auto",
+          "priority": "auto"
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "dpr": 1,
+      "path": "/meropriyatiya/event/novogodnyaya-noch",
+      "photos": [
+        {
+          "alt": "Афиша мероприятия «Новогодняя ночь»",
+          "src": "/meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=3840&q=85",
+          "current": "/meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=640&q=85",
+          "set": "/meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=32&q=85 32w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=48&q=85 48w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=64&q=85 64w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=96&q=85 96w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=128&q=85 128w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=256&q=85 256w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=384&q=85 384w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=640&q=85 640w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=750&q=85 750w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=828&q=85 828w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=1080&q=85 1080w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=1200&q=85 1200w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=1920&q=85 1920w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=2048&q=85 2048w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=3840&q=85 3840w",
+          "sizes": "(max-width: 760px) calc(100vw - 3rem), 32rem",
+          "width": 512,
+          "height": 910,
+          "rendered": [
+            248,
+            441
+          ],
+          "horizontalDensity": 2.0646462100686787,
+          "loading": "eager",
+          "priority": "auto"
+        },
+        {
+          "alt": "QR-код Telegram-сообщества «Рублёвки»",
+          "src": "/meropriyatiya/media/14d80816-91c8-4d3d-a6fa-812460996a3a.png",
+          "current": "/meropriyatiya/media/14d80816-91c8-4d3d-a6fa-812460996a3a.png",
+          "set": null,
+          "sizes": null,
+          "width": 219,
+          "height": 220,
+          "rendered": [
+            200,
+            200
+          ],
+          "horizontalDensity": 1.095,
+          "loading": "auto",
+          "priority": "auto"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "dpr": 1,
+      "path": "/galereya",
+      "viewer": {
+        "src": "/cms-media/5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp",
+        "width": 1350,
+        "height": 1800
+      }
+    },
+    {
+      "width": 390,
+      "dpr": 1,
+      "path": "/galereya",
+      "photos": [
+        {
+          "alt": "фото",
+          "src": "/cms-media/2cca3d70fe24aafde9854f22ed6cbb6a700dd35246d8980c33e58111536d461b.webp",
+          "current": "/cms-media/2cca3d70fe24aafde9854f22ed6cbb6a700dd35246d8980c33e58111536d461b.webp",
+          "set": null,
+          "sizes": null,
+          "width": 1663,
+          "height": 946,
+          "rendered": [
+            390,
+            234
+          ],
+          "horizontalDensity": 4.264102564102564,
+          "loading": "eager",
+          "priority": "high"
+        },
+        {
+          "alt": "Как ты думаешь, что они там делают?)",
+          "src": "/_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=3840&q=82",
+          "current": "/_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=384&q=82",
+          "set": "/_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 358,
+          "height": 478,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 1.0541037909458961,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Окунуться в детство, вспоминая золотые годы...",
+          "src": "/_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=3840&q=82",
+          "current": "/_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=384&q=82",
+          "set": "/_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 358,
+          "height": 478,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 1.0541037909458961,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Ах эта свадьба-свадьба... Может придумаем гостей? Или свидетели не узнают друг друга?",
+          "src": "/_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=3840&q=82",
+          "current": "/_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=384&q=82",
+          "set": "/_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 358,
+          "height": 478,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 1.0541037909458961,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Поиграть в музыку, чтобы сорвать голос )",
+          "src": "/_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=3840&q=82",
+          "current": "/_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=384&q=82",
+          "set": "/_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 358,
+          "height": 478,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 1.0541037909458961,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Гадания, девушки, предсказания...",
+          "src": "/_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Новогодняя ночь. Пожалуй время волшебства пришло!",
+          "src": "/_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Житель Рублевки",
+          "src": "/_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Еще один",
+          "src": "/_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "\"На вкус и цвет все фломастеры разные\" выбирай мероприятие под себя",
+          "src": "/_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Притворяться тещей и женихом, чтобы повеселиться на всю катушку!",
+          "src": "/_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Казачьи заводные песни",
+          "src": "/_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "ну.... И такое бывает...",
+          "src": "/_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "В ожидании жениха и невесты",
+          "src": "/_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Тишина, покой, красота.",
+          "src": "/_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Путь в ...",
+          "src": "/_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "dpr": 1,
+      "path": "/prozhivanie/cottage",
+      "photos": [
+        {
+          "alt": "VIP",
+          "src": "/cms-media/1bfb31ccf41392885a030a3976536a9acc77f11c6ea4f578634e0da6bf56008e.webp",
+          "current": "/cms-media/1bfb31ccf41392885a030a3976536a9acc77f11c6ea4f578634e0da6bf56008e.webp",
+          "set": null,
+          "sizes": null,
+          "width": 1800,
+          "height": 1198,
+          "rendered": [
+            350,
+            233
+          ],
+          "horizontalDensity": 5.142857142857143,
+          "loading": "eager",
+          "priority": "high"
+        },
+        {
+          "alt": "Сладкое место для \"парочки\"",
+          "src": "/_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Может посидим?",
+          "src": "/_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Или пиццу подогреем?",
+          "src": "/_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Вид с боку",
+          "src": "/_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "dpr": 1,
+      "path": "/meropriyatiya",
+      "photos": [
+        {
+          "alt": "",
+          "src": "/meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=3840&q=85",
+          "current": "/meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=384&q=85",
+          "set": "/meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=32&q=85 32w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=48&q=85 48w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=64&q=85 64w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=96&q=85 96w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=128&q=85 128w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=256&q=85 256w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=384&q=85 384w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=640&q=85 640w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=750&q=85 750w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=828&q=85 828w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=1080&q=85 1080w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=1200&q=85 1200w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=1920&q=85 1920w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=2048&q=85 2048w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=3840&q=85 3840w",
+          "sizes": "(max-width: 760px) calc(100vw - 3rem), 32rem",
+          "width": 342,
+          "height": 608,
+          "rendered": [
+            248,
+            441
+          ],
+          "horizontalDensity": 1.3786848072562359,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "QR-код Telegram-сообщества «Рублёвки»",
+          "src": "/meropriyatiya/media/14d80816-91c8-4d3d-a6fa-812460996a3a.png",
+          "current": "/meropriyatiya/media/14d80816-91c8-4d3d-a6fa-812460996a3a.png",
+          "set": null,
+          "sizes": null,
+          "width": 219,
+          "height": 220,
+          "rendered": [
+            200,
+            200
+          ],
+          "horizontalDensity": 1.095,
+          "loading": "auto",
+          "priority": "auto"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "dpr": 1,
+      "path": "/meropriyatiya/event/novogodnyaya-noch",
+      "photos": [
+        {
+          "alt": "Афиша мероприятия «Новогодняя ночь»",
+          "src": "/meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=3840&q=85",
+          "current": "/meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=384&q=85",
+          "set": "/meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=32&q=85 32w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=48&q=85 48w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=64&q=85 64w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=96&q=85 96w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=128&q=85 128w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=256&q=85 256w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=384&q=85 384w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=640&q=85 640w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=750&q=85 750w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=828&q=85 828w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=1080&q=85 1080w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=1200&q=85 1200w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=1920&q=85 1920w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=2048&q=85 2048w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=3840&q=85 3840w",
+          "sizes": "(max-width: 760px) calc(100vw - 3rem), 32rem",
+          "width": 342,
+          "height": 608,
+          "rendered": [
+            172,
+            306
+          ],
+          "horizontalDensity": 1.9881914796984286,
+          "loading": "eager",
+          "priority": "auto"
+        },
+        {
+          "alt": "QR-код Telegram-сообщества «Рублёвки»",
+          "src": "/meropriyatiya/media/14d80816-91c8-4d3d-a6fa-812460996a3a.png",
+          "current": "/meropriyatiya/media/14d80816-91c8-4d3d-a6fa-812460996a3a.png",
+          "set": null,
+          "sizes": null,
+          "width": 219,
+          "height": 220,
+          "rendered": [
+            200,
+            200
+          ],
+          "horizontalDensity": 1.095,
+          "loading": "auto",
+          "priority": "auto"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "dpr": 2,
+      "path": "/galereya",
+      "viewer": {
+        "src": "/cms-media/5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp",
+        "width": 1350,
+        "height": 1800
+      }
+    },
+    {
+      "width": 390,
+      "dpr": 2,
+      "path": "/galereya",
+      "photos": [
+        {
+          "alt": "фото",
+          "src": "/cms-media/2cca3d70fe24aafde9854f22ed6cbb6a700dd35246d8980c33e58111536d461b.webp",
+          "current": "/cms-media/2cca3d70fe24aafde9854f22ed6cbb6a700dd35246d8980c33e58111536d461b.webp",
+          "set": null,
+          "sizes": null,
+          "width": 1663,
+          "height": 946,
+          "rendered": [
+            390,
+            234
+          ],
+          "horizontalDensity": 4.264102564102564,
+          "loading": "eager",
+          "priority": "high"
+        },
+        {
+          "alt": "Как ты думаешь, что они там делают?)",
+          "src": "/_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=3840&q=82",
+          "current": "/_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=750&q=82",
+          "set": "/_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 358,
+          "height": 478,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 1.0541037909458961,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Окунуться в детство, вспоминая золотые годы...",
+          "src": "/_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=3840&q=82",
+          "current": "/_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=750&q=82",
+          "set": "/_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 358,
+          "height": 478,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 1.0541037909458961,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Ах эта свадьба-свадьба... Может придумаем гостей? Или свидетели не узнают друг друга?",
+          "src": "/_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=3840&q=82",
+          "current": "/_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=750&q=82",
+          "set": "/_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 358,
+          "height": 478,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 1.0541037909458961,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Поиграть в музыку, чтобы сорвать голос )",
+          "src": "/_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=3840&q=82",
+          "current": "/_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=750&q=82",
+          "set": "/_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 358,
+          "height": 478,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 1.0541037909458961,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Гадания, девушки, предсказания...",
+          "src": "/_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Новогодняя ночь. Пожалуй время волшебства пришло!",
+          "src": "/_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Житель Рублевки",
+          "src": "/_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Еще один",
+          "src": "/_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "\"На вкус и цвет все фломастеры разные\" выбирай мероприятие под себя",
+          "src": "/_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Притворяться тещей и женихом, чтобы повеселиться на всю катушку!",
+          "src": "/_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Казачьи заводные песни",
+          "src": "/_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "ну.... И такое бывает...",
+          "src": "/_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "В ожидании жениха и невесты",
+          "src": "/_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Тишина, покой, красота.",
+          "src": "/_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Путь в ...",
+          "src": "/_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "dpr": 2,
+      "path": "/prozhivanie/cottage",
+      "photos": [
+        {
+          "alt": "VIP",
+          "src": "/cms-media/1bfb31ccf41392885a030a3976536a9acc77f11c6ea4f578634e0da6bf56008e.webp",
+          "current": "/cms-media/1bfb31ccf41392885a030a3976536a9acc77f11c6ea4f578634e0da6bf56008e.webp",
+          "set": null,
+          "sizes": null,
+          "width": 1800,
+          "height": 1198,
+          "rendered": [
+            350,
+            233
+          ],
+          "horizontalDensity": 5.142857142857143,
+          "loading": "eager",
+          "priority": "high"
+        },
+        {
+          "alt": "Сладкое место для \"парочки\"",
+          "src": "/_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Может посидим?",
+          "src": "/_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Или пиццу подогреем?",
+          "src": "/_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Вид с боку",
+          "src": "/_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "dpr": 2,
+      "path": "/meropriyatiya",
+      "photos": [
+        {
+          "alt": "",
+          "src": "/meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=3840&q=85",
+          "current": "/meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=750&q=85",
+          "set": "/meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=32&q=85 32w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=48&q=85 48w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=64&q=85 64w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=96&q=85 96w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=128&q=85 128w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=256&q=85 256w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=384&q=85 384w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=640&q=85 640w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=750&q=85 750w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=828&q=85 828w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=1080&q=85 1080w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=1200&q=85 1200w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=1920&q=85 1920w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=2048&q=85 2048w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=3840&q=85 3840w",
+          "sizes": "(max-width: 760px) calc(100vw - 3rem), 32rem",
+          "width": 328,
+          "height": 583,
+          "rendered": [
+            248,
+            441
+          ],
+          "horizontalDensity": 1.3222474174855128,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "QR-код Telegram-сообщества «Рублёвки»",
+          "src": "/meropriyatiya/media/14d80816-91c8-4d3d-a6fa-812460996a3a.png",
+          "current": "/meropriyatiya/media/14d80816-91c8-4d3d-a6fa-812460996a3a.png",
+          "set": null,
+          "sizes": null,
+          "width": 219,
+          "height": 220,
+          "rendered": [
+            200,
+            200
+          ],
+          "horizontalDensity": 1.095,
+          "loading": "auto",
+          "priority": "auto"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "dpr": 2,
+      "path": "/meropriyatiya/event/novogodnyaya-noch",
+      "photos": [
+        {
+          "alt": "Афиша мероприятия «Новогодняя ночь»",
+          "src": "/meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=3840&q=85",
+          "current": "/meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=750&q=85",
+          "set": "/meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=32&q=85 32w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=48&q=85 48w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=64&q=85 64w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=96&q=85 96w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=128&q=85 128w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=256&q=85 256w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=384&q=85 384w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=640&q=85 640w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=750&q=85 750w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=828&q=85 828w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=1080&q=85 1080w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=1200&q=85 1200w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=1920&q=85 1920w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=2048&q=85 2048w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=3840&q=85 3840w",
+          "sizes": "(max-width: 760px) calc(100vw - 3rem), 32rem",
+          "width": 328,
+          "height": 583,
+          "rendered": [
+            172,
+            306
+          ],
+          "horizontalDensity": 1.9055918663761802,
+          "loading": "eager",
+          "priority": "auto"
+        },
+        {
+          "alt": "QR-код Telegram-сообщества «Рублёвки»",
+          "src": "/meropriyatiya/media/14d80816-91c8-4d3d-a6fa-812460996a3a.png",
+          "current": "/meropriyatiya/media/14d80816-91c8-4d3d-a6fa-812460996a3a.png",
+          "set": null,
+          "sizes": null,
+          "width": 219,
+          "height": 220,
+          "rendered": [
+            200,
+            200
+          ],
+          "horizontalDensity": 1.095,
+          "loading": "auto",
+          "priority": "auto"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "dpr": 3,
+      "path": "/galereya",
+      "viewer": {
+        "src": "/cms-media/5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp",
+        "width": 1350,
+        "height": 1800
+      }
+    },
+    {
+      "width": 390,
+      "dpr": 3,
+      "path": "/galereya",
+      "photos": [
+        {
+          "alt": "фото",
+          "src": "/cms-media/2cca3d70fe24aafde9854f22ed6cbb6a700dd35246d8980c33e58111536d461b.webp",
+          "current": "/cms-media/2cca3d70fe24aafde9854f22ed6cbb6a700dd35246d8980c33e58111536d461b.webp",
+          "set": null,
+          "sizes": null,
+          "width": 1663,
+          "height": 946,
+          "rendered": [
+            390,
+            234
+          ],
+          "horizontalDensity": 4.264102564102564,
+          "loading": "eager",
+          "priority": "high"
+        },
+        {
+          "alt": "Как ты думаешь, что они там делают?)",
+          "src": "/_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=3840&q=82",
+          "current": "/_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=1080&q=82",
+          "set": "/_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 358,
+          "height": 478,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 1.0541037909458961,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Окунуться в детство, вспоминая золотые годы...",
+          "src": "/_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=3840&q=82",
+          "current": "/_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=1080&q=82",
+          "set": "/_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2Fb35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 358,
+          "height": 478,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 1.0541037909458961,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Ах эта свадьба-свадьба... Может придумаем гостей? Или свидетели не узнают друг друга?",
+          "src": "/_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=3840&q=82",
+          "current": "/_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=1080&q=82",
+          "set": "/_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2Ffafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 287,
+          "height": 382,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0.8450496871549503,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Поиграть в музыку, чтобы сорвать голос )",
+          "src": "/_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=3840&q=82",
+          "current": "/_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=1080&q=82",
+          "set": "/_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 287,
+          "height": 382,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0.8450496871549503,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Гадания, девушки, предсказания...",
+          "src": "/_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2Ff7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Новогодняя ночь. Пожалуй время волшебства пришло!",
+          "src": "/_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2Fff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Житель Рублевки",
+          "src": "/_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Еще один",
+          "src": "/_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "\"На вкус и цвет все фломастеры разные\" выбирай мероприятие под себя",
+          "src": "/_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Притворяться тещей и женихом, чтобы повеселиться на всю катушку!",
+          "src": "/_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Казачьи заводные песни",
+          "src": "/_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "ну.... И такое бывает...",
+          "src": "/_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2Fb35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "В ожидании жениха и невесты",
+          "src": "/_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2Fe180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Тишина, покой, красота.",
+          "src": "/_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Путь в ...",
+          "src": "/_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2Fde4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "dpr": 3,
+      "path": "/prozhivanie/cottage",
+      "photos": [
+        {
+          "alt": "VIP",
+          "src": "/cms-media/1bfb31ccf41392885a030a3976536a9acc77f11c6ea4f578634e0da6bf56008e.webp",
+          "current": "/cms-media/1bfb31ccf41392885a030a3976536a9acc77f11c6ea4f578634e0da6bf56008e.webp",
+          "set": null,
+          "sizes": null,
+          "width": 1800,
+          "height": 1198,
+          "rendered": [
+            350,
+            233
+          ],
+          "horizontalDensity": 5.142857142857143,
+          "loading": "eager",
+          "priority": "high"
+        },
+        {
+          "alt": "Сладкое место для \"парочки\"",
+          "src": "/_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Может посидим?",
+          "src": "/_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Или пиццу подогреем?",
+          "src": "/_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "Вид с боку",
+          "src": "/_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=3840&q=82",
+          "current": "",
+          "set": "/_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=256&q=82 256w, /_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=384&q=82 384w, /_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=640&q=82 640w, /_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=750&q=82 750w, /_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=828&q=82 828w, /_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=1080&q=82 1080w, /_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=1200&q=82 1200w, /_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=1920&q=82 1920w, /_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=2048&q=82 2048w, /_next/image?url=%2Fcms-media%2F39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp&w=3840&q=82 3840w",
+          "sizes": "(max-width: 700px) 92vw, 32vw",
+          "width": 0,
+          "height": 0,
+          "rendered": [
+            340,
+            254
+          ],
+          "horizontalDensity": 0,
+          "loading": "lazy",
+          "priority": "auto"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "dpr": 3,
+      "path": "/meropriyatiya",
+      "photos": [
+        {
+          "alt": "",
+          "src": "/meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=3840&q=85",
+          "current": "/meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=1080&q=85",
+          "set": "/meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=32&q=85 32w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=48&q=85 48w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=64&q=85 64w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=96&q=85 96w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=128&q=85 128w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=256&q=85 256w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=384&q=85 384w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=640&q=85 640w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=750&q=85 750w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=828&q=85 828w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=1080&q=85 1080w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=1200&q=85 1200w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=1920&q=85 1920w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=2048&q=85 2048w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=3840&q=85 3840w",
+          "sizes": "(max-width: 760px) calc(100vw - 3rem), 32rem",
+          "width": 228,
+          "height": 405,
+          "rendered": [
+            248,
+            441
+          ],
+          "horizontalDensity": 0.9191232048374905,
+          "loading": "lazy",
+          "priority": "auto"
+        },
+        {
+          "alt": "QR-код Telegram-сообщества «Рублёвки»",
+          "src": "/meropriyatiya/media/14d80816-91c8-4d3d-a6fa-812460996a3a.png",
+          "current": "/meropriyatiya/media/14d80816-91c8-4d3d-a6fa-812460996a3a.png",
+          "set": null,
+          "sizes": null,
+          "width": 219,
+          "height": 220,
+          "rendered": [
+            200,
+            200
+          ],
+          "horizontalDensity": 1.095,
+          "loading": "auto",
+          "priority": "auto"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "dpr": 3,
+      "path": "/meropriyatiya/event/novogodnyaya-noch",
+      "photos": [
+        {
+          "alt": "Афиша мероприятия «Новогодняя ночь»",
+          "src": "/meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=3840&q=85",
+          "current": "/meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=1080&q=85",
+          "set": "/meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=32&q=85 32w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=48&q=85 48w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=64&q=85 64w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=96&q=85 96w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=128&q=85 128w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=256&q=85 256w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=384&q=85 384w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=640&q=85 640w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=750&q=85 750w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=828&q=85 828w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=1080&q=85 1080w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=1200&q=85 1200w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=1920&q=85 1920w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=2048&q=85 2048w, /meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=3840&q=85 3840w",
+          "sizes": "(max-width: 760px) calc(100vw - 3rem), 32rem",
+          "width": 228,
+          "height": 405,
+          "rendered": [
+            172,
+            306
+          ],
+          "horizontalDensity": 1.3246187363834423,
+          "loading": "eager",
+          "priority": "auto"
+        },
+        {
+          "alt": "QR-код Telegram-сообщества «Рублёвки»",
+          "src": "/meropriyatiya/media/14d80816-91c8-4d3d-a6fa-812460996a3a.png",
+          "current": "/meropriyatiya/media/14d80816-91c8-4d3d-a6fa-812460996a3a.png",
+          "set": null,
+          "sizes": null,
+          "width": 219,
+          "height": 220,
+          "rendered": [
+            200,
+            200
+          ],
+          "horizontalDensity": 1.095,
+          "loading": "auto",
+          "priority": "auto"
+        }
+      ]
+    }
+  ]
+}

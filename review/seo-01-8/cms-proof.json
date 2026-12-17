@@ -1,0 +1,342 @@
+{
+  "before": {
+    "status": 200,
+    "title": "Двухместный номер в деревянном срубе — Рублевка",
+    "description": "Уютный номер для двоих в деревянном срубе под Волгоградом. Отдых среди дубов, фотографии номера и условия проживания.",
+    "image": "https://rublevka34.com/cms-media/c532d4a368ddc0bfbeb3972aa3830a1267b444ea69f8e5e225a2874b1354870c.webp",
+    "graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://rublevka34.com/prozhivanie/room#webpage",
+        "url": "https://rublevka34.com/prozhivanie/room",
+        "name": "Двухместный номер в срубе",
+        "description": "Иногда для счастья достаточно ненадолго оставить городскую суету позади, проснуться среди дубов и посвятить день себе и близкому человеку.\n\nВ деревянном жилом корпусе «Рублевки» расположены четыре уютных двухместных номера. В каждом есть комфортная двуспальная кровать, собственная душевая и всё необходимое для приятного загородного отдыха.\n\nНачните утро с завтрака, прогуляйтесь по территории комплекса, проведите время у бассейна или выберите одно из наших мероприятий. А вечером возвращайтесь в свой уютный номер, чтобы отдохнуть и набраться сил для новых впечатлений.\n\nНомер прекрасно подходит для романтического путешествия, небольшого семейного отдыха или спонтанных выходных на природе. При необходимости мы можем организовать дополнительное спальное место для третьего гостя.\n\nЗдесь каждый день может стать маленькой историей, которую захочется повторить.",
+        "inLanguage": "ru-RU",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://rublevka34.com/#website"
+        },
+        "about": {
+          "@type": "LodgingBusiness",
+          "@id": "https://rublevka34.com/#complex"
+        },
+        "mainEntity": {
+          "@type": "Accommodation",
+          "@id": "https://rublevka34.com/prozhivanie/room#accommodation",
+          "name": "Двухместный номер в срубе",
+          "description": "Иногда для счастья достаточно ненадолго оставить городскую суету позади, проснуться среди дубов и посвятить день себе и близкому человеку.\n\nВ деревянном жилом корпусе «Рублевки» расположены четыре уютных двухместных номера. В каждом есть комфортная двуспальная кровать, собственная душевая и всё необходимое для приятного загородного отдыха.\n\nНачните утро с завтрака, прогуляйтесь по территории комплекса, проведите время у бассейна или выберите одно из наших мероприятий. А вечером возвращайтесь в свой уютный номер, чтобы отдохнуть и набраться сил для новых впечатлений.\n\nНомер прекрасно подходит для романтического путешествия, небольшого семейного отдыха или спонтанных выходных на природе. При необходимости мы можем организовать дополнительное спальное место для третьего гостя.\n\nЗдесь каждый день может стать маленькой историей, которую захочется повторить.",
+          "url": "https://rublevka34.com/prozhivanie/room",
+          "image": [
+            "https://rublevka34.com/cms-media/c532d4a368ddc0bfbeb3972aa3830a1267b444ea69f8e5e225a2874b1354870c.webp"
+          ],
+          "containedInPlace": {
+            "@type": "LodgingBusiness",
+            "@id": "https://rublevka34.com/#complex"
+          },
+          "occupancy": {
+            "@type": "QuantitativeValue",
+            "maxValue": 3
+          },
+          "numberOfBedrooms": 1,
+          "amenityFeature": [
+            {
+              "@type": "LocationFeatureSpecification",
+              "name": "Двуспальная кровать, кондиционер, телевизор, Wi-Fi, отопление, туалет, раковина, душ, электрический чайник, холодильник, посуда, столовые приборы, место для приёма пищи и работы за ноутбуком, полотенца, постельное бельё. Завтрак и посещение бассейна включены.",
+              "value": true
+            }
+          ],
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "Стандартное размещение",
+              "value": "2 гостя"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "Максимальное размещение",
+              "value": "3 гостя"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "Взрослых",
+              "value": 2
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "Спальни",
+              "value": 1
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "Стандартные спальные места",
+              "value": 2
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "Дополнительные спальные места",
+              "value": 1
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "draftUnchanged": true,
+  "privateImage": {
+    "status": 404,
+    "cache": null,
+    "mime": null,
+    "bytes": 0,
+    "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dimensions": [
+      null,
+      null
+    ]
+  },
+  "privateVariant": {
+    "status": 404,
+    "cache": null,
+    "mime": null,
+    "bytes": 57,
+    "hash": "508dbb365b2d79b56beed20c4171b9dfd476c8f110f341da962ae9d74648e3fc",
+    "dimensions": [
+      null,
+      null
+    ]
+  },
+  "after": {
+    "status": 200,
+    "title": "Контрольная редакция SEO-01.8 — Рублевка",
+    "description": "Синтетическое описание для изолированной проверки SEO.",
+    "image": "https://rublevka34.com/cms-media/f413b51b83687693e75e576e8c52700d7633b9bfaf13f1b8b875c88cb809f9cd.webp",
+    "graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://rublevka34.com/prozhivanie/room#webpage",
+        "url": "https://rublevka34.com/prozhivanie/room",
+        "name": "Двухместный номер в срубе",
+        "description": "Иногда для счастья достаточно ненадолго оставить городскую суету позади, проснуться среди дубов и посвятить день себе и близкому человеку.\n\nВ деревянном жилом корпусе «Рублевки» расположены четыре уютных двухместных номера. В каждом есть комфортная двуспальная кровать, собственная душевая и всё необходимое для приятного загородного отдыха.\n\nНачните утро с завтрака, прогуляйтесь по территории комплекса, проведите время у бассейна или выберите одно из наших мероприятий. А вечером возвращайтесь в свой уютный номер, чтобы отдохнуть и набраться сил для новых впечатлений.\n\nНомер прекрасно подходит для романтического путешествия, небольшого семейного отдыха или спонтанных выходных на природе. При необходимости мы можем организовать дополнительное спальное место для третьего гостя.\n\nЗдесь каждый день может стать маленькой историей, которую захочется повторить.",
+        "inLanguage": "ru-RU",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://rublevka34.com/#website"
+        },
+        "about": {
+          "@type": "LodgingBusiness",
+          "@id": "https://rublevka34.com/#complex"
+        },
+        "mainEntity": {
+          "@type": "Accommodation",
+          "@id": "https://rublevka34.com/prozhivanie/room#accommodation",
+          "name": "Двухместный номер в срубе",
+          "description": "Иногда для счастья достаточно ненадолго оставить городскую суету позади, проснуться среди дубов и посвятить день себе и близкому человеку.\n\nВ деревянном жилом корпусе «Рублевки» расположены четыре уютных двухместных номера. В каждом есть комфортная двуспальная кровать, собственная душевая и всё необходимое для приятного загородного отдыха.\n\nНачните утро с завтрака, прогуляйтесь по территории комплекса, проведите время у бассейна или выберите одно из наших мероприятий. А вечером возвращайтесь в свой уютный номер, чтобы отдохнуть и набраться сил для новых впечатлений.\n\nНомер прекрасно подходит для романтического путешествия, небольшого семейного отдыха или спонтанных выходных на природе. При необходимости мы можем организовать дополнительное спальное место для третьего гостя.\n\nЗдесь каждый день может стать маленькой историей, которую захочется повторить.",
+          "url": "https://rublevka34.com/prozhivanie/room",
+          "image": [
+            "https://rublevka34.com/cms-media/f413b51b83687693e75e576e8c52700d7633b9bfaf13f1b8b875c88cb809f9cd.webp"
+          ],
+          "containedInPlace": {
+            "@type": "LodgingBusiness",
+            "@id": "https://rublevka34.com/#complex"
+          },
+          "occupancy": {
+            "@type": "QuantitativeValue",
+            "maxValue": 3
+          },
+          "numberOfBedrooms": 1,
+          "amenityFeature": [
+            {
+              "@type": "LocationFeatureSpecification",
+              "name": "Двуспальная кровать, кондиционер, телевизор, Wi-Fi, отопление, туалет, раковина, душ, электрический чайник, холодильник, посуда, столовые приборы, место для приёма пищи и работы за ноутбуком, полотенца, постельное бельё. Завтрак и посещение бассейна включены.",
+              "value": true
+            }
+          ],
+          "additionalProperty": [
+            {
+              "@type": "PropertyValue",
+              "name": "Стандартное размещение",
+              "value": "2 гостя"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "Максимальное размещение",
+              "value": "3 гостя"
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "Взрослых",
+              "value": 2
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "Спальни",
+              "value": 1
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "Стандартные спальные места",
+              "value": 2
+            },
+            {
+              "@type": "PropertyValue",
+              "name": "Дополнительные спальные места",
+              "value": 1
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "originalAfter": {
+    "status": 200,
+    "cache": null,
+    "mime": "image/webp",
+    "bytes": 2916,
+    "hash": "f413b51b83687693e75e576e8c52700d7633b9bfaf13f1b8b875c88cb809f9cd",
+    "dimensions": [
+      1254,
+      1254
+    ]
+  },
+  "first": {
+    "status": 200,
+    "cache": "MISS",
+    "mime": "image/webp",
+    "bytes": 806,
+    "hash": "203e53c35fd5ecdd9e46db7388acb58e42cca89cea041dd51c8e0f2a34289432",
+    "dimensions": [
+      640,
+      640
+    ]
+  },
+  "second": {
+    "status": 200,
+    "cache": "HIT",
+    "mime": "image/webp",
+    "bytes": 806,
+    "hash": "203e53c35fd5ecdd9e46db7388acb58e42cca89cea041dd51c8e0f2a34289432",
+    "dimensions": [
+      640,
+      640
+    ]
+  },
+  "afterRestart": {
+    "status": 200,
+    "cache": "HIT",
+    "mime": "image/webp",
+    "bytes": 806,
+    "hash": "203e53c35fd5ecdd9e46db7388acb58e42cca89cea041dd51c8e0f2a34289432",
+    "dimensions": [
+      640,
+      640
+    ]
+  },
+  "afterClear": {
+    "status": 200,
+    "cache": "MISS",
+    "mime": "image/webp",
+    "bytes": 806,
+    "hash": "203e53c35fd5ecdd9e46db7388acb58e42cca89cea041dd51c8e0f2a34289432",
+    "dimensions": [
+      640,
+      640
+    ]
+  },
+  "originalAfterClear": {
+    "status": 200,
+    "cache": null,
+    "mime": "image/webp",
+    "bytes": 2916,
+    "hash": "f413b51b83687693e75e576e8c52700d7633b9bfaf13f1b8b875c88cb809f9cd",
+    "dimensions": [
+      1254,
+      1254
+    ]
+  },
+  "restored": true,
+  "blog": {
+    "status": 200,
+    "title": "Контрольный заголовок записки SEO 01.8 — Рублевка",
+    "description": "Описание изолированной контрольной записки.",
+    "image": "https://rublevka34.com/cms-media/blog/498815e05eb163e9fbdc5e774650a77f3bb0234e9311d57491c72e67af52e58a.webp",
+    "graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-2#webpage",
+        "url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-2",
+        "name": "Контрольная записка SEO 01.8",
+        "description": "Синтетический текст для изолированной проверки.",
+        "inLanguage": "ru-RU",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://rublevka34.com/#website"
+        },
+        "about": {
+          "@type": "LodgingBusiness",
+          "@id": "https://rublevka34.com/#complex"
+        },
+        "mainEntity": {
+          "@type": "BlogPosting",
+          "@id": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-2#post",
+          "headline": "Контрольная записка SEO 01.8",
+          "description": "Синтетический текст для изолированной проверки.",
+          "inLanguage": "ru-RU",
+          "datePublished": "2026-12-17T14:44:27.549Z",
+          "dateModified": "2026-12-17T14:44:27.540Z",
+          "url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-2",
+          "publisher": {
+            "@type": "LodgingBusiness",
+            "@id": "https://rublevka34.com/#complex"
+          },
+          "isPartOf": {
+            "@id": "https://rublevka34.com/blog#blog"
+          },
+          "image": []
+        }
+      }
+    ]
+  },
+  "blogRevised": {
+    "status": 200,
+    "title": "Контрольный заголовок записки SEO 01.8 — Рублевка",
+    "description": "Описание изолированной контрольной записки.",
+    "image": "https://rublevka34.com/cms-media/blog/498815e05eb163e9fbdc5e774650a77f3bb0234e9311d57491c72e67af52e58a.webp",
+    "graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-2#webpage",
+        "url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-2",
+        "name": "Контрольная записка SEO 01.8",
+        "description": "Новое описание контрольной записки.",
+        "inLanguage": "ru-RU",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://rublevka34.com/#website"
+        },
+        "about": {
+          "@type": "LodgingBusiness",
+          "@id": "https://rublevka34.com/#complex"
+        },
+        "mainEntity": {
+          "@type": "BlogPosting",
+          "@id": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-2#post",
+          "headline": "Контрольная записка SEO 01.8",
+          "description": "Новое описание контрольной записки.",
+          "inLanguage": "ru-RU",
+          "datePublished": "2026-12-17T14:44:27.549Z",
+          "dateModified": "2026-12-17T14:44:27.834Z",
+          "url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-2",
+          "publisher": {
+            "@type": "LodgingBusiness",
+            "@id": "https://rublevka34.com/#complex"
+          },
+          "isPartOf": {
+            "@id": "https://rublevka34.com/blog#blog"
+          },
+          "image": []
+        }
+      }
+    ]
+  },
+  "initialSitemap": "<url>\n<loc>https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-2</loc>\n<lastmod>2026-12-17T14:44:27.540Z</lastmod>\n</url>",
+  "revisedSitemap": "<url>\n<loc>https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-2</loc>\n<lastmod>2026-12-17T14:44:27.834Z</lastmod>\n</url>"
+}

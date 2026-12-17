@@ -1,0 +1,34 @@
+node.exe : [WebServer] (node:7516) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+строка:1 знак:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:29008) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [config] TRUST_PROXY не включён: ограничение частоты входа и регистраций работает без учёта IP клиента.
+
+Running 14 tests using 2 workers
+
+(node:22824) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:21628) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  2 [integration] › tests\integration\payment-methods.spec.ts:25:7 › способы оплаты › номер обязателен для «телефон» и «оба», проверяется формат (17ms)
+  ok  1 [integration] › tests\integration\files-and-security.spec.ts:20:7 › загрузка файлов › фото перекодируется в WebP, QR — в PNG, имя генерирует сервер (55ms)
+  ok  3 [integration] › tests\integration\payment-methods.spec.ts:35:7 › способы оплаты › миграция: по умолчанию QR — поведение прежних установок не меняется (67ms)
+  ok  5 [integration] › tests\integration\payment-methods.spec.ts:40:7 › способы оплаты › публичная модель показывает только выбранные способы (56ms)
+  ok  6 [integration] › tests\integration\tickets.spec.ts:8:5 › билет использует снимки, защищён ключом и не добавляет регистрации при повторном чтении (71ms)
+  ok  7 [integration] › tests\integration\tickets.spec.ts:41:5 › запись прежней версии получает ключ, сохраняет пустой источник и формирует бесплатный билет (56ms)
+  ok  4 [integration] › tests\integration\files-and-security.spec.ts:30:7 › загрузка файлов › большое фото уменьшается до 2000 px (321ms)
+  ok  8 [integration] › tests\integration\files-and-security.spec.ts:38:7 › загрузка файлов › отклоняются SVG, подделка под PNG и слишком большие файлы (36ms)
+  ok  9 [integration] › tests\integration\files-and-security.spec.ts:50:7 › загрузка файлов › path traversal невозможен (6ms)
+  ok 10 [integration] › tests\integration\files-and-security.spec.ts:60:7 › загрузка файлов › замена и удаление изображений убирают только осиротевшие файлы (149ms)
+  ok 11 [integration] › tests\integration\files-and-security.spec.ts:99:7 › загрузка файлов › полное удаление мероприятия каскадно удаляет связанные записи (84ms)
+  ok 12 [integration] › tests\integration\files-and-security.spec.ts:126:7 › сессия администратора › подпись, срок жизни и подделка (3ms)
+  ok 13 [integration] › tests\integration\files-and-security.spec.ts:139:7 › сессия администратора › без явно заданного секрета админпанель не работает (3ms)
+  ok 14 [integration] › tests\integration\files-and-security.spec.ts:151:5 › деньги в копейках без float (20ms)
+
+  14 passed (5.9s)

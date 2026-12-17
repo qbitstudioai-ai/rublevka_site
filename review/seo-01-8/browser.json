@@ -1,0 +1,1004 @@
+[
+  {
+    "path": "/",
+    "width": 390,
+    "status": 200,
+    "h1": [
+      "Загородный комплекс «Рублевка»",
+      "Рублевка"
+    ],
+    "h2": [
+      "Мероприятия",
+      "Место, где вас ждут",
+      "Тишина, которую хочется сохранить",
+      "Что такое загородный комплекс «РУБЛЕВКА»?",
+      "Настройки конфиденциальности"
+    ],
+    "chars": 1664,
+    "visibleLinks": [
+      "/bronirovanie",
+      "/meropriyatiya",
+      "/prozhivanie",
+      "/besedki",
+      "/banketnye-zaly",
+      "/banya",
+      "/privacy-policy",
+      "/soglashenie-ob-obrabotke-personalnyh-dannyh"
+    ],
+    "keyboard": [
+      {
+        "tag": "A",
+        "href": "#chapter-1",
+        "text": "Там, где город замолкает"
+      },
+      {
+        "tag": "A",
+        "href": "#chapter-2",
+        "text": "Мероприятия"
+      },
+      {
+        "tag": "A",
+        "href": "#chapter-3",
+        "text": "Место, где вас ждут"
+      },
+      {
+        "tag": "A",
+        "href": "#chapter-4",
+        "text": "Тишина, которую хочется сохранить"
+      },
+      {
+        "tag": "A",
+        "href": "#chapter-5",
+        "text": "Душа Рублевки"
+      },
+      {
+        "tag": "A",
+        "href": "/bronirovanie",
+        "text": "Выбрать даты проживания"
+      },
+      {
+        "tag": "A",
+        "href": "/meropriyatiya",
+        "text": "Календарь"
+      },
+      {
+        "tag": "A",
+        "href": "/prozhivanie",
+        "text": "Домики\n→"
+      },
+      {
+        "tag": "A",
+        "href": "/besedki",
+        "text": "Беседки\n→"
+      },
+      {
+        "tag": "A",
+        "href": "/banketnye-zaly",
+        "text": "Банкетные залы\n→"
+      }
+    ],
+    "finished": false
+  },
+  {
+    "path": "/prozhivanie/cottage",
+    "width": 390,
+    "status": 200,
+    "h1": [
+      "Двухместный дом VIP"
+    ],
+    "h2": [
+      "Основные характеристики",
+      "Описание",
+      "Удобства",
+      "Ограничения",
+      "Фотогалерея",
+      "Настройки конфиденциальности"
+    ],
+    "chars": 2580,
+    "visibleLinks": [
+      "/",
+      "/bronirovanie",
+      "/prozhivanie",
+      "/cms-media/1bfb31ccf41392885a030a3976536a9acc77f11c6ea4f578634e0da6bf56008e.webp",
+      "/bronirovanie?room=cottage",
+      "/cms-media/6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp",
+      "/cms-media/6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp",
+      "/cms-media/3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp",
+      "/cms-media/39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp",
+      "/#chapter-2",
+      "/karta",
+      "/partnery",
+      "/blog",
+      "/kontakty",
+      "/admin/site/login",
+      "/privacy-policy",
+      "/soglashenie-ob-obrabotke-personalnyh-dannyh"
+    ],
+    "keyboard": [
+      {
+        "tag": "A",
+        "href": "#guest-content",
+        "text": "К содержанию"
+      },
+      {
+        "tag": "A",
+        "href": "/",
+        "text": "РУБЛЕВКА"
+      },
+      {
+        "tag": "BUTTON",
+        "href": null,
+        "text": "Меню"
+      },
+      {
+        "tag": "A",
+        "href": "/bronirovanie",
+        "text": "ВЫБРАТЬ ДАТЫ"
+      },
+      {
+        "tag": "SUMMARY",
+        "href": null,
+        "text": "Разделы комплекса"
+      },
+      {
+        "tag": "A",
+        "href": "/prozhivanie",
+        "text": "← Все варианты проживания"
+      },
+      {
+        "tag": "A",
+        "href": "/cms-media/1bfb31ccf41392885a030a3976536a9acc77f11c6ea4f578634e0da6bf56008e.webp",
+        "text": ""
+      },
+      {
+        "tag": "A",
+        "href": "/bronirovanie?room=cottage",
+        "text": "Выбрать даты"
+      },
+      {
+        "tag": "A",
+        "href": "/cms-media/6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp",
+        "text": "Сладкое место для \"парочки\"\n↗"
+      },
+      {
+        "tag": "A",
+        "href": "/cms-media/6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp",
+        "text": "Может посидим?\n↗"
+      }
+    ],
+    "finished": false
+  },
+  {
+    "path": "/meropriyatiya",
+    "width": 390,
+    "status": 200,
+    "h1": [
+      "Ближайшие мероприятия"
+    ],
+    "h2": [
+      "Новогодняя ночь",
+      "Выбирайте удобное для Вас сообщество",
+      "Настройки конфиденциальности"
+    ],
+    "chars": 1574,
+    "visibleLinks": [
+      "/",
+      "/bronirovanie",
+      "/meropriyatiya/admin",
+      "/meropriyatiya/event/novogodnyaya-noch",
+      "/prozhivanie",
+      "/karta",
+      "/kontakty",
+      "/privacy-policy",
+      "/soglashenie-ob-obrabotke-personalnyh-dannyh"
+    ],
+    "keyboard": [
+      {
+        "tag": "A",
+        "href": "/",
+        "text": "РУБЛЕВКА"
+      },
+      {
+        "tag": "BUTTON",
+        "href": null,
+        "text": "Меню"
+      },
+      {
+        "tag": "A",
+        "href": "/bronirovanie",
+        "text": "ВЫБРАТЬ ДАТЫ"
+      },
+      {
+        "tag": "SUMMARY",
+        "href": null,
+        "text": "Разделы комплекса"
+      },
+      {
+        "tag": "A",
+        "href": "/",
+        "text": ""
+      },
+      {
+        "tag": "A",
+        "href": "/meropriyatiya/admin",
+        "text": "Админпанель"
+      },
+      {
+        "tag": "A",
+        "href": "/meropriyatiya/event/novogodnyaya-noch",
+        "text": "Зарегистрироваться: Новогодняя ночь"
+      },
+      {
+        "tag": "A",
+        "href": "https://t.me/+-G2HEy3Y79M2YmYy",
+        "text": "Сообщество «Рублёвки» в\nTelegram\n↗"
+      },
+      {
+        "tag": "A",
+        "href": "https://vk.ru/rublevka34ru",
+        "text": "Сообщество «Рублёвки» в\nVK\n↗"
+      },
+      {
+        "tag": "A",
+        "href": "https://web.max.ru/join/W4hPFGLIY250awhUiexEKstMeE5aNQLnMPaHnDb8Bfg",
+        "text": "Сообщество «Рублёвки» в\nMAX\n↗"
+      }
+    ],
+    "finished": false
+  },
+  {
+    "path": "/meropriyatiya/event/prednovogodnie-prazdniki-dlya-shkolnikov",
+    "width": 390,
+    "status": 200,
+    "h1": [
+      "«Предновогодние праздники для школьников»"
+    ],
+    "h2": [
+      "Мероприятие уже прошло",
+      "Выбирайте удобное для Вас сообщество",
+      "Настройки конфиденциальности"
+    ],
+    "chars": 1281,
+    "visibleLinks": [
+      "/",
+      "/bronirovanie",
+      "/meropriyatiya",
+      "/prozhivanie",
+      "/karta",
+      "/kontakty",
+      "/privacy-policy",
+      "/soglashenie-ob-obrabotke-personalnyh-dannyh"
+    ],
+    "keyboard": [
+      {
+        "tag": "A",
+        "href": "/",
+        "text": "РУБЛЕВКА"
+      },
+      {
+        "tag": "BUTTON",
+        "href": null,
+        "text": "Меню"
+      },
+      {
+        "tag": "A",
+        "href": "/bronirovanie",
+        "text": "ВЫБРАТЬ ДАТЫ"
+      },
+      {
+        "tag": "SUMMARY",
+        "href": null,
+        "text": "Разделы комплекса"
+      },
+      {
+        "tag": "A",
+        "href": "/meropriyatiya",
+        "text": "←\nНазад к списку мероприятий"
+      },
+      {
+        "tag": "BUTTON",
+        "href": null,
+        "text": "Подробнее о мероприятии"
+      },
+      {
+        "tag": "A",
+        "href": "/meropriyatiya",
+        "text": "Ближайшие мероприятия"
+      },
+      {
+        "tag": "A",
+        "href": "https://t.me/+-G2HEy3Y79M2YmYy",
+        "text": "Сообщество «Рублёвки» в\nTelegram\n↗"
+      },
+      {
+        "tag": "A",
+        "href": "https://vk.ru/rublevka34ru",
+        "text": "Сообщество «Рублёвки» в\nVK\n↗"
+      },
+      {
+        "tag": "A",
+        "href": "https://web.max.ru/join/W4hPFGLIY250awhUiexEKstMeE5aNQLnMPaHnDb8Bfg",
+        "text": "Сообщество «Рублёвки» в\nMAX\n↗"
+      }
+    ],
+    "finished": true
+  },
+  {
+    "path": "/pravila",
+    "width": 390,
+    "status": 200,
+    "h1": [
+      "Правила посещения и проживания"
+    ],
+    "h2": [
+      "Правила посещения",
+      "Правила проживания",
+      "Настройки конфиденциальности"
+    ],
+    "chars": 911,
+    "visibleLinks": [
+      "/",
+      "/bronirovanie",
+      "/kontakty",
+      "/#chapter-2",
+      "/prozhivanie",
+      "/karta",
+      "/partnery",
+      "/blog",
+      "/admin/site/login",
+      "/privacy-policy",
+      "/soglashenie-ob-obrabotke-personalnyh-dannyh"
+    ],
+    "keyboard": [
+      {
+        "tag": "A",
+        "href": "#guest-content",
+        "text": "К содержанию"
+      },
+      {
+        "tag": "A",
+        "href": "/",
+        "text": "РУБЛЕВКА"
+      },
+      {
+        "tag": "BUTTON",
+        "href": null,
+        "text": "Меню"
+      },
+      {
+        "tag": "A",
+        "href": "/bronirovanie",
+        "text": "ВЫБРАТЬ ДАТЫ"
+      },
+      {
+        "tag": "SUMMARY",
+        "href": null,
+        "text": "Разделы комплекса"
+      },
+      {
+        "tag": "A",
+        "href": "/kontakty",
+        "text": "← К контактам"
+      },
+      {
+        "tag": "SUMMARY",
+        "href": null,
+        "text": "Правила посещения"
+      },
+      {
+        "tag": "SUMMARY",
+        "href": null,
+        "text": "Правила проживания"
+      },
+      {
+        "tag": "A",
+        "href": "/",
+        "text": "Рублевка"
+      },
+      {
+        "tag": "A",
+        "href": "/#chapter-2",
+        "text": "← К книге"
+      }
+    ],
+    "finished": false
+  },
+  {
+    "path": "/privacy-policy",
+    "width": 390,
+    "status": 200,
+    "h1": [
+      "Политика конфиденциальности"
+    ],
+    "h2": [
+      "1. Общие положения",
+      "2. Основные понятия, используемые в Политике",
+      "3. Основные права и обязанности Оператора",
+      "4. Основные права и обязанности субъектов персональных данных",
+      "5. Принципы обработки персональных данных",
+      "6. Цели обработки персональных данных",
+      "7. Условия обработки персональных данных",
+      "8. Порядок сбора, хранения, передачи и других видов обработки персональных данных",
+      "9. Перечень действий, производимых Оператором с полученными персональными данными",
+      "10. Трансграничная передача персональных данных",
+      "11. Конфиденциальность персональных данных",
+      "12. Заключительные положения",
+      "Настройки конфиденциальности"
+    ],
+    "chars": 18234,
+    "visibleLinks": [
+      "/",
+      "/bronirovanie",
+      "/#chapter-2",
+      "/prozhivanie",
+      "/karta",
+      "/partnery",
+      "/blog",
+      "/kontakty",
+      "/admin/site/login",
+      "/privacy-policy",
+      "/soglashenie-ob-obrabotke-personalnyh-dannyh"
+    ],
+    "keyboard": [
+      {
+        "tag": "A",
+        "href": "#legal-content",
+        "text": "К содержанию"
+      },
+      {
+        "tag": "A",
+        "href": "/",
+        "text": "РУБЛЕВКА"
+      },
+      {
+        "tag": "BUTTON",
+        "href": null,
+        "text": "Меню"
+      },
+      {
+        "tag": "A",
+        "href": "/bronirovanie",
+        "text": "ВЫБРАТЬ ДАТЫ"
+      },
+      {
+        "tag": "SUMMARY",
+        "href": null,
+        "text": "Разделы комплекса"
+      },
+      {
+        "tag": "A",
+        "href": "/",
+        "text": "Рублевка"
+      },
+      {
+        "tag": "A",
+        "href": "/#chapter-2",
+        "text": "← К книге"
+      },
+      {
+        "tag": "A",
+        "href": "/prozhivanie",
+        "text": "Проживание"
+      },
+      {
+        "tag": "A",
+        "href": "/karta",
+        "text": "Карта комплекса"
+      },
+      {
+        "tag": "A",
+        "href": "/bronirovanie",
+        "text": "Выбрать даты"
+      }
+    ],
+    "finished": false
+  },
+  {
+    "path": "/",
+    "width": 1440,
+    "status": 200,
+    "h1": [
+      "Загородный комплекс «Рублевка»",
+      "Рублевка"
+    ],
+    "h2": [
+      "Рублевка",
+      "Мероприятия",
+      "Место, где вас ждут",
+      "Тишина, которую хочется сохранить",
+      "Что такое загородный комплекс «РУБЛЕВКА»?",
+      "Настройки конфиденциальности"
+    ],
+    "chars": 1886,
+    "visibleLinks": [
+      "/bronirovanie",
+      "/meropriyatiya",
+      "/prozhivanie",
+      "/besedki",
+      "/banketnye-zaly",
+      "/banya",
+      "/privacy-policy",
+      "/soglashenie-ob-obrabotke-personalnyh-dannyh"
+    ],
+    "keyboard": [
+      {
+        "tag": "BUTTON",
+        "href": null,
+        "text": "◆Окунуться в волшебство загородного отдыха◆"
+      },
+      {
+        "tag": "A",
+        "href": "#chapter-1",
+        "text": "Там, где город замолкает"
+      },
+      {
+        "tag": "A",
+        "href": "#chapter-2",
+        "text": "Мероприятия"
+      },
+      {
+        "tag": "A",
+        "href": "#chapter-3",
+        "text": "Место, где вас ждут"
+      },
+      {
+        "tag": "A",
+        "href": "#chapter-4",
+        "text": "Тишина, которую хочется сохранить"
+      },
+      {
+        "tag": "A",
+        "href": "#chapter-5",
+        "text": "Душа Рублевки"
+      },
+      {
+        "tag": "A",
+        "href": "/bronirovanie",
+        "text": "Выбрать даты проживания"
+      },
+      {
+        "tag": "A",
+        "href": "/meropriyatiya",
+        "text": "Календарь"
+      },
+      {
+        "tag": "A",
+        "href": "/prozhivanie",
+        "text": "Домики→"
+      },
+      {
+        "tag": "A",
+        "href": "/besedki",
+        "text": "Беседки→"
+      }
+    ],
+    "finished": false
+  },
+  {
+    "path": "/prozhivanie/cottage",
+    "width": 1440,
+    "status": 200,
+    "h1": [
+      "Двухместный дом VIP"
+    ],
+    "h2": [
+      "Основные характеристики",
+      "Описание",
+      "Удобства",
+      "Ограничения",
+      "Фотогалерея",
+      "Настройки конфиденциальности"
+    ],
+    "chars": 2668,
+    "visibleLinks": [
+      "/",
+      "/prozhivanie",
+      "/meropriyatiya",
+      "/galereya",
+      "/blog",
+      "/partnery",
+      "/kontakty",
+      "/bronirovanie",
+      "/cms-media/1bfb31ccf41392885a030a3976536a9acc77f11c6ea4f578634e0da6bf56008e.webp",
+      "/bronirovanie?room=cottage",
+      "/cms-media/6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp",
+      "/cms-media/6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp",
+      "/cms-media/3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp",
+      "/cms-media/39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp",
+      "/#chapter-2",
+      "/karta",
+      "/admin/site/login",
+      "/privacy-policy",
+      "/soglashenie-ob-obrabotke-personalnyh-dannyh"
+    ],
+    "keyboard": [
+      {
+        "tag": "A",
+        "href": "#guest-content",
+        "text": "К содержанию"
+      },
+      {
+        "tag": "A",
+        "href": "/",
+        "text": "РУБЛЕВКА"
+      },
+      {
+        "tag": "A",
+        "href": "/prozhivanie",
+        "text": "Проживание"
+      },
+      {
+        "tag": "BUTTON",
+        "href": null,
+        "text": "Инфраструктура комплекса"
+      },
+      {
+        "tag": "A",
+        "href": "/meropriyatiya",
+        "text": "Мероприятия"
+      },
+      {
+        "tag": "A",
+        "href": "/galereya",
+        "text": "Галерея"
+      },
+      {
+        "tag": "A",
+        "href": "/blog",
+        "text": "Блог Рублевки"
+      },
+      {
+        "tag": "A",
+        "href": "/partnery",
+        "text": "Партнёры"
+      },
+      {
+        "tag": "A",
+        "href": "/kontakty",
+        "text": "Контакты"
+      },
+      {
+        "tag": "A",
+        "href": "/bronirovanie",
+        "text": "ВЫБРАТЬ ДАТЫ"
+      }
+    ],
+    "finished": false
+  },
+  {
+    "path": "/meropriyatiya",
+    "width": 1440,
+    "status": 200,
+    "h1": [
+      "Ближайшие мероприятия"
+    ],
+    "h2": [
+      "Новогодняя ночь",
+      "Выбирайте удобное для Вас сообщество",
+      "Настройки конфиденциальности"
+    ],
+    "chars": 1662,
+    "visibleLinks": [
+      "/",
+      "/prozhivanie",
+      "/meropriyatiya",
+      "/galereya",
+      "/blog",
+      "/partnery",
+      "/kontakty",
+      "/bronirovanie",
+      "/meropriyatiya/admin",
+      "/meropriyatiya/event/novogodnyaya-noch",
+      "/karta",
+      "/privacy-policy",
+      "/soglashenie-ob-obrabotke-personalnyh-dannyh"
+    ],
+    "keyboard": [
+      {
+        "tag": "A",
+        "href": "/",
+        "text": "РУБЛЕВКА"
+      },
+      {
+        "tag": "A",
+        "href": "/prozhivanie",
+        "text": "Проживание"
+      },
+      {
+        "tag": "BUTTON",
+        "href": null,
+        "text": "Инфраструктура комплекса"
+      },
+      {
+        "tag": "A",
+        "href": "/meropriyatiya",
+        "text": "Мероприятия"
+      },
+      {
+        "tag": "A",
+        "href": "/galereya",
+        "text": "Галерея"
+      },
+      {
+        "tag": "A",
+        "href": "/blog",
+        "text": "Блог Рублевки"
+      },
+      {
+        "tag": "A",
+        "href": "/partnery",
+        "text": "Партнёры"
+      },
+      {
+        "tag": "A",
+        "href": "/kontakty",
+        "text": "Контакты"
+      },
+      {
+        "tag": "A",
+        "href": "/bronirovanie",
+        "text": "ВЫБРАТЬ ДАТЫ"
+      },
+      {
+        "tag": "SUMMARY",
+        "href": null,
+        "text": "Разделы комплекса"
+      }
+    ],
+    "finished": false
+  },
+  {
+    "path": "/meropriyatiya/event/prednovogodnie-prazdniki-dlya-shkolnikov",
+    "width": 1440,
+    "status": 200,
+    "h1": [
+      "«Предновогодние праздники для школьников»"
+    ],
+    "h2": [
+      "Мероприятие уже прошло",
+      "Выбирайте удобное для Вас сообщество",
+      "Настройки конфиденциальности"
+    ],
+    "chars": 1369,
+    "visibleLinks": [
+      "/",
+      "/prozhivanie",
+      "/meropriyatiya",
+      "/galereya",
+      "/blog",
+      "/partnery",
+      "/kontakty",
+      "/bronirovanie",
+      "/karta",
+      "/privacy-policy",
+      "/soglashenie-ob-obrabotke-personalnyh-dannyh"
+    ],
+    "keyboard": [
+      {
+        "tag": "A",
+        "href": "/",
+        "text": "РУБЛЕВКА"
+      },
+      {
+        "tag": "A",
+        "href": "/prozhivanie",
+        "text": "Проживание"
+      },
+      {
+        "tag": "BUTTON",
+        "href": null,
+        "text": "Инфраструктура комплекса"
+      },
+      {
+        "tag": "A",
+        "href": "/meropriyatiya",
+        "text": "Мероприятия"
+      },
+      {
+        "tag": "A",
+        "href": "/galereya",
+        "text": "Галерея"
+      },
+      {
+        "tag": "A",
+        "href": "/blog",
+        "text": "Блог Рублевки"
+      },
+      {
+        "tag": "A",
+        "href": "/partnery",
+        "text": "Партнёры"
+      },
+      {
+        "tag": "A",
+        "href": "/kontakty",
+        "text": "Контакты"
+      },
+      {
+        "tag": "A",
+        "href": "/bronirovanie",
+        "text": "ВЫБРАТЬ ДАТЫ"
+      },
+      {
+        "tag": "SUMMARY",
+        "href": null,
+        "text": "Разделы комплекса"
+      }
+    ],
+    "finished": true
+  },
+  {
+    "path": "/pravila",
+    "width": 1440,
+    "status": 200,
+    "h1": [
+      "Правила посещения и проживания"
+    ],
+    "h2": [
+      "Правила посещения",
+      "Правила проживания",
+      "Настройки конфиденциальности"
+    ],
+    "chars": 999,
+    "visibleLinks": [
+      "/",
+      "/prozhivanie",
+      "/meropriyatiya",
+      "/galereya",
+      "/blog",
+      "/partnery",
+      "/kontakty",
+      "/bronirovanie",
+      "/#chapter-2",
+      "/karta",
+      "/admin/site/login",
+      "/privacy-policy",
+      "/soglashenie-ob-obrabotke-personalnyh-dannyh"
+    ],
+    "keyboard": [
+      {
+        "tag": "A",
+        "href": "#guest-content",
+        "text": "К содержанию"
+      },
+      {
+        "tag": "A",
+        "href": "/",
+        "text": "РУБЛЕВКА"
+      },
+      {
+        "tag": "A",
+        "href": "/prozhivanie",
+        "text": "Проживание"
+      },
+      {
+        "tag": "BUTTON",
+        "href": null,
+        "text": "Инфраструктура комплекса"
+      },
+      {
+        "tag": "A",
+        "href": "/meropriyatiya",
+        "text": "Мероприятия"
+      },
+      {
+        "tag": "A",
+        "href": "/galereya",
+        "text": "Галерея"
+      },
+      {
+        "tag": "A",
+        "href": "/blog",
+        "text": "Блог Рублевки"
+      },
+      {
+        "tag": "A",
+        "href": "/partnery",
+        "text": "Партнёры"
+      },
+      {
+        "tag": "A",
+        "href": "/kontakty",
+        "text": "Контакты"
+      },
+      {
+        "tag": "A",
+        "href": "/bronirovanie",
+        "text": "ВЫБРАТЬ ДАТЫ"
+      }
+    ],
+    "finished": false
+  },
+  {
+    "path": "/privacy-policy",
+    "width": 1440,
+    "status": 200,
+    "h1": [
+      "Политика конфиденциальности"
+    ],
+    "h2": [
+      "1. Общие положения",
+      "2. Основные понятия, используемые в Политике",
+      "3. Основные права и обязанности Оператора",
+      "4. Основные права и обязанности субъектов персональных данных",
+      "5. Принципы обработки персональных данных",
+      "6. Цели обработки персональных данных",
+      "7. Условия обработки персональных данных",
+      "8. Порядок сбора, хранения, передачи и других видов обработки персональных данных",
+      "9. Перечень действий, производимых Оператором с полученными персональными данными",
+      "10. Трансграничная передача персональных данных",
+      "11. Конфиденциальность персональных данных",
+      "12. Заключительные положения",
+      "Настройки конфиденциальности"
+    ],
+    "chars": 18322,
+    "visibleLinks": [
+      "/",
+      "/prozhivanie",
+      "/meropriyatiya",
+      "/galereya",
+      "/blog",
+      "/partnery",
+      "/kontakty",
+      "/bronirovanie",
+      "/#chapter-2",
+      "/karta",
+      "/admin/site/login",
+      "/privacy-policy",
+      "/soglashenie-ob-obrabotke-personalnyh-dannyh"
+    ],
+    "keyboard": [
+      {
+        "tag": "A",
+        "href": "#legal-content",
+        "text": "К содержанию"
+      },
+      {
+        "tag": "A",
+        "href": "/",
+        "text": "РУБЛЕВКА"
+      },
+      {
+        "tag": "A",
+        "href": "/prozhivanie",
+        "text": "Проживание"
+      },
+      {
+        "tag": "BUTTON",
+        "href": null,
+        "text": "Инфраструктура комплекса"
+      },
+      {
+        "tag": "A",
+        "href": "/meropriyatiya",
+        "text": "Мероприятия"
+      },
+      {
+        "tag": "A",
+        "href": "/galereya",
+        "text": "Галерея"
+      },
+      {
+        "tag": "A",
+        "href": "/blog",
+        "text": "Блог Рублевки"
+      },
+      {
+        "tag": "A",
+        "href": "/partnery",
+        "text": "Партнёры"
+      },
+      {
+        "tag": "A",
+        "href": "/kontakty",
+        "text": "Контакты"
+      },
+      {
+        "tag": "A",
+        "href": "/bronirovanie",
+        "text": "ВЫБРАТЬ ДАТЫ"
+      }
+    ],
+    "finished": false
+  }
+]

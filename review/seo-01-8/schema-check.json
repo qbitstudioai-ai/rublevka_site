@@ -1,0 +1,628 @@
+{
+  "dictionary": "https://schema.org/version/latest/schemaorg-current-https.jsonld",
+  "types": {
+    "LodgingBusiness": [
+      "/",
+      "/prozhivanie",
+      "/besedki",
+      "/banketnye-zaly",
+      "/banya",
+      "/uslugi",
+      "/galereya",
+      "/kontakty",
+      "/prozhivanie/room",
+      "/prozhivanie/cottage",
+      "/prozhivanie/bedrooms",
+      "/prozhivanie/family",
+      "/prozhivanie/modular",
+      "/prozhivanie/dom-banya",
+      "/banketnye-zaly/large-hall",
+      "/banketnye-zaly/small-hall",
+      "/banya/steam-room",
+      "/banya/house-and-yard",
+      "/karta",
+      "/partnery",
+      "/blog",
+      "/pravila",
+      "/meropriyatiya",
+      "/meropriyatiya/event/festival-bannogo-iskusstva",
+      "/meropriyatiya/event/lipovaya-svadba-v-stile-90-kh",
+      "/meropriyatiya/event/muzykalnoe-loto",
+      "/meropriyatiya/event/novogodnyaya-noch",
+      "синтетическая записка",
+      "сценарий исправления школьного мероприятия"
+    ],
+    "PostalAddress": [
+      "/",
+      "/kontakty",
+      "/meropriyatiya/event/festival-bannogo-iskusstva",
+      "/meropriyatiya/event/lipovaya-svadba-v-stile-90-kh",
+      "/meropriyatiya/event/muzykalnoe-loto",
+      "/meropriyatiya/event/novogodnyaya-noch",
+      "сценарий исправления школьного мероприятия"
+    ],
+    "GeoCoordinates": [
+      "/",
+      "/kontakty"
+    ],
+    "WebSite": [
+      "/",
+      "/prozhivanie",
+      "/besedki",
+      "/banketnye-zaly",
+      "/banya",
+      "/uslugi",
+      "/galereya",
+      "/kontakty",
+      "/prozhivanie/room",
+      "/prozhivanie/cottage",
+      "/prozhivanie/bedrooms",
+      "/prozhivanie/family",
+      "/prozhivanie/modular",
+      "/prozhivanie/dom-banya",
+      "/banketnye-zaly/large-hall",
+      "/banketnye-zaly/small-hall",
+      "/banya/steam-room",
+      "/banya/house-and-yard",
+      "/karta",
+      "/partnery",
+      "/blog",
+      "/pravila",
+      "/meropriyatiya",
+      "/meropriyatiya/event/festival-bannogo-iskusstva",
+      "/meropriyatiya/event/lipovaya-svadba-v-stile-90-kh",
+      "/meropriyatiya/event/muzykalnoe-loto",
+      "/meropriyatiya/event/novogodnyaya-noch",
+      "синтетическая записка",
+      "сценарий исправления школьного мероприятия"
+    ],
+    "WebPage": [
+      "/",
+      "/prozhivanie/room",
+      "/prozhivanie/cottage",
+      "/prozhivanie/bedrooms",
+      "/prozhivanie/family",
+      "/prozhivanie/modular",
+      "/prozhivanie/dom-banya",
+      "/banketnye-zaly/large-hall",
+      "/banketnye-zaly/small-hall",
+      "/banya/steam-room",
+      "/banya/house-and-yard",
+      "/karta",
+      "/pravila",
+      "/meropriyatiya/event/festival-bannogo-iskusstva",
+      "/meropriyatiya/event/lipovaya-svadba-v-stile-90-kh",
+      "/meropriyatiya/event/muzykalnoe-loto",
+      "/meropriyatiya/event/novogodnyaya-noch",
+      "синтетическая записка",
+      "сценарий исправления школьного мероприятия"
+    ],
+    "CollectionPage": [
+      "/prozhivanie",
+      "/besedki",
+      "/banketnye-zaly",
+      "/banya",
+      "/uslugi",
+      "/partnery",
+      "/blog",
+      "/meropriyatiya"
+    ],
+    "ImageGallery": [
+      "/galereya"
+    ],
+    "ContactPage": [
+      "/kontakty"
+    ],
+    "Accommodation": [
+      "/prozhivanie/room",
+      "/prozhivanie/cottage",
+      "/prozhivanie/bedrooms",
+      "/prozhivanie/family",
+      "/prozhivanie/modular",
+      "/prozhivanie/dom-banya"
+    ],
+    "QuantitativeValue": [
+      "/prozhivanie/room",
+      "/prozhivanie/cottage",
+      "/prozhivanie/bedrooms",
+      "/prozhivanie/family",
+      "/prozhivanie/modular",
+      "/prozhivanie/dom-banya"
+    ],
+    "LocationFeatureSpecification": [
+      "/prozhivanie/room",
+      "/prozhivanie/cottage",
+      "/prozhivanie/bedrooms",
+      "/prozhivanie/family",
+      "/prozhivanie/modular",
+      "/prozhivanie/dom-banya"
+    ],
+    "PropertyValue": [
+      "/prozhivanie/room",
+      "/prozhivanie/cottage",
+      "/prozhivanie/bedrooms",
+      "/prozhivanie/family",
+      "/prozhivanie/modular",
+      "/prozhivanie/dom-banya"
+    ],
+    "EventVenue": [
+      "/banketnye-zaly/large-hall",
+      "/banketnye-zaly/small-hall"
+    ],
+    "Place": [
+      "/banya/steam-room",
+      "/banya/house-and-yard"
+    ],
+    "Map": [
+      "/karta"
+    ],
+    "Blog": [
+      "/blog"
+    ],
+    "Event": [
+      "/meropriyatiya/event/festival-bannogo-iskusstva",
+      "/meropriyatiya/event/lipovaya-svadba-v-stile-90-kh",
+      "/meropriyatiya/event/muzykalnoe-loto",
+      "/meropriyatiya/event/novogodnyaya-noch",
+      "сценарий исправления школьного мероприятия"
+    ],
+    "BlogPosting": [
+      "синтетическая записка"
+    ]
+  },
+  "errors": [],
+  "disagreements": [],
+  "imageChecks": [
+    {
+      "url": "https://rublevka34.com/art/seasons/winter/blog-banner.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/03c94cef925bded5aa495ed21c1e354bed73fe715d2ec3412414da347ffe2271.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/0bd36d01bb193a868f5a7c7ba21072b69cb81496bc3b89829cb1cd9787e32afe.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/136e242309cb46f9e9ddbaf430eae851b8600557ee3f49c3c1d8a815d481b931.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/19ceb6aa0c8ba9b078c6d6fd563d7477c509c5c29fa6a8d947bc79880d2a7772.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/1bfb31ccf41392885a030a3976536a9acc77f11c6ea4f578634e0da6bf56008e.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/212cb5f80480cc7a9460d3d29d0e18b0f9f7b4031493d7bce17fe65a59912c0b.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/2485acce0c49863e0ded71afcc4282f0c63f4e138f8e0b98d5f52acec295500c.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/2cca3d70fe24aafde9854f22ed6cbb6a700dd35246d8980c33e58111536d461b.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/2d3b5ed5f1f67a9f1d6c759fc83ab1ccf3cb5a9d6f3503afe3159ec019e1bc06.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/2e02cdd8b5f1ed8c5fc3bedc4b867579a1e31786a973ab9ee848247800267950.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/2edbc6ba710aaf5a0250f5ef279000dddf3296e45c0d666049753a4dfc141303.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/2f1942c9b5be9e45328a915ae5487bb829b3274a2ea07dd2270cddacdf842798.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/327010fc20fe78025755dbdbc2890c7bafc61d8b09677f6090cb26c165d69790.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/39562b6ba1c43f8e5c57b30ff5f2e2e331a804e753445e5fc4666c896db6ab44.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/3a1a0f21c12e86849c4ba513a14001d6c57bec232e2a66bcef5f0aa86afb2490.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/3b0732b5f3e5aac3df52e31b222911234dbecc4f84d903f4a5264eadb338295f.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/3c876f6045ba170575fb1956a0db0ae23b7879b8014545265bd93677c908560c.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/41c368a9ad9d842b6459ed17c0cfd335f98aeb943a71f5cea41e3bddc31bdfba.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/4886c1fdebd2fd6c029570bb1d093fc27a8c5d7d8ca60c07a01b77c85be885b2.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/497d804031dd9eb43b882f1976c310b1575509075cbcd412ed0d73cac94aaab8.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/4bd3314267184cf77bc480eafe8f060f5d3bb6aeddabd13bc94aed03697d9245.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/4d853deea47c43d5265aeadfdafa6844a2df6d34b5fb07346d2ccca04412760b.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/5a58ed10005153fe4ecfcd8612df9df07e89980634d3ac82ecbc01ab8f92e53c.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/5b2ef69385b9785f8773769eccdcd9d55249d0a9736dfa9d853dac45aceca4dd.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/62f0ed7992f52484c93ac4bef3eac15477286359b0c20973dcc80ce6c3cbc8c9.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/6560a8221f2f0fa938eed4c4d863094fea8b9658f89a8f2f3d94ad69798362a4.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/6991f6221c7afd1d832b369e9a6b483bd723efdae59998049dd7b1636b1ae1c5.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/6a175a0c34e69e4b334dfdb8aa428bc8191b6eb43b484c522a510aed327cd6a3.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/6c70ba838791f9d4256f9ea077c0d005a83e7e6a6faaf2743a1cb1cffd0f7754.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/79c2dceec7660fa7a4d97638aabd2cefbcf5d7dc31669bd44ed1572efcb278c8.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/7bdd770650c276ff0908b137d3a7218772427240edf38ec8e4aca19ebc2218a0.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/7cf65c61837739bf642ecabd60103dce63365dcd2492310f8f6bd3368d0abb36.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/818773aaf31311936161d91bdcce89fde0a3ba28697a6c60e5fcfeeb921d3f83.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/827541d8bd4f7ffe44f1d3c470c1bd7e2412b5a83876dbd92fb8f1e7229a7776.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/8fd6e286994fe81105a1f99609fcbd992e57fc4bb00308dadce3a33b429c77f2.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/90d7495353343901eda76305213a99a9f9920132929cc370dd322fb303c8cbb6.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/923e54127c84f5927d1e60f2a4acfe9464d3d0ca016ca1289e083c19ea0dda8f.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/92e6ec230347fa81f718f176d899068dbe1ba7987b893979cc5a10b1bfeebd42.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/a19327eeb6cb321e480a907e56af541f159aca19df90d9202c12db91c5824a13.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/a8e923325e967b054065da7f67b0afcc5ec8efecf16d7434b713951016c210cd.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/ad2090b9139a5f743fe4e27c8a6862642f4442c75b9b1a261bc013113ac26154.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/b1979276a5e517682082093def6172f634e815c04f5afa15a5faae77c1e8c4dd.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/b35a7381df4cae22d181aab6e27ecc80c5cc6686bbfb5c1935c99d521ef34fdf.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/b35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/bc38ee9df1800bd8b54948eeba9e3678f63d92c8d99deb5d50efd98986db7300.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/bcd407588921d20112d9a975911638af961d4ca73f4a909f64da2137b28d7e68.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/be16fc37d65c9399232cd19968aee6567fed514d2a2008009b4874fa29b20910.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/c532d4a368ddc0bfbeb3972aa3830a1267b444ea69f8e5e225a2874b1354870c.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/d13b289e4a67823b613807cf6713716f864ca6188549cd6deb7c21dfd82f6f83.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/d555d96812539ba1fb5e5225ff7dd1f0a9dc2cfa09d3d1df1ab0c9016896460f.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/de4d9ac26b033163539e057a29706221069750a15ff0b28eed247751e5c63485.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/e180c74776c286a58d07fc7d462c03b8ab19fc184b2a7a49812a330f7fcd2fc3.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/e3489b91debdec72626496417374b43f20a4a8fef281300277ead5f7f85544b4.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/e550e1f33490e58bb522d31519436b834fb64c083c9466a496c1e559eab4649e.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/ee46c1898c4f913a1ffcaaca2c8c731e1e7df5f0f7d75018221c25dd9563798d.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/f362c820c84022bc640f1f9fd0d6bbd29d89343d21e925c4455910a64f8985fb.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/f7f883d17d23fbef6c35b43f04e7d0391d61f4437c67b891f37c238ccc20aee7.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/f9671a9ba6109390a4eb8c16baa8526db9d00d54647ec5b80e6551b4e2183392.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/fafa0c99b37e4f1ba31d7605bc805f0ba72168175eeb4d53485f21bb332a213a.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/fb517768618842bac2e40393310f63b601a7f6972b89c35ec373806249c54ea9.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/fe3e3b408200a41fb3fea3b31bdfee649d64c89cb77ea2cee77653b97ce3b174.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/cms-media/ff629206137fc9f953496485e6a64d2faa1ca746b05dfd0d58ede77bbe0b9105.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/images/rublevka/bedrooms.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/images/rublevka/woodland-path.jpg",
+      "status": 200,
+      "mime": "image/jpeg"
+    },
+    {
+      "url": "https://rublevka34.com/meropriyatiya/brand/rublevka-logo.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/meropriyatiya/catalog/1d4aae3b-f4da-4c4f-b03d-84605439108e.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/meropriyatiya/catalog/203b715d-3780-4b50-83e4-6a0b736e7e6b.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/meropriyatiya/catalog/74eeb30a-9d19-4632-9a98-f9b135a45adc.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/meropriyatiya/catalog/782e9147-4c66-48b2-a8fd-c88248b19b2d.webp",
+      "status": 200,
+      "mime": "image/webp"
+    },
+    {
+      "url": "https://rublevka34.com/meropriyatiya/catalog/9328831e-7241-4c94-9bd1-7ec0ffd8065a.webp",
+      "status": 200,
+      "mime": "image/webp"
+    }
+  ],
+  "blogBefore": [
+    {
+      "@type": "WebPage",
+      "@id": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-2#webpage",
+      "url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-2",
+      "name": "Контрольная записка SEO 01.8",
+      "description": "Синтетический текст для изолированной проверки.",
+      "inLanguage": "ru-RU",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://rublevka34.com/#website"
+      },
+      "about": {
+        "@type": "LodgingBusiness",
+        "@id": "https://rublevka34.com/#complex"
+      },
+      "mainEntity": {
+        "@type": "BlogPosting",
+        "@id": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-2#post",
+        "headline": "Контрольная записка SEO 01.8",
+        "description": "Синтетический текст для изолированной проверки.",
+        "inLanguage": "ru-RU",
+        "datePublished": "2026-12-17T14:44:27.549Z",
+        "dateModified": "2026-12-17T14:44:27.540Z",
+        "url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-2",
+        "publisher": {
+          "@type": "LodgingBusiness",
+          "@id": "https://rublevka34.com/#complex"
+        },
+        "isPartOf": {
+          "@id": "https://rublevka34.com/blog#blog"
+        },
+        "image": []
+      }
+    }
+  ],
+  "blogRevised": [
+    {
+      "@type": "WebPage",
+      "@id": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-2#webpage",
+      "url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-2",
+      "name": "Контрольная записка SEO 01.8",
+      "description": "Новое описание контрольной записки.",
+      "inLanguage": "ru-RU",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://rublevka34.com/#website"
+      },
+      "about": {
+        "@type": "LodgingBusiness",
+        "@id": "https://rublevka34.com/#complex"
+      },
+      "mainEntity": {
+        "@type": "BlogPosting",
+        "@id": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-2#post",
+        "headline": "Контрольная записка SEO 01.8",
+        "description": "Новое описание контрольной записки.",
+        "inLanguage": "ru-RU",
+        "datePublished": "2026-12-17T14:44:27.549Z",
+        "dateModified": "2026-12-17T14:44:27.834Z",
+        "url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-2",
+        "publisher": {
+          "@type": "LodgingBusiness",
+          "@id": "https://rublevka34.com/#complex"
+        },
+        "isPartOf": {
+          "@id": "https://rublevka34.com/blog#blog"
+        },
+        "image": []
+      }
+    }
+  ],
+  "external": {
+    "url": "https://validator.schema.org/",
+    "status": "Доступ ограничен экраном проверки трафика. Итоговые фрагменты не отправлены.",
+    "typesUnverified": [
+      "LodgingBusiness",
+      "PostalAddress",
+      "GeoCoordinates",
+      "WebSite",
+      "WebPage",
+      "CollectionPage",
+      "ImageGallery",
+      "ContactPage",
+      "Accommodation",
+      "QuantitativeValue",
+      "LocationFeatureSpecification",
+      "PropertyValue",
+      "EventVenue",
+      "Place",
+      "Map",
+      "Blog",
+      "Event",
+      "BlogPosting"
+    ]
+  }
+}

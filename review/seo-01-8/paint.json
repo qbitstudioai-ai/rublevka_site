@@ -1,0 +1,210 @@
+[
+  {
+    "path": "/",
+    "candidates": [
+      {
+        "time": 800,
+        "load": 358.7999999523163,
+        "render": 800,
+        "url": "https://rublevka.allqbit.ru/_next/image?url=%2Fart%2Fseasons%2Fwinter%2Fbook-cover.webp&w=828&q=82",
+        "tag": "DIV",
+        "className": "book-front-cover"
+      }
+    ],
+    "resources": [
+      {
+        "name": "https://rublevka.allqbit.ru/_next/image?url=%2Fart%2Fseasons%2Fwinter%2Fbook-cover.webp&w=828&q=82",
+        "start": 140.5999999642372,
+        "end": 339.5999999642372,
+        "transfer": 120222,
+        "initiator": "link"
+      }
+    ],
+    "background": null
+  },
+  {
+    "path": "/karta",
+    "candidates": [
+      {
+        "time": 868,
+        "load": 0,
+        "render": 868,
+        "url": "",
+        "tag": "P",
+        "className": ""
+      },
+      {
+        "time": 952,
+        "load": 853.3000000119209,
+        "render": 952,
+        "url": "https://rublevka.allqbit.ru/art/seasons/winter/section-background.webp",
+        "tag": "DIV",
+        "className": "guest-guide territory-page storybook"
+      }
+    ],
+    "resources": [
+      {
+        "name": "https://rublevka.allqbit.ru/art/seasons/winter/section-background.webp",
+        "start": 143.19999998807907,
+        "end": 851.8999999761581,
+        "transfer": 310864,
+        "initiator": "link"
+      }
+    ],
+    "background": "none"
+  },
+  {
+    "path": "/galereya",
+    "candidates": [
+      {
+        "time": 540,
+        "load": 0,
+        "render": 540,
+        "url": "",
+        "tag": "P",
+        "className": ""
+      },
+      {
+        "time": 576,
+        "load": 477.19999998807907,
+        "render": 576,
+        "url": "https://rublevka.allqbit.ru/art/seasons/winter/section-background.webp",
+        "tag": "DIV",
+        "className": "guest-guide guide-galereya storybook"
+      }
+    ],
+    "resources": [
+      {
+        "name": "https://rublevka.allqbit.ru/art/seasons/winter/section-background.webp",
+        "start": 144.39999997615814,
+        "end": 472,
+        "transfer": 310864,
+        "initiator": "link"
+      }
+    ],
+    "background": "none"
+  },
+  {
+    "path": "/prozhivanie/cottage",
+    "candidates": [
+      {
+        "time": 460,
+        "load": 0,
+        "render": 460,
+        "url": "",
+        "tag": "P",
+        "className": ""
+      },
+      {
+        "time": 544,
+        "load": 476.69999998807907,
+        "render": 544,
+        "url": "https://rublevka.allqbit.ru/art/seasons/winter/section-background.webp",
+        "tag": "DIV",
+        "className": "guest-guide storybook"
+      }
+    ],
+    "resources": [
+      {
+        "name": "https://rublevka.allqbit.ru/art/seasons/winter/section-background.webp",
+        "start": 128.80000001192093,
+        "end": 438,
+        "transfer": 310864,
+        "initiator": "link"
+      }
+    ],
+    "background": "none"
+  },
+  {
+    "path": "/meropriyatiya",
+    "candidates": [
+      {
+        "time": 456,
+        "load": 0,
+        "render": 456,
+        "url": "",
+        "tag": "P",
+        "className": ""
+      },
+      {
+        "time": 576,
+        "load": 531.1999999880791,
+        "render": 576,
+        "url": "https://rublevka.allqbit.ru/meropriyatiya/art/grove-paper.webp",
+        "tag": "HEADER",
+        "className": "guide-bar"
+      },
+      {
+        "time": 692,
+        "load": 615.5,
+        "render": 692,
+        "url": "https://rublevka.allqbit.ru/meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=640&q=85",
+        "tag": "IMG",
+        "className": "poster-image"
+      },
+      {
+        "time": 708,
+        "load": 626.0999999642372,
+        "render": 708,
+        "url": "https://rublevka.allqbit.ru/meropriyatiya/art/seasons/winter/section-background.webp",
+        "tag": "DIV",
+        "className": "public-site-shell"
+      }
+    ],
+    "resources": [
+      {
+        "name": "https://rublevka.allqbit.ru/meropriyatiya/art/seasons/winter/section-background.webp",
+        "start": 266.30000001192093,
+        "end": 623,
+        "transfer": 310864,
+        "initiator": "css"
+      },
+      {
+        "name": "https://rublevka.allqbit.ru/meropriyatiya/art/grove-paper.webp",
+        "start": 266.69999998807907,
+        "end": 523.5999999642372,
+        "transfer": 16662,
+        "initiator": "css"
+      },
+      {
+        "name": "https://rublevka.allqbit.ru/meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=640&q=85",
+        "start": 398.5999999642372,
+        "end": 614.0999999642372,
+        "transfer": 175218,
+        "initiator": "img"
+      }
+    ],
+    "background": "none"
+  },
+  {
+    "path": "/meropriyatiya/event/novogodnyaya-noch",
+    "candidates": [
+      {
+        "time": 464,
+        "load": 0,
+        "render": 464,
+        "url": "",
+        "tag": "P",
+        "className": "hero-lead"
+      },
+      {
+        "time": 648,
+        "load": 601.6999999880791,
+        "render": 648,
+        "url": "https://rublevka.allqbit.ru/meropriyatiya/art/seasons/winter/section-background.webp",
+        "tag": "DIV",
+        "className": "public-site-shell"
+      }
+    ],
+    "resources": [
+      {
+        "name": "https://rublevka.allqbit.ru/meropriyatiya/art/seasons/winter/section-background.webp",
+        "start": 218.9000000357628,
+        "end": 598.6000000238419,
+        "transfer": 310864,
+        "initiator": "css"
+      }
+    ],
+    "background": "none"
+  }
+]

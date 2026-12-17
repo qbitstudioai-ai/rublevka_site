@@ -1,0 +1,81 @@
+{
+  "staging": {
+    "urls": 98,
+    "pages_200": 70,
+    "status_mismatch": [],
+    "title_misses": [],
+    "duplicate_titles": [],
+    "sitemap_xml": [
+      0,
+      0,
+      0
+    ],
+    "type_counts": {},
+    "forbidden": [],
+    "old_hosts": [],
+    "sitemap_inconsistent": [],
+    "indexable_not_in_sitemap": [],
+    "og_errors": [],
+    "og_images": 27,
+    "metadata_rows": 28,
+    "full_vs_partial_definitions": []
+  },
+  "official": {
+    "urls": 100,
+    "pages_200": 70,
+    "status_mismatch": [],
+    "title_misses": [],
+    "duplicate_titles": [],
+    "sitemap_xml": [
+      28,
+      28,
+      28
+    ],
+    "type_counts": {
+      "LodgingBusiness": 50,
+      "PostalAddress": 6,
+      "GeoCoordinates": 2,
+      "WebSite": 29,
+      "WebPage": 17,
+      "CollectionPage": 8,
+      "ImageGallery": 1,
+      "ContactPage": 1,
+      "Accommodation": 6,
+      "QuantitativeValue": 6,
+      "LocationFeatureSpecification": 6,
+      "PropertyValue": 35,
+      "EventVenue": 2,
+      "Place": 2,
+      "Map": 1,
+      "Blog": 1,
+      "Event": 4
+    },
+    "forbidden": [],
+    "old_hosts": [],
+    "sitemap_inconsistent": [],
+    "indexable_not_in_sitemap": [],
+    "og_errors": [],
+    "og_images": 27,
+    "metadata_rows": 28,
+    "full_vs_partial_definitions": [
+      [
+        "https://rublevka34.com/#complex",
+        [
+          "/",
+          "/kontakty",
+          "/meropriyatiya/event/festival-bannogo-iskusstva",
+          "/meropriyatiya/event/lipovaya-svadba-v-stile-90-kh",
+          "/meropriyatiya/event/muzykalnoe-loto",
+          "/meropriyatiya/event/novogodnyaya-noch"
+        ]
+      ]
+    ]
+  },
+  "orphans": [
+    "/meropriyatiya/event/festival-bannogo-iskusstva",
+    "/meropriyatiya/event/lipovaya-svadba-v-stile-90-kh",
+    "/meropriyatiya/event/muzykalnoe-loto",
+    "/meropriyatiya/event/prednovogodnie-prazdniki-dlya-shkolnikov"
+  ],
+  "strict_conflicts": []
+}

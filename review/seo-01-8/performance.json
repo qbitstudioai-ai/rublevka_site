@@ -1,0 +1,974 @@
+[
+  {
+    "path": "/",
+    "profile": "mobile",
+    "count": 3,
+    "largest-contentful-paint": {
+      "median": 1995.6390000000001,
+      "min": 1618.6435000000001,
+      "max": 2041.7470000000003
+    },
+    "first-contentful-paint": {
+      "median": 950.6435,
+      "min": 945.639,
+      "max": 964.7470000000001
+    },
+    "speed-index": {
+      "median": 1404.764644042778,
+      "min": 1259.3633879850863,
+      "max": 1503.0339320498945
+    },
+    "server-response-time": {
+      "median": 54,
+      "min": 53,
+      "max": 68
+    },
+    "total-blocking-time": {
+      "median": 84.50000000000011,
+      "min": 77,
+      "max": 157
+    },
+    "cumulative-layout-shift": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+    },
+    "total-byte-weight": {
+      "median": 329780,
+      "min": 329755,
+      "max": 329789
+    },
+    "lcpEvidence": [
+      {
+        "run": 1,
+        "phases": {
+          "timeToFirstByte": 144,
+          "resourceLoadDelay": 66,
+          "resourceLoadDuration": 182,
+          "elementRenderDelay": 340
+        },
+        "selectors": [
+          "main.library > section.book-cover-scene > div.closed-book > div.book-front-cover"
+        ],
+        "resource": []
+      },
+      {
+        "run": 2,
+        "phases": {
+          "timeToFirstByte": 138,
+          "resourceLoadDelay": 57,
+          "resourceLoadDuration": 189,
+          "elementRenderDelay": 242
+        },
+        "selectors": [
+          "main.library > section.book-cover-scene > div.closed-book > div.book-front-cover"
+        ],
+        "resource": []
+      },
+      {
+        "run": 3,
+        "phases": {
+          "timeToFirstByte": 122,
+          "resourceLoadDelay": 23,
+          "resourceLoadDuration": 223,
+          "elementRenderDelay": 375
+        },
+        "selectors": [
+          "main.library > section.book-cover-scene > div.closed-book > div.book-front-cover"
+        ],
+        "resource": []
+      }
+    ]
+  },
+  {
+    "path": "/karta",
+    "profile": "mobile",
+    "count": 3,
+    "largest-contentful-paint": {
+      "median": 5787.120999999999,
+      "min": 5771.281999999999,
+      "max": 5830.6675
+    },
+    "first-contentful-paint": {
+      "median": 1264.2820000000002,
+      "min": 1174.121,
+      "max": 1385.6675
+    },
+    "speed-index": {
+      "median": 2138.292168112323,
+      "min": 1711.8201940417766,
+      "max": 2763.909627996468
+    },
+    "server-response-time": {
+      "median": 46,
+      "min": 43,
+      "max": 53
+    },
+    "total-blocking-time": {
+      "median": 109.5,
+      "min": 39.5,
+      "max": 281.5
+    },
+    "cumulative-layout-shift": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+    },
+    "total-byte-weight": {
+      "median": 1622288,
+      "min": 1622270,
+      "max": 1622306
+    },
+    "lcpEvidence": [
+      {
+        "run": 1,
+        "phases": {
+          "timeToFirstByte": 121,
+          "resourceLoadDelay": 63,
+          "resourceLoadDuration": 1271,
+          "elementRenderDelay": 50
+        },
+        "selectors": [
+          "body > div.season-scope > div.guest-guide"
+        ],
+        "resource": []
+      },
+      {
+        "run": 2,
+        "phases": {
+          "timeToFirstByte": 108,
+          "resourceLoadDelay": 12,
+          "resourceLoadDuration": 8268,
+          "elementRenderDelay": 50
+        },
+        "selectors": [
+          "body > div.season-scope > div.guest-guide"
+        ],
+        "resource": []
+      },
+      {
+        "run": 3,
+        "phases": {
+          "timeToFirstByte": 111,
+          "resourceLoadDelay": 25,
+          "resourceLoadDuration": 642,
+          "elementRenderDelay": 126
+        },
+        "selectors": [
+          "body > div.season-scope > div.guest-guide"
+        ],
+        "resource": []
+      }
+    ]
+  },
+  {
+    "path": "/galereya",
+    "profile": "mobile",
+    "count": 3,
+    "largest-contentful-paint": {
+      "median": 7320.768,
+      "min": 4564.988,
+      "max": 7390.552
+    },
+    "first-contentful-paint": {
+      "median": 1047.5520000000001,
+      "min": 981.988,
+      "max": 1067.768
+    },
+    "speed-index": {
+      "median": 1579.5932839705467,
+      "min": 1377.6392360167029,
+      "max": 1623.0597139997378
+    },
+    "server-response-time": {
+      "median": 46,
+      "min": 44,
+      "max": 50
+    },
+    "total-blocking-time": {
+      "median": 86.5,
+      "min": 54.5,
+      "max": 217
+    },
+    "cumulative-layout-shift": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+    },
+    "total-byte-weight": {
+      "median": 2335425,
+      "min": 2335385,
+      "max": 2335427
+    },
+    "lcpEvidence": [
+      {
+        "run": 1,
+        "phases": {
+          "timeToFirstByte": 109,
+          "resourceLoadDelay": 27,
+          "resourceLoadDuration": 678,
+          "elementRenderDelay": 70
+        },
+        "selectors": [
+          "body > div.season-scope > div.guest-guide"
+        ],
+        "resource": []
+      },
+      {
+        "run": 2,
+        "phases": {
+          "timeToFirstByte": 114,
+          "resourceLoadDelay": 16,
+          "resourceLoadDuration": 355,
+          "elementRenderDelay": 253
+        },
+        "selectors": [
+          "body > div.season-scope > div.guest-guide"
+        ],
+        "resource": []
+      },
+      {
+        "run": 3,
+        "phases": {
+          "timeToFirstByte": 113,
+          "resourceLoadDelay": 65,
+          "resourceLoadDuration": 635,
+          "elementRenderDelay": 56
+        },
+        "selectors": [
+          "body > div.season-scope > div.guest-guide"
+        ],
+        "resource": []
+      }
+    ]
+  },
+  {
+    "path": "/prozhivanie/cottage",
+    "profile": "mobile",
+    "count": 3,
+    "largest-contentful-paint": {
+      "median": 4413.504,
+      "min": 4329.3795,
+      "max": 4427.315500000001
+    },
+    "first-contentful-paint": {
+      "median": 985.3155,
+      "min": 981.504,
+      "max": 1028.3795
+    },
+    "speed-index": {
+      "median": 1518.2686910326838,
+      "min": 1300.9842558266587,
+      "max": 1539.57224196558
+    },
+    "server-response-time": {
+      "median": 55,
+      "min": 47,
+      "max": 57
+    },
+    "total-blocking-time": {
+      "median": 69.5,
+      "min": 69,
+      "max": 261.9999999999999
+    },
+    "cumulative-layout-shift": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+    },
+    "total-byte-weight": {
+      "median": 1394447,
+      "min": 1394445,
+      "max": 1394466
+    },
+    "lcpEvidence": [
+      {
+        "run": 1,
+        "phases": {
+          "timeToFirstByte": 126,
+          "resourceLoadDelay": 15,
+          "resourceLoadDuration": 521,
+          "elementRenderDelay": 64
+        },
+        "selectors": [
+          "body > div.season-scope > div.guest-guide"
+        ],
+        "resource": []
+      },
+      {
+        "run": 2,
+        "phases": {
+          "timeToFirstByte": 132,
+          "resourceLoadDelay": 95,
+          "resourceLoadDuration": 514,
+          "elementRenderDelay": 76
+        },
+        "selectors": [
+          "body > div.season-scope > div.guest-guide"
+        ],
+        "resource": []
+      },
+      {
+        "run": 3,
+        "phases": {
+          "timeToFirstByte": 110,
+          "resourceLoadDelay": 28,
+          "resourceLoadDuration": 387,
+          "elementRenderDelay": 267
+        },
+        "selectors": [
+          "body > div.season-scope > div.guest-guide"
+        ],
+        "resource": []
+      }
+    ]
+  },
+  {
+    "path": "/meropriyatiya",
+    "profile": "mobile",
+    "count": 3,
+    "largest-contentful-paint": {
+      "median": 4203.7845,
+      "min": 4185.3904999999995,
+      "max": 4208.6035
+    },
+    "first-contentful-paint": {
+      "median": 1089.8905,
+      "min": 1075.1035,
+      "max": 1108.7845
+    },
+    "speed-index": {
+      "median": 1329.8381646473663,
+      "min": 1266.9028840918932,
+      "max": 2292.563738613188
+    },
+    "server-response-time": {
+      "median": 58,
+      "min": 45,
+      "max": 65
+    },
+    "total-blocking-time": {
+      "median": 88.5,
+      "min": 72,
+      "max": 132.5
+    },
+    "cumulative-layout-shift": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+    },
+    "total-byte-weight": {
+      "median": 994562,
+      "min": 994554,
+      "max": 994602
+    },
+    "lcpEvidence": [
+      {
+        "run": 1,
+        "phases": {
+          "timeToFirstByte": 129,
+          "resourceLoadDelay": 73,
+          "resourceLoadDuration": 527,
+          "elementRenderDelay": 77
+        },
+        "selectors": [
+          "body > div.season-scope > div.public-site-shell"
+        ],
+        "resource": []
+      },
+      {
+        "run": 2,
+        "phases": {
+          "timeToFirstByte": 126,
+          "resourceLoadDelay": 84,
+          "resourceLoadDuration": 284,
+          "elementRenderDelay": 112
+        },
+        "selectors": [
+          "body > div.season-scope > div.public-site-shell"
+        ],
+        "resource": []
+      },
+      {
+        "run": 3,
+        "phases": {
+          "timeToFirstByte": 115,
+          "resourceLoadDelay": 99,
+          "resourceLoadDuration": 6688,
+          "elementRenderDelay": 64
+        },
+        "selectors": [
+          "body > div.season-scope > div.public-site-shell"
+        ],
+        "resource": []
+      }
+    ]
+  },
+  {
+    "path": "/meropriyatiya/event/novogodnyaya-noch",
+    "profile": "mobile",
+    "count": 3,
+    "largest-contentful-paint": {
+      "median": 4398.1075,
+      "min": 4393.7815,
+      "max": 4416.0225
+    },
+    "first-contentful-paint": {
+      "median": 1240.1075,
+      "min": 1197.7815,
+      "max": 1289.0225
+    },
+    "speed-index": {
+      "median": 1543.7786987498002,
+      "min": 1385.9204241273333,
+      "max": 1979.5534958532733
+    },
+    "server-response-time": {
+      "median": 50,
+      "min": 48,
+      "max": 53
+    },
+    "total-blocking-time": {
+      "median": 158,
+      "min": 76,
+      "max": 182.5
+    },
+    "cumulative-layout-shift": {
+      "median": 0,
+      "min": 0,
+      "max": 5.008182877154233e-05
+    },
+    "total-byte-weight": {
+      "median": 1022521,
+      "min": 1022471,
+      "max": 1022558
+    },
+    "lcpEvidence": [
+      {
+        "run": 1,
+        "phases": {
+          "timeToFirstByte": 117,
+          "resourceLoadDelay": 110,
+          "resourceLoadDuration": 374,
+          "elementRenderDelay": 149
+        },
+        "selectors": [
+          "body > div.season-scope > div.public-site-shell"
+        ],
+        "resource": []
+      },
+      {
+        "run": 2,
+        "phases": {
+          "timeToFirstByte": 142,
+          "resourceLoadDelay": 98,
+          "resourceLoadDuration": 560,
+          "elementRenderDelay": 66
+        },
+        "selectors": [
+          "body > div.season-scope > div.public-site-shell"
+        ],
+        "resource": []
+      },
+      {
+        "run": 3,
+        "phases": {
+          "timeToFirstByte": 112,
+          "resourceLoadDelay": 117,
+          "resourceLoadDuration": 240,
+          "elementRenderDelay": 130
+        },
+        "selectors": [
+          "body > div.season-scope > div.public-site-shell"
+        ],
+        "resource": []
+      }
+    ]
+  },
+  {
+    "path": "/",
+    "profile": "desktop",
+    "count": 3,
+    "largest-contentful-paint": {
+      "median": 701.2735,
+      "min": 674.2715000000001,
+      "max": 716.4304999999999
+    },
+    "first-contentful-paint": {
+      "median": 322.7735,
+      "min": 309.7715,
+      "max": 371.9305
+    },
+    "speed-index": {
+      "median": 687.2762690611055,
+      "min": 668.0576500010967,
+      "max": 790.3371624653918
+    },
+    "server-response-time": {
+      "median": 48,
+      "min": 43,
+      "max": 107
+    },
+    "total-blocking-time": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+    },
+    "cumulative-layout-shift": {
+      "median": 0.0003591578014184397,
+      "min": 0.0003591578014184397,
+      "max": 0.0003591578014184397
+    },
+    "total-byte-weight": {
+      "median": 568744,
+      "min": 568726,
+      "max": 568753
+    },
+    "lcpEvidence": [
+      {
+        "run": 1,
+        "phases": {
+          "timeToFirstByte": 118,
+          "resourceLoadDelay": 44,
+          "resourceLoadDuration": 429,
+          "elementRenderDelay": 360
+        },
+        "selectors": [
+          "main.library > section.book-cover-scene > div.closed-book > div.book-front-cover"
+        ],
+        "resource": []
+      },
+      {
+        "run": 2,
+        "phases": {
+          "timeToFirstByte": 174,
+          "resourceLoadDelay": 62,
+          "resourceLoadDuration": 697,
+          "elementRenderDelay": 83
+        },
+        "selectors": [
+          "main.library > section.book-cover-scene > div.closed-book > div.book-front-cover"
+        ],
+        "resource": []
+      },
+      {
+        "run": 3,
+        "phases": {
+          "timeToFirstByte": 109,
+          "resourceLoadDelay": 46,
+          "resourceLoadDuration": 305,
+          "elementRenderDelay": 435
+        },
+        "selectors": [
+          "main.library > section.book-cover-scene > div.closed-book > div.book-front-cover"
+        ],
+        "resource": []
+      }
+    ]
+  },
+  {
+    "path": "/karta",
+    "profile": "desktop",
+    "count": 3,
+    "largest-contentful-paint": {
+      "median": 1368.384,
+      "min": 1289.1765,
+      "max": 1374.724
+    },
+    "first-contentful-paint": {
+      "median": 382.724,
+      "min": 355.384,
+      "max": 403.17650000000003
+    },
+    "speed-index": {
+      "median": 763.4967628173027,
+      "min": 740.2431316732744,
+      "max": 924.2707090777512
+    },
+    "server-response-time": {
+      "median": 53,
+      "min": 44,
+      "max": 57
+    },
+    "total-blocking-time": {
+      "median": 0,
+      "min": 0,
+      "max": 49
+    },
+    "cumulative-layout-shift": {
+      "median": 0.0004823588163612124,
+      "min": 0.0004823588163612124,
+      "max": 0.0004823588163612124
+    },
+    "total-byte-weight": {
+      "median": 2045899,
+      "min": 2045362,
+      "max": 2045911
+    },
+    "lcpEvidence": [
+      {
+        "run": 1,
+        "phases": {
+          "timeToFirstByte": 112,
+          "resourceLoadDelay": 289,
+          "resourceLoadDuration": 217,
+          "elementRenderDelay": 688
+        },
+        "selectors": [
+          "body > div.season-scope > div.guest-guide"
+        ],
+        "resource": []
+      },
+      {
+        "run": 2,
+        "phases": {
+          "timeToFirstByte": 124,
+          "resourceLoadDelay": 14,
+          "resourceLoadDuration": 990,
+          "elementRenderDelay": 73
+        },
+        "selectors": [
+          "div.guest-guide > main#territory-content > section.territory-workspace > div.territory-stage"
+        ],
+        "resource": []
+      },
+      {
+        "run": 3,
+        "phases": {
+          "timeToFirstByte": 124,
+          "resourceLoadDelay": 45,
+          "resourceLoadDuration": 876,
+          "elementRenderDelay": 77
+        },
+        "selectors": [
+          "div.guest-guide > main#territory-content > section.territory-workspace > div.territory-stage"
+        ],
+        "resource": []
+      }
+    ]
+  },
+  {
+    "path": "/galereya",
+    "profile": "desktop",
+    "count": 3,
+    "largest-contentful-paint": {
+      "median": 1395.7005,
+      "min": 1383.2145,
+      "max": 1396.8055
+    },
+    "first-contentful-paint": {
+      "median": 326.8055,
+      "min": 295.2145,
+      "max": 337.70050000000003
+    },
+    "speed-index": {
+      "median": 639.4511348965774,
+      "min": 567.5346778384139,
+      "max": 698.5490351560964
+    },
+    "server-response-time": {
+      "median": 45,
+      "min": 44,
+      "max": 49
+    },
+    "total-blocking-time": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+    },
+    "cumulative-layout-shift": {
+      "median": 0.009747043527574155,
+      "min": 0.009747043527574155,
+      "max": 0.009747043527574155
+    },
+    "total-byte-weight": {
+      "median": 2452559,
+      "min": 2452556,
+      "max": 2452561
+    },
+    "lcpEvidence": [
+      {
+        "run": 1,
+        "phases": {
+          "timeToFirstByte": 117,
+          "resourceLoadDelay": 288,
+          "resourceLoadDuration": 1050,
+          "elementRenderDelay": 48
+        },
+        "selectors": [
+          "body > div.season-scope > div.guest-guide"
+        ],
+        "resource": []
+      },
+      {
+        "run": 2,
+        "phases": {
+          "timeToFirstByte": 112,
+          "resourceLoadDelay": 189,
+          "resourceLoadDuration": 434,
+          "elementRenderDelay": 50
+        },
+        "selectors": [
+          "body > div.season-scope > div.guest-guide"
+        ],
+        "resource": []
+      },
+      {
+        "run": 3,
+        "phases": {
+          "timeToFirstByte": 126,
+          "resourceLoadDelay": 230,
+          "resourceLoadDuration": 174,
+          "elementRenderDelay": 291
+        },
+        "selectors": [
+          "body > div.season-scope > div.guest-guide"
+        ],
+        "resource": []
+      }
+    ]
+  },
+  {
+    "path": "/prozhivanie/cottage",
+    "profile": "desktop",
+    "count": 3,
+    "largest-contentful-paint": {
+      "median": 942.906,
+      "min": 941.8910000000001,
+      "max": 958.8065000000001
+    },
+    "first-contentful-paint": {
+      "median": 294.906,
+      "min": 291.891,
+      "max": 323.8065
+    },
+    "speed-index": {
+      "median": 570.874899130244,
+      "min": 539.4475816942552,
+      "max": 634.6369136015193
+    },
+    "server-response-time": {
+      "median": 49,
+      "min": 49,
+      "max": 58
+    },
+    "total-blocking-time": {
+      "median": 0,
+      "min": 0,
+      "max": 15
+    },
+    "cumulative-layout-shift": {
+      "median": 0.0004823588163612124,
+      "min": 0.0004823588163612124,
+      "max": 0.0004823588163612124
+    },
+    "total-byte-weight": {
+      "median": 1341814,
+      "min": 1341761,
+      "max": 1342351
+    },
+    "lcpEvidence": [
+      {
+        "run": 1,
+        "phases": {
+          "timeToFirstByte": 120,
+          "resourceLoadDelay": 89,
+          "resourceLoadDuration": 644,
+          "elementRenderDelay": 55
+        },
+        "selectors": [
+          "body > div.season-scope > div.guest-guide"
+        ],
+        "resource": []
+      },
+      {
+        "run": 2,
+        "phases": {
+          "timeToFirstByte": 112,
+          "resourceLoadDelay": 235,
+          "resourceLoadDuration": 304,
+          "elementRenderDelay": 107
+        },
+        "selectors": [
+          "body > div.season-scope > div.guest-guide"
+        ],
+        "resource": []
+      },
+      {
+        "run": 3,
+        "phases": {
+          "timeToFirstByte": 123,
+          "resourceLoadDelay": 170,
+          "resourceLoadDuration": 706,
+          "elementRenderDelay": 67
+        },
+        "selectors": [
+          "body > div.season-scope > div.guest-guide"
+        ],
+        "resource": []
+      }
+    ]
+  },
+  {
+    "path": "/meropriyatiya",
+    "profile": "desktop",
+    "count": 3,
+    "largest-contentful-paint": {
+      "median": 827.172,
+      "min": 806.9825000000001,
+      "max": 831.9005
+    },
+    "first-contentful-paint": {
+      "median": 327.90049999999997,
+      "min": 324.9825,
+      "max": 333.672
+    },
+    "speed-index": {
+      "median": 584.9071952252816,
+      "min": 550.088688873655,
+      "max": 591.9159194526153
+    },
+    "server-response-time": {
+      "median": 61,
+      "min": 51,
+      "max": 71
+    },
+    "total-blocking-time": {
+      "median": 0,
+      "min": 0,
+      "max": 11
+    },
+    "cumulative-layout-shift": {
+      "median": 0.0001273700912647142,
+      "min": 0.0001273700912647142,
+      "max": 0.013622302260531972
+    },
+    "total-byte-weight": {
+      "median": 993876,
+      "min": 993841,
+      "max": 993905
+    },
+    "lcpEvidence": [
+      {
+        "run": 1,
+        "phases": {
+          "timeToFirstByte": 129,
+          "resourceLoadDelay": 154,
+          "resourceLoadDuration": 208,
+          "elementRenderDelay": 184
+        },
+        "selectors": [
+          "body > div.season-scope > div.public-site-shell"
+        ],
+        "resource": []
+      },
+      {
+        "run": 2,
+        "phases": {
+          "timeToFirstByte": 157,
+          "resourceLoadDelay": 102,
+          "resourceLoadDuration": 387,
+          "elementRenderDelay": 75
+        },
+        "selectors": [
+          "body > div.season-scope > div.public-site-shell"
+        ],
+        "resource": []
+      },
+      {
+        "run": 3,
+        "phases": {
+          "timeToFirstByte": 140,
+          "resourceLoadDelay": 176,
+          "resourceLoadDuration": 166,
+          "elementRenderDelay": 220
+        },
+        "selectors": [
+          "body > div.season-scope > div.public-site-shell"
+        ],
+        "resource": []
+      }
+    ]
+  },
+  {
+    "path": "/meropriyatiya/event/novogodnyaya-noch",
+    "profile": "desktop",
+    "count": 3,
+    "largest-contentful-paint": {
+      "median": 876.001,
+      "min": 868.683,
+      "max": 902.4200000000001
+    },
+    "first-contentful-paint": {
+      "median": 384.183,
+      "min": 363.501,
+      "max": 406.42
+    },
+    "speed-index": {
+      "median": 546.7818508459811,
+      "min": 514.1442762114862,
+      "max": 718.843411655798
+    },
+    "server-response-time": {
+      "median": 51,
+      "min": 46,
+      "max": 59
+    },
+    "total-blocking-time": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+    },
+    "cumulative-layout-shift": {
+      "median": 0.04923050854134938,
+      "min": 0.016424422024092524,
+      "max": 0.04923050854134938
+    },
+    "total-byte-weight": {
+      "median": 1022495,
+      "min": 1022492,
+      "max": 1022527
+    },
+    "lcpEvidence": [
+      {
+        "run": 1,
+        "phases": {
+          "timeToFirstByte": 116,
+          "resourceLoadDelay": 94,
+          "resourceLoadDuration": 374,
+          "elementRenderDelay": 67
+        },
+        "selectors": [
+          "body > div.season-scope > div.public-site-shell"
+        ],
+        "resource": []
+      },
+      {
+        "run": 2,
+        "phases": {
+          "timeToFirstByte": 112,
+          "resourceLoadDelay": 107,
+          "resourceLoadDuration": 371,
+          "elementRenderDelay": 47
+        },
+        "selectors": [
+          "body > div.season-scope > div.public-site-shell"
+        ],
+        "resource": []
+      },
+      {
+        "run": 3,
+        "phases": {
+          "timeToFirstByte": 142,
+          "resourceLoadDelay": 152,
+          "resourceLoadDuration": 1198,
+          "elementRenderDelay": 62
+        },
+        "selectors": [
+          "body > div.season-scope > div.public-site-shell"
+        ],
+        "resource": []
+      }
+    ]
+  }
+]
