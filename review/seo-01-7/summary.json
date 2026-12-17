@@ -1,0 +1,71 @@
+{
+  "mobile": {
+    "transfer": {
+      "before": 19711610,
+      "after": 14891941,
+      "percent": -24.450914968386652
+    },
+    "lcpPass": [
+      "/"
+    ],
+    "lcpAbove": [
+      "/karta",
+      "/prozhivanie/cottage",
+      "/galereya",
+      "/meropriyatiya",
+      "/meropriyatiya/event/novogodnyaya-noch",
+      "/prozhivanie",
+      "/banketnye-zaly",
+      "/banya",
+      "/partnery",
+      "/blog",
+      "/blog/zagolovok-zapisi"
+    ],
+    "clsAbove": [
+      "/meropriyatiya"
+    ],
+    "tbtAbove": [],
+    "lighthousePass": [
+      "/"
+    ],
+    "maxTBT": 161
+  },
+  "desktop": {
+    "transfer": {
+      "before": 20566562,
+      "after": 15215411,
+      "percent": -26.018694811510063
+    },
+    "lcpPass": [
+      "/",
+      "/karta",
+      "/prozhivanie/cottage",
+      "/galereya",
+      "/meropriyatiya",
+      "/meropriyatiya/event/novogodnyaya-noch",
+      "/prozhivanie",
+      "/banketnye-zaly",
+      "/banya",
+      "/partnery",
+      "/blog",
+      "/blog/zagolovok-zapisi"
+    ],
+    "lcpAbove": [],
+    "clsAbove": [],
+    "tbtAbove": [],
+    "lighthousePass": [
+      "/",
+      "/prozhivanie/cottage",
+      "/galereya",
+      "/meropriyatiya",
+      "/meropriyatiya/event/novogodnyaya-noch",
+      "/prozhivanie",
+      "/banketnye-zaly",
+      "/banya",
+      "/partnery",
+      "/blog",
+      "/blog/zagolovok-zapisi"
+    ],
+    "maxTBT": 0
+  }
+}

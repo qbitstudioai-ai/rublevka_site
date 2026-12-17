@@ -1,0 +1,3101 @@
+{
+  "visual": [
+    {
+      "prefix": "winter-1440",
+      "state": "cover",
+      "names": [
+        "winter-1440-base-cover.webp",
+        "winter-1440-candidate-cover.webp"
+      ],
+      "diffName": "winter-1440-diff-cover.webp",
+      "width": 1440,
+      "height": 900,
+      "changed": 584450,
+      "noticeable": 6,
+      "pixels": 1296000,
+      "max": 24,
+      "mae": 0.3451440329218107
+    },
+    {
+      "prefix": "winter-1440",
+      "state": "opening",
+      "names": [
+        "winter-1440-base-opening.webp",
+        "winter-1440-candidate-opening.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "winter-1440",
+      "state": "spread",
+      "names": [
+        "winter-1440-base-spread.webp",
+        "winter-1440-candidate-spread.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "winter-1440",
+      "state": "contents",
+      "names": [
+        "winter-1440-base-contents.webp",
+        "winter-1440-candidate-contents.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "winter-1440",
+      "state": "turn",
+      "names": [
+        "winter-1440-base-turn.webp",
+        "winter-1440-candidate-turn.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "winter-1440",
+      "state": "second",
+      "names": [
+        "winter-1440-base-second.webp",
+        "winter-1440-candidate-second.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "winter-1440",
+      "state": "third",
+      "names": [
+        "winter-1440-base-third.webp",
+        "winter-1440-candidate-third.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "winter-1440",
+      "state": "fourth",
+      "names": [
+        "winter-1440-base-fourth.webp",
+        "winter-1440-candidate-fourth.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "winter-1440",
+      "state": "fifth",
+      "names": [
+        "winter-1440-base-fifth.webp",
+        "winter-1440-candidate-fifth.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "winter-1440",
+      "state": "map",
+      "names": [
+        "winter-1440-base-map.webp",
+        "winter-1440-candidate-map.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "winter-1440",
+      "state": "zoom",
+      "names": [
+        "winter-1440-base-zoom.webp",
+        "winter-1440-candidate-zoom.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "winter-1440",
+      "state": "card",
+      "names": [
+        "winter-1440-base-card.webp",
+        "winter-1440-candidate-card.webp"
+      ],
+      "diffName": "winter-1440-diff-card.webp",
+      "width": 1440,
+      "height": 900,
+      "changed": 8469,
+      "noticeable": 185,
+      "pixels": 1296000,
+      "max": 63,
+      "mae": 0.016867798353909464
+    },
+    {
+      "prefix": "winter-1440",
+      "state": "gallery",
+      "names": [
+        "winter-1440-base-gallery.webp",
+        "winter-1440-candidate-gallery.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "winter-1440",
+      "state": "viewer",
+      "names": [
+        "winter-1440-base-viewer.webp",
+        "winter-1440-candidate-viewer.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 220143,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 15,
+      "mae": 0.10689429012345679
+    },
+    {
+      "prefix": "winter-1440",
+      "state": "viewer-next",
+      "names": [
+        "winter-1440-base-viewer-next.webp",
+        "winter-1440-candidate-viewer-next.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 58945,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 15,
+      "mae": 0.04730375514403292
+    },
+    {
+      "prefix": "winter-390",
+      "state": "cover",
+      "names": [
+        "winter-390-base-cover.webp",
+        "winter-390-candidate-cover.webp"
+      ],
+      "diffName": "winter-390-diff-cover.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 84276,
+      "noticeable": 13877,
+      "pixels": 329160,
+      "max": 125,
+      "mae": 2.064193705188966
+    },
+    {
+      "prefix": "winter-390",
+      "state": "opening",
+      "names": [
+        "winter-390-base-opening.webp",
+        "winter-390-candidate-opening.webp"
+      ],
+      "diffName": "winter-390-diff-opening.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 2135,
+      "noticeable": 130,
+      "pixels": 329160,
+      "max": 72,
+      "mae": 0.033940940576011665
+    },
+    {
+      "prefix": "winter-390",
+      "state": "spread",
+      "names": [
+        "winter-390-base-spread.webp",
+        "winter-390-candidate-spread.webp"
+      ],
+      "diffName": "winter-390-diff-spread.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 2414,
+      "noticeable": 572,
+      "pixels": 329160,
+      "max": 107,
+      "mae": 0.07539494470774091
+    },
+    {
+      "prefix": "winter-390",
+      "state": "contents",
+      "names": [
+        "winter-390-base-contents.webp",
+        "winter-390-candidate-contents.webp"
+      ],
+      "diffName": "winter-390-diff-contents.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 1877,
+      "noticeable": 8,
+      "pixels": 329160,
+      "max": 24,
+      "mae": 0.016719325961032122
+    },
+    {
+      "prefix": "winter-390",
+      "state": "turn",
+      "names": [
+        "winter-390-base-turn.webp",
+        "winter-390-candidate-turn.webp"
+      ],
+      "diffName": "winter-390-diff-turn.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 1898,
+      "noticeable": 124,
+      "pixels": 329160,
+      "max": 73,
+      "mae": 0.03156215822092599
+    },
+    {
+      "prefix": "winter-390",
+      "state": "second",
+      "names": [
+        "winter-390-base-second.webp",
+        "winter-390-candidate-second.webp"
+      ],
+      "diffName": "winter-390-diff-second.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 2414,
+      "noticeable": 572,
+      "pixels": 329160,
+      "max": 107,
+      "mae": 0.07539494470774091
+    },
+    {
+      "prefix": "winter-390",
+      "state": "third",
+      "names": [
+        "winter-390-base-third.webp",
+        "winter-390-candidate-third.webp"
+      ],
+      "diffName": "winter-390-diff-third.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 1159,
+      "noticeable": 189,
+      "pixels": 329160,
+      "max": 59,
+      "mae": 0.026859278162595698
+    },
+    {
+      "prefix": "winter-390",
+      "state": "fourth",
+      "names": [
+        "winter-390-base-fourth.webp",
+        "winter-390-candidate-fourth.webp"
+      ],
+      "diffName": "winter-390-diff-fourth.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 2414,
+      "noticeable": 572,
+      "pixels": 329160,
+      "max": 107,
+      "mae": 0.07539494470774091
+    },
+    {
+      "prefix": "winter-390",
+      "state": "fifth",
+      "names": [
+        "winter-390-base-fifth.webp",
+        "winter-390-candidate-fifth.webp"
+      ],
+      "diffName": null,
+      "width": 390,
+      "height": 844,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 329160,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "winter-390",
+      "state": "map",
+      "names": [
+        "winter-390-base-map.webp",
+        "winter-390-candidate-map.webp"
+      ],
+      "diffName": "winter-390-diff-map.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 107106,
+      "noticeable": 2395,
+      "pixels": 329160,
+      "max": 56,
+      "mae": 1.6075636974926075
+    },
+    {
+      "prefix": "winter-390",
+      "state": "zoom",
+      "names": [
+        "winter-390-base-zoom.webp",
+        "winter-390-candidate-zoom.webp"
+      ],
+      "diffName": "winter-390-diff-zoom.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 30928,
+      "noticeable": 183,
+      "pixels": 329160,
+      "max": 36,
+      "mae": 0.373816178555515
+    },
+    {
+      "prefix": "winter-390",
+      "state": "card",
+      "names": [
+        "winter-390-base-card.webp",
+        "winter-390-candidate-card.webp"
+      ],
+      "diffName": null,
+      "width": 390,
+      "height": 844,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 329160,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "winter-390",
+      "state": "gallery",
+      "names": [
+        "winter-390-base-gallery.webp",
+        "winter-390-candidate-gallery.webp"
+      ],
+      "diffName": "winter-390-diff-gallery.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 88884,
+      "noticeable": 19461,
+      "pixels": 329160,
+      "max": 158,
+      "mae": 3.107184955644671
+    },
+    {
+      "prefix": "winter-390",
+      "state": "viewer",
+      "names": [
+        "winter-390-base-viewer.webp",
+        "winter-390-candidate-viewer.webp"
+      ],
+      "diffName": null,
+      "width": 390,
+      "height": 844,
+      "changed": 42152,
+      "noticeable": 0,
+      "pixels": 329160,
+      "max": 13,
+      "mae": 0.13635516668692024
+    },
+    {
+      "prefix": "winter-390",
+      "state": "viewer-next",
+      "names": [
+        "winter-390-base-viewer-next.webp",
+        "winter-390-candidate-viewer-next.webp"
+      ],
+      "diffName": null,
+      "width": 390,
+      "height": 844,
+      "changed": 42152,
+      "noticeable": 0,
+      "pixels": 329160,
+      "max": 13,
+      "mae": 0.13635516668692024
+    },
+    {
+      "prefix": "winter-320",
+      "state": "cover",
+      "names": [
+        "winter-320-base-cover.webp",
+        "winter-320-candidate-cover.webp"
+      ],
+      "diffName": "winter-320-diff-cover.webp",
+      "width": 320,
+      "height": 844,
+      "changed": 58140,
+      "noticeable": 10425,
+      "pixels": 270080,
+      "max": 111,
+      "mae": 1.8286717515797788
+    },
+    {
+      "prefix": "winter-320",
+      "state": "opening",
+      "names": [
+        "winter-320-base-opening.webp",
+        "winter-320-candidate-opening.webp"
+      ],
+      "diffName": "winter-320-diff-opening.webp",
+      "width": 320,
+      "height": 844,
+      "changed": 1951,
+      "noticeable": 58,
+      "pixels": 270080,
+      "max": 35,
+      "mae": 0.03355302132701422
+    },
+    {
+      "prefix": "winter-320",
+      "state": "spread",
+      "names": [
+        "winter-320-base-spread.webp",
+        "winter-320-candidate-spread.webp"
+      ],
+      "diffName": "winter-320-diff-spread.webp",
+      "width": 320,
+      "height": 844,
+      "changed": 12734,
+      "noticeable": 116,
+      "pixels": 270080,
+      "max": 43,
+      "mae": 0.0627813981042654
+    },
+    {
+      "prefix": "winter-320",
+      "state": "contents",
+      "names": [
+        "winter-320-base-contents.webp",
+        "winter-320-candidate-contents.webp"
+      ],
+      "diffName": null,
+      "width": 320,
+      "height": 844,
+      "changed": 378,
+      "noticeable": 0,
+      "pixels": 270080,
+      "max": 9,
+      "mae": 0.0021080173775671405
+    },
+    {
+      "prefix": "winter-320",
+      "state": "turn",
+      "names": [
+        "winter-320-base-turn.webp",
+        "winter-320-candidate-turn.webp"
+      ],
+      "diffName": "winter-320-diff-turn.webp",
+      "width": 320,
+      "height": 844,
+      "changed": 12009,
+      "noticeable": 9,
+      "pixels": 270080,
+      "max": 33,
+      "mae": 0.03900449249605055
+    },
+    {
+      "prefix": "winter-320",
+      "state": "second",
+      "names": [
+        "winter-320-base-second.webp",
+        "winter-320-candidate-second.webp"
+      ],
+      "diffName": "winter-320-diff-second.webp",
+      "width": 320,
+      "height": 844,
+      "changed": 12638,
+      "noticeable": 116,
+      "pixels": 270080,
+      "max": 43,
+      "mae": 0.062312401263823064
+    },
+    {
+      "prefix": "winter-320",
+      "state": "third",
+      "names": [
+        "winter-320-base-third.webp",
+        "winter-320-candidate-third.webp"
+      ],
+      "diffName": "winter-320-diff-third.webp",
+      "width": 320,
+      "height": 844,
+      "changed": 10004,
+      "noticeable": 81,
+      "pixels": 270080,
+      "max": 81,
+      "mae": 0.040575631911532385
+    },
+    {
+      "prefix": "winter-320",
+      "state": "fourth",
+      "names": [
+        "winter-320-base-fourth.webp",
+        "winter-320-candidate-fourth.webp"
+      ],
+      "diffName": "winter-320-diff-fourth.webp",
+      "width": 320,
+      "height": 844,
+      "changed": 12366,
+      "noticeable": 116,
+      "pixels": 270080,
+      "max": 43,
+      "mae": 0.06328618680884676
+    },
+    {
+      "prefix": "winter-320",
+      "state": "fifth",
+      "names": [
+        "winter-320-base-fifth.webp",
+        "winter-320-candidate-fifth.webp"
+      ],
+      "diffName": null,
+      "width": 320,
+      "height": 844,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 270080,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "winter-320",
+      "state": "map",
+      "names": [
+        "winter-320-base-map.webp",
+        "winter-320-candidate-map.webp"
+      ],
+      "diffName": "winter-320-diff-map.webp",
+      "width": 320,
+      "height": 844,
+      "changed": 52124,
+      "noticeable": 1421,
+      "pixels": 270080,
+      "max": 61,
+      "mae": 1.009326866113744
+    },
+    {
+      "prefix": "winter-320",
+      "state": "zoom",
+      "names": [
+        "winter-320-base-zoom.webp",
+        "winter-320-candidate-zoom.webp"
+      ],
+      "diffName": "winter-320-diff-zoom.webp",
+      "width": 320,
+      "height": 844,
+      "changed": 22845,
+      "noticeable": 187,
+      "pixels": 270080,
+      "max": 36,
+      "mae": 0.35621914494470774
+    },
+    {
+      "prefix": "winter-320",
+      "state": "card",
+      "names": [
+        "winter-320-base-card.webp",
+        "winter-320-candidate-card.webp"
+      ],
+      "diffName": null,
+      "width": 320,
+      "height": 844,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 270080,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "winter-320",
+      "state": "gallery",
+      "names": [
+        "winter-320-base-gallery.webp",
+        "winter-320-candidate-gallery.webp"
+      ],
+      "diffName": null,
+      "width": 320,
+      "height": 844,
+      "changed": 2601,
+      "noticeable": 0,
+      "pixels": 270080,
+      "max": 8,
+      "mae": 0.00424688981042654
+    },
+    {
+      "prefix": "winter-320",
+      "state": "viewer",
+      "names": [
+        "winter-320-base-viewer.webp",
+        "winter-320-candidate-viewer.webp"
+      ],
+      "diffName": null,
+      "width": 320,
+      "height": 844,
+      "changed": 55156,
+      "noticeable": 0,
+      "pixels": 270080,
+      "max": 9,
+      "mae": 0.19585678317535546
+    },
+    {
+      "prefix": "winter-320",
+      "state": "viewer-next",
+      "names": [
+        "winter-320-base-viewer-next.webp",
+        "winter-320-candidate-viewer-next.webp"
+      ],
+      "diffName": null,
+      "width": 320,
+      "height": 844,
+      "changed": 26348,
+      "noticeable": 0,
+      "pixels": 270080,
+      "max": 9,
+      "mae": 0.10531077211690364
+    },
+    {
+      "prefix": "spring-1440",
+      "state": "cover",
+      "names": [
+        "spring-1440-base-cover.webp",
+        "spring-1440-candidate-cover.webp"
+      ],
+      "diffName": "spring-1440-diff-cover.webp",
+      "width": 1440,
+      "height": 900,
+      "changed": 584217,
+      "noticeable": 313,
+      "pixels": 1296000,
+      "max": 34,
+      "mae": 0.45196270576131686
+    },
+    {
+      "prefix": "spring-1440",
+      "state": "opening",
+      "names": [
+        "spring-1440-base-opening.webp",
+        "spring-1440-candidate-opening.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 339009,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 12,
+      "mae": 0.1313425925925926
+    },
+    {
+      "prefix": "spring-1440",
+      "state": "spread",
+      "names": [
+        "spring-1440-base-spread.webp",
+        "spring-1440-candidate-spread.webp"
+      ],
+      "diffName": "spring-1440-diff-spread.webp",
+      "width": 1440,
+      "height": 900,
+      "changed": 474369,
+      "noticeable": 1,
+      "pixels": 1296000,
+      "max": 23,
+      "mae": 0.2200082304526749
+    },
+    {
+      "prefix": "spring-1440",
+      "state": "contents",
+      "names": [
+        "spring-1440-base-contents.webp",
+        "spring-1440-candidate-contents.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 155354,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 6,
+      "mae": 0.04883770576131687
+    },
+    {
+      "prefix": "spring-1440",
+      "state": "turn",
+      "names": [
+        "spring-1440-base-turn.webp",
+        "spring-1440-candidate-turn.webp"
+      ],
+      "diffName": "spring-1440-diff-turn.webp",
+      "width": 1440,
+      "height": 900,
+      "changed": 467661,
+      "noticeable": 1,
+      "pixels": 1296000,
+      "max": 23,
+      "mae": 0.21695216049382715
+    },
+    {
+      "prefix": "spring-1440",
+      "state": "second",
+      "names": [
+        "spring-1440-base-second.webp",
+        "spring-1440-candidate-second.webp"
+      ],
+      "diffName": "spring-1440-diff-second.webp",
+      "width": 1440,
+      "height": 900,
+      "changed": 478909,
+      "noticeable": 1,
+      "pixels": 1296000,
+      "max": 23,
+      "mae": 0.22162885802469134
+    },
+    {
+      "prefix": "spring-1440",
+      "state": "third",
+      "names": [
+        "spring-1440-base-third.webp",
+        "spring-1440-candidate-third.webp"
+      ],
+      "diffName": "spring-1440-diff-third.webp",
+      "width": 1440,
+      "height": 900,
+      "changed": 464853,
+      "noticeable": 1,
+      "pixels": 1296000,
+      "max": 23,
+      "mae": 0.21402109053497942
+    },
+    {
+      "prefix": "spring-1440",
+      "state": "fourth",
+      "names": [
+        "spring-1440-base-fourth.webp",
+        "spring-1440-candidate-fourth.webp"
+      ],
+      "diffName": "spring-1440-diff-fourth.webp",
+      "width": 1440,
+      "height": 900,
+      "changed": 479002,
+      "noticeable": 1,
+      "pixels": 1296000,
+      "max": 23,
+      "mae": 0.22127546296296297
+    },
+    {
+      "prefix": "spring-1440",
+      "state": "fifth",
+      "names": [
+        "spring-1440-base-fifth.webp",
+        "spring-1440-candidate-fifth.webp"
+      ],
+      "diffName": "spring-1440-diff-fifth.webp",
+      "width": 1440,
+      "height": 900,
+      "changed": 528940,
+      "noticeable": 1,
+      "pixels": 1296000,
+      "max": 23,
+      "mae": 0.2136494341563786
+    },
+    {
+      "prefix": "spring-1440",
+      "state": "map",
+      "names": [
+        "spring-1440-base-map.webp",
+        "spring-1440-candidate-map.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 78016,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 8,
+      "mae": 0.026178755144032922
+    },
+    {
+      "prefix": "spring-1440",
+      "state": "zoom",
+      "names": [
+        "spring-1440-base-zoom.webp",
+        "spring-1440-candidate-zoom.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 48594,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 4,
+      "mae": 0.016113683127572016
+    },
+    {
+      "prefix": "spring-1440",
+      "state": "card",
+      "names": [
+        "spring-1440-base-card.webp",
+        "spring-1440-candidate-card.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 81801,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 4,
+      "mae": 0.027121399176954733
+    },
+    {
+      "prefix": "spring-1440",
+      "state": "gallery",
+      "names": [
+        "spring-1440-base-gallery.webp",
+        "spring-1440-candidate-gallery.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "spring-1440",
+      "state": "viewer",
+      "names": [
+        "spring-1440-base-viewer.webp",
+        "spring-1440-candidate-viewer.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 58959,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 15,
+      "mae": 0.047282407407407405
+    },
+    {
+      "prefix": "spring-1440",
+      "state": "viewer-next",
+      "names": [
+        "spring-1440-base-viewer-next.webp",
+        "spring-1440-candidate-viewer-next.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 58959,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 15,
+      "mae": 0.047282407407407405
+    },
+    {
+      "prefix": "spring-390",
+      "state": "cover",
+      "names": [
+        "spring-390-base-cover.webp",
+        "spring-390-candidate-cover.webp"
+      ],
+      "diffName": "spring-390-diff-cover.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 83868,
+      "noticeable": 15191,
+      "pixels": 329160,
+      "max": 125,
+      "mae": 2.164262567343136
+    },
+    {
+      "prefix": "spring-390",
+      "state": "opening",
+      "names": [
+        "spring-390-base-opening.webp",
+        "spring-390-candidate-opening.webp"
+      ],
+      "diffName": "spring-390-diff-opening.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 2135,
+      "noticeable": 130,
+      "pixels": 329160,
+      "max": 72,
+      "mae": 0.033940940576011665
+    },
+    {
+      "prefix": "spring-390",
+      "state": "spread",
+      "names": [
+        "spring-390-base-spread.webp",
+        "spring-390-candidate-spread.webp"
+      ],
+      "diffName": "spring-390-diff-spread.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 2414,
+      "noticeable": 572,
+      "pixels": 329160,
+      "max": 107,
+      "mae": 0.07539494470774091
+    },
+    {
+      "prefix": "spring-390",
+      "state": "contents",
+      "names": [
+        "spring-390-base-contents.webp",
+        "spring-390-candidate-contents.webp"
+      ],
+      "diffName": "spring-390-diff-contents.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 1877,
+      "noticeable": 8,
+      "pixels": 329160,
+      "max": 24,
+      "mae": 0.016719325961032122
+    },
+    {
+      "prefix": "spring-390",
+      "state": "turn",
+      "names": [
+        "spring-390-base-turn.webp",
+        "spring-390-candidate-turn.webp"
+      ],
+      "diffName": "spring-390-diff-turn.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 1898,
+      "noticeable": 124,
+      "pixels": 329160,
+      "max": 73,
+      "mae": 0.03156215822092599
+    },
+    {
+      "prefix": "spring-390",
+      "state": "second",
+      "names": [
+        "spring-390-base-second.webp",
+        "spring-390-candidate-second.webp"
+      ],
+      "diffName": "spring-390-diff-second.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 2414,
+      "noticeable": 572,
+      "pixels": 329160,
+      "max": 107,
+      "mae": 0.07539494470774091
+    },
+    {
+      "prefix": "spring-390",
+      "state": "third",
+      "names": [
+        "spring-390-base-third.webp",
+        "spring-390-candidate-third.webp"
+      ],
+      "diffName": "spring-390-diff-third.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 1159,
+      "noticeable": 189,
+      "pixels": 329160,
+      "max": 59,
+      "mae": 0.026859278162595698
+    },
+    {
+      "prefix": "spring-390",
+      "state": "fourth",
+      "names": [
+        "spring-390-base-fourth.webp",
+        "spring-390-candidate-fourth.webp"
+      ],
+      "diffName": "spring-390-diff-fourth.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 2414,
+      "noticeable": 572,
+      "pixels": 329160,
+      "max": 107,
+      "mae": 0.07539494470774091
+    },
+    {
+      "prefix": "spring-390",
+      "state": "fifth",
+      "names": [
+        "spring-390-base-fifth.webp",
+        "spring-390-candidate-fifth.webp"
+      ],
+      "diffName": null,
+      "width": 390,
+      "height": 844,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 329160,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "spring-390",
+      "state": "map",
+      "names": [
+        "spring-390-base-map.webp",
+        "spring-390-candidate-map.webp"
+      ],
+      "diffName": "spring-390-diff-map.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 107556,
+      "noticeable": 4807,
+      "pixels": 329160,
+      "max": 70,
+      "mae": 1.7780430996070806
+    },
+    {
+      "prefix": "spring-390",
+      "state": "zoom",
+      "names": [
+        "spring-390-base-zoom.webp",
+        "spring-390-candidate-zoom.webp"
+      ],
+      "diffName": "spring-390-diff-zoom.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 31103,
+      "noticeable": 369,
+      "pixels": 329160,
+      "max": 42,
+      "mae": 0.37253615263093937
+    },
+    {
+      "prefix": "spring-390",
+      "state": "card",
+      "names": [
+        "spring-390-base-card.webp",
+        "spring-390-candidate-card.webp"
+      ],
+      "diffName": null,
+      "width": 390,
+      "height": 844,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 329160,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "spring-390",
+      "state": "gallery",
+      "names": [
+        "spring-390-base-gallery.webp",
+        "spring-390-candidate-gallery.webp"
+      ],
+      "diffName": "spring-390-diff-gallery.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 2698,
+      "noticeable": 211,
+      "pixels": 329160,
+      "max": 62,
+      "mae": 0.05155547454125653
+    },
+    {
+      "prefix": "spring-390",
+      "state": "viewer",
+      "names": [
+        "spring-390-base-viewer.webp",
+        "spring-390-candidate-viewer.webp"
+      ],
+      "diffName": null,
+      "width": 390,
+      "height": 844,
+      "changed": 42146,
+      "noticeable": 0,
+      "pixels": 329160,
+      "max": 13,
+      "mae": 0.13631972293109734
+    },
+    {
+      "prefix": "spring-390",
+      "state": "viewer-next",
+      "names": [
+        "spring-390-base-viewer-next.webp",
+        "spring-390-candidate-viewer-next.webp"
+      ],
+      "diffName": null,
+      "width": 390,
+      "height": 844,
+      "changed": 83071,
+      "noticeable": 0,
+      "pixels": 329160,
+      "max": 15,
+      "mae": 0.2533620934094868
+    },
+    {
+      "prefix": "spring-320",
+      "state": "cover",
+      "names": [
+        "spring-320-base-cover.webp",
+        "spring-320-candidate-cover.webp"
+      ],
+      "diffName": "spring-320-diff-cover.webp",
+      "width": 320,
+      "height": 844,
+      "changed": 57722,
+      "noticeable": 11216,
+      "pixels": 270080,
+      "max": 111,
+      "mae": 1.8891772808056873
+    },
+    {
+      "prefix": "spring-320",
+      "state": "opening",
+      "names": [
+        "spring-320-base-opening.webp",
+        "spring-320-candidate-opening.webp"
+      ],
+      "diffName": "spring-320-diff-opening.webp",
+      "width": 320,
+      "height": 844,
+      "changed": 22128,
+      "noticeable": 58,
+      "pixels": 270080,
+      "max": 35,
+      "mae": 0.07894204186413901
+    },
+    {
+      "prefix": "spring-320",
+      "state": "spread",
+      "names": [
+        "spring-320-base-spread.webp",
+        "spring-320-candidate-spread.webp"
+      ],
+      "diffName": "spring-320-diff-spread.webp",
+      "width": 320,
+      "height": 844,
+      "changed": 40132,
+      "noticeable": 149,
+      "pixels": 270080,
+      "max": 43,
+      "mae": 0.1507553317535545
+    },
+    {
+      "prefix": "spring-320",
+      "state": "contents",
+      "names": [
+        "spring-320-base-contents.webp",
+        "spring-320-candidate-contents.webp"
+      ],
+      "diffName": null,
+      "width": 320,
+      "height": 844,
+      "changed": 378,
+      "noticeable": 0,
+      "pixels": 270080,
+      "max": 9,
+      "mae": 0.0021080173775671405
+    },
+    {
+      "prefix": "spring-320",
+      "state": "turn",
+      "names": [
+        "spring-320-base-turn.webp",
+        "spring-320-candidate-turn.webp"
+      ],
+      "diffName": "spring-320-diff-turn.webp",
+      "width": 320,
+      "height": 844,
+      "changed": 28874,
+      "noticeable": 14,
+      "pixels": 270080,
+      "max": 33,
+      "mae": 0.08015773104265403
+    },
+    {
+      "prefix": "spring-320",
+      "state": "second",
+      "names": [
+        "spring-320-base-second.webp",
+        "spring-320-candidate-second.webp"
+      ],
+      "diffName": "spring-320-diff-second.webp",
+      "width": 320,
+      "height": 844,
+      "changed": 13009,
+      "noticeable": 149,
+      "pixels": 270080,
+      "max": 43,
+      "mae": 0.06936710110584518
+    },
+    {
+      "prefix": "spring-320",
+      "state": "third",
+      "names": [
+        "spring-320-base-third.webp",
+        "spring-320-candidate-third.webp"
+      ],
+      "diffName": "spring-320-diff-third.webp",
+      "width": 320,
+      "height": 844,
+      "changed": 10213,
+      "noticeable": 95,
+      "pixels": 270080,
+      "max": 81,
+      "mae": 0.04411902646129542
+    },
+    {
+      "prefix": "spring-320",
+      "state": "fourth",
+      "names": [
+        "spring-320-base-fourth.webp",
+        "spring-320-candidate-fourth.webp"
+      ],
+      "diffName": "spring-320-diff-fourth.webp",
+      "width": 320,
+      "height": 844,
+      "changed": 12736,
+      "noticeable": 152,
+      "pixels": 270080,
+      "max": 45,
+      "mae": 0.07083086492890996
+    },
+    {
+      "prefix": "spring-320",
+      "state": "fifth",
+      "names": [
+        "spring-320-base-fifth.webp",
+        "spring-320-candidate-fifth.webp"
+      ],
+      "diffName": null,
+      "width": 320,
+      "height": 844,
+      "changed": 732,
+      "noticeable": 0,
+      "pixels": 270080,
+      "max": 18,
+      "mae": 0.007297837677725119
+    },
+    {
+      "prefix": "spring-320",
+      "state": "map",
+      "names": [
+        "spring-320-base-map.webp",
+        "spring-320-candidate-map.webp"
+      ],
+      "diffName": "spring-320-diff-map.webp",
+      "width": 320,
+      "height": 844,
+      "changed": 52367,
+      "noticeable": 1894,
+      "pixels": 270080,
+      "max": 58,
+      "mae": 1.0377567140600317
+    },
+    {
+      "prefix": "spring-320",
+      "state": "zoom",
+      "names": [
+        "spring-320-base-zoom.webp",
+        "spring-320-candidate-zoom.webp"
+      ],
+      "diffName": "spring-320-diff-zoom.webp",
+      "width": 320,
+      "height": 844,
+      "changed": 22955,
+      "noticeable": 348,
+      "pixels": 270080,
+      "max": 53,
+      "mae": 0.35577359794628755
+    },
+    {
+      "prefix": "spring-320",
+      "state": "card",
+      "names": [
+        "spring-320-base-card.webp",
+        "spring-320-candidate-card.webp"
+      ],
+      "diffName": null,
+      "width": 320,
+      "height": 844,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 270080,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "spring-320",
+      "state": "gallery",
+      "names": [
+        "spring-320-base-gallery.webp",
+        "spring-320-candidate-gallery.webp"
+      ],
+      "diffName": "spring-320-diff-gallery.webp",
+      "width": 320,
+      "height": 844,
+      "changed": 55159,
+      "noticeable": 1338,
+      "pixels": 270080,
+      "max": 57,
+      "mae": 0.8611954482622433
+    },
+    {
+      "prefix": "spring-320",
+      "state": "viewer",
+      "names": [
+        "spring-320-base-viewer.webp",
+        "spring-320-candidate-viewer.webp"
+      ],
+      "diffName": "spring-320-diff-viewer.webp",
+      "width": 320,
+      "height": 844,
+      "changed": 55723,
+      "noticeable": 208,
+      "pixels": 270080,
+      "max": 48,
+      "mae": 0.38560920221169037
+    },
+    {
+      "prefix": "spring-320",
+      "state": "viewer-next",
+      "names": [
+        "spring-320-base-viewer-next.webp",
+        "spring-320-candidate-viewer-next.webp"
+      ],
+      "diffName": null,
+      "width": 320,
+      "height": 844,
+      "changed": 26355,
+      "noticeable": 0,
+      "pixels": 270080,
+      "max": 9,
+      "mae": 0.10541814770932069
+    },
+    {
+      "prefix": "summer-1440",
+      "state": "cover",
+      "names": [
+        "summer-1440-base-cover.webp",
+        "summer-1440-candidate-cover.webp"
+      ],
+      "diffName": "summer-1440-diff-cover.webp",
+      "width": 1440,
+      "height": 900,
+      "changed": 570484,
+      "noticeable": 1135,
+      "pixels": 1296000,
+      "max": 36,
+      "mae": 0.399548353909465
+    },
+    {
+      "prefix": "summer-1440",
+      "state": "opening",
+      "names": [
+        "summer-1440-base-opening.webp",
+        "summer-1440-candidate-opening.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 107851,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 16,
+      "mae": 0.0498886316872428
+    },
+    {
+      "prefix": "summer-1440",
+      "state": "spread",
+      "names": [
+        "summer-1440-base-spread.webp",
+        "summer-1440-candidate-spread.webp"
+      ],
+      "diffName": "summer-1440-diff-spread.webp",
+      "width": 1440,
+      "height": 900,
+      "changed": 141659,
+      "noticeable": 18,
+      "pixels": 1296000,
+      "max": 29,
+      "mae": 0.08303317901234568
+    },
+    {
+      "prefix": "summer-1440",
+      "state": "contents",
+      "names": [
+        "summer-1440-base-contents.webp",
+        "summer-1440-candidate-contents.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 43267,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 8,
+      "mae": 0.014484825102880659
+    },
+    {
+      "prefix": "summer-1440",
+      "state": "turn",
+      "names": [
+        "summer-1440-base-turn.webp",
+        "summer-1440-candidate-turn.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "summer-1440",
+      "state": "second",
+      "names": [
+        "summer-1440-base-second.webp",
+        "summer-1440-candidate-second.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "summer-1440",
+      "state": "third",
+      "names": [
+        "summer-1440-base-third.webp",
+        "summer-1440-candidate-third.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "summer-1440",
+      "state": "fourth",
+      "names": [
+        "summer-1440-base-fourth.webp",
+        "summer-1440-candidate-fourth.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "summer-1440",
+      "state": "fifth",
+      "names": [
+        "summer-1440-base-fifth.webp",
+        "summer-1440-candidate-fifth.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "summer-1440",
+      "state": "map",
+      "names": [
+        "summer-1440-base-map.webp",
+        "summer-1440-candidate-map.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "summer-1440",
+      "state": "zoom",
+      "names": [
+        "summer-1440-base-zoom.webp",
+        "summer-1440-candidate-zoom.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 23,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 1,
+      "mae": 0.000005915637860082305
+    },
+    {
+      "prefix": "summer-1440",
+      "state": "card",
+      "names": [
+        "summer-1440-base-card.webp",
+        "summer-1440-candidate-card.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "summer-1440",
+      "state": "gallery",
+      "names": [
+        "summer-1440-base-gallery.webp",
+        "summer-1440-candidate-gallery.webp"
+      ],
+      "diffName": "summer-1440-diff-gallery.webp",
+      "width": 1440,
+      "height": 900,
+      "changed": 437722,
+      "noticeable": 80,
+      "pixels": 1296000,
+      "max": 39,
+      "mae": 0.2862636316872428
+    },
+    {
+      "prefix": "summer-1440",
+      "state": "viewer",
+      "names": [
+        "summer-1440-base-viewer.webp",
+        "summer-1440-candidate-viewer.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 58959,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 15,
+      "mae": 0.047282407407407405
+    },
+    {
+      "prefix": "summer-1440",
+      "state": "viewer-next",
+      "names": [
+        "summer-1440-base-viewer-next.webp",
+        "summer-1440-candidate-viewer-next.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 58959,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 15,
+      "mae": 0.047282407407407405
+    },
+    {
+      "prefix": "summer-390",
+      "state": "cover",
+      "names": [
+        "summer-390-base-cover.webp",
+        "summer-390-candidate-cover.webp"
+      ],
+      "diffName": "summer-390-diff-cover.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 83043,
+      "noticeable": 13172,
+      "pixels": 329160,
+      "max": 125,
+      "mae": 1.823252116498562
+    },
+    {
+      "prefix": "summer-390",
+      "state": "opening",
+      "names": [
+        "summer-390-base-opening.webp",
+        "summer-390-candidate-opening.webp"
+      ],
+      "diffName": "summer-390-diff-opening.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 2135,
+      "noticeable": 130,
+      "pixels": 329160,
+      "max": 72,
+      "mae": 0.033940940576011665
+    },
+    {
+      "prefix": "summer-390",
+      "state": "spread",
+      "names": [
+        "summer-390-base-spread.webp",
+        "summer-390-candidate-spread.webp"
+      ],
+      "diffName": "summer-390-diff-spread.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 2378,
+      "noticeable": 105,
+      "pixels": 329160,
+      "max": 45,
+      "mae": 0.038341029691740594
+    },
+    {
+      "prefix": "summer-390",
+      "state": "contents",
+      "names": [
+        "summer-390-base-contents.webp",
+        "summer-390-candidate-contents.webp"
+      ],
+      "diffName": null,
+      "width": 390,
+      "height": 844,
+      "changed": 1757,
+      "noticeable": 0,
+      "pixels": 329160,
+      "max": 12,
+      "mae": 0.008297889577510431
+    },
+    {
+      "prefix": "summer-390",
+      "state": "turn",
+      "names": [
+        "summer-390-base-turn.webp",
+        "summer-390-candidate-turn.webp"
+      ],
+      "diffName": "summer-390-diff-turn.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 1855,
+      "noticeable": 16,
+      "pixels": 329160,
+      "max": 33,
+      "mae": 0.017742131486207315
+    },
+    {
+      "prefix": "summer-390",
+      "state": "second",
+      "names": [
+        "summer-390-base-second.webp",
+        "summer-390-candidate-second.webp"
+      ],
+      "diffName": "summer-390-diff-second.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 2378,
+      "noticeable": 105,
+      "pixels": 329160,
+      "max": 45,
+      "mae": 0.038341029691740594
+    },
+    {
+      "prefix": "summer-390",
+      "state": "third",
+      "names": [
+        "summer-390-base-third.webp",
+        "summer-390-candidate-third.webp"
+      ],
+      "diffName": "summer-390-diff-third.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 1143,
+      "noticeable": 99,
+      "pixels": 329160,
+      "max": 78,
+      "mae": 0.021225746344229756
+    },
+    {
+      "prefix": "summer-390",
+      "state": "fourth",
+      "names": [
+        "summer-390-base-fourth.webp",
+        "summer-390-candidate-fourth.webp"
+      ],
+      "diffName": "summer-390-diff-fourth.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 2378,
+      "noticeable": 105,
+      "pixels": 329160,
+      "max": 45,
+      "mae": 0.038341029691740594
+    },
+    {
+      "prefix": "summer-390",
+      "state": "fifth",
+      "names": [
+        "summer-390-base-fifth.webp",
+        "summer-390-candidate-fifth.webp"
+      ],
+      "diffName": null,
+      "width": 390,
+      "height": 844,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 329160,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "summer-390",
+      "state": "map",
+      "names": [
+        "summer-390-base-map.webp",
+        "summer-390-candidate-map.webp"
+      ],
+      "diffName": "summer-390-diff-map.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 106918,
+      "noticeable": 3483,
+      "pixels": 329160,
+      "max": 52,
+      "mae": 1.5244096082958642
+    },
+    {
+      "prefix": "summer-390",
+      "state": "zoom",
+      "names": [
+        "summer-390-base-zoom.webp",
+        "summer-390-candidate-zoom.webp"
+      ],
+      "diffName": "summer-390-diff-zoom.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 30794,
+      "noticeable": 217,
+      "pixels": 329160,
+      "max": 39,
+      "mae": 0.30223802001053185
+    },
+    {
+      "prefix": "summer-390",
+      "state": "card",
+      "names": [
+        "summer-390-base-card.webp",
+        "summer-390-candidate-card.webp"
+      ],
+      "diffName": null,
+      "width": 390,
+      "height": 844,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 329160,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "summer-390",
+      "state": "gallery",
+      "names": [
+        "summer-390-base-gallery.webp",
+        "summer-390-candidate-gallery.webp"
+      ],
+      "diffName": "summer-390-diff-gallery.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 2698,
+      "noticeable": 211,
+      "pixels": 329160,
+      "max": 62,
+      "mae": 0.05155547454125653
+    },
+    {
+      "prefix": "summer-390",
+      "state": "viewer",
+      "names": [
+        "summer-390-base-viewer.webp",
+        "summer-390-candidate-viewer.webp"
+      ],
+      "diffName": null,
+      "width": 390,
+      "height": 844,
+      "changed": 42146,
+      "noticeable": 0,
+      "pixels": 329160,
+      "max": 13,
+      "mae": 0.13631972293109734
+    },
+    {
+      "prefix": "summer-390",
+      "state": "viewer-next",
+      "names": [
+        "summer-390-base-viewer-next.webp",
+        "summer-390-candidate-viewer-next.webp"
+      ],
+      "diffName": null,
+      "width": 390,
+      "height": 844,
+      "changed": 83071,
+      "noticeable": 0,
+      "pixels": 329160,
+      "max": 15,
+      "mae": 0.2533620934094868
+    },
+    {
+      "prefix": "summer-320",
+      "state": "cover",
+      "names": [
+        "summer-320-base-cover.webp",
+        "summer-320-candidate-cover.webp"
+      ],
+      "diffName": "summer-320-diff-cover.webp",
+      "width": 320,
+      "height": 844,
+      "changed": 57267,
+      "noticeable": 10389,
+      "pixels": 270080,
+      "max": 111,
+      "mae": 1.6856474624802527
+    },
+    {
+      "prefix": "summer-320",
+      "state": "opening",
+      "names": [
+        "summer-320-base-opening.webp",
+        "summer-320-candidate-opening.webp"
+      ],
+      "diffName": "summer-320-diff-opening.webp",
+      "width": 320,
+      "height": 844,
+      "changed": 1951,
+      "noticeable": 58,
+      "pixels": 270080,
+      "max": 35,
+      "mae": 0.03355302132701422
+    },
+    {
+      "prefix": "summer-320",
+      "state": "spread",
+      "names": [
+        "summer-320-base-spread.webp",
+        "summer-320-candidate-spread.webp"
+      ],
+      "diffName": "summer-320-diff-spread.webp",
+      "width": 320,
+      "height": 844,
+      "changed": 2461,
+      "noticeable": 480,
+      "pixels": 270080,
+      "max": 60,
+      "mae": 0.08002937401263822
+    },
+    {
+      "prefix": "summer-320",
+      "state": "contents",
+      "names": [
+        "summer-320-base-contents.webp",
+        "summer-320-candidate-contents.webp"
+      ],
+      "diffName": null,
+      "width": 320,
+      "height": 844,
+      "changed": 402,
+      "noticeable": 0,
+      "pixels": 270080,
+      "max": 12,
+      "mae": 0.003621149289099526
+    },
+    {
+      "prefix": "summer-320",
+      "state": "turn",
+      "names": [
+        "summer-320-base-turn.webp",
+        "summer-320-candidate-turn.webp"
+      ],
+      "diffName": "summer-320-diff-turn.webp",
+      "width": 320,
+      "height": 844,
+      "changed": 2044,
+      "noticeable": 87,
+      "pixels": 270080,
+      "max": 53,
+      "mae": 0.03613373815165877
+    },
+    {
+      "prefix": "summer-320",
+      "state": "second",
+      "names": [
+        "summer-320-base-second.webp",
+        "summer-320-candidate-second.webp"
+      ],
+      "diffName": "summer-320-diff-second.webp",
+      "width": 320,
+      "height": 844,
+      "changed": 2455,
+      "noticeable": 480,
+      "pixels": 270080,
+      "max": 60,
+      "mae": 0.0800713368878357
+    },
+    {
+      "prefix": "summer-320",
+      "state": "third",
+      "names": [
+        "summer-320-base-third.webp",
+        "summer-320-candidate-third.webp"
+      ],
+      "diffName": "summer-320-diff-third.webp",
+      "width": 320,
+      "height": 844,
+      "changed": 1223,
+      "noticeable": 118,
+      "pixels": 270080,
+      "max": 56,
+      "mae": 0.02889514218009479
+    },
+    {
+      "prefix": "summer-320",
+      "state": "fourth",
+      "names": [
+        "summer-320-base-fourth.webp",
+        "summer-320-candidate-fourth.webp"
+      ],
+      "diffName": "summer-320-diff-fourth.webp",
+      "width": 320,
+      "height": 844,
+      "changed": 370,
+      "noticeable": 36,
+      "pixels": 270080,
+      "max": 45,
+      "mae": 0.007544678120063191
+    },
+    {
+      "prefix": "summer-320",
+      "state": "fifth",
+      "names": [
+        "summer-320-base-fifth.webp",
+        "summer-320-candidate-fifth.webp"
+      ],
+      "diffName": null,
+      "width": 320,
+      "height": 844,
+      "changed": 732,
+      "noticeable": 0,
+      "pixels": 270080,
+      "max": 18,
+      "mae": 0.007297837677725119
+    },
+    {
+      "prefix": "summer-320",
+      "state": "map",
+      "names": [
+        "summer-320-base-map.webp",
+        "summer-320-candidate-map.webp"
+      ],
+      "diffName": "summer-320-diff-map.webp",
+      "width": 320,
+      "height": 844,
+      "changed": 51989,
+      "noticeable": 1133,
+      "pixels": 270080,
+      "max": 65,
+      "mae": 0.8734263921800948
+    },
+    {
+      "prefix": "summer-320",
+      "state": "zoom",
+      "names": [
+        "summer-320-base-zoom.webp",
+        "summer-320-candidate-zoom.webp"
+      ],
+      "diffName": "summer-320-diff-zoom.webp",
+      "width": 320,
+      "height": 844,
+      "changed": 22818,
+      "noticeable": 222,
+      "pixels": 270080,
+      "max": 47,
+      "mae": 0.28360979462875197
+    },
+    {
+      "prefix": "summer-320",
+      "state": "card",
+      "names": [
+        "summer-320-base-card.webp",
+        "summer-320-candidate-card.webp"
+      ],
+      "diffName": null,
+      "width": 320,
+      "height": 844,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 270080,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "summer-320",
+      "state": "gallery",
+      "names": [
+        "summer-320-base-gallery.webp",
+        "summer-320-candidate-gallery.webp"
+      ],
+      "diffName": null,
+      "width": 320,
+      "height": 844,
+      "changed": 8,
+      "noticeable": 0,
+      "pixels": 270080,
+      "max": 15,
+      "mae": 0.0001715541074249605
+    },
+    {
+      "prefix": "summer-320",
+      "state": "viewer",
+      "names": [
+        "summer-320-base-viewer.webp",
+        "summer-320-candidate-viewer.webp"
+      ],
+      "diffName": null,
+      "width": 320,
+      "height": 844,
+      "changed": 28219,
+      "noticeable": 0,
+      "pixels": 270080,
+      "max": 9,
+      "mae": 0.11054872630331754
+    },
+    {
+      "prefix": "summer-320",
+      "state": "viewer-next",
+      "names": [
+        "summer-320-base-viewer-next.webp",
+        "summer-320-candidate-viewer-next.webp"
+      ],
+      "diffName": null,
+      "width": 320,
+      "height": 844,
+      "changed": 26348,
+      "noticeable": 0,
+      "pixels": 270080,
+      "max": 9,
+      "mae": 0.10531077211690364
+    },
+    {
+      "prefix": "autumn-1440",
+      "state": "cover",
+      "names": [
+        "autumn-1440-base-cover.webp",
+        "autumn-1440-candidate-cover.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "autumn-1440",
+      "state": "opening",
+      "names": [
+        "autumn-1440-base-opening.webp",
+        "autumn-1440-candidate-opening.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "autumn-1440",
+      "state": "spread",
+      "names": [
+        "autumn-1440-base-spread.webp",
+        "autumn-1440-candidate-spread.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "autumn-1440",
+      "state": "contents",
+      "names": [
+        "autumn-1440-base-contents.webp",
+        "autumn-1440-candidate-contents.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "autumn-1440",
+      "state": "turn",
+      "names": [
+        "autumn-1440-base-turn.webp",
+        "autumn-1440-candidate-turn.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "autumn-1440",
+      "state": "second",
+      "names": [
+        "autumn-1440-base-second.webp",
+        "autumn-1440-candidate-second.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "autumn-1440",
+      "state": "third",
+      "names": [
+        "autumn-1440-base-third.webp",
+        "autumn-1440-candidate-third.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "autumn-1440",
+      "state": "fourth",
+      "names": [
+        "autumn-1440-base-fourth.webp",
+        "autumn-1440-candidate-fourth.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "autumn-1440",
+      "state": "fifth",
+      "names": [
+        "autumn-1440-base-fifth.webp",
+        "autumn-1440-candidate-fifth.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "autumn-1440",
+      "state": "map",
+      "names": [
+        "autumn-1440-base-map.webp",
+        "autumn-1440-candidate-map.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 75,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 6,
+      "mae": 0.00012422839506172838
+    },
+    {
+      "prefix": "autumn-1440",
+      "state": "zoom",
+      "names": [
+        "autumn-1440-base-zoom.webp",
+        "autumn-1440-candidate-zoom.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 26,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 1,
+      "mae": 0.000006944444444444445
+    },
+    {
+      "prefix": "autumn-1440",
+      "state": "card",
+      "names": [
+        "autumn-1440-base-card.webp",
+        "autumn-1440-candidate-card.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "autumn-1440",
+      "state": "gallery",
+      "names": [
+        "autumn-1440-base-gallery.webp",
+        "autumn-1440-candidate-gallery.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 43402,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 4,
+      "mae": 0.014388631687242798
+    },
+    {
+      "prefix": "autumn-1440",
+      "state": "viewer",
+      "names": [
+        "autumn-1440-base-viewer.webp",
+        "autumn-1440-candidate-viewer.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 225179,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 15,
+      "mae": 0.10818287037037037
+    },
+    {
+      "prefix": "autumn-1440",
+      "state": "viewer-next",
+      "names": [
+        "autumn-1440-base-viewer-next.webp",
+        "autumn-1440-candidate-viewer-next.webp"
+      ],
+      "diffName": null,
+      "width": 1440,
+      "height": 900,
+      "changed": 63981,
+      "noticeable": 0,
+      "pixels": 1296000,
+      "max": 15,
+      "mae": 0.048592335390946505
+    },
+    {
+      "prefix": "autumn-390",
+      "state": "cover",
+      "names": [
+        "autumn-390-base-cover.webp",
+        "autumn-390-candidate-cover.webp"
+      ],
+      "diffName": "autumn-390-diff-cover.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 85011,
+      "noticeable": 13029,
+      "pixels": 329160,
+      "max": 125,
+      "mae": 2.0453690201320534
+    },
+    {
+      "prefix": "autumn-390",
+      "state": "opening",
+      "names": [
+        "autumn-390-base-opening.webp",
+        "autumn-390-candidate-opening.webp"
+      ],
+      "diffName": "autumn-390-diff-opening.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 2135,
+      "noticeable": 130,
+      "pixels": 329160,
+      "max": 72,
+      "mae": 0.033940940576011665
+    },
+    {
+      "prefix": "autumn-390",
+      "state": "spread",
+      "names": [
+        "autumn-390-base-spread.webp",
+        "autumn-390-candidate-spread.webp"
+      ],
+      "diffName": "autumn-390-diff-spread.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 2378,
+      "noticeable": 105,
+      "pixels": 329160,
+      "max": 45,
+      "mae": 0.038341029691740594
+    },
+    {
+      "prefix": "autumn-390",
+      "state": "contents",
+      "names": [
+        "autumn-390-base-contents.webp",
+        "autumn-390-candidate-contents.webp"
+      ],
+      "diffName": null,
+      "width": 390,
+      "height": 844,
+      "changed": 1757,
+      "noticeable": 0,
+      "pixels": 329160,
+      "max": 12,
+      "mae": 0.008297889577510431
+    },
+    {
+      "prefix": "autumn-390",
+      "state": "turn",
+      "names": [
+        "autumn-390-base-turn.webp",
+        "autumn-390-candidate-turn.webp"
+      ],
+      "diffName": "autumn-390-diff-turn.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 1855,
+      "noticeable": 16,
+      "pixels": 329160,
+      "max": 33,
+      "mae": 0.017742131486207315
+    },
+    {
+      "prefix": "autumn-390",
+      "state": "second",
+      "names": [
+        "autumn-390-base-second.webp",
+        "autumn-390-candidate-second.webp"
+      ],
+      "diffName": "autumn-390-diff-second.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 2378,
+      "noticeable": 105,
+      "pixels": 329160,
+      "max": 45,
+      "mae": 0.038341029691740594
+    },
+    {
+      "prefix": "autumn-390",
+      "state": "third",
+      "names": [
+        "autumn-390-base-third.webp",
+        "autumn-390-candidate-third.webp"
+      ],
+      "diffName": "autumn-390-diff-third.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 1143,
+      "noticeable": 99,
+      "pixels": 329160,
+      "max": 78,
+      "mae": 0.021225746344229756
+    },
+    {
+      "prefix": "autumn-390",
+      "state": "fourth",
+      "names": [
+        "autumn-390-base-fourth.webp",
+        "autumn-390-candidate-fourth.webp"
+      ],
+      "diffName": "autumn-390-diff-fourth.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 2378,
+      "noticeable": 105,
+      "pixels": 329160,
+      "max": 45,
+      "mae": 0.038341029691740594
+    },
+    {
+      "prefix": "autumn-390",
+      "state": "fifth",
+      "names": [
+        "autumn-390-base-fifth.webp",
+        "autumn-390-candidate-fifth.webp"
+      ],
+      "diffName": null,
+      "width": 390,
+      "height": 844,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 329160,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "autumn-390",
+      "state": "map",
+      "names": [
+        "autumn-390-base-map.webp",
+        "autumn-390-candidate-map.webp"
+      ],
+      "diffName": "autumn-390-diff-map.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 106860,
+      "noticeable": 3509,
+      "pixels": 329160,
+      "max": 55,
+      "mae": 1.5617328958561185
+    },
+    {
+      "prefix": "autumn-390",
+      "state": "zoom",
+      "names": [
+        "autumn-390-base-zoom.webp",
+        "autumn-390-candidate-zoom.webp"
+      ],
+      "diffName": "autumn-390-diff-zoom.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 30928,
+      "noticeable": 143,
+      "pixels": 329160,
+      "max": 34,
+      "mae": 0.29900352412200754
+    },
+    {
+      "prefix": "autumn-390",
+      "state": "card",
+      "names": [
+        "autumn-390-base-card.webp",
+        "autumn-390-candidate-card.webp"
+      ],
+      "diffName": null,
+      "width": 390,
+      "height": 844,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 329160,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "autumn-390",
+      "state": "gallery",
+      "names": [
+        "autumn-390-base-gallery.webp",
+        "autumn-390-candidate-gallery.webp"
+      ],
+      "diffName": "autumn-390-diff-gallery.webp",
+      "width": 390,
+      "height": 844,
+      "changed": 2770,
+      "noticeable": 211,
+      "pixels": 329160,
+      "max": 62,
+      "mae": 0.05197776157491797
+    },
+    {
+      "prefix": "autumn-390",
+      "state": "viewer",
+      "names": [
+        "autumn-390-base-viewer.webp",
+        "autumn-390-candidate-viewer.webp"
+      ],
+      "diffName": null,
+      "width": 390,
+      "height": 844,
+      "changed": 42152,
+      "noticeable": 0,
+      "pixels": 329160,
+      "max": 13,
+      "mae": 0.13635516668692024
+    },
+    {
+      "prefix": "autumn-390",
+      "state": "viewer-next",
+      "names": [
+        "autumn-390-base-viewer-next.webp",
+        "autumn-390-candidate-viewer-next.webp"
+      ],
+      "diffName": null,
+      "width": 390,
+      "height": 844,
+      "changed": 42152,
+      "noticeable": 0,
+      "pixels": 329160,
+      "max": 13,
+      "mae": 0.13635516668692024
+    },
+    {
+      "prefix": "autumn-320",
+      "state": "cover",
+      "names": [
+        "autumn-320-base-cover.webp",
+        "autumn-320-candidate-cover.webp"
+      ],
+      "diffName": "autumn-320-diff-cover.webp",
+      "width": 320,
+      "height": 844,
+      "changed": 58783,
+      "noticeable": 9981,
+      "pixels": 270080,
+      "max": 111,
+      "mae": 1.8482363250394944
+    },
+    {
+      "prefix": "autumn-320",
+      "state": "opening",
+      "names": [
+        "autumn-320-base-opening.webp",
+        "autumn-320-candidate-opening.webp"
+      ],
+      "diffName": "autumn-320-diff-opening.webp",
+      "width": 320,
+      "height": 844,
+      "changed": 1951,
+      "noticeable": 58,
+      "pixels": 270080,
+      "max": 35,
+      "mae": 0.03355302132701422
+    },
+    {
+      "prefix": "autumn-320",
+      "state": "spread",
+      "names": [
+        "autumn-320-base-spread.webp",
+        "autumn-320-candidate-spread.webp"
+      ],
+      "diffName": "autumn-320-diff-spread.webp",
+      "width": 320,
+      "height": 844,
+      "changed": 13111,
+      "noticeable": 149,
+      "pixels": 270080,
+      "max": 43,
+      "mae": 0.06979413507109004
+    },
+    {
+      "prefix": "autumn-320",
+      "state": "contents",
+      "names": [
+        "autumn-320-base-contents.webp",
+        "autumn-320-candidate-contents.webp"
+      ],
+      "diffName": null,
+      "width": 320,
+      "height": 844,
+      "changed": 378,
+      "noticeable": 0,
+      "pixels": 270080,
+      "max": 9,
+      "mae": 0.0021080173775671405
+    },
+    {
+      "prefix": "autumn-320",
+      "state": "turn",
+      "names": [
+        "autumn-320-base-turn.webp",
+        "autumn-320-candidate-turn.webp"
+      ],
+      "diffName": "autumn-320-diff-turn.webp",
+      "width": 320,
+      "height": 844,
+      "changed": 12302,
+      "noticeable": 14,
+      "pixels": 270080,
+      "max": 33,
+      "mae": 0.04167900868878357
+    },
+    {
+      "prefix": "autumn-320",
+      "state": "second",
+      "names": [
+        "autumn-320-base-second.webp",
+        "autumn-320-candidate-second.webp"
+      ],
+      "diffName": "autumn-320-diff-second.webp",
+      "width": 320,
+      "height": 844,
+      "changed": 13009,
+      "noticeable": 149,
+      "pixels": 270080,
+      "max": 43,
+      "mae": 0.06936710110584518
+    },
+    {
+      "prefix": "autumn-320",
+      "state": "third",
+      "names": [
+        "autumn-320-base-third.webp",
+        "autumn-320-candidate-third.webp"
+      ],
+      "diffName": "autumn-320-diff-third.webp",
+      "width": 320,
+      "height": 844,
+      "changed": 10213,
+      "noticeable": 95,
+      "pixels": 270080,
+      "max": 81,
+      "mae": 0.04411902646129542
+    },
+    {
+      "prefix": "autumn-320",
+      "state": "fourth",
+      "names": [
+        "autumn-320-base-fourth.webp",
+        "autumn-320-candidate-fourth.webp"
+      ],
+      "diffName": "autumn-320-diff-fourth.webp",
+      "width": 320,
+      "height": 844,
+      "changed": 12736,
+      "noticeable": 152,
+      "pixels": 270080,
+      "max": 45,
+      "mae": 0.07083086492890996
+    },
+    {
+      "prefix": "autumn-320",
+      "state": "fifth",
+      "names": [
+        "autumn-320-base-fifth.webp",
+        "autumn-320-candidate-fifth.webp"
+      ],
+      "diffName": null,
+      "width": 320,
+      "height": 844,
+      "changed": 732,
+      "noticeable": 0,
+      "pixels": 270080,
+      "max": 18,
+      "mae": 0.007297837677725119
+    },
+    {
+      "prefix": "autumn-320",
+      "state": "map",
+      "names": [
+        "autumn-320-base-map.webp",
+        "autumn-320-candidate-map.webp"
+      ],
+      "diffName": "autumn-320-diff-map.webp",
+      "width": 320,
+      "height": 844,
+      "changed": 52045,
+      "noticeable": 1640,
+      "pixels": 270080,
+      "max": 57,
+      "mae": 0.9383873913902053
+    },
+    {
+      "prefix": "autumn-320",
+      "state": "zoom",
+      "names": [
+        "autumn-320-base-zoom.webp",
+        "autumn-320-candidate-zoom.webp"
+      ],
+      "diffName": "autumn-320-diff-zoom.webp",
+      "width": 320,
+      "height": 844,
+      "changed": 22877,
+      "noticeable": 130,
+      "pixels": 270080,
+      "max": 41,
+      "mae": 0.29029793641390206
+    },
+    {
+      "prefix": "autumn-320",
+      "state": "card",
+      "names": [
+        "autumn-320-base-card.webp",
+        "autumn-320-candidate-card.webp"
+      ],
+      "diffName": null,
+      "width": 320,
+      "height": 844,
+      "changed": 0,
+      "noticeable": 0,
+      "pixels": 270080,
+      "max": 0,
+      "mae": 0
+    },
+    {
+      "prefix": "autumn-320",
+      "state": "gallery",
+      "names": [
+        "autumn-320-base-gallery.webp",
+        "autumn-320-candidate-gallery.webp"
+      ],
+      "diffName": "autumn-320-diff-gallery.webp",
+      "width": 320,
+      "height": 844,
+      "changed": 56693,
+      "noticeable": 17713,
+      "pixels": 270080,
+      "max": 171,
+      "mae": 2.9153769253554502
+    },
+    {
+      "prefix": "autumn-320",
+      "state": "viewer",
+      "names": [
+        "autumn-320-base-viewer.webp",
+        "autumn-320-candidate-viewer.webp"
+      ],
+      "diffName": null,
+      "width": 320,
+      "height": 844,
+      "changed": 28219,
+      "noticeable": 0,
+      "pixels": 270080,
+      "max": 9,
+      "mae": 0.11054872630331754
+    },
+    {
+      "prefix": "autumn-320",
+      "state": "viewer-next",
+      "names": [
+        "autumn-320-base-viewer-next.webp",
+        "autumn-320-candidate-viewer-next.webp"
+      ],
+      "diffName": null,
+      "width": 320,
+      "height": 844,
+      "changed": 54612,
+      "noticeable": 0,
+      "pixels": 270080,
+      "max": 11,
+      "mae": 0.21468330371248026
+    }
+  ],
+  "interactions": [
+    {
+      "kind": "base",
+      "prefix": "winter-1440-base",
+      "check": "map",
+      "count": 30,
+      "initial": "/cms-media/3afc979ad6828e82fc48c9d787edcbef2ec09511d6c88058a2bea5136cdd1600.webp",
+      "zoomed": "/cms-media/3afc979ad6828e82fc48c9d787edcbef2ec09511d6c88058a2bea5136cdd1600.webp"
+    },
+    {
+      "kind": "candidate",
+      "prefix": "winter-1440-candidate",
+      "check": "map",
+      "count": 30,
+      "initial": "/cms-media/3afc979ad6828e82fc48c9d787edcbef2ec09511d6c88058a2bea5136cdd1600.webp",
+      "zoomed": "/cms-media/3afc979ad6828e82fc48c9d787edcbef2ec09511d6c88058a2bea5136cdd1600.webp"
+    },
+    {
+      "kind": "base",
+      "prefix": "winter-390-base",
+      "check": "map",
+      "count": 30,
+      "initial": "/cms-media/3afc979ad6828e82fc48c9d787edcbef2ec09511d6c88058a2bea5136cdd1600.webp",
+      "zoomed": "/cms-media/3afc979ad6828e82fc48c9d787edcbef2ec09511d6c88058a2bea5136cdd1600.webp"
+    },
+    {
+      "kind": "candidate",
+      "prefix": "winter-390-candidate",
+      "check": "map",
+      "count": 30,
+      "initial": "/_next/image",
+      "zoomed": "/cms-media/3afc979ad6828e82fc48c9d787edcbef2ec09511d6c88058a2bea5136cdd1600.webp"
+    },
+    {
+      "kind": "base",
+      "prefix": "winter-320-base",
+      "check": "map",
+      "count": 30,
+      "initial": "/cms-media/3afc979ad6828e82fc48c9d787edcbef2ec09511d6c88058a2bea5136cdd1600.webp",
+      "zoomed": "/cms-media/3afc979ad6828e82fc48c9d787edcbef2ec09511d6c88058a2bea5136cdd1600.webp"
+    },
+    {
+      "kind": "candidate",
+      "prefix": "winter-320-candidate",
+      "check": "map",
+      "count": 30,
+      "initial": "/_next/image",
+      "zoomed": "/cms-media/3afc979ad6828e82fc48c9d787edcbef2ec09511d6c88058a2bea5136cdd1600.webp"
+    },
+    {
+      "kind": "base",
+      "prefix": "spring-1440-base",
+      "check": "map",
+      "count": 30,
+      "initial": "/cms-media/9405b685cf9e4f4f14a0cdba0b48be9968229b6b8a4ffdc47a0a7ba6a7278448.webp",
+      "zoomed": "/cms-media/9405b685cf9e4f4f14a0cdba0b48be9968229b6b8a4ffdc47a0a7ba6a7278448.webp"
+    },
+    {
+      "kind": "candidate",
+      "prefix": "spring-1440-candidate",
+      "check": "map",
+      "count": 30,
+      "initial": "/cms-media/9405b685cf9e4f4f14a0cdba0b48be9968229b6b8a4ffdc47a0a7ba6a7278448.webp",
+      "zoomed": "/cms-media/9405b685cf9e4f4f14a0cdba0b48be9968229b6b8a4ffdc47a0a7ba6a7278448.webp"
+    },
+    {
+      "kind": "base",
+      "prefix": "spring-390-base",
+      "check": "map",
+      "count": 30,
+      "initial": "/cms-media/9405b685cf9e4f4f14a0cdba0b48be9968229b6b8a4ffdc47a0a7ba6a7278448.webp",
+      "zoomed": "/cms-media/9405b685cf9e4f4f14a0cdba0b48be9968229b6b8a4ffdc47a0a7ba6a7278448.webp"
+    },
+    {
+      "kind": "candidate",
+      "prefix": "spring-390-candidate",
+      "check": "map",
+      "count": 30,
+      "initial": "/_next/image",
+      "zoomed": "/cms-media/9405b685cf9e4f4f14a0cdba0b48be9968229b6b8a4ffdc47a0a7ba6a7278448.webp"
+    },
+    {
+      "kind": "base",
+      "prefix": "spring-320-base",
+      "check": "map",
+      "count": 30,
+      "initial": "/cms-media/9405b685cf9e4f4f14a0cdba0b48be9968229b6b8a4ffdc47a0a7ba6a7278448.webp",
+      "zoomed": "/cms-media/9405b685cf9e4f4f14a0cdba0b48be9968229b6b8a4ffdc47a0a7ba6a7278448.webp"
+    },
+    {
+      "kind": "candidate",
+      "prefix": "spring-320-candidate",
+      "check": "map",
+      "count": 30,
+      "initial": "/_next/image",
+      "zoomed": "/cms-media/9405b685cf9e4f4f14a0cdba0b48be9968229b6b8a4ffdc47a0a7ba6a7278448.webp"
+    },
+    {
+      "kind": "base",
+      "prefix": "summer-1440-base",
+      "check": "map",
+      "count": 30,
+      "initial": "/cms-media/4393232b746e12dab09bbf59ea89930b6a3ace172b27ae5c4888e65e902c7089.webp",
+      "zoomed": "/cms-media/4393232b746e12dab09bbf59ea89930b6a3ace172b27ae5c4888e65e902c7089.webp"
+    },
+    {
+      "kind": "candidate",
+      "prefix": "summer-1440-candidate",
+      "check": "map",
+      "count": 30,
+      "initial": "/cms-media/4393232b746e12dab09bbf59ea89930b6a3ace172b27ae5c4888e65e902c7089.webp",
+      "zoomed": "/cms-media/4393232b746e12dab09bbf59ea89930b6a3ace172b27ae5c4888e65e902c7089.webp"
+    },
+    {
+      "kind": "base",
+      "prefix": "summer-390-base",
+      "check": "map",
+      "count": 30,
+      "initial": "/cms-media/4393232b746e12dab09bbf59ea89930b6a3ace172b27ae5c4888e65e902c7089.webp",
+      "zoomed": "/cms-media/4393232b746e12dab09bbf59ea89930b6a3ace172b27ae5c4888e65e902c7089.webp"
+    },
+    {
+      "kind": "candidate",
+      "prefix": "summer-390-candidate",
+      "check": "map",
+      "count": 30,
+      "initial": "/_next/image",
+      "zoomed": "/cms-media/4393232b746e12dab09bbf59ea89930b6a3ace172b27ae5c4888e65e902c7089.webp"
+    },
+    {
+      "kind": "base",
+      "prefix": "summer-320-base",
+      "check": "map",
+      "count": 30,
+      "initial": "/cms-media/4393232b746e12dab09bbf59ea89930b6a3ace172b27ae5c4888e65e902c7089.webp",
+      "zoomed": "/cms-media/4393232b746e12dab09bbf59ea89930b6a3ace172b27ae5c4888e65e902c7089.webp"
+    },
+    {
+      "kind": "candidate",
+      "prefix": "summer-320-candidate",
+      "check": "map",
+      "count": 30,
+      "initial": "/_next/image",
+      "zoomed": "/cms-media/4393232b746e12dab09bbf59ea89930b6a3ace172b27ae5c4888e65e902c7089.webp"
+    },
+    {
+      "kind": "base",
+      "prefix": "autumn-1440-base",
+      "check": "map",
+      "count": 30,
+      "initial": "/cms-media/64a8ee6d8240a54a988ba8f0ea15c684cc347db1895fb94839b377bbfab9aa89.webp",
+      "zoomed": "/cms-media/64a8ee6d8240a54a988ba8f0ea15c684cc347db1895fb94839b377bbfab9aa89.webp"
+    },
+    {
+      "kind": "candidate",
+      "prefix": "autumn-1440-candidate",
+      "check": "map",
+      "count": 30,
+      "initial": "/cms-media/64a8ee6d8240a54a988ba8f0ea15c684cc347db1895fb94839b377bbfab9aa89.webp",
+      "zoomed": "/cms-media/64a8ee6d8240a54a988ba8f0ea15c684cc347db1895fb94839b377bbfab9aa89.webp"
+    },
+    {
+      "kind": "base",
+      "prefix": "autumn-390-base",
+      "check": "map",
+      "count": 30,
+      "initial": "/cms-media/64a8ee6d8240a54a988ba8f0ea15c684cc347db1895fb94839b377bbfab9aa89.webp",
+      "zoomed": "/cms-media/64a8ee6d8240a54a988ba8f0ea15c684cc347db1895fb94839b377bbfab9aa89.webp"
+    },
+    {
+      "kind": "candidate",
+      "prefix": "autumn-390-candidate",
+      "check": "map",
+      "count": 30,
+      "initial": "/_next/image",
+      "zoomed": "/cms-media/64a8ee6d8240a54a988ba8f0ea15c684cc347db1895fb94839b377bbfab9aa89.webp"
+    },
+    {
+      "kind": "base",
+      "prefix": "autumn-320-base",
+      "check": "map",
+      "count": 30,
+      "initial": "/cms-media/64a8ee6d8240a54a988ba8f0ea15c684cc347db1895fb94839b377bbfab9aa89.webp",
+      "zoomed": "/cms-media/64a8ee6d8240a54a988ba8f0ea15c684cc347db1895fb94839b377bbfab9aa89.webp"
+    },
+    {
+      "kind": "candidate",
+      "prefix": "autumn-320-candidate",
+      "check": "map",
+      "count": 30,
+      "initial": "/_next/image",
+      "zoomed": "/cms-media/64a8ee6d8240a54a988ba8f0ea15c684cc347db1895fb94839b377bbfab9aa89.webp"
+    },
+    {
+      "kind": "base",
+      "check": "early open with 1500 ms art delay",
+      "mid": "opening"
+    },
+    {
+      "kind": "candidate",
+      "check": "early open with 1500 ms art delay",
+      "mid": "closed"
+    },
+    {
+      "check": "SVG keyboard markers, mobile pinch and DPR 3 terrain",
+      "markers": 30,
+      "pass": true
+    },
+    {
+      "check": "gallery touch gesture and original image",
+      "pass": true
+    },
+    {
+      "check": "Mini App Event with Telegram WebApp stub",
+      "pass": true
+    }
+  ]
+}

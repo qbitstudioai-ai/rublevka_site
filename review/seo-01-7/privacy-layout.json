@@ -1,0 +1,215 @@
+[
+  {
+    "kind": "base",
+    "choice": "declined",
+    "shifts": [
+      {
+        "value": 0.3818170077042295,
+        "ms": 490.19999998807907,
+        "sources": [
+          {
+            "area": "r2NEEq_widget",
+            "fromTop": 783.609375,
+            "toTop": 274.609375
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "base",
+    "choice": "accepted",
+    "shifts": [
+      {
+        "value": 0.3818170077042295,
+        "ms": 383.4000000357628,
+        "sources": [
+          {
+            "area": "r2NEEq_widget",
+            "fromTop": 783.609375,
+            "toTop": 274.609375
+          }
+        ]
+      },
+      {
+        "value": 0.005446091613205868,
+        "ms": 411.19999998807907,
+        "sources": [
+          {
+            "area": "r2NEEq_form",
+            "fromTop": 739.046875,
+            "toTop": 715.0625
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "base",
+    "choice": "declined",
+    "shifts": [
+      {
+        "value": 0.3818170077042295,
+        "ms": 356.10000002384186,
+        "sources": [
+          {
+            "area": "r2NEEq_widget",
+            "fromTop": 783.609375,
+            "toTop": 274.609375
+          }
+        ]
+      },
+      {
+        "value": 0.005446091613205868,
+        "ms": 385,
+        "sources": [
+          {
+            "area": "r2NEEq_form",
+            "fromTop": 739.046875,
+            "toTop": 715.0625
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "base",
+    "choice": "accepted",
+    "shifts": [
+      {
+        "value": 0.3818170077042295,
+        "ms": 334.5999999642372,
+        "sources": [
+          {
+            "area": "r2NEEq_widget",
+            "fromTop": 783.609375,
+            "toTop": 274.609375
+          }
+        ]
+      },
+      {
+        "value": 0.005446091613205868,
+        "ms": 357.89999997615814,
+        "sources": [
+          {
+            "area": "r2NEEq_form",
+            "fromTop": 739.046875,
+            "toTop": 715.0625
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "candidate",
+    "choice": "declined",
+    "shifts": [
+      {
+        "value": 0.3818170077042295,
+        "ms": 376,
+        "sources": [
+          {
+            "area": "r2NEEq_widget",
+            "fromTop": 783.609375,
+            "toTop": 274.609375
+          }
+        ]
+      },
+      {
+        "value": 0.005446091613205868,
+        "ms": 411.19999998807907,
+        "sources": [
+          {
+            "area": "r2NEEq_form",
+            "fromTop": 739.046875,
+            "toTop": 715.0625
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "candidate",
+    "choice": "accepted",
+    "shifts": [
+      {
+        "value": 0.3818170077042295,
+        "ms": 357.30000001192093,
+        "sources": [
+          {
+            "area": "r2NEEq_widget",
+            "fromTop": 783.609375,
+            "toTop": 274.609375
+          }
+        ]
+      },
+      {
+        "value": 0.005446091613205868,
+        "ms": 383,
+        "sources": [
+          {
+            "area": "r2NEEq_form",
+            "fromTop": 739.046875,
+            "toTop": 715.0625
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "candidate",
+    "choice": "declined",
+    "shifts": [
+      {
+        "value": 0.3818170077042295,
+        "ms": 414.19999998807907,
+        "sources": [
+          {
+            "area": "r2NEEq_widget",
+            "fromTop": 783.609375,
+            "toTop": 274.609375
+          }
+        ]
+      },
+      {
+        "value": 0.005446091613205868,
+        "ms": 438.80000001192093,
+        "sources": [
+          {
+            "area": "r2NEEq_form",
+            "fromTop": 739.046875,
+            "toTop": 715.0625
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "candidate",
+    "choice": "accepted",
+    "shifts": [
+      {
+        "value": 0.3818170077042295,
+        "ms": 405.19999998807907,
+        "sources": [
+          {
+            "area": "r2NEEq_widget",
+            "fromTop": 783.609375,
+            "toTop": 274.609375
+          }
+        ]
+      },
+      {
+        "value": 0.005446091613205868,
+        "ms": 436,
+        "sources": [
+          {
+            "area": "r2NEEq_form",
+            "fromTop": 739.046875,
+            "toTop": 715.0625
+          }
+        ]
+      }
+    ]
+  }
+]

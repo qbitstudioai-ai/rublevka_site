@@ -1,0 +1,146 @@
+[
+  {
+    "kind": "base",
+    "canvasHash": "ca23f2a8fb4970f87e02edd89f2b16e72d32c4acebe98044f012dad63c6fc2d3",
+    "src": "http://127.0.0.1:39781/cms-media/2cca3d70fe24aafde9854f22ed6cbb6a700dd35246d8980c33e58111536d461b.webp",
+    "width": 1663,
+    "height": 946,
+    "box": {
+      "x": 0,
+      "y": 73.59375,
+      "width": 390,
+      "height": 234,
+      "top": 73.59375,
+      "right": 390,
+      "bottom": 307.59375,
+      "left": 0
+    },
+    "objectFit": "cover",
+    "filter": "none",
+    "smoothing": "auto",
+    "dpr": 1,
+    "layers": [
+      {
+        "c": "media-frame__image",
+        "background": "none",
+        "transform": "none",
+        "willChange": "auto",
+        "opacity": "1",
+        "position": "static",
+        "cover": "none",
+        "filter": "none",
+        "backdrop": "none",
+        "z": "auto"
+      },
+      {
+        "c": "media-frame",
+        "background": "none",
+        "transform": "none",
+        "willChange": "auto",
+        "opacity": "1",
+        "position": "absolute",
+        "cover": "none",
+        "filter": "none",
+        "backdrop": "none",
+        "z": "auto"
+      },
+      {
+        "c": "guide-plate",
+        "background": "none",
+        "transform": "none",
+        "willChange": "auto",
+        "opacity": "1",
+        "position": "relative",
+        "cover": "none",
+        "filter": "none",
+        "backdrop": "none",
+        "z": "auto"
+      },
+      {
+        "c": "guide-hero guide-hero--standard guide-hero--section",
+        "background": "none",
+        "transform": "none",
+        "willChange": "auto",
+        "opacity": "1",
+        "position": "relative",
+        "cover": "none",
+        "filter": "none",
+        "backdrop": "none",
+        "z": "auto"
+      }
+    ],
+    "hash": "2cca3d70fe24aafde9854f22ed6cbb6a700dd35246d8980c33e58111536d461b"
+  },
+  {
+    "kind": "candidate",
+    "canvasHash": "ca23f2a8fb4970f87e02edd89f2b16e72d32c4acebe98044f012dad63c6fc2d3",
+    "src": "http://127.0.0.1:39783/cms-media/2cca3d70fe24aafde9854f22ed6cbb6a700dd35246d8980c33e58111536d461b.webp",
+    "width": 1663,
+    "height": 946,
+    "box": {
+      "x": 0,
+      "y": 73.59375,
+      "width": 390,
+      "height": 234,
+      "top": 73.59375,
+      "right": 390,
+      "bottom": 307.59375,
+      "left": 0
+    },
+    "objectFit": "cover",
+    "filter": "none",
+    "smoothing": "auto",
+    "dpr": 1,
+    "layers": [
+      {
+        "c": "media-frame__image",
+        "background": "none",
+        "transform": "none",
+        "willChange": "auto",
+        "opacity": "1",
+        "position": "static",
+        "cover": "none",
+        "filter": "none",
+        "backdrop": "none",
+        "z": "auto"
+      },
+      {
+        "c": "media-frame",
+        "background": "none",
+        "transform": "none",
+        "willChange": "auto",
+        "opacity": "1",
+        "position": "absolute",
+        "cover": "none",
+        "filter": "none",
+        "backdrop": "none",
+        "z": "auto"
+      },
+      {
+        "c": "guide-plate",
+        "background": "none",
+        "transform": "none",
+        "willChange": "auto",
+        "opacity": "1",
+        "position": "relative",
+        "cover": "none",
+        "filter": "none",
+        "backdrop": "none",
+        "z": "auto"
+      },
+      {
+        "c": "guide-hero guide-hero--standard guide-hero--section",
+        "background": "none",
+        "transform": "none",
+        "willChange": "auto",
+        "opacity": "1",
+        "position": "relative",
+        "cover": "none",
+        "filter": "none",
+        "backdrop": "none",
+        "z": "auto"
+      }
+    ],
+    "hash": "2cca3d70fe24aafde9854f22ed6cbb6a700dd35246d8980c33e58111536d461b"
+  }
+]

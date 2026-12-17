@@ -1,0 +1,2546 @@
+[
+  {
+    "profile": "mobile",
+    "route": "/",
+    "kind": "base",
+    "lcpResource": "/art/seasons/winter/book-cover.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/art/book/BalkaraFreeCond.ttf",
+        "bytes": 17783,
+        "type": "Font",
+        "start": 81.94400000572205,
+        "end": 135.86900001764297,
+        "priority": "VeryHigh"
+      }
+    ]
+  },
+  {
+    "profile": "mobile",
+    "route": "/",
+    "kind": "candidate",
+    "lcpResource": "/art/seasons/winter/book-cover.webp (w=828)",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high applied",
+        "value": true
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": true
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/_next/static/chunks/0ss5t6btljktg.js",
+        "bytes": 71920,
+        "type": "Script",
+        "start": 53.06699997186661,
+        "end": 86.7509999871254,
+        "priority": "Low"
+      },
+      {
+        "asset": "/_next/static/chunks/1r4tpu9kyu516.js",
+        "bytes": 44601,
+        "type": "Script",
+        "start": 53.112999975681305,
+        "end": 84.40299999713898,
+        "priority": "Low"
+      },
+      {
+        "asset": "/_next/static/chunks/1lc6w4bp9_yw_.js",
+        "bytes": 13125,
+        "type": "Script",
+        "start": 53.264999985694885,
+        "end": 87.2059999704361,
+        "priority": "Low"
+      },
+      {
+        "asset": "/_next/static/chunks/2f-9v9723fp2i.js",
+        "bytes": 12807,
+        "type": "Script",
+        "start": 53.30699998140335,
+        "end": 89.69600003957748,
+        "priority": "Low"
+      }
+    ]
+  },
+  {
+    "profile": "mobile",
+    "route": "/karta",
+    "kind": "base",
+    "lcpResource": "/art/seasons/winter/section-background.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/cms-media/3afc979ad6828e82fc48c9d787edcbef2ec09511d6c88058a2bea5136cdd1600.webp",
+        "bytes": 595694,
+        "type": "Image",
+        "start": 78.39700001478195,
+        "end": 262.7789999842644,
+        "priority": "High"
+      },
+      {
+        "asset": "/art/territory/object-18-map.webp",
+        "bytes": 82227,
+        "type": "Image",
+        "start": 85.09500002861023,
+        "end": 187.22500002384186,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/territory/object-29-map.webp",
+        "bytes": 81413,
+        "type": "Image",
+        "start": 86.18900001049042,
+        "end": 219.47099995613098,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/territory/object-27-28-shared-map.webp",
+        "bytes": 77907,
+        "type": "Image",
+        "start": 86.31599998474121,
+        "end": 224.56100004911423,
+        "priority": "Low"
+      }
+    ]
+  },
+  {
+    "profile": "mobile",
+    "route": "/karta",
+    "kind": "candidate",
+    "lcpResource": "/art/seasons/winter/section-background.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/art/territory/object-18-map.webp",
+        "bytes": 82227,
+        "type": "Image",
+        "start": 59.30799996852875,
+        "end": 92.03600001335144,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/territory/object-29-map.webp",
+        "bytes": 81413,
+        "type": "Image",
+        "start": 60.95200002193451,
+        "end": 117.67100006341934,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/territory/object-27-28-shared-map.webp",
+        "bytes": 77907,
+        "type": "Image",
+        "start": 61.09400004148483,
+        "end": 123.32000005245209,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/territory/object-16-map.webp",
+        "bytes": 76629,
+        "type": "Image",
+        "start": 60.791999995708466,
+        "end": 117.11500000953674,
+        "priority": "Low"
+      }
+    ]
+  },
+  {
+    "profile": "mobile",
+    "route": "/prozhivanie/cottage",
+    "kind": "base",
+    "lcpResource": "/art/book/leaves/crest.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/cms-media/1bfb31ccf41392885a030a3976536a9acc77f11c6ea4f578634e0da6bf56008e.webp",
+        "bytes": 438470,
+        "type": "Image",
+        "start": 35.717000007629395,
+        "end": 63.067999958992004,
+        "priority": "High"
+      },
+      {
+        "asset": "/art/seasons/winter/section-background.webp",
+        "bytes": 310892,
+        "type": "Image",
+        "start": 58.555999994277954,
+        "end": 81.85499995946884,
+        "priority": "High"
+      },
+      {
+        "asset": "/_next/static/chunks/0ss5t6btljktg.js",
+        "bytes": 71920,
+        "type": "Script",
+        "start": 36.21799993515015,
+        "end": 69.88499999046326,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/book/leaves/banner.webp",
+        "bytes": 63904,
+        "type": "Image",
+        "start": 79.27999997138977,
+        "end": 87.37000000476837,
+        "priority": "High"
+      }
+    ]
+  },
+  {
+    "profile": "mobile",
+    "route": "/prozhivanie/cottage",
+    "kind": "candidate",
+    "lcpResource": "/art/seasons/winter/section-background.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/cms-media/1bfb31ccf41392885a030a3976536a9acc77f11c6ea4f578634e0da6bf56008e.webp",
+        "bytes": 438470,
+        "type": "Image",
+        "start": 50.67099994421005,
+        "end": 97.00999999046326,
+        "priority": "High"
+      },
+      {
+        "asset": "/_next/static/chunks/0ss5t6btljktg.js",
+        "bytes": 71920,
+        "type": "Script",
+        "start": 51.389999985694885,
+        "end": 107.2059999704361,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/book/leaves/banner.webp",
+        "bytes": 63904,
+        "type": "Image",
+        "start": 117.01599997282028,
+        "end": 126.87299996614456,
+        "priority": "High"
+      },
+      {
+        "asset": "/_next/static/chunks/1r4tpu9kyu516.js",
+        "bytes": 44601,
+        "type": "Script",
+        "start": 51.446999967098236,
+        "end": 106.03899997472763,
+        "priority": "Low"
+      }
+    ]
+  },
+  {
+    "profile": "mobile",
+    "route": "/galereya",
+    "kind": "base",
+    "lcpResource": "/art/book/leaves/reading.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/cms-media/2cca3d70fe24aafde9854f22ed6cbb6a700dd35246d8980c33e58111536d461b.webp",
+        "bytes": 452222,
+        "type": "Image",
+        "start": 36.362999975681305,
+        "end": 72.21799999475479,
+        "priority": "High"
+      },
+      {
+        "asset": "/art/seasons/winter/section-background.webp",
+        "bytes": 310892,
+        "type": "Image",
+        "start": 70.43500000238419,
+        "end": 90.5009999871254,
+        "priority": "High"
+      },
+      {
+        "asset": "/_next/static/chunks/0ss5t6btljktg.js",
+        "bytes": 71920,
+        "type": "Script",
+        "start": 36.84399998188019,
+        "end": 77.71200001239777,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/book/leaves/banner.webp",
+        "bytes": 63904,
+        "type": "Image",
+        "start": 89.54100000858307,
+        "end": 95.66300004720688,
+        "priority": "High"
+      }
+    ]
+  },
+  {
+    "profile": "mobile",
+    "route": "/galereya",
+    "kind": "candidate",
+    "lcpResource": "/art/book/leaves/reading.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/cms-media/2cca3d70fe24aafde9854f22ed6cbb6a700dd35246d8980c33e58111536d461b.webp",
+        "bytes": 452222,
+        "type": "Image",
+        "start": 44.71399998664856,
+        "end": 116.11699998378754,
+        "priority": "High"
+      },
+      {
+        "asset": "/art/seasons/winter/section-background.webp",
+        "bytes": 310892,
+        "type": "Image",
+        "start": 72.59700000286102,
+        "end": 98.7069999575615,
+        "priority": "High"
+      },
+      {
+        "asset": "/_next/static/chunks/0ss5t6btljktg.js",
+        "bytes": 71920,
+        "type": "Script",
+        "start": 45.380999982357025,
+        "end": 90.41699999570847,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/book/leaves/banner.webp",
+        "bytes": 63904,
+        "type": "Image",
+        "start": 94.93999999761581,
+        "end": 109.26899999380112,
+        "priority": "High"
+      }
+    ]
+  },
+  {
+    "profile": "mobile",
+    "route": "/meropriyatiya",
+    "kind": "base",
+    "lcpResource": "/meropriyatiya/art/seasons/winter/section-background.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/meropriyatiya/_next/static/chunks/1jttlgw1_kocc.js",
+        "bytes": 72121,
+        "type": "Script",
+        "start": 45.3759999871254,
+        "end": 91.64800000190735,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/book/leaves/banner.webp",
+        "bytes": 63904,
+        "type": "Image",
+        "start": 82.84299993515015,
+        "end": 95.74199998378754,
+        "priority": "High"
+      },
+      {
+        "asset": "/art/book/leaves/reading.webp",
+        "bytes": 36078,
+        "type": "Image",
+        "start": 92.43599998950958,
+        "end": 98.93499994277954,
+        "priority": "High"
+      },
+      {
+        "asset": "/meropriyatiya/_next/static/media/montserrat-latin-400-normal.2pd8xj29-n0_9.woff2",
+        "bytes": 19080,
+        "type": "Font",
+        "start": 87.41200000047684,
+        "end": 212.63799995183945,
+        "priority": "VeryHigh"
+      }
+    ]
+  },
+  {
+    "profile": "mobile",
+    "route": "/meropriyatiya",
+    "kind": "candidate",
+    "lcpResource": "/meropriyatiya/art/seasons/winter/section-background.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/meropriyatiya/_next/static/chunks/1jttlgw1_kocc.js",
+        "bytes": 72121,
+        "type": "Script",
+        "start": 65.69800001382828,
+        "end": 110.7509999871254,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/book/leaves/banner.webp",
+        "bytes": 63904,
+        "type": "Image",
+        "start": 87.61100006103516,
+        "end": 121.98199999332428,
+        "priority": "High"
+      },
+      {
+        "asset": "/meropriyatiya/_next/static/chunks/10ohcvbk63lt1.js",
+        "bytes": 37108,
+        "type": "Script",
+        "start": 65.63300007581711,
+        "end": 99.05300003290176,
+        "priority": "Low"
+      },
+      {
+        "asset": "/meropriyatiya/media/14d80816-91c8-4d3d-a6fa-812460996a3a.png",
+        "bytes": 36692,
+        "type": "Image",
+        "start": 65.33000004291534,
+        "end": 88.32800006866455,
+        "priority": "Low"
+      }
+    ]
+  },
+  {
+    "profile": "mobile",
+    "route": "/meropriyatiya/event/novogodnyaya-noch",
+    "kind": "base",
+    "lcpResource": "/art/book/leaves/banner.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/meropriyatiya/art/seasons/winter/section-background.webp",
+        "bytes": 310848,
+        "type": "Image",
+        "start": 72.30900001525879,
+        "end": 94.90400004386902,
+        "priority": "High"
+      },
+      {
+        "asset": "/meropriyatiya/_next/static/chunks/1jttlgw1_kocc.js",
+        "bytes": 72121,
+        "type": "Script",
+        "start": 48.83799999952316,
+        "end": 87.1370000243187,
+        "priority": "Low"
+      },
+      {
+        "asset": "/meropriyatiya/_next/static/chunks/10ohcvbk63lt1.js",
+        "bytes": 37108,
+        "type": "Script",
+        "start": 48.78600001335144,
+        "end": 81.03900003433228,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/book/leaves/reading.webp",
+        "bytes": 36078,
+        "type": "Image",
+        "start": 85.09399998188019,
+        "end": 98.34500002861023,
+        "priority": "Low"
+      }
+    ]
+  },
+  {
+    "profile": "mobile",
+    "route": "/meropriyatiya/event/novogodnyaya-noch",
+    "kind": "candidate",
+    "lcpResource": "/art/book/leaves/banner.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/meropriyatiya/art/seasons/winter/section-background.webp",
+        "bytes": 310848,
+        "type": "Image",
+        "start": 117.21599996089935,
+        "end": 137.47999995946884,
+        "priority": "High"
+      },
+      {
+        "asset": "/meropriyatiya/_next/static/chunks/1jttlgw1_kocc.js",
+        "bytes": 72121,
+        "type": "Script",
+        "start": 67.91799998283386,
+        "end": 131.9210000038147,
+        "priority": "Low"
+      },
+      {
+        "asset": "/meropriyatiya/_next/static/chunks/10ohcvbk63lt1.js",
+        "bytes": 37108,
+        "type": "Script",
+        "start": 67.84299999475479,
+        "end": 122.10299998521805,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/book/leaves/reading.webp",
+        "bytes": 36078,
+        "type": "Image",
+        "start": 130.375,
+        "end": 143.41999995708466,
+        "priority": "Low"
+      }
+    ]
+  },
+  {
+    "profile": "mobile",
+    "route": "/prozhivanie",
+    "kind": "base",
+    "lcpResource": "/art/seasons/winter/section-decoration.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/art/seasons/winter/section-background.webp",
+        "bytes": 310892,
+        "type": "Image",
+        "start": 55.092000007629395,
+        "end": 74.06100004911423,
+        "priority": "High"
+      },
+      {
+        "asset": "/_next/static/chunks/0ss5t6btljktg.js",
+        "bytes": 71920,
+        "type": "Script",
+        "start": 30.052000045776367,
+        "end": 68.28000003099442,
+        "priority": "Low"
+      },
+      {
+        "asset": "/_next/static/chunks/1r4tpu9kyu516.js",
+        "bytes": 44601,
+        "type": "Script",
+        "start": 30.111999988555908,
+        "end": 62.54000002145767,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/book/leaves/reading.webp",
+        "bytes": 36078,
+        "type": "Image",
+        "start": 57.19199997186661,
+        "end": 74.43699997663498,
+        "priority": "High"
+      }
+    ]
+  },
+  {
+    "profile": "mobile",
+    "route": "/prozhivanie",
+    "kind": "candidate",
+    "lcpResource": "/art/seasons/winter/section-background.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/cms-media/818773aaf31311936161d91bdcce89fde0a3ba28697a6c60e5fcfeeb921d3f83.webp",
+        "bytes": 440600,
+        "type": "Image",
+        "start": 34.77700001001358,
+        "end": 107.56600004434586,
+        "priority": "High"
+      },
+      {
+        "asset": "/_next/static/chunks/0ss5t6btljktg.js",
+        "bytes": 71920,
+        "type": "Script",
+        "start": 35.65099996328354,
+        "end": 76.85399997234344,
+        "priority": "Low"
+      },
+      {
+        "asset": "/_next/static/chunks/1r4tpu9kyu516.js",
+        "bytes": 44601,
+        "type": "Script",
+        "start": 35.739000022411346,
+        "end": 69.59700000286102,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/book/leaves/reading.webp",
+        "bytes": 36078,
+        "type": "Image",
+        "start": 70.89000004529953,
+        "end": 89.40499997138977,
+        "priority": "High"
+      }
+    ]
+  },
+  {
+    "profile": "mobile",
+    "route": "/banketnye-zaly",
+    "kind": "base",
+    "lcpResource": "/art/book/leaves/reading.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/art/seasons/winter/section-background.webp",
+        "bytes": 310892,
+        "type": "Image",
+        "start": 92.60899996757507,
+        "end": 108.41699999570847,
+        "priority": "High"
+      },
+      {
+        "asset": "/_next/static/chunks/0ss5t6btljktg.js",
+        "bytes": 71920,
+        "type": "Script",
+        "start": 49.98100000619888,
+        "end": 97.16600000858307,
+        "priority": "Low"
+      },
+      {
+        "asset": "/_next/static/chunks/1r4tpu9kyu516.js",
+        "bytes": 44601,
+        "type": "Script",
+        "start": 50.0789999961853,
+        "end": 96.80099999904633,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/territory/display.ttf",
+        "bytes": 17783,
+        "type": "Font",
+        "start": 99.62999999523163,
+        "end": 157.567999958992,
+        "priority": "VeryHigh"
+      }
+    ]
+  },
+  {
+    "profile": "mobile",
+    "route": "/banketnye-zaly",
+    "kind": "candidate",
+    "lcpResource": "/art/seasons/winter/section-background.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/cms-media/2e02cdd8b5f1ed8c5fc3bedc4b867579a1e31786a973ab9ee848247800267950.webp",
+        "bytes": 364964,
+        "type": "Image",
+        "start": 32.68500006198883,
+        "end": 214.66400003433228,
+        "priority": "High"
+      },
+      {
+        "asset": "/_next/static/chunks/0ss5t6btljktg.js",
+        "bytes": 71920,
+        "type": "Script",
+        "start": 33.38899999856949,
+        "end": 75.3870000243187,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/book/leaves/banner.webp",
+        "bytes": 63904,
+        "type": "Image",
+        "start": 84.07500004768372,
+        "end": 92.49599999189377,
+        "priority": "High"
+      },
+      {
+        "asset": "/art/territory/lodging-oak.webp",
+        "bytes": 45502,
+        "type": "Image",
+        "start": 84.55900007486343,
+        "end": 92.28400003910065,
+        "priority": "High"
+      }
+    ]
+  },
+  {
+    "profile": "mobile",
+    "route": "/banya",
+    "kind": "base",
+    "lcpResource": "/art/seasons/winter/section-decoration.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/art/seasons/winter/section-background.webp",
+        "bytes": 310892,
+        "type": "Image",
+        "start": 81.28200000524521,
+        "end": 97.20000004768372,
+        "priority": "High"
+      },
+      {
+        "asset": "/_next/static/chunks/0ss5t6btljktg.js",
+        "bytes": 71920,
+        "type": "Script",
+        "start": 53.19200003147125,
+        "end": 88.0110000371933,
+        "priority": "Low"
+      },
+      {
+        "asset": "/_next/static/chunks/1r4tpu9kyu516.js",
+        "bytes": 44601,
+        "type": "Script",
+        "start": 53.26200008392334,
+        "end": 86.78400009870529,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/book/leaves/reading.webp",
+        "bytes": 36078,
+        "type": "Image",
+        "start": 82.85000002384186,
+        "end": 97.0090000629425,
+        "priority": "High"
+      }
+    ]
+  },
+  {
+    "profile": "mobile",
+    "route": "/banya",
+    "kind": "candidate",
+    "lcpResource": "/art/seasons/winter/section-decoration.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/art/seasons/winter/section-background.webp",
+        "bytes": 310892,
+        "type": "Image",
+        "start": 90.74700003862381,
+        "end": 111.74700003862381,
+        "priority": "High"
+      },
+      {
+        "asset": "/_next/static/chunks/0ss5t6btljktg.js",
+        "bytes": 71920,
+        "type": "Script",
+        "start": 62.31300002336502,
+        "end": 100.7950000166893,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/book/leaves/banner.webp",
+        "bytes": 63904,
+        "type": "Image",
+        "start": 112.05900001525879,
+        "end": 123.75499999523163,
+        "priority": "High"
+      },
+      {
+        "asset": "/art/territory/lodging-oak.webp",
+        "bytes": 45502,
+        "type": "Image",
+        "start": 112.47200000286102,
+        "end": 121.966000020504,
+        "priority": "High"
+      }
+    ]
+  },
+  {
+    "profile": "mobile",
+    "route": "/partnery",
+    "kind": "base",
+    "lcpResource": "/art/seasons/winter/section-background.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/cms-media/7cf65c61837739bf642ecabd60103dce63365dcd2492310f8f6bd3368d0abb36.webp",
+        "bytes": 164270,
+        "type": "Image",
+        "start": 74.30500000715256,
+        "end": 111.53700000047684,
+        "priority": "High"
+      },
+      {
+        "asset": "/_next/static/chunks/0ss5t6btljktg.js",
+        "bytes": 71920,
+        "type": "Script",
+        "start": 75.12199997901917,
+        "end": 128.18199998140335,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/book/leaves/banner.webp",
+        "bytes": 63904,
+        "type": "Image",
+        "start": 132.00400000810623,
+        "end": 165.51800000667572,
+        "priority": "High"
+      },
+      {
+        "asset": "/art/territory/lodging-oak.webp",
+        "bytes": 45502,
+        "type": "Image",
+        "start": 132.64899998903275,
+        "end": 165.74799996614456,
+        "priority": "High"
+      }
+    ]
+  },
+  {
+    "profile": "mobile",
+    "route": "/partnery",
+    "kind": "candidate",
+    "lcpResource": "/art/seasons/winter/section-background.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/cms-media/7cf65c61837739bf642ecabd60103dce63365dcd2492310f8f6bd3368d0abb36.webp",
+        "bytes": 164270,
+        "type": "Image",
+        "start": 51.23300004005432,
+        "end": 84.90100002288818,
+        "priority": "High"
+      },
+      {
+        "asset": "/_next/static/chunks/0ss5t6btljktg.js",
+        "bytes": 71920,
+        "type": "Script",
+        "start": 52.47200000286102,
+        "end": 102.841000020504,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/book/leaves/banner.webp",
+        "bytes": 63904,
+        "type": "Image",
+        "start": 98.75800001621246,
+        "end": 113.17200005054474,
+        "priority": "High"
+      },
+      {
+        "asset": "/art/territory/lodging-oak.webp",
+        "bytes": 45502,
+        "type": "Image",
+        "start": 99.2620000243187,
+        "end": 112.96200001239777,
+        "priority": "High"
+      }
+    ]
+  },
+  {
+    "profile": "mobile",
+    "route": "/blog",
+    "kind": "base",
+    "lcpResource": "/art/seasons/winter/section-background.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/_next/static/chunks/0ss5t6btljktg.js",
+        "bytes": 71920,
+        "type": "Script",
+        "start": 49.564999997615814,
+        "end": 97.3649999499321,
+        "priority": "Low"
+      },
+      {
+        "asset": "/_next/static/chunks/1r4tpu9kyu516.js",
+        "bytes": 44601,
+        "type": "Script",
+        "start": 49.671999990940094,
+        "end": 97.00300002098083,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/book/leaves/reading.webp",
+        "bytes": 36078,
+        "type": "Image",
+        "start": 90.42599999904633,
+        "end": 114.0469999909401,
+        "priority": "High"
+      },
+      {
+        "asset": "/art/territory/display.ttf",
+        "bytes": 17783,
+        "type": "Font",
+        "start": 97.02499997615814,
+        "end": 153.62000000476837,
+        "priority": "VeryHigh"
+      }
+    ]
+  },
+  {
+    "profile": "mobile",
+    "route": "/blog",
+    "kind": "candidate",
+    "lcpResource": "/art/seasons/winter/section-background.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/_next/static/chunks/0ss5t6btljktg.js",
+        "bytes": 71920,
+        "type": "Script",
+        "start": 44.13299995660782,
+        "end": 75.23100000619888,
+        "priority": "Low"
+      },
+      {
+        "asset": "/_next/static/chunks/1r4tpu9kyu516.js",
+        "bytes": 44601,
+        "type": "Script",
+        "start": 44.201999962329865,
+        "end": 74.27499997615814,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/book/leaves/reading.webp",
+        "bytes": 36078,
+        "type": "Image",
+        "start": 68.22500002384186,
+        "end": 84.85399997234344,
+        "priority": "High"
+      },
+      {
+        "asset": "/art/book/BalkaraFreeCond.ttf",
+        "bytes": 17783,
+        "type": "Font",
+        "start": 74.26300001144409,
+        "end": 122.88499999046326,
+        "priority": "VeryHigh"
+      }
+    ]
+  },
+  {
+    "profile": "mobile",
+    "route": "/blog/zagolovok-zapisi",
+    "kind": "base",
+    "lcpResource": "/art/seasons/winter/section-background.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/cms-media/blog/4c9dde1b1a5807c4c6987d70012b9059b56bf2f0b3a9281e3942444e934cf23b.webp",
+        "bytes": 287502,
+        "type": "Image",
+        "start": 59.819000005722046,
+        "end": 89.95999997854233,
+        "priority": "High"
+      },
+      {
+        "asset": "/_next/static/chunks/0ss5t6btljktg.js",
+        "bytes": 71920,
+        "type": "Script",
+        "start": 60.44499999284744,
+        "end": 101.41599994897842,
+        "priority": "Low"
+      },
+      {
+        "asset": "/_next/static/chunks/1r4tpu9kyu516.js",
+        "bytes": 44601,
+        "type": "Script",
+        "start": 60.48699998855591,
+        "end": 94.64999997615814,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/book/leaves/reading.webp",
+        "bytes": 36078,
+        "type": "Image",
+        "start": 87.90200001001358,
+        "end": 109.96499997377396,
+        "priority": "High"
+      }
+    ]
+  },
+  {
+    "profile": "mobile",
+    "route": "/blog/zagolovok-zapisi",
+    "kind": "candidate",
+    "lcpResource": "/art/book/leaves/crest.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/art/seasons/winter/section-background.webp",
+        "bytes": 310892,
+        "type": "Image",
+        "start": 70.22799998521805,
+        "end": 86.26199996471405,
+        "priority": "High"
+      },
+      {
+        "asset": "/art/book/leaves/reading.webp",
+        "bytes": 36078,
+        "type": "Image",
+        "start": 71.30899995565414,
+        "end": 85.7379999756813,
+        "priority": "High"
+      },
+      {
+        "asset": "/art/book/BalkaraFreeCond.ttf",
+        "bytes": 17783,
+        "type": "Font",
+        "start": 81.13399994373322,
+        "end": 123.283999979496,
+        "priority": "VeryHigh"
+      },
+      {
+        "asset": "/art/territory/paper.webp",
+        "bytes": 16688,
+        "type": "Image",
+        "start": 70.66699993610382,
+        "end": 81.13799995183945,
+        "priority": "High"
+      }
+    ]
+  },
+  {
+    "profile": "desktop",
+    "route": "/",
+    "kind": "base",
+    "lcpResource": "/art/seasons/winter/book-cover.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/art/book/BalkaraFreeCond.ttf",
+        "bytes": 17783,
+        "type": "Font",
+        "start": 76.43500000238419,
+        "end": 148.96200001239777,
+        "priority": "VeryHigh"
+      }
+    ]
+  },
+  {
+    "profile": "desktop",
+    "route": "/",
+    "kind": "candidate",
+    "lcpResource": "/art/seasons/winter/book-cover.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high applied",
+        "value": true
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": true
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/_next/static/chunks/0ss5t6btljktg.js",
+        "bytes": 71920,
+        "type": "Script",
+        "start": 34.19200003147125,
+        "end": 70.44999998807907,
+        "priority": "Low"
+      },
+      {
+        "asset": "/_next/static/chunks/1r4tpu9kyu516.js",
+        "bytes": 44601,
+        "type": "Script",
+        "start": 34.35900002717972,
+        "end": 66.88800001144409,
+        "priority": "Low"
+      },
+      {
+        "asset": "/_next/static/chunks/1lc6w4bp9_yw_.js",
+        "bytes": 13125,
+        "type": "Script",
+        "start": 34.64200001955032,
+        "end": 71.02100002765656,
+        "priority": "Low"
+      },
+      {
+        "asset": "/_next/static/chunks/2f-9v9723fp2i.js",
+        "bytes": 12807,
+        "type": "Script",
+        "start": 34.74300003051758,
+        "end": 71.36200004816055,
+        "priority": "Low"
+      }
+    ]
+  },
+  {
+    "profile": "desktop",
+    "route": "/karta",
+    "kind": "base",
+    "lcpResource": "/cms-media/3afc979ad6828e82fc48c9d787edcbef2ec09511d6c88058a2bea5136cdd1600.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high applied",
+        "value": true
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": true
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/art/seasons/winter/section-background.webp",
+        "bytes": 310892,
+        "type": "Image",
+        "start": 91.77000004053116,
+        "end": 285.5469999909401,
+        "priority": "High"
+      },
+      {
+        "asset": "/art/territory/object-18-map.webp",
+        "bytes": 82227,
+        "type": "Image",
+        "start": 66.33700001239777,
+        "end": 125.00700002908707,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/territory/object-29-map.webp",
+        "bytes": 81413,
+        "type": "Image",
+        "start": 68.1240000128746,
+        "end": 229.5120000243187,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/territory/object-27-28-shared-map.webp",
+        "bytes": 77907,
+        "type": "Image",
+        "start": 68.28799998760223,
+        "end": 241.6850000023842,
+        "priority": "Low"
+      }
+    ]
+  },
+  {
+    "profile": "desktop",
+    "route": "/karta",
+    "kind": "candidate",
+    "lcpResource": "/cms-media/3afc979ad6828e82fc48c9d787edcbef2ec09511d6c88058a2bea5136cdd1600.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high applied",
+        "value": true
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": true
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/art/seasons/winter/section-background.webp",
+        "bytes": 310892,
+        "type": "Image",
+        "start": 83.56900000572205,
+        "end": 143.60600000619888,
+        "priority": "High"
+      },
+      {
+        "asset": "/art/territory/object-18-map.webp",
+        "bytes": 82227,
+        "type": "Image",
+        "start": 59.4210000038147,
+        "end": 94.80000001192093,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/territory/object-29-map.webp",
+        "bytes": 81413,
+        "type": "Image",
+        "start": 60.896000027656555,
+        "end": 127.94499999284744,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/territory/object-27-28-shared-map.webp",
+        "bytes": 77907,
+        "type": "Image",
+        "start": 61.08600002527237,
+        "end": 133.74799996614456,
+        "priority": "Low"
+      }
+    ]
+  },
+  {
+    "profile": "desktop",
+    "route": "/prozhivanie/cottage",
+    "kind": "base",
+    "lcpResource": "/art/book/leaves/joints.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/art/seasons/winter/section-background.webp",
+        "bytes": 310892,
+        "type": "Image",
+        "start": 78.91799998283386,
+        "end": 94.56300002336502,
+        "priority": "High"
+      },
+      {
+        "asset": "/_next/static/chunks/0ss5t6btljktg.js",
+        "bytes": 71920,
+        "type": "Script",
+        "start": 39.6360000371933,
+        "end": 86.01999998092651,
+        "priority": "Low"
+      },
+      {
+        "asset": "/_next/static/chunks/1r4tpu9kyu516.js",
+        "bytes": 44601,
+        "type": "Script",
+        "start": 39.910000026226044,
+        "end": 84.375,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/book/leaves/reading.webp",
+        "bytes": 36078,
+        "type": "Image",
+        "start": 80.94999998807907,
+        "end": 100.82300001382828,
+        "priority": "Low"
+      }
+    ]
+  },
+  {
+    "profile": "desktop",
+    "route": "/prozhivanie/cottage",
+    "kind": "candidate",
+    "lcpResource": "/art/seasons/winter/section-background.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/_next/static/chunks/0ss5t6btljktg.js",
+        "bytes": 71920,
+        "type": "Script",
+        "start": 72.96499997377396,
+        "end": 118.71399992704391,
+        "priority": "Low"
+      },
+      {
+        "asset": "/_next/static/chunks/1r4tpu9kyu516.js",
+        "bytes": 44601,
+        "type": "Script",
+        "start": 73.10600000619888,
+        "end": 117.73199999332428,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/book/leaves/reading.webp",
+        "bytes": 36078,
+        "type": "Image",
+        "start": 108.04399996995926,
+        "end": 133.34099996089935,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/book/BalkaraFreeCond.ttf",
+        "bytes": 17783,
+        "type": "Font",
+        "start": 111.0920000076294,
+        "end": 182.81099998950958,
+        "priority": "VeryHigh"
+      }
+    ]
+  },
+  {
+    "profile": "desktop",
+    "route": "/galereya",
+    "kind": "base",
+    "lcpResource": "/art/book/leaves/reading.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/art/seasons/winter/section-background.webp",
+        "bytes": 310892,
+        "type": "Image",
+        "start": 91.19099998474121,
+        "end": 115.8319999575615,
+        "priority": "High"
+      },
+      {
+        "asset": "/_next/static/chunks/0ss5t6btljktg.js",
+        "bytes": 71920,
+        "type": "Script",
+        "start": 55.79599994421005,
+        "end": 107.04999995231628,
+        "priority": "Low"
+      },
+      {
+        "asset": "/_next/static/chunks/1r4tpu9kyu516.js",
+        "bytes": 44601,
+        "type": "Script",
+        "start": 55.85400003194809,
+        "end": 96.8639999628067,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/territory/display.ttf",
+        "bytes": 17783,
+        "type": "Font",
+        "start": 100.7519999742508,
+        "end": 191.68799996376038,
+        "priority": "VeryHigh"
+      }
+    ]
+  },
+  {
+    "profile": "desktop",
+    "route": "/galereya",
+    "kind": "candidate",
+    "lcpResource": "/art/seasons/winter/section-decoration.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/art/seasons/winter/section-background.webp",
+        "bytes": 310892,
+        "type": "Image",
+        "start": 65.56499999761581,
+        "end": 80.95200008153915,
+        "priority": "High"
+      },
+      {
+        "asset": "/_next/static/chunks/0ss5t6btljktg.js",
+        "bytes": 71920,
+        "type": "Script",
+        "start": 32.21299999952316,
+        "end": 73.36300003528595,
+        "priority": "Low"
+      },
+      {
+        "asset": "/_next/static/chunks/1r4tpu9kyu516.js",
+        "bytes": 44601,
+        "type": "Script",
+        "start": 32.26900005340576,
+        "end": 67.37100005149841,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/book/leaves/reading.webp",
+        "bytes": 36078,
+        "type": "Image",
+        "start": 67.5920000076294,
+        "end": 83.5090000629425,
+        "priority": "High"
+      }
+    ]
+  },
+  {
+    "profile": "desktop",
+    "route": "/meropriyatiya",
+    "kind": "base",
+    "lcpResource": "/meropriyatiya/art/seasons/winter/section-background.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/meropriyatiya/_next/static/chunks/1jttlgw1_kocc.js",
+        "bytes": 72121,
+        "type": "Script",
+        "start": 123.35300004482269,
+        "end": 188.97100007534027,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/book/leaves/banner.webp",
+        "bytes": 63904,
+        "type": "Image",
+        "start": 159.2740000486374,
+        "end": 196.6830000281334,
+        "priority": "High"
+      },
+      {
+        "asset": "/meropriyatiya/_next/static/chunks/10ohcvbk63lt1.js",
+        "bytes": 37108,
+        "type": "Script",
+        "start": 123.2610000371933,
+        "end": 175.92100006341934,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/book/leaves/reading.webp",
+        "bytes": 36078,
+        "type": "Image",
+        "start": 170.71700006723404,
+        "end": 201.84800004959106,
+        "priority": "High"
+      }
+    ]
+  },
+  {
+    "profile": "desktop",
+    "route": "/meropriyatiya",
+    "kind": "candidate",
+    "lcpResource": "/meropriyatiya/art/seasons/winter/section-background.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/meropriyatiya/_next/static/chunks/1jttlgw1_kocc.js",
+        "bytes": 72121,
+        "type": "Script",
+        "start": 119.01599997282028,
+        "end": 163.5029999613762,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/book/leaves/banner.webp",
+        "bytes": 63904,
+        "type": "Image",
+        "start": 143.51599997282028,
+        "end": 169.40900003910065,
+        "priority": "High"
+      },
+      {
+        "asset": "/meropriyatiya/_next/static/chunks/10ohcvbk63lt1.js",
+        "bytes": 37108,
+        "type": "Script",
+        "start": 118.97100001573563,
+        "end": 152.94599997997284,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/book/leaves/reading.webp",
+        "bytes": 36078,
+        "type": "Image",
+        "start": 154.9530000090599,
+        "end": 174.27399998903275,
+        "priority": "High"
+      }
+    ]
+  },
+  {
+    "profile": "desktop",
+    "route": "/meropriyatiya/event/novogodnyaya-noch",
+    "kind": "base",
+    "lcpResource": "/meropriyatiya/art/seasons/winter/section-background.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/meropriyatiya/catalog/203b715d-3780-4b50-83e4-6a0b736e7e6b.webp",
+        "bytes": 216146,
+        "type": "Image",
+        "start": 52.371999979019165,
+        "end": 156.07199996709824,
+        "priority": "High"
+      },
+      {
+        "asset": "/meropriyatiya/_next/static/chunks/1jttlgw1_kocc.js",
+        "bytes": 72121,
+        "type": "Script",
+        "start": 54.86599999666214,
+        "end": 188.85199999809265,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/book/leaves/banner.webp",
+        "bytes": 63904,
+        "type": "Image",
+        "start": 145.23800003528595,
+        "end": 237.0649999976158,
+        "priority": "High"
+      },
+      {
+        "asset": "/meropriyatiya/_next/static/chunks/10ohcvbk63lt1.js",
+        "bytes": 37108,
+        "type": "Script",
+        "start": 54.787999987602234,
+        "end": 170.88499999046326,
+        "priority": "Low"
+      }
+    ]
+  },
+  {
+    "profile": "desktop",
+    "route": "/meropriyatiya/event/novogodnyaya-noch",
+    "kind": "candidate",
+    "lcpResource": "/art/book/leaves/banner.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/meropriyatiya/art/seasons/winter/section-background.webp",
+        "bytes": 310848,
+        "type": "Image",
+        "start": 58.04299998283386,
+        "end": 85.75700002908707,
+        "priority": "High"
+      },
+      {
+        "asset": "/meropriyatiya/catalog/203b715d-3780-4b50-83e4-6a0b736e7e6b.webp (w=640)",
+        "bytes": 175369,
+        "type": "Image",
+        "start": 32.19599997997284,
+        "end": 64.2829999923706,
+        "priority": "High"
+      },
+      {
+        "asset": "/meropriyatiya/_next/static/chunks/1jttlgw1_kocc.js",
+        "bytes": 72121,
+        "type": "Script",
+        "start": 33.11500000953674,
+        "end": 71.81600004434586,
+        "priority": "Low"
+      },
+      {
+        "asset": "/meropriyatiya/_next/static/chunks/10ohcvbk63lt1.js",
+        "bytes": 37108,
+        "type": "Script",
+        "start": 33.012000024318695,
+        "end": 65.0430000424385,
+        "priority": "Low"
+      }
+    ]
+  },
+  {
+    "profile": "desktop",
+    "route": "/prozhivanie",
+    "kind": "base",
+    "lcpResource": "/art/seasons/winter/section-background.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/cms-media/818773aaf31311936161d91bdcce89fde0a3ba28697a6c60e5fcfeeb921d3f83.webp",
+        "bytes": 440600,
+        "type": "Image",
+        "start": 42.18800002336502,
+        "end": 93.44500005245209,
+        "priority": "High"
+      },
+      {
+        "asset": "/_next/static/chunks/0ss5t6btljktg.js",
+        "bytes": 71920,
+        "type": "Script",
+        "start": 42.9099999666214,
+        "end": 104.04099994897842,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/book/leaves/banner.webp",
+        "bytes": 63904,
+        "type": "Image",
+        "start": 114.8649999499321,
+        "end": 136.1110000014305,
+        "priority": "High"
+      },
+      {
+        "asset": "/art/territory/lodging-oak.webp",
+        "bytes": 45502,
+        "type": "Image",
+        "start": 116.06400001049042,
+        "end": 137.91600000858307,
+        "priority": "High"
+      }
+    ]
+  },
+  {
+    "profile": "desktop",
+    "route": "/prozhivanie",
+    "kind": "candidate",
+    "lcpResource": "/art/book/leaves/reading.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/cms-media/818773aaf31311936161d91bdcce89fde0a3ba28697a6c60e5fcfeeb921d3f83.webp",
+        "bytes": 440600,
+        "type": "Image",
+        "start": 36.26699995994568,
+        "end": 76.56099998950958,
+        "priority": "High"
+      },
+      {
+        "asset": "/art/seasons/winter/section-background.webp",
+        "bytes": 310892,
+        "type": "Image",
+        "start": 71.74000000953674,
+        "end": 95.84700000286102,
+        "priority": "High"
+      },
+      {
+        "asset": "/_next/static/chunks/0ss5t6btljktg.js",
+        "bytes": 71920,
+        "type": "Script",
+        "start": 37.17400002479553,
+        "end": 85.19400000572205,
+        "priority": "Low"
+      },
+      {
+        "asset": "/_next/static/chunks/1r4tpu9kyu516.js",
+        "bytes": 44601,
+        "type": "Script",
+        "start": 37.300999999046326,
+        "end": 83.72900003194809,
+        "priority": "Low"
+      }
+    ]
+  },
+  {
+    "profile": "desktop",
+    "route": "/banketnye-zaly",
+    "kind": "base",
+    "lcpResource": "/art/seasons/winter/section-decoration.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/cms-media/2e02cdd8b5f1ed8c5fc3bedc4b867579a1e31786a973ab9ee848247800267950.webp",
+        "bytes": 364964,
+        "type": "Image",
+        "start": 64.95600003004074,
+        "end": 110.6690000295639,
+        "priority": "High"
+      },
+      {
+        "asset": "/art/seasons/winter/section-background.webp",
+        "bytes": 310892,
+        "type": "Image",
+        "start": 102.66400003433228,
+        "end": 129.29000002145767,
+        "priority": "High"
+      },
+      {
+        "asset": "/_next/static/chunks/0ss5t6btljktg.js",
+        "bytes": 71920,
+        "type": "Script",
+        "start": 65.97200000286102,
+        "end": 116.46100002527237,
+        "priority": "Low"
+      },
+      {
+        "asset": "/_next/static/chunks/1r4tpu9kyu516.js",
+        "bytes": 44601,
+        "type": "Script",
+        "start": 66.0780000090599,
+        "end": 116.66500008106232,
+        "priority": "Low"
+      }
+    ]
+  },
+  {
+    "profile": "desktop",
+    "route": "/banketnye-zaly",
+    "kind": "candidate",
+    "lcpResource": "/art/book/leaves/reading.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/art/seasons/winter/section-background.webp",
+        "bytes": 310892,
+        "type": "Image",
+        "start": 65.79100000858307,
+        "end": 88.40600001811981,
+        "priority": "High"
+      },
+      {
+        "asset": "/_next/static/chunks/0ss5t6btljktg.js",
+        "bytes": 71920,
+        "type": "Script",
+        "start": 31.66600000858307,
+        "end": 73.00300002098083,
+        "priority": "Low"
+      },
+      {
+        "asset": "/_next/static/chunks/1r4tpu9kyu516.js",
+        "bytes": 44601,
+        "type": "Script",
+        "start": 31.766000032424927,
+        "end": 73.34799998998642,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/book/BalkaraFreeCond.ttf",
+        "bytes": 17783,
+        "type": "Font",
+        "start": 75.77700001001358,
+        "end": 172.10699999332428,
+        "priority": "VeryHigh"
+      }
+    ]
+  },
+  {
+    "profile": "desktop",
+    "route": "/banya",
+    "kind": "base",
+    "lcpResource": "/art/seasons/winter/section-decoration.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/art/seasons/winter/section-background.webp",
+        "bytes": 310892,
+        "type": "Image",
+        "start": 68.49299997091293,
+        "end": 81.72499996423721,
+        "priority": "High"
+      },
+      {
+        "asset": "/_next/static/chunks/0ss5t6btljktg.js",
+        "bytes": 71920,
+        "type": "Script",
+        "start": 31.52899992465973,
+        "end": 77.03399991989136,
+        "priority": "Low"
+      },
+      {
+        "asset": "/_next/static/chunks/1r4tpu9kyu516.js",
+        "bytes": 44601,
+        "type": "Script",
+        "start": 31.59599995613098,
+        "end": 71.91499996185303,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/book/leaves/reading.webp",
+        "bytes": 36078,
+        "type": "Image",
+        "start": 70.50499993562698,
+        "end": 82.1489999294281,
+        "priority": "High"
+      }
+    ]
+  },
+  {
+    "profile": "desktop",
+    "route": "/banya",
+    "kind": "candidate",
+    "lcpResource": "/art/seasons/winter/section-decoration.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/cms-media/e3489b91debdec72626496417374b43f20a4a8fef281300277ead5f7f85544b4.webp",
+        "bytes": 476072,
+        "type": "Image",
+        "start": 67.01500004529953,
+        "end": 103.98900002241135,
+        "priority": "High"
+      },
+      {
+        "asset": "/art/seasons/winter/section-background.webp",
+        "bytes": 310892,
+        "type": "Image",
+        "start": 100.93700003623962,
+        "end": 127.23400002717972,
+        "priority": "High"
+      },
+      {
+        "asset": "/_next/static/chunks/0ss5t6btljktg.js",
+        "bytes": 71920,
+        "type": "Script",
+        "start": 67.5120000243187,
+        "end": 110.0110000371933,
+        "priority": "Low"
+      },
+      {
+        "asset": "/_next/static/chunks/1r4tpu9kyu516.js",
+        "bytes": 44601,
+        "type": "Script",
+        "start": 67.55100005865097,
+        "end": 108.48900002241135,
+        "priority": "Low"
+      }
+    ]
+  },
+  {
+    "profile": "desktop",
+    "route": "/partnery",
+    "kind": "base",
+    "lcpResource": "/art/seasons/winter/section-background.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/_next/static/chunks/0ss5t6btljktg.js",
+        "bytes": 71920,
+        "type": "Script",
+        "start": 39.552999913692474,
+        "end": 81.51399993896484,
+        "priority": "Low"
+      },
+      {
+        "asset": "/_next/static/chunks/1r4tpu9kyu516.js",
+        "bytes": 44601,
+        "type": "Script",
+        "start": 39.60199993848801,
+        "end": 77.78799998760223,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/book/leaves/reading.webp",
+        "bytes": 36078,
+        "type": "Image",
+        "start": 72.4899999499321,
+        "end": 91.20199996232986,
+        "priority": "High"
+      },
+      {
+        "asset": "/art/territory/display.ttf",
+        "bytes": 17783,
+        "type": "Font",
+        "start": 77.68399995565414,
+        "end": 157.72199994325638,
+        "priority": "VeryHigh"
+      }
+    ]
+  },
+  {
+    "profile": "desktop",
+    "route": "/partnery",
+    "kind": "candidate",
+    "lcpResource": "/art/seasons/winter/section-decoration.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/art/seasons/winter/section-background.webp",
+        "bytes": 310892,
+        "type": "Image",
+        "start": 67.59500002861023,
+        "end": 88.85900002717972,
+        "priority": "High"
+      },
+      {
+        "asset": "/cms-media/7cf65c61837739bf642ecabd60103dce63365dcd2492310f8f6bd3368d0abb36.webp",
+        "bytes": 164270,
+        "type": "Image",
+        "start": 29.580000042915344,
+        "end": 68.68700003623962,
+        "priority": "High"
+      },
+      {
+        "asset": "/_next/static/chunks/0ss5t6btljktg.js",
+        "bytes": 71920,
+        "type": "Script",
+        "start": 31.71799999475479,
+        "end": 83.43099999427795,
+        "priority": "Low"
+      },
+      {
+        "asset": "/_next/static/chunks/1r4tpu9kyu516.js",
+        "bytes": 44601,
+        "type": "Script",
+        "start": 31.853999972343445,
+        "end": 78.26099997758865,
+        "priority": "Low"
+      }
+    ]
+  },
+  {
+    "profile": "desktop",
+    "route": "/blog",
+    "kind": "base",
+    "lcpResource": "/art/book/leaves/reading.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/art/seasons/winter/section-background.webp",
+        "bytes": 310892,
+        "type": "Image",
+        "start": 66.68000000715256,
+        "end": 83.59299999475479,
+        "priority": "High"
+      },
+      {
+        "asset": "/_next/static/chunks/0ss5t6btljktg.js",
+        "bytes": 71920,
+        "type": "Script",
+        "start": 28.424000024795532,
+        "end": 74.67500001192093,
+        "priority": "Low"
+      },
+      {
+        "asset": "/_next/static/chunks/1r4tpu9kyu516.js",
+        "bytes": 44601,
+        "type": "Script",
+        "start": 28.464000046253204,
+        "end": 69.64200001955032,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/territory/display.ttf",
+        "bytes": 17783,
+        "type": "Font",
+        "start": 75.2039999961853,
+        "end": 129.25800001621246,
+        "priority": "VeryHigh"
+      }
+    ]
+  },
+  {
+    "profile": "desktop",
+    "route": "/blog",
+    "kind": "candidate",
+    "lcpResource": "/art/seasons/winter/section-background.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/_next/static/chunks/0ss5t6btljktg.js",
+        "bytes": 71920,
+        "type": "Script",
+        "start": 40.28899997472763,
+        "end": 80.35800004005432,
+        "priority": "Low"
+      },
+      {
+        "asset": "/_next/static/chunks/1r4tpu9kyu516.js",
+        "bytes": 44601,
+        "type": "Script",
+        "start": 40.3400000333786,
+        "end": 75.10199999809265,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/book/leaves/reading.webp",
+        "bytes": 36078,
+        "type": "Image",
+        "start": 72.97100001573563,
+        "end": 87.40099996328354,
+        "priority": "High"
+      },
+      {
+        "asset": "/art/book/BalkaraFreeCond.ttf",
+        "bytes": 17783,
+        "type": "Font",
+        "start": 79.53799998760223,
+        "end": 131.83999997377396,
+        "priority": "VeryHigh"
+      }
+    ]
+  },
+  {
+    "profile": "desktop",
+    "route": "/blog/zagolovok-zapisi",
+    "kind": "base",
+    "lcpResource": "/art/book/leaves/reading.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/art/seasons/winter/section-background.webp",
+        "bytes": 310892,
+        "type": "Image",
+        "start": 99.71499997377396,
+        "end": 128.98500001430511,
+        "priority": "High"
+      },
+      {
+        "asset": "/cms-media/blog/4c9dde1b1a5807c4c6987d70012b9059b56bf2f0b3a9281e3942444e934cf23b.webp",
+        "bytes": 287502,
+        "type": "Image",
+        "start": 73.56499999761581,
+        "end": 105.11899995803833,
+        "priority": "Low"
+      },
+      {
+        "asset": "/cms-media/blog/498815e05eb163e9fbdc5e774650a77f3bb0234e9311d57491c72e67af52e58a.webp",
+        "bytes": 152962,
+        "type": "Image",
+        "start": 73.33999997377396,
+        "end": 106.28600001335144,
+        "priority": "High"
+      },
+      {
+        "asset": "/_next/static/chunks/0ss5t6btljktg.js",
+        "bytes": 71920,
+        "type": "Script",
+        "start": 74.48199999332428,
+        "end": 121.4210000038147,
+        "priority": "Low"
+      }
+    ]
+  },
+  {
+    "profile": "desktop",
+    "route": "/blog/zagolovok-zapisi",
+    "kind": "candidate",
+    "lcpResource": "/art/book/leaves/reading.webp",
+    "discovered": {
+      "priorityHinted": {
+        "label": "fetchpriority=high should be applied",
+        "value": false
+      },
+      "requestDiscoverable": {
+        "label": "Request is discoverable in initial document",
+        "value": false
+      },
+      "eagerlyLoaded": {
+        "label": "LCP resources shouldn’t use loading=lazy",
+        "value": true
+      }
+    },
+    "concurrent": [
+      {
+        "asset": "/art/seasons/winter/section-background.webp",
+        "bytes": 310892,
+        "type": "Image",
+        "start": 63.53700000047684,
+        "end": 77.23699998855591,
+        "priority": "High"
+      },
+      {
+        "asset": "/_next/static/chunks/0ss5t6btljktg.js",
+        "bytes": 71920,
+        "type": "Script",
+        "start": 31.310999989509583,
+        "end": 74.05500000715256,
+        "priority": "Low"
+      },
+      {
+        "asset": "/_next/static/chunks/1r4tpu9kyu516.js",
+        "bytes": 44601,
+        "type": "Script",
+        "start": 31.368000030517578,
+        "end": 70.11800003051758,
+        "priority": "Low"
+      },
+      {
+        "asset": "/art/book/BalkaraFreeCond.ttf",
+        "bytes": 17783,
+        "type": "Font",
+        "start": 74.91299998760223,
+        "end": 142.14700001478195,
+        "priority": "VeryHigh"
+      }
+    ]
+  }
+]

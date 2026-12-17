@@ -1,0 +1,28 @@
+{
+  "draftDenied": true,
+  "derivative": {
+    "format": "webp",
+    "width": 640,
+    "height": 640,
+    "bytes": 800,
+    "cache": [
+      "MISS",
+      "HIT"
+    ],
+    "headers": "public, max-age=3600, must-revalidate",
+    "originalBytes": 2912
+  },
+  "unsupportedWidth": 400,
+  "restart": {
+    "status": 200,
+    "cache": "HIT",
+    "sameBytes": true
+  },
+  "restore": true,
+  "clearCache": {
+    "status": 200,
+    "cache": "MISS",
+    "sameBytes": true,
+    "sha256": "a2a5e7ce7707e8c822621704d649e0bd01031bb6eacca4b9312b7ff59df6d140"
+  }
+}

@@ -1,0 +1,162 @@
+[
+  {
+    "route": "/prozhivanie",
+    "photoLinks": 0,
+    "photos": 7,
+    "headings": 8,
+    "geometry": 0,
+    "illustratedBuildings": 0
+  },
+  {
+    "route": "/prozhivanie/room",
+    "photoLinks": 1,
+    "photos": 1,
+    "headings": 5,
+    "geometry": 0,
+    "illustratedBuildings": 0
+  },
+  {
+    "route": "/prozhivanie/cottage",
+    "photoLinks": 5,
+    "photos": 5,
+    "headings": 6,
+    "geometry": 0,
+    "illustratedBuildings": 0
+  },
+  {
+    "route": "/prozhivanie/bedrooms",
+    "photoLinks": 6,
+    "photos": 6,
+    "headings": 6,
+    "geometry": 0,
+    "illustratedBuildings": 0
+  },
+  {
+    "route": "/prozhivanie/family",
+    "photoLinks": 7,
+    "photos": 7,
+    "headings": 6,
+    "geometry": 0,
+    "illustratedBuildings": 0
+  },
+  {
+    "route": "/prozhivanie/modular",
+    "photoLinks": 1,
+    "photos": 1,
+    "headings": 5,
+    "geometry": 0,
+    "illustratedBuildings": 0
+  },
+  {
+    "route": "/prozhivanie/dom-banya",
+    "photoLinks": 8,
+    "photos": 8,
+    "headings": 5,
+    "geometry": 0,
+    "illustratedBuildings": 0
+  },
+  {
+    "route": "/besedki",
+    "photoLinks": 0,
+    "photos": 1,
+    "headings": 5,
+    "geometry": 0,
+    "illustratedBuildings": 0
+  },
+  {
+    "route": "/banketnye-zaly",
+    "photoLinks": 0,
+    "photos": 3,
+    "headings": 4,
+    "geometry": 0,
+    "illustratedBuildings": 0
+  },
+  {
+    "route": "/banketnye-zaly/small-hall",
+    "photoLinks": 1,
+    "photos": 1,
+    "headings": 3,
+    "geometry": 0,
+    "illustratedBuildings": 0
+  },
+  {
+    "route": "/banketnye-zaly/large-hall",
+    "photoLinks": 7,
+    "photos": 7,
+    "headings": 4,
+    "geometry": 0,
+    "illustratedBuildings": 0
+  },
+  {
+    "route": "/banya",
+    "photoLinks": 0,
+    "photos": 3,
+    "headings": 5,
+    "geometry": 0,
+    "illustratedBuildings": 0
+  },
+  {
+    "route": "/banya/steam-room",
+    "photoLinks": 3,
+    "photos": 3,
+    "headings": 4,
+    "geometry": 0,
+    "illustratedBuildings": 0
+  },
+  {
+    "route": "/banya/house-and-yard",
+    "photoLinks": 7,
+    "photos": 7,
+    "headings": 4,
+    "geometry": 0,
+    "illustratedBuildings": 0
+  },
+  {
+    "route": "/uslugi",
+    "photoLinks": 0,
+    "photos": 1,
+    "headings": 6,
+    "geometry": 0,
+    "illustratedBuildings": 0
+  },
+  {
+    "route": "/galereya",
+    "photoLinks": 15,
+    "photos": 16,
+    "headings": 2,
+    "geometry": 0,
+    "illustratedBuildings": 0
+  },
+  {
+    "route": "/partnery",
+    "photoLinks": 1,
+    "photos": 2,
+    "headings": 5,
+    "geometry": 0,
+    "illustratedBuildings": 0
+  },
+  {
+    "route": "/blog",
+    "photoLinks": 0,
+    "photos": 2,
+    "headings": 2,
+    "geometry": 0,
+    "illustratedBuildings": 0
+  },
+  {
+    "route": "/blog/zagolovok-zapisi",
+    "photoLinks": 2,
+    "photos": 2,
+    "headings": 1,
+    "geometry": 0,
+    "illustratedBuildings": 0
+  },
+  {
+    "route": "/karta",
+    "photoLinks": 0,
+    "photos": 0,
+    "headings": 1,
+    "geometry": 30,
+    "illustratedBuildings": 28
+  }
+]

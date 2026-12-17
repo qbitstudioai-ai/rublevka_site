@@ -1,0 +1,58 @@
+{
+  "checks": [
+    {
+      "kind": "base",
+      "check": "early open with 1500 ms art delay",
+      "mid": "opening"
+    },
+    {
+      "kind": "candidate",
+      "check": "early open with 1500 ms art delay",
+      "mid": "closed"
+    },
+    {
+      "check": "SVG keyboard markers, mobile pinch and DPR 3 terrain",
+      "markers": 30,
+      "pass": true
+    },
+    {
+      "check": "gallery touch gesture and original image",
+      "pass": true
+    },
+    {
+      "check": "Mini App Event with Telegram WebApp stub",
+      "pass": true
+    },
+    {
+      "kind": "base",
+      "check": "return from delayed next-illustration request",
+      "spreadAfter330ms": 1,
+      "passes": true
+    },
+    {
+      "kind": "candidate",
+      "check": "return from delayed next-illustration request",
+      "spreadAfter330ms": 0,
+      "passes": true
+    }
+  ],
+  "frames": [
+    "winter-1440-base-poster.webp",
+    "winter-1440-base-poster-full.webp",
+    "winter-390-base-poster.webp",
+    "winter-390-base-poster-full.webp",
+    "winter-320-base-poster.webp",
+    "winter-320-base-poster-full.webp",
+    "winter-390-base-slow-open.webp",
+    "winter-1440-candidate-poster.webp",
+    "winter-1440-candidate-poster-full.webp",
+    "winter-390-candidate-poster.webp",
+    "winter-390-candidate-poster-full.webp",
+    "winter-320-candidate-poster.webp",
+    "winter-320-candidate-poster-full.webp",
+    "winter-390-candidate-slow-open.webp",
+    "winter-390-candidate-miniapp.webp",
+    "winter-1440-base-slow-turn.webp",
+    "winter-1440-candidate-slow-turn.webp"
+  ]
+}

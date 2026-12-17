@@ -1,0 +1,124 @@
+[
+  {
+    "path": "/",
+    "status": 200,
+    "headers": {
+      "cache-control": "private, no-store",
+      "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+      "content-encoding": "gzip",
+      "content-type": "text/html; charset=utf-8",
+      "x-robots-tag": "noindex, nofollow, noarchive, noindex, nofollow, noarchive",
+      "server": null
+    }
+  },
+  {
+    "path": "/karta",
+    "status": 200,
+    "headers": {
+      "cache-control": "private, no-store",
+      "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+      "content-encoding": "gzip",
+      "content-type": "text/html; charset=utf-8",
+      "x-robots-tag": "noindex, nofollow, noarchive, noindex, nofollow, noarchive",
+      "server": null
+    }
+  },
+  {
+    "path": "/meropriyatiya",
+    "status": 200,
+    "headers": {
+      "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+      "content-encoding": "gzip",
+      "content-type": "text/html; charset=utf-8",
+      "x-robots-tag": "noindex, nofollow, noarchive",
+      "server": null
+    }
+  },
+  {
+    "path": "/_next/static/chunks/41y3mt40fz9ty.js",
+    "status": 200,
+    "headers": {
+      "cache-control": "public, max-age=31536000, immutable",
+      "vary": "Accept-Encoding",
+      "content-encoding": "gzip",
+      "content-type": "application/javascript; charset=UTF-8",
+      "x-robots-tag": "noindex, nofollow, noarchive, noindex, nofollow, noarchive",
+      "server": null
+    }
+  },
+  {
+    "path": "/_next/static/chunks/1h-gjz8qnmb1i.css",
+    "status": 200,
+    "headers": {
+      "cache-control": "public, max-age=31536000, immutable",
+      "vary": "Accept-Encoding",
+      "content-encoding": "gzip",
+      "content-type": "text/css; charset=UTF-8",
+      "x-robots-tag": "noindex, nofollow, noarchive, noindex, nofollow, noarchive",
+      "server": null
+    }
+  },
+  {
+    "path": "/meropriyatiya/api/health",
+    "status": 200,
+    "headers": {
+      "cache-control": "no-store",
+      "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+      "content-encoding": "gzip",
+      "content-type": "application/json",
+      "x-robots-tag": "noindex, nofollow, noarchive",
+      "server": null
+    }
+  },
+  {
+    "path": "/robots.txt",
+    "status": 200,
+    "headers": {
+      "cache-control": null,
+      "vary": null,
+      "content-encoding": null,
+      "content-type": "text/plain; charset=utf-8",
+      "x-robots-tag": "noindex, nofollow, noarchive",
+      "server": "Caddy"
+    },
+    "body": "User-agent: *\nDisallow: /"
+  },
+  {
+    "path": "/sitemap.xml",
+    "status": 200,
+    "headers": {
+      "cache-control": "public, max-age=0, must-revalidate",
+      "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+      "content-encoding": "gzip",
+      "content-type": "application/xml",
+      "x-robots-tag": "noindex, nofollow, noarchive, noindex, nofollow, noarchive",
+      "server": null
+    },
+    "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n</urlset>\n"
+  },
+  {
+    "path": "/art/book/BalkaraFreeCond.ttf",
+    "status": 200,
+    "headers": {
+      "cache-control": "public, max-age=0",
+      "vary": "Accept-Encoding",
+      "content-encoding": "gzip",
+      "content-type": "font/ttf",
+      "x-robots-tag": "noindex, nofollow, noarchive, noindex, nofollow, noarchive",
+      "server": null
+    }
+  },
+  {
+    "path": "/art/seasons/winter/book-cover.webp",
+    "status": 200,
+    "headers": {
+      "cache-control": "public, max-age=0",
+      "vary": null,
+      "content-encoding": null,
+      "content-type": "image/webp",
+      "x-robots-tag": "noindex, nofollow, noarchive, noindex, nofollow, noarchive",
+      "server": null
+    }
+  }
+]
