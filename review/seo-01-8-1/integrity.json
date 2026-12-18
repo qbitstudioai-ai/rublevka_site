@@ -1,0 +1,16 @@
+{
+  "staging": {
+    "beforeAfterPublicDataEqual": true,
+    "documents": 14,
+    "notes": 1,
+    "events": 5,
+    "cmsOriginals": 103,
+    "eventsOriginals": 1
+  },
+  "isolated": {
+    "originalPublicDocumentsAndNotesEqual": true,
+    "existingEventDataEqual": true,
+    "registrations": 0,
+    "originalMediaEqual": true
+  }
+}

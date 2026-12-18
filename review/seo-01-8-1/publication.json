@@ -1,0 +1,1022 @@
+{
+  "mediaAlt": "",
+  "coverAlt": "Фотография записки",
+  "cover": "/cms-media/blog/498815e05eb163e9fbdc5e774650a77f3bb0234e9311d57491c72e67af52e58a.webp",
+  "historyPreserved": true,
+  "legacyTimestamp": "2026-12-18T04:41:51.177Z",
+  "direct": {
+    "base": {
+      "status": 200,
+      "title": "Контрольная записка SEO 01.8.1 — Рублевка",
+      "robots": "index, follow",
+      "header": null,
+      "graph": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebPage",
+              "@id": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1#webpage",
+              "url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1",
+              "name": "Контрольная записка SEO 01.8.1",
+              "description": "Контрольный анонс изолированной публикации.",
+              "inLanguage": "ru-RU",
+              "isPartOf": {
+                "@type": "WebSite",
+                "@id": "https://rublevka34.com/#website"
+              },
+              "about": {
+                "@type": "LodgingBusiness",
+                "@id": "https://rublevka34.com/#complex"
+              },
+              "mainEntity": {
+                "@type": "BlogPosting",
+                "@id": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1#post",
+                "headline": "Контрольная записка SEO 01.8.1",
+                "description": "Контрольный анонс изолированной публикации.",
+                "inLanguage": "ru-RU",
+                "datePublished": "2026-12-18T04:41:51.187Z",
+                "dateModified": "2026-12-18T04:41:51.172Z",
+                "url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1",
+                "publisher": {
+                  "@type": "LodgingBusiness",
+                  "@id": "https://rublevka34.com/#complex"
+                },
+                "isPartOf": {
+                  "@id": "https://rublevka34.com/blog#blog"
+                },
+                "image": []
+              }
+            }
+          ]
+        }
+      ],
+      "article": {
+        "@type": "BlogPosting",
+        "@id": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1#post",
+        "headline": "Контрольная записка SEO 01.8.1",
+        "description": "Контрольный анонс изолированной публикации.",
+        "inLanguage": "ru-RU",
+        "datePublished": "2026-12-18T04:41:51.187Z",
+        "dateModified": "2026-12-18T04:41:51.172Z",
+        "url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1",
+        "publisher": {
+          "@type": "LodgingBusiness",
+          "@id": "https://rublevka34.com/#complex"
+        },
+        "isPartOf": {
+          "@id": "https://rublevka34.com/blog#blog"
+        },
+        "image": []
+      },
+      "og": {
+        "og:title": "Контрольная записка SEO 01.8.1 — Рублевка",
+        "og:description": "Описание изолированной контрольной записки.",
+        "og:url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1",
+        "og:site_name": "Рублевка",
+        "og:locale": "ru_RU",
+        "og:image": "https://rublevka34.com/cms-media/blog/498815e05eb163e9fbdc5e774650a77f3bb0234e9311d57491c72e67af52e58a.webp",
+        "og:image:width": "1800",
+        "og:image:height": "830",
+        "og:image:alt": "Фотография записки",
+        "og:type": "article",
+        "article:published_time": "2026-12-18T04:41:51.187Z",
+        "article:modified_time": "2026-12-18T04:41:51.172Z"
+      },
+      "lastmod": "2026-12-18T04:41:51.172Z"
+    },
+    "candidate": {
+      "status": 200,
+      "title": "Контрольная записка SEO 01.8.1 — Рублевка",
+      "robots": "index, follow",
+      "header": null,
+      "graph": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebPage",
+              "@id": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1#webpage",
+              "url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1",
+              "name": "Контрольная записка SEO 01.8.1",
+              "description": "Контрольный анонс изолированной публикации.",
+              "inLanguage": "ru-RU",
+              "isPartOf": {
+                "@type": "WebSite",
+                "@id": "https://rublevka34.com/#website"
+              },
+              "about": {
+                "@type": "LodgingBusiness",
+                "@id": "https://rublevka34.com/#complex"
+              },
+              "mainEntity": {
+                "@type": "BlogPosting",
+                "@id": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1#post",
+                "headline": "Контрольная записка SEO 01.8.1",
+                "description": "Контрольный анонс изолированной публикации.",
+                "inLanguage": "ru-RU",
+                "datePublished": "2026-12-18T04:41:51.187Z",
+                "dateModified": "2026-12-18T04:41:51.187Z",
+                "url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1",
+                "publisher": {
+                  "@type": "LodgingBusiness",
+                  "@id": "https://rublevka34.com/#complex"
+                },
+                "isPartOf": {
+                  "@id": "https://rublevka34.com/blog#blog"
+                },
+                "image": [
+                  "https://rublevka34.com/cms-media/blog/498815e05eb163e9fbdc5e774650a77f3bb0234e9311d57491c72e67af52e58a.webp"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "article": {
+        "@type": "BlogPosting",
+        "@id": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1#post",
+        "headline": "Контрольная записка SEO 01.8.1",
+        "description": "Контрольный анонс изолированной публикации.",
+        "inLanguage": "ru-RU",
+        "datePublished": "2026-12-18T04:41:51.187Z",
+        "dateModified": "2026-12-18T04:41:51.187Z",
+        "url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1",
+        "publisher": {
+          "@type": "LodgingBusiness",
+          "@id": "https://rublevka34.com/#complex"
+        },
+        "isPartOf": {
+          "@id": "https://rublevka34.com/blog#blog"
+        },
+        "image": [
+          "https://rublevka34.com/cms-media/blog/498815e05eb163e9fbdc5e774650a77f3bb0234e9311d57491c72e67af52e58a.webp"
+        ]
+      },
+      "og": {
+        "og:title": "Контрольная записка SEO 01.8.1 — Рублевка",
+        "og:description": "Описание изолированной контрольной записки.",
+        "og:url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1",
+        "og:site_name": "Рублевка",
+        "og:locale": "ru_RU",
+        "og:image": "https://rublevka34.com/cms-media/blog/498815e05eb163e9fbdc5e774650a77f3bb0234e9311d57491c72e67af52e58a.webp",
+        "og:image:width": "1800",
+        "og:image:height": "830",
+        "og:image:alt": "Фотография записки",
+        "og:type": "article",
+        "article:published_time": "2026-12-18T04:41:51.187Z",
+        "article:modified_time": "2026-12-18T04:41:51.187Z"
+      },
+      "lastmod": "2026-12-18T04:41:51.187Z"
+    },
+    "closed": {
+      "status": 200,
+      "title": "Контрольная записка SEO 01.8.1 — Рублевка",
+      "robots": "noindex, nofollow",
+      "header": "noindex, nofollow, noarchive",
+      "graph": [],
+      "og": {
+        "og:title": "Контрольная записка SEO 01.8.1 — Рублевка",
+        "og:description": "Описание изолированной контрольной записки.",
+        "og:url": "https://rublevka.allqbit.ru/blog/kontrolnaya-zapiska-seo-01-8-1",
+        "og:site_name": "Рублевка",
+        "og:locale": "ru_RU",
+        "og:image": "https://rublevka.allqbit.ru/cms-media/blog/498815e05eb163e9fbdc5e774650a77f3bb0234e9311d57491c72e67af52e58a.webp",
+        "og:image:width": "1800",
+        "og:image:height": "830",
+        "og:image:alt": "Фотография записки",
+        "og:type": "article",
+        "article:published_time": "2026-12-18T04:41:51.187Z",
+        "article:modified_time": "2026-12-18T04:41:51.187Z"
+      }
+    }
+  },
+  "legacy": {
+    "base": {
+      "status": 200,
+      "title": "Контрольная записка SEO 01.8.1 — Рублевка",
+      "robots": "index, follow",
+      "header": null,
+      "graph": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebPage",
+              "@id": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1#webpage",
+              "url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1",
+              "name": "Контрольная записка SEO 01.8.1",
+              "description": "Контрольный анонс изолированной публикации.",
+              "inLanguage": "ru-RU",
+              "isPartOf": {
+                "@type": "WebSite",
+                "@id": "https://rublevka34.com/#website"
+              },
+              "about": {
+                "@type": "LodgingBusiness",
+                "@id": "https://rublevka34.com/#complex"
+              },
+              "mainEntity": {
+                "@type": "BlogPosting",
+                "@id": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1#post",
+                "headline": "Контрольная записка SEO 01.8.1",
+                "description": "Контрольный анонс изолированной публикации.",
+                "inLanguage": "ru-RU",
+                "datePublished": "2026-12-18T04:41:51.187Z",
+                "dateModified": "2026-12-18T04:41:51.177Z",
+                "url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1",
+                "publisher": {
+                  "@type": "LodgingBusiness",
+                  "@id": "https://rublevka34.com/#complex"
+                },
+                "isPartOf": {
+                  "@id": "https://rublevka34.com/blog#blog"
+                },
+                "image": []
+              }
+            }
+          ]
+        }
+      ],
+      "article": {
+        "@type": "BlogPosting",
+        "@id": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1#post",
+        "headline": "Контрольная записка SEO 01.8.1",
+        "description": "Контрольный анонс изолированной публикации.",
+        "inLanguage": "ru-RU",
+        "datePublished": "2026-12-18T04:41:51.187Z",
+        "dateModified": "2026-12-18T04:41:51.177Z",
+        "url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1",
+        "publisher": {
+          "@type": "LodgingBusiness",
+          "@id": "https://rublevka34.com/#complex"
+        },
+        "isPartOf": {
+          "@id": "https://rublevka34.com/blog#blog"
+        },
+        "image": []
+      },
+      "og": {
+        "og:title": "Контрольная записка SEO 01.8.1 — Рублевка",
+        "og:description": "Описание изолированной контрольной записки.",
+        "og:url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1",
+        "og:site_name": "Рублевка",
+        "og:locale": "ru_RU",
+        "og:image": "https://rublevka34.com/cms-media/blog/498815e05eb163e9fbdc5e774650a77f3bb0234e9311d57491c72e67af52e58a.webp",
+        "og:image:width": "1800",
+        "og:image:height": "830",
+        "og:image:alt": "Фотография записки",
+        "og:type": "article",
+        "article:published_time": "2026-12-18T04:41:51.187Z",
+        "article:modified_time": "2026-12-18T04:41:51.177Z"
+      },
+      "lastmod": "2026-12-18T04:41:51.177Z"
+    },
+    "candidate": {
+      "status": 200,
+      "title": "Контрольная записка SEO 01.8.1 — Рублевка",
+      "robots": "index, follow",
+      "header": null,
+      "graph": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebPage",
+              "@id": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1#webpage",
+              "url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1",
+              "name": "Контрольная записка SEO 01.8.1",
+              "description": "Контрольный анонс изолированной публикации.",
+              "inLanguage": "ru-RU",
+              "isPartOf": {
+                "@type": "WebSite",
+                "@id": "https://rublevka34.com/#website"
+              },
+              "about": {
+                "@type": "LodgingBusiness",
+                "@id": "https://rublevka34.com/#complex"
+              },
+              "mainEntity": {
+                "@type": "BlogPosting",
+                "@id": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1#post",
+                "headline": "Контрольная записка SEO 01.8.1",
+                "description": "Контрольный анонс изолированной публикации.",
+                "inLanguage": "ru-RU",
+                "datePublished": "2026-12-18T04:41:51.187Z",
+                "dateModified": "2026-12-18T04:41:51.187Z",
+                "url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1",
+                "publisher": {
+                  "@type": "LodgingBusiness",
+                  "@id": "https://rublevka34.com/#complex"
+                },
+                "isPartOf": {
+                  "@id": "https://rublevka34.com/blog#blog"
+                },
+                "image": [
+                  "https://rublevka34.com/cms-media/blog/498815e05eb163e9fbdc5e774650a77f3bb0234e9311d57491c72e67af52e58a.webp"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "article": {
+        "@type": "BlogPosting",
+        "@id": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1#post",
+        "headline": "Контрольная записка SEO 01.8.1",
+        "description": "Контрольный анонс изолированной публикации.",
+        "inLanguage": "ru-RU",
+        "datePublished": "2026-12-18T04:41:51.187Z",
+        "dateModified": "2026-12-18T04:41:51.187Z",
+        "url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1",
+        "publisher": {
+          "@type": "LodgingBusiness",
+          "@id": "https://rublevka34.com/#complex"
+        },
+        "isPartOf": {
+          "@id": "https://rublevka34.com/blog#blog"
+        },
+        "image": [
+          "https://rublevka34.com/cms-media/blog/498815e05eb163e9fbdc5e774650a77f3bb0234e9311d57491c72e67af52e58a.webp"
+        ]
+      },
+      "og": {
+        "og:title": "Контрольная записка SEO 01.8.1 — Рублевка",
+        "og:description": "Описание изолированной контрольной записки.",
+        "og:url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1",
+        "og:site_name": "Рублевка",
+        "og:locale": "ru_RU",
+        "og:image": "https://rublevka34.com/cms-media/blog/498815e05eb163e9fbdc5e774650a77f3bb0234e9311d57491c72e67af52e58a.webp",
+        "og:image:width": "1800",
+        "og:image:height": "830",
+        "og:image:alt": "Фотография записки",
+        "og:type": "article",
+        "article:published_time": "2026-12-18T04:41:51.187Z",
+        "article:modified_time": "2026-12-18T04:41:51.187Z"
+      },
+      "lastmod": "2026-12-18T04:41:51.187Z"
+    },
+    "closed": {
+      "status": 200,
+      "title": "Контрольная записка SEO 01.8.1 — Рублевка",
+      "robots": "noindex, nofollow",
+      "header": "noindex, nofollow, noarchive",
+      "graph": [],
+      "og": {
+        "og:title": "Контрольная записка SEO 01.8.1 — Рублевка",
+        "og:description": "Описание изолированной контрольной записки.",
+        "og:url": "https://rublevka.allqbit.ru/blog/kontrolnaya-zapiska-seo-01-8-1",
+        "og:site_name": "Рублевка",
+        "og:locale": "ru_RU",
+        "og:image": "https://rublevka.allqbit.ru/cms-media/blog/498815e05eb163e9fbdc5e774650a77f3bb0234e9311d57491c72e67af52e58a.webp",
+        "og:image:width": "1800",
+        "og:image:height": "830",
+        "og:image:alt": "Фотография записки",
+        "og:type": "article",
+        "article:published_time": "2026-12-18T04:41:51.187Z",
+        "article:modified_time": "2026-12-18T04:41:51.187Z"
+      }
+    }
+  },
+  "draftUnchanged": true,
+  "republished": {
+    "base": {
+      "status": 200,
+      "title": "Контрольная записка SEO 01.8.1 — Рублевка",
+      "robots": "index, follow",
+      "header": null,
+      "graph": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebPage",
+              "@id": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1#webpage",
+              "url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1",
+              "name": "Контрольная записка SEO 01.8.1",
+              "description": "Новая опубликованная редакция контрольной записки.",
+              "inLanguage": "ru-RU",
+              "isPartOf": {
+                "@type": "WebSite",
+                "@id": "https://rublevka34.com/#website"
+              },
+              "about": {
+                "@type": "LodgingBusiness",
+                "@id": "https://rublevka34.com/#complex"
+              },
+              "mainEntity": {
+                "@type": "BlogPosting",
+                "@id": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1#post",
+                "headline": "Контрольная записка SEO 01.8.1",
+                "description": "Новая опубликованная редакция контрольной записки.",
+                "inLanguage": "ru-RU",
+                "datePublished": "2026-12-18T04:41:51.187Z",
+                "dateModified": "2026-12-18T04:41:52.420Z",
+                "url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1",
+                "publisher": {
+                  "@type": "LodgingBusiness",
+                  "@id": "https://rublevka34.com/#complex"
+                },
+                "isPartOf": {
+                  "@id": "https://rublevka34.com/blog#blog"
+                },
+                "image": []
+              }
+            }
+          ]
+        }
+      ],
+      "article": {
+        "@type": "BlogPosting",
+        "@id": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1#post",
+        "headline": "Контрольная записка SEO 01.8.1",
+        "description": "Новая опубликованная редакция контрольной записки.",
+        "inLanguage": "ru-RU",
+        "datePublished": "2026-12-18T04:41:51.187Z",
+        "dateModified": "2026-12-18T04:41:52.420Z",
+        "url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1",
+        "publisher": {
+          "@type": "LodgingBusiness",
+          "@id": "https://rublevka34.com/#complex"
+        },
+        "isPartOf": {
+          "@id": "https://rublevka34.com/blog#blog"
+        },
+        "image": []
+      },
+      "og": {
+        "og:title": "Контрольная записка SEO 01.8.1 — Рублевка",
+        "og:description": "Описание изолированной контрольной записки.",
+        "og:url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1",
+        "og:site_name": "Рублевка",
+        "og:locale": "ru_RU",
+        "og:image": "https://rublevka34.com/cms-media/blog/498815e05eb163e9fbdc5e774650a77f3bb0234e9311d57491c72e67af52e58a.webp",
+        "og:image:width": "1800",
+        "og:image:height": "830",
+        "og:image:alt": "Фотография записки",
+        "og:type": "article",
+        "article:published_time": "2026-12-18T04:41:51.187Z",
+        "article:modified_time": "2026-12-18T04:41:52.420Z"
+      },
+      "lastmod": "2026-12-18T04:41:52.420Z"
+    },
+    "candidate": {
+      "status": 200,
+      "title": "Контрольная записка SEO 01.8.1 — Рублевка",
+      "robots": "index, follow",
+      "header": null,
+      "graph": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebPage",
+              "@id": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1#webpage",
+              "url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1",
+              "name": "Контрольная записка SEO 01.8.1",
+              "description": "Новая опубликованная редакция контрольной записки.",
+              "inLanguage": "ru-RU",
+              "isPartOf": {
+                "@type": "WebSite",
+                "@id": "https://rublevka34.com/#website"
+              },
+              "about": {
+                "@type": "LodgingBusiness",
+                "@id": "https://rublevka34.com/#complex"
+              },
+              "mainEntity": {
+                "@type": "BlogPosting",
+                "@id": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1#post",
+                "headline": "Контрольная записка SEO 01.8.1",
+                "description": "Новая опубликованная редакция контрольной записки.",
+                "inLanguage": "ru-RU",
+                "datePublished": "2026-12-18T04:41:51.187Z",
+                "dateModified": "2026-12-18T04:41:52.420Z",
+                "url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1",
+                "publisher": {
+                  "@type": "LodgingBusiness",
+                  "@id": "https://rublevka34.com/#complex"
+                },
+                "isPartOf": {
+                  "@id": "https://rublevka34.com/blog#blog"
+                },
+                "image": [
+                  "https://rublevka34.com/cms-media/blog/498815e05eb163e9fbdc5e774650a77f3bb0234e9311d57491c72e67af52e58a.webp"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "article": {
+        "@type": "BlogPosting",
+        "@id": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1#post",
+        "headline": "Контрольная записка SEO 01.8.1",
+        "description": "Новая опубликованная редакция контрольной записки.",
+        "inLanguage": "ru-RU",
+        "datePublished": "2026-12-18T04:41:51.187Z",
+        "dateModified": "2026-12-18T04:41:52.420Z",
+        "url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1",
+        "publisher": {
+          "@type": "LodgingBusiness",
+          "@id": "https://rublevka34.com/#complex"
+        },
+        "isPartOf": {
+          "@id": "https://rublevka34.com/blog#blog"
+        },
+        "image": [
+          "https://rublevka34.com/cms-media/blog/498815e05eb163e9fbdc5e774650a77f3bb0234e9311d57491c72e67af52e58a.webp"
+        ]
+      },
+      "og": {
+        "og:title": "Контрольная записка SEO 01.8.1 — Рублевка",
+        "og:description": "Описание изолированной контрольной записки.",
+        "og:url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1",
+        "og:site_name": "Рублевка",
+        "og:locale": "ru_RU",
+        "og:image": "https://rublevka34.com/cms-media/blog/498815e05eb163e9fbdc5e774650a77f3bb0234e9311d57491c72e67af52e58a.webp",
+        "og:image:width": "1800",
+        "og:image:height": "830",
+        "og:image:alt": "Фотография записки",
+        "og:type": "article",
+        "article:published_time": "2026-12-18T04:41:51.187Z",
+        "article:modified_time": "2026-12-18T04:41:52.420Z"
+      },
+      "lastmod": "2026-12-18T04:41:52.420Z"
+    },
+    "closed": {
+      "status": 200,
+      "title": "Контрольная записка SEO 01.8.1 — Рублевка",
+      "robots": "noindex, nofollow",
+      "header": "noindex, nofollow, noarchive",
+      "graph": [],
+      "og": {
+        "og:title": "Контрольная записка SEO 01.8.1 — Рублевка",
+        "og:description": "Описание изолированной контрольной записки.",
+        "og:url": "https://rublevka.allqbit.ru/blog/kontrolnaya-zapiska-seo-01-8-1",
+        "og:site_name": "Рублевка",
+        "og:locale": "ru_RU",
+        "og:image": "https://rublevka.allqbit.ru/cms-media/blog/498815e05eb163e9fbdc5e774650a77f3bb0234e9311d57491c72e67af52e58a.webp",
+        "og:image:width": "1800",
+        "og:image:height": "830",
+        "og:image:alt": "Фотография записки",
+        "og:type": "article",
+        "article:published_time": "2026-12-18T04:41:51.187Z",
+        "article:modified_time": "2026-12-18T04:41:52.420Z"
+      }
+    }
+  },
+  "seo": {
+    "base": {
+      "status": 200,
+      "title": "Контрольная записка SEO 01.8.1 — Рублевка",
+      "robots": "index, follow",
+      "header": null,
+      "graph": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebPage",
+              "@id": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1#webpage",
+              "url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1",
+              "name": "Контрольная записка SEO 01.8.1",
+              "description": "Новая опубликованная редакция контрольной записки.",
+              "inLanguage": "ru-RU",
+              "isPartOf": {
+                "@type": "WebSite",
+                "@id": "https://rublevka34.com/#website"
+              },
+              "about": {
+                "@type": "LodgingBusiness",
+                "@id": "https://rublevka34.com/#complex"
+              },
+              "mainEntity": {
+                "@type": "BlogPosting",
+                "@id": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1#post",
+                "headline": "Контрольная записка SEO 01.8.1",
+                "description": "Новая опубликованная редакция контрольной записки.",
+                "inLanguage": "ru-RU",
+                "datePublished": "2026-12-18T04:41:51.187Z",
+                "dateModified": "2026-12-18T04:41:52.420Z",
+                "url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1",
+                "publisher": {
+                  "@type": "LodgingBusiness",
+                  "@id": "https://rublevka34.com/#complex"
+                },
+                "isPartOf": {
+                  "@id": "https://rublevka34.com/blog#blog"
+                },
+                "image": []
+              }
+            }
+          ]
+        }
+      ],
+      "article": {
+        "@type": "BlogPosting",
+        "@id": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1#post",
+        "headline": "Контрольная записка SEO 01.8.1",
+        "description": "Новая опубликованная редакция контрольной записки.",
+        "inLanguage": "ru-RU",
+        "datePublished": "2026-12-18T04:41:51.187Z",
+        "dateModified": "2026-12-18T04:41:52.420Z",
+        "url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1",
+        "publisher": {
+          "@type": "LodgingBusiness",
+          "@id": "https://rublevka34.com/#complex"
+        },
+        "isPartOf": {
+          "@id": "https://rublevka34.com/blog#blog"
+        },
+        "image": []
+      },
+      "og": {
+        "og:title": "Контрольная записка SEO 01.8.1 — Рублевка",
+        "og:description": "Уточнение контрольного SEO-описания.",
+        "og:url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1",
+        "og:site_name": "Рублевка",
+        "og:locale": "ru_RU",
+        "og:image": "https://rublevka34.com/cms-media/blog/498815e05eb163e9fbdc5e774650a77f3bb0234e9311d57491c72e67af52e58a.webp",
+        "og:image:width": "1800",
+        "og:image:height": "830",
+        "og:image:alt": "Фотография записки",
+        "og:type": "article",
+        "article:published_time": "2026-12-18T04:41:51.187Z",
+        "article:modified_time": "2026-12-18T04:41:52.420Z"
+      },
+      "lastmod": "2026-12-18T04:41:52.566Z"
+    },
+    "candidate": {
+      "status": 200,
+      "title": "Контрольная записка SEO 01.8.1 — Рублевка",
+      "robots": "index, follow",
+      "header": null,
+      "graph": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebPage",
+              "@id": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1#webpage",
+              "url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1",
+              "name": "Контрольная записка SEO 01.8.1",
+              "description": "Новая опубликованная редакция контрольной записки.",
+              "inLanguage": "ru-RU",
+              "isPartOf": {
+                "@type": "WebSite",
+                "@id": "https://rublevka34.com/#website"
+              },
+              "about": {
+                "@type": "LodgingBusiness",
+                "@id": "https://rublevka34.com/#complex"
+              },
+              "mainEntity": {
+                "@type": "BlogPosting",
+                "@id": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1#post",
+                "headline": "Контрольная записка SEO 01.8.1",
+                "description": "Новая опубликованная редакция контрольной записки.",
+                "inLanguage": "ru-RU",
+                "datePublished": "2026-12-18T04:41:51.187Z",
+                "dateModified": "2026-12-18T04:41:52.420Z",
+                "url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1",
+                "publisher": {
+                  "@type": "LodgingBusiness",
+                  "@id": "https://rublevka34.com/#complex"
+                },
+                "isPartOf": {
+                  "@id": "https://rublevka34.com/blog#blog"
+                },
+                "image": [
+                  "https://rublevka34.com/cms-media/blog/498815e05eb163e9fbdc5e774650a77f3bb0234e9311d57491c72e67af52e58a.webp"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "article": {
+        "@type": "BlogPosting",
+        "@id": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1#post",
+        "headline": "Контрольная записка SEO 01.8.1",
+        "description": "Новая опубликованная редакция контрольной записки.",
+        "inLanguage": "ru-RU",
+        "datePublished": "2026-12-18T04:41:51.187Z",
+        "dateModified": "2026-12-18T04:41:52.420Z",
+        "url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1",
+        "publisher": {
+          "@type": "LodgingBusiness",
+          "@id": "https://rublevka34.com/#complex"
+        },
+        "isPartOf": {
+          "@id": "https://rublevka34.com/blog#blog"
+        },
+        "image": [
+          "https://rublevka34.com/cms-media/blog/498815e05eb163e9fbdc5e774650a77f3bb0234e9311d57491c72e67af52e58a.webp"
+        ]
+      },
+      "og": {
+        "og:title": "Контрольная записка SEO 01.8.1 — Рублевка",
+        "og:description": "Уточнение контрольного SEO-описания.",
+        "og:url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1",
+        "og:site_name": "Рублевка",
+        "og:locale": "ru_RU",
+        "og:image": "https://rublevka34.com/cms-media/blog/498815e05eb163e9fbdc5e774650a77f3bb0234e9311d57491c72e67af52e58a.webp",
+        "og:image:width": "1800",
+        "og:image:height": "830",
+        "og:image:alt": "Фотография записки",
+        "og:type": "article",
+        "article:published_time": "2026-12-18T04:41:51.187Z",
+        "article:modified_time": "2026-12-18T04:41:52.420Z"
+      },
+      "lastmod": "2026-12-18T04:41:52.566Z"
+    },
+    "closed": {
+      "status": 200,
+      "title": "Контрольная записка SEO 01.8.1 — Рублевка",
+      "robots": "noindex, nofollow",
+      "header": "noindex, nofollow, noarchive",
+      "graph": [],
+      "og": {
+        "og:title": "Контрольная записка SEO 01.8.1 — Рублевка",
+        "og:description": "Уточнение контрольного SEO-описания.",
+        "og:url": "https://rublevka.allqbit.ru/blog/kontrolnaya-zapiska-seo-01-8-1",
+        "og:site_name": "Рублевка",
+        "og:locale": "ru_RU",
+        "og:image": "https://rublevka.allqbit.ru/cms-media/blog/498815e05eb163e9fbdc5e774650a77f3bb0234e9311d57491c72e67af52e58a.webp",
+        "og:image:width": "1800",
+        "og:image:height": "830",
+        "og:image:alt": "Фотография записки",
+        "og:type": "article",
+        "article:published_time": "2026-12-18T04:41:51.187Z",
+        "article:modified_time": "2026-12-18T04:41:52.420Z"
+      }
+    }
+  },
+  "draftPublished": {
+    "base": {
+      "status": 200,
+      "title": "Контрольная записка SEO 01.8.1 — Рублевка",
+      "robots": "index, follow",
+      "header": null,
+      "graph": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebPage",
+              "@id": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1-cherez-chernovik#webpage",
+              "url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1-cherez-chernovik",
+              "name": "Контрольная записка SEO 01.8.1 (через черновик)",
+              "description": "Контрольный анонс изолированной публикации.",
+              "inLanguage": "ru-RU",
+              "isPartOf": {
+                "@type": "WebSite",
+                "@id": "https://rublevka34.com/#website"
+              },
+              "about": {
+                "@type": "LodgingBusiness",
+                "@id": "https://rublevka34.com/#complex"
+              },
+              "mainEntity": {
+                "@type": "BlogPosting",
+                "@id": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1-cherez-chernovik#post",
+                "headline": "Контрольная записка SEO 01.8.1 (через черновик)",
+                "description": "Контрольный анонс изолированной публикации.",
+                "inLanguage": "ru-RU",
+                "datePublished": "2026-12-18T04:41:52.703Z",
+                "dateModified": "2026-12-18T04:41:52.701Z",
+                "url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1-cherez-chernovik",
+                "publisher": {
+                  "@type": "LodgingBusiness",
+                  "@id": "https://rublevka34.com/#complex"
+                },
+                "isPartOf": {
+                  "@id": "https://rublevka34.com/blog#blog"
+                },
+                "image": []
+              }
+            }
+          ]
+        }
+      ],
+      "article": {
+        "@type": "BlogPosting",
+        "@id": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1-cherez-chernovik#post",
+        "headline": "Контрольная записка SEO 01.8.1 (через черновик)",
+        "description": "Контрольный анонс изолированной публикации.",
+        "inLanguage": "ru-RU",
+        "datePublished": "2026-12-18T04:41:52.703Z",
+        "dateModified": "2026-12-18T04:41:52.701Z",
+        "url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1-cherez-chernovik",
+        "publisher": {
+          "@type": "LodgingBusiness",
+          "@id": "https://rublevka34.com/#complex"
+        },
+        "isPartOf": {
+          "@id": "https://rublevka34.com/blog#blog"
+        },
+        "image": []
+      },
+      "og": {
+        "og:title": "Контрольная записка SEO 01.8.1 — Рублевка",
+        "og:description": "Описание изолированной контрольной записки.",
+        "og:url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1-cherez-chernovik",
+        "og:site_name": "Рублевка",
+        "og:locale": "ru_RU",
+        "og:image": "https://rublevka34.com/cms-media/blog/498815e05eb163e9fbdc5e774650a77f3bb0234e9311d57491c72e67af52e58a.webp",
+        "og:image:width": "1800",
+        "og:image:height": "830",
+        "og:image:alt": "Фотография записки",
+        "og:type": "article",
+        "article:published_time": "2026-12-18T04:41:52.703Z",
+        "article:modified_time": "2026-12-18T04:41:52.701Z"
+      },
+      "lastmod": "2026-12-18T04:41:52.701Z"
+    },
+    "candidate": {
+      "status": 200,
+      "title": "Контрольная записка SEO 01.8.1 — Рублевка",
+      "robots": "index, follow",
+      "header": null,
+      "graph": [
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebPage",
+              "@id": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1-cherez-chernovik#webpage",
+              "url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1-cherez-chernovik",
+              "name": "Контрольная записка SEO 01.8.1 (через черновик)",
+              "description": "Контрольный анонс изолированной публикации.",
+              "inLanguage": "ru-RU",
+              "isPartOf": {
+                "@type": "WebSite",
+                "@id": "https://rublevka34.com/#website"
+              },
+              "about": {
+                "@type": "LodgingBusiness",
+                "@id": "https://rublevka34.com/#complex"
+              },
+              "mainEntity": {
+                "@type": "BlogPosting",
+                "@id": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1-cherez-chernovik#post",
+                "headline": "Контрольная записка SEO 01.8.1 (через черновик)",
+                "description": "Контрольный анонс изолированной публикации.",
+                "inLanguage": "ru-RU",
+                "datePublished": "2026-12-18T04:41:52.703Z",
+                "dateModified": "2026-12-18T04:41:52.703Z",
+                "url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1-cherez-chernovik",
+                "publisher": {
+                  "@type": "LodgingBusiness",
+                  "@id": "https://rublevka34.com/#complex"
+                },
+                "isPartOf": {
+                  "@id": "https://rublevka34.com/blog#blog"
+                },
+                "image": [
+                  "https://rublevka34.com/cms-media/blog/498815e05eb163e9fbdc5e774650a77f3bb0234e9311d57491c72e67af52e58a.webp"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "article": {
+        "@type": "BlogPosting",
+        "@id": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1-cherez-chernovik#post",
+        "headline": "Контрольная записка SEO 01.8.1 (через черновик)",
+        "description": "Контрольный анонс изолированной публикации.",
+        "inLanguage": "ru-RU",
+        "datePublished": "2026-12-18T04:41:52.703Z",
+        "dateModified": "2026-12-18T04:41:52.703Z",
+        "url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1-cherez-chernovik",
+        "publisher": {
+          "@type": "LodgingBusiness",
+          "@id": "https://rublevka34.com/#complex"
+        },
+        "isPartOf": {
+          "@id": "https://rublevka34.com/blog#blog"
+        },
+        "image": [
+          "https://rublevka34.com/cms-media/blog/498815e05eb163e9fbdc5e774650a77f3bb0234e9311d57491c72e67af52e58a.webp"
+        ]
+      },
+      "og": {
+        "og:title": "Контрольная записка SEO 01.8.1 — Рублевка",
+        "og:description": "Описание изолированной контрольной записки.",
+        "og:url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1-cherez-chernovik",
+        "og:site_name": "Рублевка",
+        "og:locale": "ru_RU",
+        "og:image": "https://rublevka34.com/cms-media/blog/498815e05eb163e9fbdc5e774650a77f3bb0234e9311d57491c72e67af52e58a.webp",
+        "og:image:width": "1800",
+        "og:image:height": "830",
+        "og:image:alt": "Фотография записки",
+        "og:type": "article",
+        "article:published_time": "2026-12-18T04:41:52.703Z",
+        "article:modified_time": "2026-12-18T04:41:52.703Z"
+      },
+      "lastmod": "2026-12-18T04:41:52.703Z"
+    },
+    "closed": {
+      "status": 200,
+      "title": "Контрольная записка SEO 01.8.1 — Рублевка",
+      "robots": "noindex, nofollow",
+      "header": "noindex, nofollow, noarchive",
+      "graph": [],
+      "og": {
+        "og:title": "Контрольная записка SEO 01.8.1 — Рублевка",
+        "og:description": "Описание изолированной контрольной записки.",
+        "og:url": "https://rublevka.allqbit.ru/blog/kontrolnaya-zapiska-seo-01-8-1-cherez-chernovik",
+        "og:site_name": "Рублевка",
+        "og:locale": "ru_RU",
+        "og:image": "https://rublevka.allqbit.ru/cms-media/blog/498815e05eb163e9fbdc5e774650a77f3bb0234e9311d57491c72e67af52e58a.webp",
+        "og:image:width": "1800",
+        "og:image:height": "830",
+        "og:image:alt": "Фотография записки",
+        "og:type": "article",
+        "article:published_time": "2026-12-18T04:41:52.703Z",
+        "article:modified_time": "2026-12-18T04:41:52.703Z"
+      }
+    }
+  },
+  "noCover": {
+    "status": 200,
+    "title": "Контрольная записка SEO 01.8.1 — Рублевка",
+    "robots": "index, follow",
+    "header": null,
+    "graph": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1-bez-oblozhki#webpage",
+            "url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1-bez-oblozhki",
+            "name": "Контрольная записка SEO 01.8.1 без обложки",
+            "description": "Контрольный анонс изолированной публикации.",
+            "inLanguage": "ru-RU",
+            "isPartOf": {
+              "@type": "WebSite",
+              "@id": "https://rublevka34.com/#website"
+            },
+            "about": {
+              "@type": "LodgingBusiness",
+              "@id": "https://rublevka34.com/#complex"
+            },
+            "mainEntity": {
+              "@type": "BlogPosting",
+              "@id": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1-bez-oblozhki#post",
+              "headline": "Контрольная записка SEO 01.8.1 без обложки",
+              "description": "Контрольный анонс изолированной публикации.",
+              "inLanguage": "ru-RU",
+              "datePublished": "2026-12-18T04:41:52.799Z",
+              "dateModified": "2026-12-18T04:41:52.799Z",
+              "url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1-bez-oblozhki",
+              "publisher": {
+                "@type": "LodgingBusiness",
+                "@id": "https://rublevka34.com/#complex"
+              },
+              "isPartOf": {
+                "@id": "https://rublevka34.com/blog#blog"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "article": {
+      "@type": "BlogPosting",
+      "@id": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1-bez-oblozhki#post",
+      "headline": "Контрольная записка SEO 01.8.1 без обложки",
+      "description": "Контрольный анонс изолированной публикации.",
+      "inLanguage": "ru-RU",
+      "datePublished": "2026-12-18T04:41:52.799Z",
+      "dateModified": "2026-12-18T04:41:52.799Z",
+      "url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1-bez-oblozhki",
+      "publisher": {
+        "@type": "LodgingBusiness",
+        "@id": "https://rublevka34.com/#complex"
+      },
+      "isPartOf": {
+        "@id": "https://rublevka34.com/blog#blog"
+      }
+    },
+    "og": {
+      "og:title": "Контрольная записка SEO 01.8.1 — Рублевка",
+      "og:description": "Описание изолированной контрольной записки.",
+      "og:url": "https://rublevka34.com/blog/kontrolnaya-zapiska-seo-01-8-1-bez-oblozhki",
+      "og:site_name": "Рублевка",
+      "og:locale": "ru_RU",
+      "og:image": "https://rublevka34.com/art/seasons/winter/blog-banner.webp",
+      "og:image:width": "1599",
+      "og:image:height": "900",
+      "og:image:alt": "Книга «Рублевка» среди заснеженных дубов",
+      "og:type": "article",
+      "article:published_time": "2026-12-18T04:41:52.799Z",
+      "article:modified_time": "2026-12-18T04:41:52.799Z"
+    },
+    "lastmod": "2026-12-18T04:41:52.799Z"
+  },
+  "syntheticUnpublished": true
+}

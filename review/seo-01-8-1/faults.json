@@ -1,0 +1,98 @@
+{
+  "tests": [
+    {
+      "name": "none",
+      "status": 200,
+      "tookMs": 115,
+      "entries": 28,
+      "expectedMatch": true,
+      "home": 200,
+      "closed": 200,
+      "closedEntries": 0
+    },
+    {
+      "name": "drop",
+      "status": 500,
+      "tookMs": 20,
+      "entries": 0,
+      "expectedMatch": null,
+      "home": 200,
+      "closed": 200,
+      "closedEntries": 0
+    },
+    {
+      "name": "timeout",
+      "status": 500,
+      "tookMs": 5006,
+      "entries": 0,
+      "expectedMatch": null,
+      "home": 200,
+      "closed": 200,
+      "closedEntries": 0
+    },
+    {
+      "name": "503",
+      "status": 500,
+      "tookMs": 9,
+      "entries": 0,
+      "expectedMatch": null,
+      "home": 200,
+      "closed": 200,
+      "closedEntries": 0
+    },
+    {
+      "name": "json",
+      "status": 500,
+      "tookMs": 6,
+      "entries": 0,
+      "expectedMatch": null,
+      "home": 200,
+      "closed": 200,
+      "closedEntries": 0
+    },
+    {
+      "name": "slug",
+      "status": 500,
+      "tookMs": 7,
+      "entries": 0,
+      "expectedMatch": null,
+      "home": 200,
+      "closed": 200,
+      "closedEntries": 0
+    },
+    {
+      "name": "origin",
+      "status": 500,
+      "tookMs": 6,
+      "entries": 0,
+      "expectedMatch": null,
+      "home": 200,
+      "closed": 200,
+      "closedEntries": 0
+    },
+    {
+      "name": "none",
+      "status": 200,
+      "tookMs": 13,
+      "entries": 28,
+      "expectedMatch": true,
+      "home": 200,
+      "closed": 200,
+      "closedEntries": 0
+    },
+    {
+      "name": "none",
+      "status": 200,
+      "tookMs": 9,
+      "entries": 28,
+      "expectedMatch": true,
+      "home": 200,
+      "closed": 200,
+      "closedEntries": 0
+    }
+  ],
+  "host": [
+    "HTTP/1.1 200 OK",
+    "X-Robots-Tag: noindex, nofollow, noarchive"
+  ]
+}

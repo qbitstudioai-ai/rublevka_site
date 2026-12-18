@@ -1,0 +1,220 @@
+{
+  "result": [
+    {
+      "season": "spring",
+      "width": 390,
+      "contentEqual": true,
+      "geometryEqual": true,
+      "robots": "noindex, nofollow",
+      "poster": {
+        "x": 33,
+        "y": 761.765625,
+        "width": 324,
+        "height": 576,
+        "top": 761.765625,
+        "right": 357,
+        "bottom": 1337.765625,
+        "left": 33
+      },
+      "pixels": {
+        "different": 0,
+        "large": 0,
+        "max": 0,
+        "total": 329160
+      }
+    },
+    {
+      "season": "spring",
+      "width": 320,
+      "contentEqual": true,
+      "geometryEqual": true,
+      "robots": "noindex, nofollow",
+      "poster": {
+        "x": 33,
+        "y": 949.578125,
+        "width": 253.984375,
+        "height": 451.546875,
+        "top": 949.578125,
+        "right": 286.984375,
+        "bottom": 1401.125,
+        "left": 33
+      },
+      "pixels": {
+        "different": 0,
+        "large": 0,
+        "max": 0,
+        "total": 270080
+      }
+    },
+    {
+      "season": "summer",
+      "width": 390,
+      "contentEqual": true,
+      "geometryEqual": true,
+      "robots": "noindex, nofollow",
+      "poster": {
+        "x": 33,
+        "y": 761.765625,
+        "width": 324,
+        "height": 576,
+        "top": 761.765625,
+        "right": 357,
+        "bottom": 1337.765625,
+        "left": 33
+      },
+      "pixels": {
+        "different": 0,
+        "large": 0,
+        "max": 0,
+        "total": 329160
+      }
+    },
+    {
+      "season": "summer",
+      "width": 320,
+      "contentEqual": true,
+      "geometryEqual": true,
+      "robots": "noindex, nofollow",
+      "poster": {
+        "x": 33,
+        "y": 949.578125,
+        "width": 253.984375,
+        "height": 451.546875,
+        "top": 949.578125,
+        "right": 286.984375,
+        "bottom": 1401.125,
+        "left": 33
+      },
+      "pixels": {
+        "different": 0,
+        "large": 0,
+        "max": 0,
+        "total": 270080
+      }
+    },
+    {
+      "season": "autumn",
+      "width": 390,
+      "contentEqual": true,
+      "geometryEqual": true,
+      "robots": "noindex, nofollow",
+      "poster": {
+        "x": 33,
+        "y": 761.765625,
+        "width": 324,
+        "height": 576,
+        "top": 761.765625,
+        "right": 357,
+        "bottom": 1337.765625,
+        "left": 33
+      },
+      "pixels": {
+        "different": 0,
+        "large": 0,
+        "max": 0,
+        "total": 329160
+      }
+    },
+    {
+      "season": "autumn",
+      "width": 320,
+      "contentEqual": true,
+      "geometryEqual": true,
+      "robots": "noindex, nofollow",
+      "poster": {
+        "x": 33,
+        "y": 949.578125,
+        "width": 253.984375,
+        "height": 451.546875,
+        "top": 949.578125,
+        "right": 286.984375,
+        "bottom": 1401.125,
+        "left": 33
+      },
+      "pixels": {
+        "different": 0,
+        "large": 0,
+        "max": 0,
+        "total": 270080
+      }
+    },
+    {
+      "season": "winter",
+      "width": 390,
+      "contentEqual": true,
+      "geometryEqual": true,
+      "robots": "noindex, nofollow",
+      "poster": {
+        "x": 33,
+        "y": 761.765625,
+        "width": 324,
+        "height": 576,
+        "top": 761.765625,
+        "right": 357,
+        "bottom": 1337.765625,
+        "left": 33
+      },
+      "pixels": {
+        "different": 0,
+        "large": 0,
+        "max": 0,
+        "total": 329160
+      }
+    },
+    {
+      "season": "winter",
+      "width": 320,
+      "contentEqual": true,
+      "geometryEqual": true,
+      "robots": "noindex, nofollow",
+      "poster": {
+        "x": 33,
+        "y": 949.578125,
+        "width": 253.984375,
+        "height": 451.546875,
+        "top": 949.578125,
+        "right": 286.984375,
+        "bottom": 1401.125,
+        "left": 33
+      },
+      "pixels": {
+        "different": 0,
+        "large": 0,
+        "max": 0,
+        "total": 270080
+      }
+    }
+  ],
+  "rasterControl": [
+    {
+      "season": "spring",
+      "baselineRepeat": {
+        "different": 0,
+        "large": 0,
+        "max": 0,
+        "total": 1440000
+      },
+      "candidateRepeat": {
+        "different": 0,
+        "large": 0,
+        "max": 0,
+        "total": 1440000
+      }
+    },
+    {
+      "season": "summer",
+      "baselineRepeat": {
+        "different": 0,
+        "large": 0,
+        "max": 0,
+        "total": 1440000
+      },
+      "candidateRepeat": {
+        "different": 0,
+        "large": 0,
+        "max": 0,
+        "total": 1440000
+      }
+    }
+  ]
+}

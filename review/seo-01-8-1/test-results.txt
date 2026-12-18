@@ -1,0 +1,166 @@
+Candidate cdfc453e699a61afcfd2a6e4743bc7a33b22e91f
+Node 24.13.0; Next.js 16.4.6; isolated checkout and synthetic test databases
+npm run check: exit 0
+> npm run lint && npm run typecheck && npm test && npm run test:db && npm run build
+> eslint .
+> tsc --noEmit
+> tsx --test src/content/*.test.ts src/components/book/*.test.tsx src/components/events/*.test.ts src/components/guide/*.test.tsx src/components/site-admin/*.test.tsx src/components/territory-map/*.test.tsx src/server/privacy-preference.test.ts src/server/events/indexing.test.ts src/server/cms/search-metadata.test.ts src/server/cms/published-metadata.test.ts deploy/transport/*.test.mjs
+✔ the no-script edition publishes the supplied chapters, heading and HTML links (19.9566ms)
+ℹ tests 87
+ℹ pass 87
+ℹ fail 0
+> node scripts/test-events-db.mjs
+✔ sitemap lastmod tracks changed publications, including a return to a previous edition (36.4459ms)
+✔ the published cover supplies the same image and ALT to Open Graph and structured data (19.3439ms)
+ℹ tests 101
+ℹ pass 101
+ℹ fail 0
+> next build
+✓ Compiled successfully in 1075ms
+  Finished TypeScript in 4.9s ...
+
+Closed production build: exit 0
+✓ Compiled successfully in 6.1s
+  Finished TypeScript in 10.6s ...
+
+events-original: npm run build, exit 0; playwright test, exit 0
+  ok   1 [integration] › tests\integration\backup.spec.ts:52:7 › резервное копирование › архив содержит согласованную БД (включая WAL), uploads и не содержит лишнего (189ms)
+  ok   2 [integration] › tests\integration\assistant.spec.ts:16:5 › assistant API reads current published SQLite details and overlapping dates (141ms)
+  ok   3 [integration] › tests\integration\backup.spec.ts:93:7 › резервное копирование › retention удаляет только собственные старые архивы (133ms)
+  ok   4 [integration] › tests\integration\assistant.spec.ts:57:5 › the internal event knowledge route rejects absent and invalid authorization (4ms)
+  ok   6 [integration] › tests\integration\assistant.spec.ts:70:5 › the event knowledge limit counts browser form line endings once (7ms)
+  ok   7 [integration] › tests\integration\assistant.spec.ts:83:5 › the Mini App event adapter refuses public calls and gates test registration and payment (3ms)
+  ok   8 [integration] › tests\integration\checksum.spec.ts:7:5 › контрольная сумма миграции не зависит от переводов строк (LF/CRLF) (49ms)
+  ok   5 [integration] › tests\integration\backup.spec.ts:119:7 › резервное копирование › CLI npm run backup: требует BACKUP_DIR, создаёт архив, не печатает секреты (357ms)
+  ok  10 [integration] › tests\integration\domain.spec.ts:39:7 › мероприятия › жизненный цикл: draft → published → edit → archived (63ms)
+  ok  11 [integration] › tests\integration\domain.spec.ts:61:7 › мероприятия › время окончания не меняет календарное правило регистрации и доступ к оплате (75ms)
+  ok  12 [integration] › tests\integration\domain.spec.ts:82:7 › мероприятия › список на главной: только опубликованные с сегодняшней даты, ближайшие первыми (57ms)
+  ok   9 [integration] › tests\integration\db.spec.ts:16:7 › SQLite: миграции и seed › миграция чистой БД, повторный migrate и seed (552ms)
+  ok  14 [integration] › tests\integration\db.spec.ts:65:7 › SQLite: миграции и seed › изменённая после применения миграция обнаруживается (30ms)
+  ok  13 [integration] › tests\integration\domain.spec.ts:108:7 › мероприятия › окончание мероприятия: подписи, проверка порядка и сохранение (66ms)
+  ok  15 [integration] › tests\integration\db.spec.ts:77:7 › SQLite: миграции и seed › приложение не работает с немигрированной БД (28ms)
+  ok  16 [integration] › tests\integration\domain.spec.ts:155:7 › мероприятия › slug уникален и проверяется (65ms)
+  ok  18 [integration] › tests\integration\domain.spec.ts:168:7 › услуги › fixed, free и contact: цена определяется типом (68ms)
+  ok  17 [integration] › tests\integration\db.spec.ts:107:7 › SQLite: миграции и seed › миграция 005 заполняет сообщества, но не трогает изменённое администратором (142ms)
+  ok  19 [integration] › tests\integration\domain.spec.ts:192:7 › услуги › изменение, выключение и порядок (71ms)
+  ok  20 [integration] › tests\integration\db.spec.ts:140:7 › SQLite: миграции и seed › миграция 002 переносит существующие регистрации без потерь (79ms)
+  ok  21 [integration] › tests\integration\domain.spec.ts:220:7 › регистрация › итог считает сервер для всех комбинаций услуг (73ms)
+  ok  22 [integration] › tests\integration\domain.spec.ts:243:7 › регистрация › платное участие: обязательно входит в итог, фиксируется в регистрации (74ms)
+  ok  23 [integration] › tests\integration\domain.spec.ts:277:7 › регистрация › блок «Дополнительно»: текст администратора сохраняется, пустой — блока нет (55ms)
+  ok  24 [integration] › tests\integration\domain.spec.ts:287:7 › регистрация › подробное описание (свиток «Подробнее»): длина не ограничена, пустое — свитка нет (60ms)
+  ok  25 [integration] › tests\integration\domain.spec.ts:298:7 › регистрация › стоимость от клиента игнорируется (1ms)
+  ok  26 [integration] › tests\integration\domain.spec.ts:311:7 › регистрация › неверная, выключенная и чужая услуга отклоняются без частичной записи (63ms)
+  ok  27 [integration] › tests\integration\domain.spec.ts:329:7 › регистрация › прошедшее мероприятие: регистрация закрыта, в день мероприятия — открыта (66ms)
+  ok  28 [integration] › tests\integration\domain.spec.ts:354:7 › регистрация › обязательны ФИО, телефон и источник, мессенджер — по желанию (65ms)
+  ok  29 [integration] › tests\integration\domain.spec.ts:386:7 › регистрация › валидация данных участника (2ms)
+  ok  30 [integration] › tests\integration\domain.spec.ts:397:7 › регистрация › поиск по ФИО без учёта регистра и по цифрам телефона (57ms)
+  ok  31 [integration] › tests\integration\domain.spec.ts:409:5 › snapshot: изменение и удаление услуги не меняет прошлую регистрацию (57ms)
+  ok  32 [integration] › tests\integration\domain.spec.ts:434:5 › очистка регистраций мероприятия не затрагивает другие данные (61ms)
+  ok  33 [integration] › tests\integration\files-and-security.spec.ts:20:7 › загрузка файлов › фото перекодируется в WebP, QR — в PNG, имя генерирует сервер (26ms)
+  ok  34 [integration] › tests\integration\files-and-security.spec.ts:30:7 › загрузка файлов › большое фото уменьшается до 2000 px (274ms)
+  ok  35 [integration] › tests\integration\files-and-security.spec.ts:38:7 › загрузка файлов › отклоняются SVG, подделка под PNG и слишком большие файлы (20ms)
+  ok  36 [integration] › tests\integration\files-and-security.spec.ts:50:7 › загрузка файлов › path traversal невозможен (3ms)
+  ok  37 [integration] › tests\integration\files-and-security.spec.ts:60:7 › загрузка файлов › замена и удаление изображений убирают только осиротевшие файлы (116ms)
+  ok  38 [integration] › tests\integration\files-and-security.spec.ts:99:7 › загрузка файлов › полное удаление мероприятия каскадно удаляет связанные записи (90ms)
+  ok  40 [integration] › tests\integration\files-and-security.spec.ts:126:7 › сессия администратора › подпись, срок жизни и подделка (3ms)
+  ok  41 [integration] › tests\integration\files-and-security.spec.ts:139:7 › сессия администратора › без явно заданного секрета админпанель не работает (2ms)
+  ok  42 [integration] › tests\integration\files-and-security.spec.ts:151:5 › деньги в копейках без float (3ms)
+  ok  39 [integration] › tests\integration\excel.spec.ts:33:5 › 0 регистраций: файл только с заголовками, без колонок услуг (125ms)
+  ok  43 [integration] › tests\integration\outbox.spec.ts:49:7 › Telegram outbox › pending-запись создаётся в транзакции регистрации и только при настроенном Telegram (49ms)
+  ok  44 [integration] › tests\integration\excel.spec.ts:41:5 › 1 регистрация: значения, типы ячеек и оформление (71ms)
+  ok  45 [integration] › tests\integration\outbox.spec.ts:65:7 › Telegram outbox › успех → sent; повторная обработка не дублирует сообщение (61ms)
+  ok  47 [integration] › tests\integration\outbox.spec.ts:83:7 › Telegram outbox › ошибка → pending с причиной без токена; регистрация не откатывается; повтор → sent (62ms)
+  ok  46 [integration] › tests\integration\excel.spec.ts:74:5 › разное число услуг: колонки «Услуга 1…N» по максимуму, пустые ячейки и порядок (82ms)
+  ok  48 [integration] › tests\integration\outbox.spec.ts:103:7 › Telegram outbox › после MAX_ATTEMPTS — failed; автоматически не повторяется, вручную — да (59ms)
+  ok  49 [integration] › tests\integration\excel.spec.ts:96:5 › пустой мессенджер — пустая ячейка; названия из snapshot (66ms)
+  ok  50 [integration] › tests\integration\outbox.spec.ts:124:7 › Telegram outbox › одно уведомление не отправляется параллельно дважды; захват истекает после сбоя процесса (56ms)
+  ok  51 [integration] › tests\integration\excel.spec.ts:108:5 › ответ сохраняется как текст, у старой регистрации отображается «Не указано» (65ms)
+  ok  52 [integration] › tests\integration\outbox.spec.ts:156:7 › Telegram outbox › в Telegram не уходят персональные данные и выбор участника (56ms)
+  ok  53 [integration] › tests\integration\excel.spec.ts:120:5 › выгрузка мероприятия A не содержит участников B (65ms)
+  ok  55 [integration] › tests\integration\excel.spec.ts:133:5 › безопасное имя файла (1ms)
+  ok  56 [integration] › tests\integration\excel.spec.ts:138:5 › платное участие: отдельная колонка, итог включает участие (69ms)
+  ok  57 [integration] › tests\integration\payment-methods.spec.ts:25:7 › способы оплаты › номер обязателен для «телефон» и «оба», проверяется формат (5ms)
+  ok  58 [integration] › tests\integration\payment-methods.spec.ts:35:7 › способы оплаты › миграция: по умолчанию QR — поведение прежних установок не меняется (52ms)
+  ok  59 [integration] › tests\integration\payment-methods.spec.ts:40:7 › способы оплаты › публичная модель показывает только выбранные способы (58ms)
+  ok  60 [integration] › tests\integration\production.spec.ts:22:7 › /api/health: проверки › здоровое приложение (62ms)
+  ok  61 [integration] › tests\integration\production.spec.ts:27:7 › /api/health: проверки › недоступная БД и непримененные миграции (96ms)
+  ok  54 [integration] › tests\integration\outbox.spec.ts:168:7 › Telegram outbox › CLI telegram:retry отправляет ожидающие и не печатает токен (488ms)
+  ok  62 [integration] › tests\integration\production.spec.ts:44:7 › /api/health: проверки › проблема с каталогом uploads; ответ без путей и деталей (65ms)
+  ok  64 [integration] › tests\integration\production.spec.ts:70:7 › проверка production-окружения › корректное окружение (2ms)
+  ok  65 [integration] › tests\integration\production.spec.ts:75:7 › проверка production-окружения › отсутствуют обязательные переменные (1ms)
+  ok  66 [integration] › tests\integration\production.spec.ts:84:7 › проверка production-окружения › неполная конфигурация Telegram — в любом режиме (1ms)
+  ok  63 [integration] › tests\integration\telegram.spec.ts:46:7 › Telegram: текст уведомления › только мероприятие и ссылка на регистрацию в админке — без персональных данных (67ms)
+  ok  67 [integration] › tests\integration\production.spec.ts:91:7 › проверка production-окружения › слабые секреты, HTTP-адрес, пути внутри каталога сборки (2ms)
+  ok  69 [integration] › tests\integration\production.spec.ts:117:7 › проверка production-окружения › без TRUST_PROXY — предупреждение (1ms)
+  ok  70 [integration] › tests\integration\production.spec.ts:123:5 › X-Forwarded-For учитывается только за доверенным прокси (2ms)
+  ok  68 [integration] › tests\integration\telegram.spec.ts:56:7 › Telegram: текст уведомления › без адреса сайта — только строка о регистрации (55ms)
+  ok  72 [integration] › tests\integration\telegram.spec.ts:61:7 › Telegram: текст уведомления › уведомление о платном мероприятии тоже без сумм (58ms)
+  ok  73 [integration] › tests\integration\telegram.spec.ts:73:7 › Telegram: отправка › успешная отправка: правильный адрес, чат и текст (2ms)
+  ok  74 [integration] › tests\integration\telegram.spec.ts:81:7 › Telegram: отправка › сетевая ошибка и тайм-аут повторяются новым соединением, ответ Telegram — нет (67ms)
+  ok  71 [integration] › tests\integration\production.spec.ts:132:5 › закрытие SQLite при выходе процесса: WAL сбрасывается, данные сохраняются (182ms)
+  ok  76 [integration] › tests\integration\tickets.spec.ts:8:5 › билет использует снимки, защищён ключом и не добавляет регистрации при повторном чтении (75ms)
+  ok  77 [integration] › tests\integration\tickets.spec.ts:41:5 › запись прежней версии получает ключ, сохраняет пустой источник и формирует бесплатный билет (71ms)
+  ok  75 [integration] › tests\integration\telegram.spec.ts:107:7 › Telegram: отправка › ошибки не раскрывают токен (3.0s)
+  ok  79 [integration] › tests\integration\telegram.spec.ts:130:7 › Telegram: отправка › сбой Telegram не откатывает регистрацию и не роняет приложение (1.6s)
+  ok  80 [integration] › tests\integration\telegram.spec.ts:154:7 › Telegram: отправка › настройка только через env (4ms)
+  ok  78 [desktop] › tests\e2e\admin.spec.ts:38:7 › доступ к админпанели › закрыта без сессии; неверный пароль не авторизует; вход и выход (2.8s)
+  ok  81 [desktop] › tests\e2e\public.spec.ts:15:7 › публичная анкета › общая навигация ведёт из приложения мероприятий на основной сайт (1.1s)
+  ok  83 [desktop] › tests\e2e\public.spec.ts:27:7 › публичная анкета › назначение страницы и данные мероприятия из БД (1.0s)
+  ok  84 [desktop] › tests\e2e\public.spec.ts:44:7 › публичная анкета › главная — список мероприятий, неизвестный slug — 404 (1.6s)
+  ok  85 [desktop] › tests\e2e\public.spec.ts:75:7 › публичная анкета › кнопка «Назад к списку мероприятий» на первом экране анкеты (1.0s)
+  ok  82 [desktop] › tests\e2e\admin.spec.ts:98:5 › фотографии афиши загружаются пачкой, листаются и удаляются отдельно (4.9s)
+  ok  86 [desktop] › tests\e2e\public.spec.ts:89:7 › публичная анкета › четыре отдельных полноширинных поля (941ms)
+  ok  88 [desktop] › tests\e2e\public.spec.ts:104:7 › публичная анкета › обязательны ФИО, телефон и источник, мессенджер — по желанию (2.9s)
+  ok  89 [desktop] › tests\e2e\public.spec.ts:129:7 › публичная анкета › регистрация без мессенджера и уведомление администрации (1.2s)
+  ok  90 [desktop] › tests\e2e\public.spec.ts:166:7 › публичная анкета › /meropriyatiya/api/health: ok без путей и секретов (68ms)
+  ok  87 [desktop] › tests\e2e\admin.spec.ts:158:5 › дополнительные знания мероприятия редактируются и остаются закрытыми (4.4s)
+  ok  91 [desktop] › tests\e2e\public.spec.ts:178:7 › публичная анкета › регистрация без услуг: подтверждение без оплаты (1.7s)
+  ok  93 [desktop] › tests\e2e\public.spec.ts:207:7 › публичная анкета › бесплатная услуга не открывает оплату (1.3s)
+  ok  94 [desktop] › tests\e2e\public.spec.ts:217:7 › публичная анкета › оплата доступна только после регистрации и берёт данные из неё (3.1s)
+  ok  95 [desktop] › tests\e2e\public.spec.ts:292:7 › публичная анкета › несуществующая регистрация — 404 (701ms)
+  ok  96 [desktop] › tests\e2e\public.spec.ts:300:7 › публичная анкета › внизу — блок сообществ: кнопки Telegram, VK, MAX и QR Telegram (1.2s)
+  ok  97 [desktop] › tests\e2e\public.spec.ts:326:7 › публичная анкета › нет горизонтального переполнения (1.3s)
+  ok  98 [desktop] › tests\e2e\public.spec.ts:342:7 › скриншоты для UI-ревью › публичная часть (3.4s)
+  -   99 [mobile] › tests\e2e\admin.spec.ts:38:7 › доступ к админпанели › закрыта без сессии; неверный пароль не авторизует; вход и выход
+  ok 100 [mobile] › tests\e2e\admin.spec.ts:98:5 › фотографии афиши загружаются пачкой, листаются и удаляются отдельно (5.9s)
+  ok  92 [desktop] › tests\e2e\admin.spec.ts:200:7 › управление мероприятием › создание, услуги, публикация, регистрация, snapshot, Excel, архив и очистка (25.2s)
+  ok 101 [mobile] › tests\e2e\admin.spec.ts:158:5 › дополнительные знания мероприятия редактируются и остаются закрытыми (4.6s)
+  -  103 [mobile] › tests\e2e\admin.spec.ts:200:7 › управление мероприятием › создание, услуги, публикация, регистрация, snapshot, Excel, архив и очистка
+  -  104 [mobile] › tests\e2e\admin.spec.ts:394:7 › управление мероприятием › главная: список мероприятий следует за публикацией, архивом и удалением
+  -  105 [mobile] › tests\e2e\admin.spec.ts:457:7 › управление мероприятием › прошедшее мероприятие: «Регистрация закрыта», сервер отклоняет открытую ранее анкету
+  -  106 [mobile] › tests\e2e\admin.spec.ts:515:7 › управление мероприятием › окончание мероприятия и вертикальная афиша целиком
+  -  107 [mobile] › tests\e2e\admin.spec.ts:638:7 › управление мероприятием › платное участие: обязательно в итоге, услуги — по желанию
+  -  108 [mobile] › tests\e2e\admin.spec.ts:716:7 › управление мероприятием › блок «Дополнительно» рядом с анкетой редактируется в админке
+  -  109 [mobile] › tests\e2e\admin.spec.ts:763:7 › управление мероприятием › свиток «Подробнее»: подробное описание из админки разворачивается под объём текста
+  -  110 [mobile] › tests\e2e\admin.spec.ts:846:7 › управление мероприятием › уведомления: статус Telegram и тестовая отправка только для администратора
+  -  111 [mobile] › tests\e2e\admin.spec.ts:890:7 › управление мероприятием › неотправленное уведомление остаётся в outbox и повторяется из админки
+  ok 102 [desktop] › tests\e2e\admin.spec.ts:394:7 › управление мероприятием › главная: список мероприятий следует за публикацией, архивом и удалением (7.3s)
+  ok 112 [mobile] › tests\e2e\admin.spec.ts:961:5 › mobile: админпанель без горизонтального переполнения (3.9s)
+  ok 114 [mobile] › tests\e2e\public.spec.ts:15:7 › публичная анкета › общая навигация ведёт из приложения мероприятий на основной сайт (1.3s)
+  ok 115 [mobile] › tests\e2e\public.spec.ts:27:7 › публичная анкета › назначение страницы и данные мероприятия из БД (1.3s)
+  ok 116 [mobile] › tests\e2e\public.spec.ts:44:7 › публичная анкета › главная — список мероприятий, неизвестный slug — 404 (1.5s)
+  ok 117 [mobile] › tests\e2e\public.spec.ts:75:7 › публичная анкета › кнопка «Назад к списку мероприятий» на первом экране анкеты (1.1s)
+  ok 118 [mobile] › tests\e2e\public.spec.ts:89:7 › публичная анкета › четыре отдельных полноширинных поля (924ms)
+  ok 113 [desktop] › tests\e2e\admin.spec.ts:457:7 › управление мероприятием › прошедшее мероприятие: «Регистрация закрыта», сервер отклоняет открытую ранее анкету (6.9s)
+  ok 119 [mobile] › tests\e2e\public.spec.ts:104:7 › публичная анкета › обязательны ФИО, телефон и источник, мессенджер — по желанию (2.9s)
+  ok 121 [mobile] › tests\e2e\public.spec.ts:129:7 › публичная анкета › регистрация без мессенджера и уведомление администрации (1.8s)
+  ok 122 [mobile] › tests\e2e\public.spec.ts:166:7 › публичная анкета › /meropriyatiya/api/health: ok без путей и секретов (41ms)
+  ok 123 [mobile] › tests\e2e\public.spec.ts:178:7 › публичная анкета › регистрация без услуг: подтверждение без оплаты (4.5s)
+  ok 124 [mobile] › tests\e2e\public.spec.ts:207:7 › публичная анкета › бесплатная услуга не открывает оплату (1.8s)
+  ok 120 [desktop] › tests\e2e\admin.spec.ts:515:7 › управление мероприятием › окончание мероприятия и вертикальная афиша целиком (11.4s)
+  ok 125 [mobile] › tests\e2e\public.spec.ts:217:7 › публичная анкета › оплата доступна только после регистрации и берёт данные из неё (3.3s)
+  ok 127 [mobile] › tests\e2e\public.spec.ts:292:7 › публичная анкета › несуществующая регистрация — 404 (648ms)
+  ok 128 [mobile] › tests\e2e\public.spec.ts:300:7 › публичная анкета › внизу — блок сообществ: кнопки Telegram, VK, MAX и QR Telegram (1.4s)
+  ok 129 [mobile] › tests\e2e\public.spec.ts:326:7 › публичная анкета › нет горизонтального переполнения (2.7s)
+  ok 126 [desktop] › tests\e2e\admin.spec.ts:638:7 › управление мероприятием › платное участие: обязательно в итоге, услуги — по желанию (9.0s)
+  ok 130 [mobile] › tests\e2e\public.spec.ts:342:7 › скриншоты для UI-ревью › публичная часть (4.5s)
+  ok 131 [desktop] › tests\e2e\admin.spec.ts:716:7 › управление мероприятием › блок «Дополнительно» рядом с анкетой редактируется в админке (6.3s)
+  ok 132 [desktop] › tests\e2e\admin.spec.ts:763:7 › управление мероприятием › свиток «Подробнее»: подробное описание из админки разворачивается под объём текста (14.8s)
+  ok 133 [desktop] › tests\e2e\admin.spec.ts:846:7 › управление мероприятием › уведомления: статус Telegram и тестовая отправка только для администратора (786ms)
+  ok 134 [desktop] › tests\e2e\admin.spec.ts:890:7 › управление мероприятием › неотправленное уведомление остаётся в outbox и повторяется из админки (4.2s)
+  -  135 [desktop] › tests\e2e\admin.spec.ts:961:5 › mobile: админпанель без горизонтального переполнения
+  ok 136 [settings] › tests\e2e-settings\settings.spec.ts:31:5 › общие настройки: QR и ссылки оплаты и сообщества (5.4s)
+  ok 137 [settings] › tests\e2e-settings\settings.spec.ts:75:5 › сообщества: QR Telegram, ссылки VK и MAX (3.0s)
+  ok 138 [settings] › tests\e2e-settings\settings.spec.ts:122:5 › способ оплаты: QR-код, номер телефона или оба (6.0s)
+  11 skipped
+  127 passed (2.2m)

@@ -1,0 +1,1502 @@
+[
+  {
+    "label": "spring-1440-js-closed",
+    "season": "spring",
+    "headings": [
+      "Загородный комплекс «Рублевка»"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      1440,
+      1000
+    ],
+    "differentPixels": 584322,
+    "differenceOver20": 313,
+    "maxDelta": 34,
+    "ratioOver20": 0.00021736111111111112
+  },
+  {
+    "label": "spring-1440-js-opened",
+    "season": "spring",
+    "headings": [
+      "Рублевка"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      1440,
+      1000
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "spring-1440-nojs-closed",
+    "season": "spring",
+    "headings": [
+      "Рублевка"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      1440,
+      4535
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "spring-1440-blog-note",
+    "season": "spring",
+    "headings": [
+      "За­го­ло­вок за­пи­си"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      1440,
+      1000
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "spring-1440-events",
+    "season": "spring",
+    "headings": [
+      "Ближайшие мероприятия"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      1440,
+      1000
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "spring-1440-miniapp-events",
+    "season": "spring",
+    "headings": [
+      "Настройки конфиденциальности"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      1440,
+      1000
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "spring-390-js-closed",
+    "season": "spring",
+    "headings": [
+      "Загородный комплекс «Рублевка»"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      390,
+      844
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "spring-390-js-opened",
+    "season": "spring",
+    "headings": [
+      "Рублевка"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      390,
+      844
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "spring-390-nojs-closed",
+    "season": "spring",
+    "headings": [
+      "Рублевка"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      390,
+      3535
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "spring-390-blog-note",
+    "season": "spring",
+    "headings": [
+      "За­го­ло­вок за­пи­си"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      390,
+      844
+    ],
+    "differentPixels": 6432,
+    "differenceOver20": 0,
+    "maxDelta": 2,
+    "ratioOver20": 0
+  },
+  {
+    "label": "spring-390-events",
+    "season": "spring",
+    "headings": [
+      "Ближайшие мероприятия"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      390,
+      844
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "spring-390-miniapp-events",
+    "season": "spring",
+    "headings": [
+      "Настройки конфиденциальности"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      390,
+      844
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "spring-320-js-closed",
+    "season": "spring",
+    "headings": [
+      "Загородный комплекс «Рублевка»"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      320,
+      700
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "spring-320-js-opened",
+    "season": "spring",
+    "headings": [
+      "Рублевка"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      320,
+      700
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "spring-320-nojs-closed",
+    "season": "spring",
+    "headings": [
+      "Рублевка"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      320,
+      3527
+    ],
+    "differentPixels": 430891,
+    "differenceOver20": 0,
+    "maxDelta": 19,
+    "ratioOver20": 0
+  },
+  {
+    "label": "spring-320-blog-note",
+    "season": "spring",
+    "headings": [
+      "За­го­ло­вок за­пи­си"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      320,
+      700
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "spring-320-events",
+    "season": "spring",
+    "headings": [
+      "Ближайшие мероприятия"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      320,
+      700
+    ],
+    "differentPixels": 1209,
+    "differenceOver20": 0,
+    "maxDelta": 3,
+    "ratioOver20": 0
+  },
+  {
+    "label": "spring-320-miniapp-events",
+    "season": "spring",
+    "headings": [
+      "Настройки конфиденциальности"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      320,
+      700
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "summer-1440-js-closed",
+    "season": "summer",
+    "headings": [
+      "Загородный комплекс «Рублевка»"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      1440,
+      1000
+    ],
+    "differentPixels": 570601,
+    "differenceOver20": 1135,
+    "maxDelta": 36,
+    "ratioOver20": 0.0007881944444444444
+  },
+  {
+    "label": "summer-1440-js-opened",
+    "season": "summer",
+    "headings": [
+      "Рублевка"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      1440,
+      1000
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "summer-1440-nojs-closed",
+    "season": "summer",
+    "headings": [
+      "Рублевка"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      1440,
+      4535
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "summer-1440-blog-note",
+    "season": "summer",
+    "headings": [
+      "За­го­ло­вок за­пи­си"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      1440,
+      1000
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "summer-1440-events",
+    "season": "summer",
+    "headings": [
+      "Ближайшие мероприятия"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      1440,
+      1000
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "summer-1440-miniapp-events",
+    "season": "summer",
+    "headings": [
+      "Настройки конфиденциальности"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      1440,
+      1000
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "summer-390-js-closed",
+    "season": "summer",
+    "headings": [
+      "Загородный комплекс «Рублевка»"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      390,
+      844
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "summer-390-js-opened",
+    "season": "summer",
+    "headings": [
+      "Рублевка"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      390,
+      844
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "summer-390-nojs-closed",
+    "season": "summer",
+    "headings": [
+      "Рублевка"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      390,
+      3535
+    ],
+    "differentPixels": 521884,
+    "differenceOver20": 0,
+    "maxDelta": 18,
+    "ratioOver20": 0
+  },
+  {
+    "label": "summer-390-blog-note",
+    "season": "summer",
+    "headings": [
+      "За­го­ло­вок за­пи­си"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      390,
+      844
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "summer-390-events",
+    "season": "summer",
+    "headings": [
+      "Ближайшие мероприятия"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      390,
+      844
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "summer-390-miniapp-events",
+    "season": "summer",
+    "headings": [
+      "Настройки конфиденциальности"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      390,
+      844
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "summer-320-js-closed",
+    "season": "summer",
+    "headings": [
+      "Загородный комплекс «Рублевка»"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      320,
+      700
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "summer-320-js-opened",
+    "season": "summer",
+    "headings": [
+      "Рублевка"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      320,
+      700
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "summer-320-nojs-closed",
+    "season": "summer",
+    "headings": [
+      "Рублевка"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      320,
+      3527
+    ],
+    "differentPixels": 430891,
+    "differenceOver20": 0,
+    "maxDelta": 19,
+    "ratioOver20": 0
+  },
+  {
+    "label": "summer-320-blog-note",
+    "season": "summer",
+    "headings": [
+      "За­го­ло­вок за­пи­си"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      320,
+      700
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "summer-320-events",
+    "season": "summer",
+    "headings": [
+      "Ближайшие мероприятия"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      320,
+      700
+    ],
+    "differentPixels": 15600,
+    "differenceOver20": 0,
+    "maxDelta": 5,
+    "ratioOver20": 0
+  },
+  {
+    "label": "summer-320-miniapp-events",
+    "season": "summer",
+    "headings": [
+      "Настройки конфиденциальности"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      320,
+      700
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "autumn-1440-js-closed",
+    "season": "autumn",
+    "headings": [
+      "Загородный комплекс «Рублевка»"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      1440,
+      1000
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "autumn-1440-js-opened",
+    "season": "autumn",
+    "headings": [
+      "Рублевка"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      1440,
+      1000
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "autumn-1440-nojs-closed",
+    "season": "autumn",
+    "headings": [
+      "Рублевка"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      1440,
+      4535
+    ],
+    "differentPixels": 1029596,
+    "differenceOver20": 0,
+    "maxDelta": 19,
+    "ratioOver20": 0
+  },
+  {
+    "label": "autumn-1440-blog-note",
+    "season": "autumn",
+    "headings": [
+      "За­го­ло­вок за­пи­си"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      1440,
+      1000
+    ],
+    "differentPixels": 71785,
+    "differenceOver20": 0,
+    "maxDelta": 11,
+    "ratioOver20": 0
+  },
+  {
+    "label": "autumn-1440-events",
+    "season": "autumn",
+    "headings": [
+      "Ближайшие мероприятия"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      1440,
+      1000
+    ],
+    "differentPixels": 43850,
+    "differenceOver20": 0,
+    "maxDelta": 5,
+    "ratioOver20": 0
+  },
+  {
+    "label": "autumn-1440-miniapp-events",
+    "season": "autumn",
+    "headings": [
+      "Настройки конфиденциальности"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      1440,
+      1000
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "autumn-390-js-closed",
+    "season": "autumn",
+    "headings": [
+      "Загородный комплекс «Рублевка»"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      390,
+      844
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "autumn-390-js-opened",
+    "season": "autumn",
+    "headings": [
+      "Рублевка"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      390,
+      844
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "autumn-390-nojs-closed",
+    "season": "autumn",
+    "headings": [
+      "Рублевка"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      390,
+      3535
+    ],
+    "differentPixels": 521884,
+    "differenceOver20": 0,
+    "maxDelta": 18,
+    "ratioOver20": 0
+  },
+  {
+    "label": "autumn-390-blog-note",
+    "season": "autumn",
+    "headings": [
+      "За­го­ло­вок за­пи­си"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      390,
+      844
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "autumn-390-events",
+    "season": "autumn",
+    "headings": [
+      "Ближайшие мероприятия"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      390,
+      844
+    ],
+    "differentPixels": 2230,
+    "differenceOver20": 0,
+    "maxDelta": 3,
+    "ratioOver20": 0
+  },
+  {
+    "label": "autumn-390-miniapp-events",
+    "season": "autumn",
+    "headings": [
+      "Настройки конфиденциальности"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      390,
+      844
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "autumn-320-js-closed",
+    "season": "autumn",
+    "headings": [
+      "Загородный комплекс «Рублевка»"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      320,
+      700
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "autumn-320-js-opened",
+    "season": "autumn",
+    "headings": [
+      "Рублевка"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      320,
+      700
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "autumn-320-nojs-closed",
+    "season": "autumn",
+    "headings": [
+      "Рублевка"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      320,
+      3527
+    ],
+    "differentPixels": 430891,
+    "differenceOver20": 0,
+    "maxDelta": 19,
+    "ratioOver20": 0
+  },
+  {
+    "label": "autumn-320-blog-note",
+    "season": "autumn",
+    "headings": [
+      "За­го­ло­вок за­пи­си"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      320,
+      700
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "autumn-320-events",
+    "season": "autumn",
+    "headings": [
+      "Ближайшие мероприятия"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      320,
+      700
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "autumn-320-miniapp-events",
+    "season": "autumn",
+    "headings": [
+      "Настройки конфиденциальности"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      320,
+      700
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "winter-1440-js-closed",
+    "season": "winter",
+    "headings": [
+      "Загородный комплекс «Рублевка»"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      1440,
+      1000
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "winter-1440-js-opened",
+    "season": "winter",
+    "headings": [
+      "Рублевка"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      1440,
+      1000
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "winter-1440-nojs-closed",
+    "season": "winter",
+    "headings": [
+      "Рублевка"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      1440,
+      4535
+    ],
+    "differentPixels": 204193,
+    "differenceOver20": 11,
+    "maxDelta": 27,
+    "ratioOver20": 0.000001684429743966679
+  },
+  {
+    "label": "winter-1440-blog-note",
+    "season": "winter",
+    "headings": [
+      "За­го­ло­вок за­пи­си"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      1440,
+      1000
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "winter-1440-events",
+    "season": "winter",
+    "headings": [
+      "Ближайшие мероприятия"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      1440,
+      1000
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "winter-1440-miniapp-events",
+    "season": "winter",
+    "headings": [
+      "Настройки конфиденциальности"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      1440,
+      1000
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "winter-390-js-closed",
+    "season": "winter",
+    "headings": [
+      "Загородный комплекс «Рублевка»"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      390,
+      844
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "winter-390-js-opened",
+    "season": "winter",
+    "headings": [
+      "Рублевка"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      390,
+      844
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "winter-390-nojs-closed",
+    "season": "winter",
+    "headings": [
+      "Рублевка"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      390,
+      3535
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "winter-390-blog-note",
+    "season": "winter",
+    "headings": [
+      "За­го­ло­вок за­пи­си"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      390,
+      844
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "winter-390-events",
+    "season": "winter",
+    "headings": [
+      "Ближайшие мероприятия"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      390,
+      844
+    ],
+    "differentPixels": 10008,
+    "differenceOver20": 0,
+    "maxDelta": 16,
+    "ratioOver20": 0
+  },
+  {
+    "label": "winter-390-miniapp-events",
+    "season": "winter",
+    "headings": [
+      "Настройки конфиденциальности"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      390,
+      844
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "winter-320-js-closed",
+    "season": "winter",
+    "headings": [
+      "Загородный комплекс «Рублевка»"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      320,
+      700
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "winter-320-js-opened",
+    "season": "winter",
+    "headings": [
+      "Рублевка"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      320,
+      700
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "winter-320-nojs-closed",
+    "season": "winter",
+    "headings": [
+      "Рублевка"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      320,
+      3527
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "winter-320-blog-note",
+    "season": "winter",
+    "headings": [
+      "За­го­ло­вок за­пи­си"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      320,
+      700
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "winter-320-events",
+    "season": "winter",
+    "headings": [
+      "Ближайшие мероприятия"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      320,
+      700
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "winter-320-miniapp-events",
+    "season": "winter",
+    "headings": [
+      "Настройки конфиденциальности"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      320,
+      700
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "winter-1440-nojs-consent",
+    "season": "winter",
+    "headings": [
+      "Рублевка"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      1440,
+      4598
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  },
+  {
+    "label": "winter-390-nojs-consent",
+    "season": "winter",
+    "headings": [
+      "Рублевка"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      390,
+      3598
+    ],
+    "differentPixels": 557086,
+    "differenceOver20": 0,
+    "maxDelta": 18,
+    "ratioOver20": 0
+  },
+  {
+    "label": "winter-320-nojs-consent",
+    "season": "winter",
+    "headings": [
+      "Рублевка"
+    ],
+    "textEqual": true,
+    "linksEqual": true,
+    "geometryEqual": true,
+    "animationEqual": true,
+    "horizontalOverflow": false,
+    "dimensions": [
+      320,
+      3590
+    ],
+    "differentPixels": 0,
+    "differenceOver20": 0,
+    "maxDelta": 0,
+    "ratioOver20": 0
+  }
+]
