@@ -1,0 +1,272 @@
+[
+  {
+    "label": "closed",
+    "width": 1440,
+    "headings": [
+      "Загородный комплекс «Рублевка»"
+    ],
+    "geometryEqual": true,
+    "textEqual": true,
+    "linksEqual": true,
+    "dimensions": [
+      1440,
+      1000
+    ],
+    "different": 0,
+    "large": 0,
+    "max": 0,
+    "total": 1440000
+  },
+  {
+    "label": "opened",
+    "width": 1440,
+    "headings": [
+      "Рублевка"
+    ],
+    "geometryEqual": true,
+    "textEqual": true,
+    "linksEqual": true,
+    "dimensions": [
+      1440,
+      1000
+    ],
+    "different": 0,
+    "large": 0,
+    "max": 0,
+    "total": 1440000
+  },
+  {
+    "label": "blog",
+    "width": 1440,
+    "headings": [
+      "За­го­ло­вок за­пи­си"
+    ],
+    "geometryEqual": true,
+    "textEqual": true,
+    "linksEqual": true,
+    "dimensions": [
+      1440,
+      1000
+    ],
+    "different": 0,
+    "large": 0,
+    "max": 0,
+    "total": 1440000
+  },
+  {
+    "label": "event",
+    "width": 1440,
+    "headings": [
+      "«Новогодняя ночь»"
+    ],
+    "geometryEqual": true,
+    "textEqual": true,
+    "linksEqual": true,
+    "dimensions": [
+      1440,
+      1000
+    ],
+    "different": 0,
+    "large": 0,
+    "max": 0,
+    "total": 1440000
+  },
+  {
+    "label": "nojs",
+    "width": 1440,
+    "headings": [
+      "Рублевка"
+    ],
+    "geometryEqual": true,
+    "textEqual": true,
+    "linksEqual": true,
+    "dimensions": [
+      1440,
+      4535
+    ],
+    "different": 0,
+    "large": 0,
+    "max": 0,
+    "total": 6530400
+  },
+  {
+    "label": "closed",
+    "width": 390,
+    "headings": [
+      "Загородный комплекс «Рублевка»"
+    ],
+    "geometryEqual": true,
+    "textEqual": true,
+    "linksEqual": true,
+    "dimensions": [
+      390,
+      844
+    ],
+    "different": 55492,
+    "large": 6,
+    "max": 26,
+    "total": 329160
+  },
+  {
+    "label": "opened",
+    "width": 390,
+    "headings": [
+      "Рублевка"
+    ],
+    "geometryEqual": true,
+    "textEqual": true,
+    "linksEqual": true,
+    "dimensions": [
+      390,
+      844
+    ],
+    "different": 0,
+    "large": 0,
+    "max": 0,
+    "total": 329160
+  },
+  {
+    "label": "blog",
+    "width": 390,
+    "headings": [
+      "За­го­ло­вок за­пи­си"
+    ],
+    "geometryEqual": true,
+    "textEqual": true,
+    "linksEqual": true,
+    "dimensions": [
+      390,
+      844
+    ],
+    "different": 38956,
+    "large": 0,
+    "max": 8,
+    "total": 329160
+  },
+  {
+    "label": "event",
+    "width": 390,
+    "headings": [
+      "«Новогодняя ночь»"
+    ],
+    "geometryEqual": true,
+    "textEqual": true,
+    "linksEqual": true,
+    "dimensions": [
+      390,
+      844
+    ],
+    "different": 0,
+    "large": 0,
+    "max": 0,
+    "total": 329160
+  },
+  {
+    "label": "nojs",
+    "width": 390,
+    "headings": [
+      "Рублевка"
+    ],
+    "geometryEqual": true,
+    "textEqual": true,
+    "linksEqual": true,
+    "dimensions": [
+      390,
+      3535
+    ],
+    "different": 0,
+    "large": 0,
+    "max": 0,
+    "total": 1378650
+  },
+  {
+    "label": "closed",
+    "width": 320,
+    "headings": [
+      "Загородный комплекс «Рублевка»"
+    ],
+    "geometryEqual": true,
+    "textEqual": true,
+    "linksEqual": true,
+    "dimensions": [
+      320,
+      844
+    ],
+    "different": 0,
+    "large": 0,
+    "max": 0,
+    "total": 270080
+  },
+  {
+    "label": "opened",
+    "width": 320,
+    "headings": [
+      "Рублевка"
+    ],
+    "geometryEqual": true,
+    "textEqual": true,
+    "linksEqual": true,
+    "dimensions": [
+      320,
+      844
+    ],
+    "different": 0,
+    "large": 0,
+    "max": 0,
+    "total": 270080
+  },
+  {
+    "label": "blog",
+    "width": 320,
+    "headings": [
+      "За­го­ло­вок за­пи­си"
+    ],
+    "geometryEqual": true,
+    "textEqual": true,
+    "linksEqual": true,
+    "dimensions": [
+      320,
+      844
+    ],
+    "different": 0,
+    "large": 0,
+    "max": 0,
+    "total": 270080
+  },
+  {
+    "label": "event",
+    "width": 320,
+    "headings": [
+      "«Новогодняя ночь»"
+    ],
+    "geometryEqual": true,
+    "textEqual": true,
+    "linksEqual": true,
+    "dimensions": [
+      320,
+      844
+    ],
+    "different": 0,
+    "large": 0,
+    "max": 0,
+    "total": 270080
+  },
+  {
+    "label": "nojs",
+    "width": 320,
+    "headings": [
+      "Рублевка"
+    ],
+    "geometryEqual": true,
+    "textEqual": true,
+    "linksEqual": true,
+    "dimensions": [
+      320,
+      3586
+    ],
+    "different": 0,
+    "large": 0,
+    "max": 0,
+    "total": 1147520
+  }
+]

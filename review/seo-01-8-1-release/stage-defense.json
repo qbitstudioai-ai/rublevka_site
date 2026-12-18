@@ -1,0 +1,249 @@
+{
+  "bots": [
+    {
+      "agent": "Mozilla/5.0",
+      "path": "/robots.txt",
+      "method": "GET",
+      "status": 200,
+      "header": "noindex, nofollow, noarchive",
+      "body": "User-agent: *\nDisallow: /"
+    },
+    {
+      "agent": "Mozilla/5.0",
+      "path": "/robots.txt",
+      "method": "HEAD",
+      "status": 200,
+      "header": "noindex, nofollow, noarchive",
+      "body": ""
+    },
+    {
+      "agent": "Mozilla/5.0",
+      "path": "/sitemap.xml",
+      "method": "GET",
+      "status": 200,
+      "header": "noindex, nofollow, noarchive, noindex, nofollow, noarchive",
+      "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n</urlset>\n"
+    },
+    {
+      "agent": "Mozilla/5.0",
+      "path": "/sitemap.xml",
+      "method": "HEAD",
+      "status": 200,
+      "header": "noindex, nofollow, noarchive, noindex, nofollow, noarchive",
+      "body": ""
+    },
+    {
+      "agent": "Mozilla/5.0",
+      "path": "/",
+      "method": "GET",
+      "status": 200,
+      "header": "noindex, nofollow, noarchive, noindex, nofollow, noarchive"
+    },
+    {
+      "agent": "Mozilla/5.0",
+      "path": "/",
+      "method": "HEAD",
+      "status": 200,
+      "header": "noindex, nofollow, noarchive, noindex, nofollow, noarchive"
+    },
+    {
+      "agent": "Mozilla/5.0",
+      "path": "/meropriyatiya",
+      "method": "GET",
+      "status": 200,
+      "header": "noindex, nofollow, noarchive"
+    },
+    {
+      "agent": "Mozilla/5.0",
+      "path": "/meropriyatiya",
+      "method": "HEAD",
+      "status": 200,
+      "header": "noindex, nofollow, noarchive"
+    },
+    {
+      "agent": "Mozilla/5.0",
+      "path": "/miniapp",
+      "method": "GET",
+      "status": 200,
+      "header": "noindex, nofollow, noarchive, noindex, nofollow"
+    },
+    {
+      "agent": "Mozilla/5.0",
+      "path": "/miniapp",
+      "method": "HEAD",
+      "status": 200,
+      "header": "noindex, nofollow, noarchive, noindex, nofollow"
+    },
+    {
+      "agent": "Googlebot",
+      "path": "/robots.txt",
+      "method": "GET",
+      "status": 200,
+      "header": "noindex, nofollow, noarchive",
+      "body": "User-agent: *\nDisallow: /"
+    },
+    {
+      "agent": "Googlebot",
+      "path": "/robots.txt",
+      "method": "HEAD",
+      "status": 200,
+      "header": "noindex, nofollow, noarchive",
+      "body": ""
+    },
+    {
+      "agent": "Googlebot",
+      "path": "/sitemap.xml",
+      "method": "GET",
+      "status": 200,
+      "header": "noindex, nofollow, noarchive, noindex, nofollow, noarchive",
+      "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n</urlset>\n"
+    },
+    {
+      "agent": "Googlebot",
+      "path": "/sitemap.xml",
+      "method": "HEAD",
+      "status": 200,
+      "header": "noindex, nofollow, noarchive, noindex, nofollow, noarchive",
+      "body": ""
+    },
+    {
+      "agent": "Googlebot",
+      "path": "/",
+      "method": "GET",
+      "status": 200,
+      "header": "noindex, nofollow, noarchive, noindex, nofollow, noarchive"
+    },
+    {
+      "agent": "Googlebot",
+      "path": "/",
+      "method": "HEAD",
+      "status": 200,
+      "header": "noindex, nofollow, noarchive, noindex, nofollow, noarchive"
+    },
+    {
+      "agent": "Googlebot",
+      "path": "/meropriyatiya",
+      "method": "GET",
+      "status": 200,
+      "header": "noindex, nofollow, noarchive"
+    },
+    {
+      "agent": "Googlebot",
+      "path": "/meropriyatiya",
+      "method": "HEAD",
+      "status": 200,
+      "header": "noindex, nofollow, noarchive"
+    },
+    {
+      "agent": "Googlebot",
+      "path": "/miniapp",
+      "method": "GET",
+      "status": 200,
+      "header": "noindex, nofollow, noarchive, noindex, nofollow"
+    },
+    {
+      "agent": "Googlebot",
+      "path": "/miniapp",
+      "method": "HEAD",
+      "status": 200,
+      "header": "noindex, nofollow, noarchive, noindex, nofollow"
+    },
+    {
+      "agent": "YandexBot",
+      "path": "/robots.txt",
+      "method": "GET",
+      "status": 200,
+      "header": "noindex, nofollow, noarchive",
+      "body": "User-agent: *\nDisallow: /"
+    },
+    {
+      "agent": "YandexBot",
+      "path": "/robots.txt",
+      "method": "HEAD",
+      "status": 200,
+      "header": "noindex, nofollow, noarchive",
+      "body": ""
+    },
+    {
+      "agent": "YandexBot",
+      "path": "/sitemap.xml",
+      "method": "GET",
+      "status": 200,
+      "header": "noindex, nofollow, noarchive, noindex, nofollow, noarchive",
+      "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n</urlset>\n"
+    },
+    {
+      "agent": "YandexBot",
+      "path": "/sitemap.xml",
+      "method": "HEAD",
+      "status": 200,
+      "header": "noindex, nofollow, noarchive, noindex, nofollow, noarchive",
+      "body": ""
+    },
+    {
+      "agent": "YandexBot",
+      "path": "/",
+      "method": "GET",
+      "status": 200,
+      "header": "noindex, nofollow, noarchive, noindex, nofollow, noarchive"
+    },
+    {
+      "agent": "YandexBot",
+      "path": "/",
+      "method": "HEAD",
+      "status": 200,
+      "header": "noindex, nofollow, noarchive, noindex, nofollow, noarchive"
+    },
+    {
+      "agent": "YandexBot",
+      "path": "/meropriyatiya",
+      "method": "GET",
+      "status": 200,
+      "header": "noindex, nofollow, noarchive"
+    },
+    {
+      "agent": "YandexBot",
+      "path": "/meropriyatiya",
+      "method": "HEAD",
+      "status": 200,
+      "header": "noindex, nofollow, noarchive"
+    },
+    {
+      "agent": "YandexBot",
+      "path": "/miniapp",
+      "method": "GET",
+      "status": 200,
+      "header": "noindex, nofollow, noarchive, noindex, nofollow"
+    },
+    {
+      "agent": "YandexBot",
+      "path": "/miniapp",
+      "method": "HEAD",
+      "status": 200,
+      "header": "noindex, nofollow, noarchive, noindex, nofollow"
+    }
+  ],
+  "headings": [
+    {
+      "width": 1440,
+      "externalStylesBlocked": true,
+      "h1": [
+        "Рублевка"
+      ]
+    },
+    {
+      "width": 390,
+      "externalStylesBlocked": true,
+      "h1": [
+        "Рублевка"
+      ]
+    },
+    {
+      "width": 320,
+      "externalStylesBlocked": true,
+      "h1": [
+        "Рублевка"
+      ]
+    }
+  ]
+}

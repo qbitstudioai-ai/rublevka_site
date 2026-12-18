@@ -1,0 +1,14 @@
+Documentation release check: npm run check exit 0. No application changes after approved cdfc453e699a61afcfd2a6e4743bc7a33b22e91f.
+> eslint .
+> tsc --noEmit
+> tsx --test src/content/*.test.ts src/components/book/*.test.tsx src/components/events/*.test.ts src/components/guide/*.test.tsx src/components/site-admin/*.test.tsx src/components/territory-map/*.test.tsx src/server/privacy-preference.test.ts src/server/events/indexing.test.ts src/server/cms/search-metadata.test.ts src/server/cms/published-metadata.test.ts deploy/transport/*.test.mjs
+ℹ tests 87
+ℹ pass 87
+ℹ fail 0
+> node scripts/test-events-db.mjs
+ℹ tests 101
+ℹ pass 101
+ℹ fail 0
+> next build
+✓ Compiled successfully in 1446ms
+  Finished TypeScript in 4.0s ...
