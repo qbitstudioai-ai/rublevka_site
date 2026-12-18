@@ -1,0 +1,62 @@
+{
+  "results": [
+    {
+      "slug": "novogodnie-kariby-na-rublevke",
+      "eventDate": "2026-12-26",
+      "endDate": null,
+      "today": "2026-12-18",
+      "archived": {
+        "get": 404,
+        "head": 404,
+        "manifest": false,
+        "mini": 404,
+        "registrationAccepted": false,
+        "registrations": 0
+      },
+      "published": {
+        "get": 200,
+        "head": 200,
+        "manifest": true,
+        "mini": 200,
+        "closed": false,
+        "upcoming": true,
+        "unauthenticatedPost": 401,
+        "authorizedSyntheticRegistrationAccepted": true,
+        "paymentDocument": 200,
+        "ticket": 200,
+        "amountKopecks": 490000
+      }
+    },
+    {
+      "slug": "lagernaya-smena-dlya-vzroslykh",
+      "eventDate": "2027-01-05",
+      "endDate": "2027-01-08",
+      "today": "2026-12-18",
+      "archived": {
+        "get": 404,
+        "head": 404,
+        "manifest": false,
+        "mini": 404,
+        "registrationAccepted": false,
+        "registrations": 0
+      },
+      "published": {
+        "get": 200,
+        "head": 200,
+        "manifest": true,
+        "mini": 200,
+        "closed": false,
+        "upcoming": true,
+        "unauthenticatedPost": 401,
+        "authorizedSyntheticRegistrationAccepted": true,
+        "paymentDocument": 200,
+        "ticket": 200,
+        "amountKopecks": 2500000
+      }
+    }
+  ],
+  "existingEventsPreserved": true,
+  "remainingSyntheticRegistrations": 0,
+  "externalRequests": false,
+  "eventsOriginalTest": true
+}

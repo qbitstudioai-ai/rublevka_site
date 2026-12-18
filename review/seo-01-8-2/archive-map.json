@@ -1,0 +1,877 @@
+{
+  "map": [
+    {
+      "old": "https://meropriyatiya.allqbit.ru/",
+      "future": "https://rublevka34.com/meropriyatiya",
+      "source": {
+        "status": 200,
+        "head": 200,
+        "header": null,
+        "title": "Мероприятия — загородный комплекс «Рублёвка»",
+        "description": "Ближайшие мероприятия загородного комплекса «Рублёвка»: выберите мероприятие и зарегистрируйтесь.",
+        "h1": "Регистрация участниковБлижайшие мероприятия",
+        "og": [],
+        "jsonLd": 0,
+        "images": [
+          "/brand/rublevka-logo.webp",
+          "/media/b032ea00-f7fe-4fc4-8843-a18e6e4ca477.webp",
+          "/media/203b715d-3780-4b50-83e4-6a0b736e7e6b.webp",
+          "/media/e6ce2e13-5594-4d20-b7bb-b73d5aa5ec6b.webp",
+          "/media/cc794e60-9dc6-42d7-a82e-47bca29f26a1.png"
+        ]
+      },
+      "target": {
+        "status": 200,
+        "head": 200,
+        "header": "noindex, nofollow, noarchive",
+        "title": "Афиша мероприятий под Волгоградом — Рублевка",
+        "description": "Тематические вечеринки, фестивали, семейные праздники и необычные мероприятия загородного комплекса. Программы и условия участия.",
+        "canonical": "https://rublevka.allqbit.ru/meropriyatiya",
+        "robots": "noindex, nofollow",
+        "h1": "Ближайшие мероприятия",
+        "og": [
+          [
+            "og:title",
+            "Афиша мероприятий под Волгоградом — Рублевка"
+          ],
+          [
+            "og:description",
+            "Тематические вечеринки, фестивали, семейные праздники и необычные мероприятия загородного комплекса. Программы и условия участия."
+          ],
+          [
+            "og:url",
+            "https://rublevka.allqbit.ru/meropriyatiya"
+          ],
+          [
+            "og:site_name",
+            "Рублевка"
+          ],
+          [
+            "og:locale",
+            "ru_RU"
+          ],
+          [
+            "og:image",
+            "https://rublevka.allqbit.ru/images/rublevka/woodland-path.jpg"
+          ],
+          [
+            "og:image:width",
+            "959"
+          ],
+          [
+            "og:image:height",
+            "640"
+          ],
+          [
+            "og:image:alt",
+            "Деревянная дорожка между домиками в дубовом лесу"
+          ],
+          [
+            "og:type",
+            "website"
+          ]
+        ],
+        "jsonLd": 0,
+        "images": [
+          "/meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fbrand%2Frublevka-logo.webp&w=3840&q=75",
+          "/meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=3840&q=85",
+          "/meropriyatiya/media/14d80816-91c8-4d3d-a6fa-812460996a3a.png"
+        ]
+      },
+      "match": "Список афиши; состав опубликованных событий отличается",
+      "recommended": "301 после согласования отсутствующих адресов"
+    },
+    {
+      "slug": "velesova-noch",
+      "old": "https://meropriyatiya.allqbit.ru/event/velesova-noch",
+      "future": "https://rublevka34.com/meropriyatiya/event/velesova-noch",
+      "title": "Велесова ночь",
+      "date": "2026-10-31",
+      "end": null,
+      "source": {
+        "status": 200,
+        "head": 200,
+        "header": null,
+        "title": "Регистрация закрыта — Велесова ночь",
+        "description": "🌙 31 октября — Велесова ночь на «Рублёвке»\n\nОсенняя ночь у костра, песни под гитару, лошади, казачьи традиции, баня обновления и территория ведающих.  \n\nЗагадаем желания, прикоснёмся к старинным обычаям, отдохнём от суеты и проведём вечер в атмосфере тепла, природы и немного магии.  \n\nВелесова ночь — впечатление, которое останется с вами надолго.",
+        "h1": "Регистрация закрыта«Велесова ночь»",
+        "og": [],
+        "jsonLd": 0,
+        "images": [
+          "/brand/rublevka-logo.webp",
+          "/parchment/rolled.webp",
+          "/parchment/roll.webp",
+          "/parchment/roll.webp",
+          "/media/fdf4d098-ae2b-4771-aa38-5c1929252cc6.webp",
+          "/media/cc794e60-9dc6-42d7-a82e-47bca29f26a1.png"
+        ]
+      },
+      "target": {
+        "status": 404,
+        "head": 404,
+        "header": "noindex, nofollow, noarchive",
+        "title": "Регистрация участников — Встреча на Рублёвке",
+        "description": "Анкета регистрации участников мероприятия загородного комплекса «Рублёвка» с выбором дополнительных активностей.",
+        "robots": "noindex",
+        "h1": "",
+        "og": [],
+        "jsonLd": 0,
+        "images": []
+      },
+      "match": null,
+      "recommended": "301 только после согласованной эквивалентной страницы с HTTP 200; до решения исходный URL сохранить"
+    },
+    {
+      "slug": "lipovaya-svadba",
+      "old": "https://meropriyatiya.allqbit.ru/event/lipovaya-svadba",
+      "future": "https://rublevka34.com/meropriyatiya/event/lipovaya-svadba",
+      "title": "Липовая свадьба",
+      "date": "2026-11-03",
+      "end": "2026-11-04",
+      "source": {
+        "status": 200,
+        "head": 200,
+        "header": null,
+        "title": "Регистрация закрыта — Липовая свадьба",
+        "description": "🔥 Липовая свадьба в «Рублёвке» \nДва дня настоящего свадебного разгуляя — без подарков и неловких вопросов от тёти Люды.\nВ первый день — банкет с тамадой, караваем, тостами, конкурсами, танцами, букетом и громким «Горько!». Во второй — шулюм, хороводы, частушки, народные игры и весёлые свадебные традиции.\nЗдесь можно стать кем угодно: другом жениха, тёщей, свидетелем или молодожёнами",
+        "h1": "Регистрация закрыта«Липовая свадьба»",
+        "og": [],
+        "jsonLd": 0,
+        "images": [
+          "/brand/rublevka-logo.webp",
+          "/parchment/rolled.webp",
+          "/parchment/roll.webp",
+          "/parchment/roll.webp",
+          "/media/2000ac1b-424f-4ba9-9423-f26afc688277.webp",
+          "/media/2000ac1b-424f-4ba9-9423-f26afc688277.webp",
+          "/media/cc794e60-9dc6-42d7-a82e-47bca29f26a1.png"
+        ]
+      },
+      "target": {
+        "status": 404,
+        "head": 404,
+        "header": "noindex, nofollow, noarchive",
+        "title": "Регистрация участников — Встреча на Рублёвке",
+        "description": "Анкета регистрации участников мероприятия загородного комплекса «Рублёвка» с выбором дополнительных активностей.",
+        "robots": "noindex",
+        "h1": "",
+        "og": [],
+        "jsonLd": 0,
+        "images": []
+      },
+      "match": null,
+      "recommended": "301 только после согласованной эквивалентной страницы с HTTP 200; до решения исходный URL сохранить"
+    },
+    {
+      "slug": "gastrosalon-a-n-ostrovskiy",
+      "old": "https://meropriyatiya.allqbit.ru/event/gastrosalon-a-n-ostrovskiy",
+      "future": "https://rublevka34.com/meropriyatiya/event/gastrosalon-a-n-ostrovskiy",
+      "title": "Гастросалон А.Н. Островский",
+      "date": "2026-11-08",
+      "end": null,
+      "source": {
+        "status": 200,
+        "head": 200,
+        "header": null,
+        "title": "Регистрация закрыта — Гастросалон А.Н. Островский",
+        "description": "Гастросалон А.Н. Островский: «Колумб Замоскворечья» и его театр",
+        "h1": "Регистрация закрыта«Гастросалон А.Н. Островский»",
+        "og": [],
+        "jsonLd": 0,
+        "images": [
+          "/brand/rublevka-logo.webp",
+          "/parchment/rolled.webp",
+          "/parchment/roll.webp",
+          "/parchment/roll.webp",
+          "/media/c5a64908-1c7c-44b3-851f-a685ad067e28.webp",
+          "/media/c5a64908-1c7c-44b3-851f-a685ad067e28.webp",
+          "/media/cc794e60-9dc6-42d7-a82e-47bca29f26a1.png"
+        ]
+      },
+      "target": {
+        "status": 404,
+        "head": 404,
+        "header": "noindex, nofollow, noarchive",
+        "title": "Регистрация участников — Встреча на Рублёвке",
+        "description": "Анкета регистрации участников мероприятия загородного комплекса «Рублёвка» с выбором дополнительных активностей.",
+        "robots": "noindex",
+        "h1": "",
+        "og": [],
+        "jsonLd": 0,
+        "images": []
+      },
+      "match": null,
+      "recommended": "301 только после согласованной эквивалентной страницы с HTTP 200; до решения исходный URL сохранить"
+    },
+    {
+      "slug": "milonga",
+      "old": "https://meropriyatiya.allqbit.ru/event/milonga",
+      "future": "https://rublevka34.com/meropriyatiya/event/milonga",
+      "title": "Милонга",
+      "date": "2026-11-08",
+      "end": null,
+      "source": {
+        "status": 200,
+        "head": 200,
+        "header": null,
+        "title": "Регистрация закрыта — Милонга",
+        "description": "Мастер-Класс и танцы на РУБЛЕВКЕ с прекрасными тренерами клуба танцев \"Дыхание Души\"",
+        "h1": "Регистрация закрыта«Милонга»",
+        "og": [],
+        "jsonLd": 0,
+        "images": [
+          "/brand/rublevka-logo.webp",
+          "/media/f67426aa-d61f-4f66-b0f5-810ebefa6a66.webp",
+          "/media/f67426aa-d61f-4f66-b0f5-810ebefa6a66.webp",
+          "/media/cc794e60-9dc6-42d7-a82e-47bca29f26a1.png"
+        ]
+      },
+      "target": {
+        "status": 404,
+        "head": 404,
+        "header": "noindex, nofollow, noarchive",
+        "title": "Регистрация участников — Встреча на Рублёвке",
+        "description": "Анкета регистрации участников мероприятия загородного комплекса «Рублёвка» с выбором дополнительных активностей.",
+        "robots": "noindex",
+        "h1": "",
+        "og": [],
+        "jsonLd": 0,
+        "images": []
+      },
+      "match": null,
+      "recommended": "301 только после согласованной эквивалентной страницы с HTTP 200; до решения исходный URL сохранить"
+    },
+    {
+      "slug": "salsa-i-batacha",
+      "old": "https://meropriyatiya.allqbit.ru/event/salsa-i-batacha",
+      "future": "https://rublevka34.com/meropriyatiya/event/salsa-i-batacha",
+      "title": "Сальса, Бачата, Кизомба",
+      "date": "2026-11-14",
+      "end": null,
+      "source": {
+        "status": 200,
+        "head": 200,
+        "header": null,
+        "title": "Регистрация закрыта — Сальса, Бачата, Кизомба",
+        "description": "Вы можете приехать заранее, погулять по нашему клубу, насладиться Осенним воздухом. А потом прекрасно провести время с танцорами направлений. Кто умеет танцевать, или просто хотел бы посмотреть или впервые попробовать.",
+        "h1": "Регистрация закрыта«Сальса, Бачата, Кизомба»",
+        "og": [],
+        "jsonLd": 0,
+        "images": [
+          "/brand/rublevka-logo.webp",
+          "/parchment/rolled.webp",
+          "/parchment/roll.webp",
+          "/parchment/roll.webp",
+          "/media/9ab64618-82b3-47e0-9e05-d5aa0b2e4be1.webp",
+          "/media/9ab64618-82b3-47e0-9e05-d5aa0b2e4be1.webp",
+          "/media/cc794e60-9dc6-42d7-a82e-47bca29f26a1.png"
+        ]
+      },
+      "target": {
+        "status": 404,
+        "head": 404,
+        "header": "noindex, nofollow, noarchive",
+        "title": "Регистрация участников — Встреча на Рублёвке",
+        "description": "Анкета регистрации участников мероприятия загородного комплекса «Рублёвка» с выбором дополнительных активностей.",
+        "robots": "noindex",
+        "h1": "",
+        "og": [],
+        "jsonLd": 0,
+        "images": []
+      },
+      "match": null,
+      "recommended": "301 только после согласованной эквивалентной страницы с HTTP 200; до решения исходный URL сохранить"
+    },
+    {
+      "slug": "muzykalnoe-loto",
+      "old": "https://meropriyatiya.allqbit.ru/event/muzykalnoe-loto",
+      "future": "https://rublevka34.com/meropriyatiya/event/muzykalnoe-loto",
+      "title": "Музыкальное лото",
+      "date": "2026-11-20",
+      "end": null,
+      "source": {
+        "status": 200,
+        "head": 200,
+        "header": null,
+        "title": "Регистрация закрыта — Музыкальное лото",
+        "description": "Это будет не тихий ужин под фоновую музыку. Это лото, в котором выигрывают не только карточки — выигрывает настроение🔥",
+        "h1": "Регистрация закрыта«Музыкальное лото»",
+        "og": [],
+        "jsonLd": 0,
+        "images": [
+          "/brand/rublevka-logo.webp",
+          "/parchment/rolled.webp",
+          "/parchment/roll.webp",
+          "/parchment/roll.webp",
+          "/media/1d4aae3b-f4da-4c4f-b03d-84605439108e.webp",
+          "/media/1d4aae3b-f4da-4c4f-b03d-84605439108e.webp",
+          "/media/cc794e60-9dc6-42d7-a82e-47bca29f26a1.png"
+        ]
+      },
+      "target": {
+        "status": 200,
+        "head": 200,
+        "header": "noindex, nofollow, noarchive",
+        "title": "Музыкальное лото под Волгоградом — Рублевка",
+        "description": "Музыкальная игра, любимые песни и праздничная атмосфера. Архив мероприятия загородного комплекса Рублевка.",
+        "canonical": "https://rublevka.allqbit.ru/meropriyatiya/event/muzykalnoe-loto",
+        "robots": "noindex, nofollow",
+        "h1": "«Музыкальное лото»",
+        "og": [
+          [
+            "og:title",
+            "Музыкальное лото под Волгоградом — Рублевка"
+          ],
+          [
+            "og:description",
+            "Музыкальная игра, любимые песни и праздничная атмосфера. Архив мероприятия загородного комплекса Рублевка."
+          ],
+          [
+            "og:url",
+            "https://rublevka.allqbit.ru/meropriyatiya/event/muzykalnoe-loto"
+          ],
+          [
+            "og:site_name",
+            "Рублевка"
+          ],
+          [
+            "og:locale",
+            "ru_RU"
+          ],
+          [
+            "og:image",
+            "https://rublevka.allqbit.ru/meropriyatiya/catalog/1d4aae3b-f4da-4c4f-b03d-84605439108e.webp"
+          ],
+          [
+            "og:image:width",
+            "864"
+          ],
+          [
+            "og:image:height",
+            "1152"
+          ],
+          [
+            "og:image:alt",
+            "Афиша мероприятия «Музыкальное лото»"
+          ],
+          [
+            "og:type",
+            "website"
+          ]
+        ],
+        "jsonLd": 0,
+        "images": [
+          "/meropriyatiya/parchment/roll.webp",
+          "/meropriyatiya/parchment/roll.webp",
+          "/meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F1d4aae3b-f4da-4c4f-b03d-84605439108e.webp&w=3840&q=85",
+          "/meropriyatiya/media/14d80816-91c8-4d3d-a6fa-812460996a3a.png"
+        ]
+      },
+      "match": {
+        "title": true,
+        "event_date": true,
+        "end_date": true,
+        "start_time": true,
+        "end_time": true,
+        "short_sha256": true,
+        "long_sha256": true
+      },
+      "recommended": "301 после итоговой сверки в SEO-02"
+    },
+    {
+      "slug": "festival-bannogo-iskusstva",
+      "old": "https://meropriyatiya.allqbit.ru/event/festival-bannogo-iskusstva",
+      "future": "https://rublevka34.com/meropriyatiya/event/festival-bannogo-iskusstva",
+      "title": "Фестиваль банного искусства",
+      "date": "2026-11-21",
+      "end": "2026-11-22",
+      "source": {
+        "status": 200,
+        "head": 200,
+        "header": null,
+        "title": "Регистрация закрыта — Фестиваль банного искусства",
+        "description": "Первый масштабный фестиваль  «Банного искусства» на Рублевке уже 21 и 22 ноября 🔥\n\nЦелых два дня расслабления и погружения в себя 🧖‍♀️\n\nВедущие пармастера - Александр Ефимов «Леший» и И",
+        "h1": "Регистрация закрыта«Фестиваль банного искусства»",
+        "og": [],
+        "jsonLd": 0,
+        "images": [
+          "/brand/rublevka-logo.webp",
+          "/parchment/rolled.webp",
+          "/parchment/roll.webp",
+          "/parchment/roll.webp",
+          "/media/9328831e-7241-4c94-9bd1-7ec0ffd8065a.webp",
+          "/media/9328831e-7241-4c94-9bd1-7ec0ffd8065a.webp",
+          "/media/cc794e60-9dc6-42d7-a82e-47bca29f26a1.png"
+        ]
+      },
+      "target": {
+        "status": 200,
+        "head": 200,
+        "header": "noindex, nofollow, noarchive",
+        "title": "Фестиваль банного искусства под Волгоградом — Рублевка",
+        "description": "Архив фестиваля банного искусства на Рублевке. Программа пармастеров, банные церемонии, йога и массаж.",
+        "canonical": "https://rublevka.allqbit.ru/meropriyatiya/event/festival-bannogo-iskusstva",
+        "robots": "noindex, nofollow",
+        "h1": "«Фестиваль банного искусства»",
+        "og": [
+          [
+            "og:title",
+            "Фестиваль банного искусства под Волгоградом — Рублевка"
+          ],
+          [
+            "og:description",
+            "Архив фестиваля банного искусства на Рублевке. Программа пармастеров, банные церемонии, йога и массаж."
+          ],
+          [
+            "og:url",
+            "https://rublevka.allqbit.ru/meropriyatiya/event/festival-bannogo-iskusstva"
+          ],
+          [
+            "og:site_name",
+            "Рублевка"
+          ],
+          [
+            "og:locale",
+            "ru_RU"
+          ],
+          [
+            "og:image",
+            "https://rublevka.allqbit.ru/meropriyatiya/catalog/9328831e-7241-4c94-9bd1-7ec0ffd8065a.webp"
+          ],
+          [
+            "og:image:width",
+            "864"
+          ],
+          [
+            "og:image:height",
+            "1152"
+          ],
+          [
+            "og:image:alt",
+            "Афиша мероприятия «Фестиваль банного искусства»"
+          ],
+          [
+            "og:type",
+            "website"
+          ]
+        ],
+        "jsonLd": 0,
+        "images": [
+          "/meropriyatiya/parchment/roll.webp",
+          "/meropriyatiya/parchment/roll.webp",
+          "/meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F9328831e-7241-4c94-9bd1-7ec0ffd8065a.webp&w=3840&q=85",
+          "/meropriyatiya/media/14d80816-91c8-4d3d-a6fa-812460996a3a.png"
+        ]
+      },
+      "match": {
+        "title": true,
+        "event_date": true,
+        "end_date": true,
+        "start_time": true,
+        "end_time": true,
+        "short_sha256": true,
+        "long_sha256": true
+      },
+      "recommended": "301 после итоговой сверки в SEO-02"
+    },
+    {
+      "slug": "lipovaya-svadba-v-stile-90-kh",
+      "old": "https://meropriyatiya.allqbit.ru/event/lipovaya-svadba-v-stile-90-kh",
+      "future": "https://rublevka34.com/meropriyatiya/event/lipovaya-svadba-v-stile-90-kh",
+      "title": "Липовая свадьба в стиле 90-х",
+      "date": "2026-12-12",
+      "end": "2026-12-13",
+      "source": {
+        "status": 200,
+        "head": 200,
+        "header": null,
+        "title": "Регистрация закрыта — Липовая свадьба в стиле 90-х",
+        "description": "Побывайте на свадьбе незнакомых людей и гостей.",
+        "h1": "Регистрация закрыта«Липовая свадьба в стиле 90-х»",
+        "og": [],
+        "jsonLd": 0,
+        "images": [
+          "/brand/rublevka-logo.webp",
+          "/parchment/rolled.webp",
+          "/parchment/roll.webp",
+          "/parchment/roll.webp",
+          "/media/74eeb30a-9d19-4632-9a98-f9b135a45adc.webp",
+          "/media/74eeb30a-9d19-4632-9a98-f9b135a45adc.webp",
+          "/media/cc794e60-9dc6-42d7-a82e-47bca29f26a1.png"
+        ]
+      },
+      "target": {
+        "status": 200,
+        "head": 200,
+        "header": "noindex, nofollow, noarchive",
+        "title": "Липовая свадьба в стиле 90-х — Рублевка",
+        "description": "Тематическая свадьба в атмосфере девяностых. Афиша прошедшего необычного мероприятия загородного комплекса Рублевка.",
+        "canonical": "https://rublevka.allqbit.ru/meropriyatiya/event/lipovaya-svadba-v-stile-90-kh",
+        "robots": "noindex, nofollow",
+        "h1": "«Липовая свадьба в стиле 90-х»",
+        "og": [
+          [
+            "og:title",
+            "Липовая свадьба в стиле 90-х — Рублевка"
+          ],
+          [
+            "og:description",
+            "Тематическая свадьба в атмосфере девяностых. Афиша прошедшего необычного мероприятия загородного комплекса Рублевка."
+          ],
+          [
+            "og:url",
+            "https://rublevka.allqbit.ru/meropriyatiya/event/lipovaya-svadba-v-stile-90-kh"
+          ],
+          [
+            "og:site_name",
+            "Рублевка"
+          ],
+          [
+            "og:locale",
+            "ru_RU"
+          ],
+          [
+            "og:image",
+            "https://rublevka.allqbit.ru/meropriyatiya/catalog/74eeb30a-9d19-4632-9a98-f9b135a45adc.webp"
+          ],
+          [
+            "og:image:width",
+            "864"
+          ],
+          [
+            "og:image:height",
+            "1152"
+          ],
+          [
+            "og:image:alt",
+            "Афиша мероприятия «Липовая свадьба в стиле 90-х»"
+          ],
+          [
+            "og:type",
+            "website"
+          ]
+        ],
+        "jsonLd": 0,
+        "images": [
+          "/meropriyatiya/parchment/roll.webp",
+          "/meropriyatiya/parchment/roll.webp",
+          "/meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F74eeb30a-9d19-4632-9a98-f9b135a45adc.webp&w=3840&q=85",
+          "/meropriyatiya/media/14d80816-91c8-4d3d-a6fa-812460996a3a.png"
+        ]
+      },
+      "match": {
+        "title": true,
+        "event_date": true,
+        "end_date": true,
+        "start_time": false,
+        "end_time": true,
+        "short_sha256": true,
+        "long_sha256": false
+      },
+      "recommended": "301 после итоговой сверки в SEO-02"
+    },
+    {
+      "slug": "prednovogodnie-prazdniki-dlya-shkolnikov",
+      "old": "https://meropriyatiya.allqbit.ru/event/prednovogodnie-prazdniki-dlya-shkolnikov",
+      "future": "https://rublevka34.com/meropriyatiya/event/prednovogodnie-prazdniki-dlya-shkolnikov",
+      "title": "Предновогодние праздники для школьников",
+      "date": "2026-12-15",
+      "end": "2026-12-29",
+      "source": {
+        "status": 200,
+        "head": 200,
+        "header": null,
+        "title": "Регистрация закрыта — Предновогодние праздники для школьников",
+        "description": "Предновогодние мероприятия для школьников",
+        "h1": "Регистрация закрыта«Предновогодние праздники для школьников»",
+        "og": [],
+        "jsonLd": 0,
+        "images": [
+          "/brand/rublevka-logo.webp",
+          "/parchment/rolled.webp",
+          "/parchment/roll.webp",
+          "/parchment/roll.webp",
+          "/media/782e9147-4c66-48b2-a8fd-c88248b19b2d.webp",
+          "/media/cc794e60-9dc6-42d7-a82e-47bca29f26a1.png"
+        ]
+      },
+      "target": {
+        "status": 200,
+        "head": 200,
+        "header": "noindex, nofollow, noarchive",
+        "title": "Предновогодние праздники для школьников — Рублевка",
+        "description": "Предновогодние мероприятия для школьников в загородном комплексе Рублевка под Волгоградом. Афиша праздничной программы.",
+        "canonical": "https://rublevka.allqbit.ru/meropriyatiya/event/prednovogodnie-prazdniki-dlya-shkolnikov",
+        "robots": "noindex, nofollow",
+        "h1": "«Предновогодние праздники для школьников»",
+        "og": [
+          [
+            "og:title",
+            "Предновогодние праздники для школьников — Рублевка"
+          ],
+          [
+            "og:description",
+            "Предновогодние мероприятия для школьников в загородном комплексе Рублевка под Волгоградом. Афиша праздничной программы."
+          ],
+          [
+            "og:url",
+            "https://rublevka.allqbit.ru/meropriyatiya/event/prednovogodnie-prazdniki-dlya-shkolnikov"
+          ],
+          [
+            "og:site_name",
+            "Рублевка"
+          ],
+          [
+            "og:locale",
+            "ru_RU"
+          ],
+          [
+            "og:image",
+            "https://rublevka.allqbit.ru/meropriyatiya/catalog/782e9147-4c66-48b2-a8fd-c88248b19b2d.webp"
+          ],
+          [
+            "og:image:width",
+            "1600"
+          ],
+          [
+            "og:image:height",
+            "1000"
+          ],
+          [
+            "og:image:alt",
+            "Афиша мероприятия «Предновогодние праздники для школьников»"
+          ],
+          [
+            "og:type",
+            "website"
+          ]
+        ],
+        "jsonLd": 0,
+        "images": [
+          "/meropriyatiya/parchment/roll.webp",
+          "/meropriyatiya/parchment/roll.webp",
+          "/meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F782e9147-4c66-48b2-a8fd-c88248b19b2d.webp&w=3840&q=85",
+          "/meropriyatiya/media/14d80816-91c8-4d3d-a6fa-812460996a3a.png"
+        ]
+      },
+      "match": {
+        "title": true,
+        "event_date": true,
+        "end_date": true,
+        "start_time": true,
+        "end_time": true,
+        "short_sha256": true,
+        "long_sha256": false
+      },
+      "recommended": "301 после итоговой сверки в SEO-02"
+    },
+    {
+      "slug": "novogodnie-kariby-na-rublevke",
+      "old": "https://meropriyatiya.allqbit.ru/event/novogodnie-kariby-na-rublevke",
+      "future": "https://rublevka34.com/meropriyatiya/event/novogodnie-kariby-na-rublevke",
+      "title": "Новогодние Карибы на Рублёвке",
+      "date": "2026-12-26",
+      "end": null,
+      "source": {
+        "status": 200,
+        "head": 200,
+        "header": null,
+        "title": "Регистрация участников — Новогодние Карибы на Рублёвке",
+        "description": "Жаркое путешествие на Карибы.",
+        "h1": "Регистрация участников«Новогодние Карибы на Рублёвке»",
+        "og": [],
+        "jsonLd": 0,
+        "images": [
+          "/brand/rublevka-logo.webp",
+          "/parchment/rolled.webp",
+          "/parchment/roll.webp",
+          "/parchment/roll.webp",
+          "/media/b032ea00-f7fe-4fc4-8843-a18e6e4ca477.webp",
+          "/media/b032ea00-f7fe-4fc4-8843-a18e6e4ca477.webp",
+          "/media/ae531b83-b18f-4a6b-a67f-9e6789b844ec.webp",
+          "/media/cc794e60-9dc6-42d7-a82e-47bca29f26a1.png"
+        ]
+      },
+      "target": {
+        "status": 404,
+        "head": 404,
+        "header": "noindex, nofollow, noarchive",
+        "title": "Регистрация участников — Встреча на Рублёвке",
+        "description": "Анкета регистрации участников мероприятия загородного комплекса «Рублёвка» с выбором дополнительных активностей.",
+        "robots": "noindex",
+        "h1": "",
+        "og": [],
+        "jsonLd": 0,
+        "images": []
+      },
+      "match": null,
+      "recommended": "301 только после согласованной эквивалентной страницы с HTTP 200; до решения исходный URL сохранить"
+    },
+    {
+      "slug": "novogodnyaya-noch",
+      "old": "https://meropriyatiya.allqbit.ru/event/novogodnyaya-noch",
+      "future": "https://rublevka34.com/meropriyatiya/event/novogodnyaya-noch",
+      "title": "Новогодняя ночь",
+      "date": "2026-12-30",
+      "end": "2027-01-02",
+      "source": {
+        "status": 200,
+        "head": 200,
+        "header": null,
+        "title": "Регистрация участников — Новогодняя ночь",
+        "description": "🎄 Новый год по-настоящему\n\nС 30 декабря по 2 января загородный комплекс «Рублёвка» приглашает на праздничный тур: 4 дня зимней атмосферы, тёплого ресторана, новогоднего банкета, музыки, танцев и отдыха без готовки и уборки.\n\nВ программе — вечеринки с дуэтом «Флэш», праздничный банкет, первый рассвет года с игристым, казачий коллектив, музыкальное лото и зимняя «Рублёвка» в заповедной зоне",
+        "h1": "Регистрация участников«Новогодняя ночь»",
+        "og": [],
+        "jsonLd": 0,
+        "images": [
+          "/brand/rublevka-logo.webp",
+          "/parchment/rolled.webp",
+          "/parchment/roll.webp",
+          "/parchment/roll.webp",
+          "/media/203b715d-3780-4b50-83e4-6a0b736e7e6b.webp",
+          "/media/203b715d-3780-4b50-83e4-6a0b736e7e6b.webp",
+          "/media/cc794e60-9dc6-42d7-a82e-47bca29f26a1.png"
+        ]
+      },
+      "target": {
+        "status": 200,
+        "head": 200,
+        "header": "noindex, nofollow, noarchive",
+        "title": "Новогодний тур 2026–2027 под Волгоградом — Рублевка",
+        "description": "Новогодняя программа с 30 декабря 2026 по 2 января 2027 года. Праздничный банкет, музыка, танцы и зимний загородный отдых.",
+        "canonical": "https://rublevka.allqbit.ru/meropriyatiya/event/novogodnyaya-noch",
+        "robots": "noindex, nofollow",
+        "h1": "«Новогодняя ночь»",
+        "og": [
+          [
+            "og:title",
+            "Новогодний тур 2026–2027 под Волгоградом — Рублевка"
+          ],
+          [
+            "og:description",
+            "Новогодняя программа с 30 декабря 2026 по 2 января 2027 года. Праздничный банкет, музыка, танцы и зимний загородный отдых."
+          ],
+          [
+            "og:url",
+            "https://rublevka.allqbit.ru/meropriyatiya/event/novogodnyaya-noch"
+          ],
+          [
+            "og:site_name",
+            "Рублевка"
+          ],
+          [
+            "og:locale",
+            "ru_RU"
+          ],
+          [
+            "og:image",
+            "https://rublevka.allqbit.ru/meropriyatiya/catalog/203b715d-3780-4b50-83e4-6a0b736e7e6b.webp"
+          ],
+          [
+            "og:image:width",
+            "720"
+          ],
+          [
+            "og:image:height",
+            "1280"
+          ],
+          [
+            "og:image:alt",
+            "Афиша мероприятия «Новогодняя ночь»"
+          ],
+          [
+            "og:type",
+            "website"
+          ]
+        ],
+        "jsonLd": 0,
+        "images": [
+          "/meropriyatiya/parchment/roll.webp",
+          "/meropriyatiya/parchment/roll.webp",
+          "/meropriyatiya/_next/image?url=%2Fmeropriyatiya%2Fcatalog%2F203b715d-3780-4b50-83e4-6a0b736e7e6b.webp&w=3840&q=85",
+          "/meropriyatiya/media/14d80816-91c8-4d3d-a6fa-812460996a3a.png"
+        ]
+      },
+      "match": {
+        "title": true,
+        "event_date": true,
+        "end_date": true,
+        "start_time": true,
+        "end_time": true,
+        "short_sha256": true,
+        "long_sha256": false
+      },
+      "recommended": "301 после итоговой сверки в SEO-02"
+    },
+    {
+      "slug": "lagernaya-smena-dlya-vzroslykh",
+      "old": "https://meropriyatiya.allqbit.ru/event/lagernaya-smena-dlya-vzroslykh",
+      "future": "https://rublevka34.com/meropriyatiya/event/lagernaya-smena-dlya-vzroslykh",
+      "title": "Лагерная смена для взрослых",
+      "date": "2027-01-05",
+      "end": "2027-01-08",
+      "source": {
+        "status": 200,
+        "head": 200,
+        "header": null,
+        "title": "Регистрация участников — Лагерная смена для взрослых",
+        "description": "Четыре дня, чтобы отложить взрослые роли, собраться в отряды, играть, творить, знакомиться и снова удивляться. Лагерная смена для взрослых с экскурсионным днём в Волгограде, рождественским вечером, большой «Зарницей», концертом и настоящими лагерными традициями.",
+        "h1": "Регистрация участников«Лагерная смена для взрослых»",
+        "og": [],
+        "jsonLd": 0,
+        "images": [
+          "/brand/rublevka-logo.webp",
+          "/parchment/rolled.webp",
+          "/parchment/roll.webp",
+          "/parchment/roll.webp",
+          "/media/e6ce2e13-5594-4d20-b7bb-b73d5aa5ec6b.webp",
+          "/media/e6ce2e13-5594-4d20-b7bb-b73d5aa5ec6b.webp",
+          "/media/cc794e60-9dc6-42d7-a82e-47bca29f26a1.png"
+        ]
+      },
+      "target": {
+        "status": 404,
+        "head": 404,
+        "header": "noindex, nofollow, noarchive",
+        "title": "Регистрация участников — Встреча на Рублёвке",
+        "description": "Анкета регистрации участников мероприятия загородного комплекса «Рублёвка» с выбором дополнительных активностей.",
+        "robots": "noindex",
+        "h1": "",
+        "og": [],
+        "jsonLd": 0,
+        "images": []
+      },
+      "match": null,
+      "recommended": "301 только после согласованной эквивалентной страницы с HTTP 200; до решения исходный URL сохранить"
+    }
+  ],
+  "files": [
+    {
+      "url": "https://meropriyatiya.allqbit.ru/media/ae531b83-b18f-4a6b-a67f-9e6789b844ec.webp",
+      "file": "ae531b83-b18f-4a6b-a67f-9e6789b844ec.webp",
+      "bytes": 300174,
+      "sha256": "c532d4a368ddc0bfbeb3972aa3830a1267b444ea69f8e5e225a2874b1354870c",
+      "status": 200,
+      "mime": "image/webp",
+      "sameBytes": true
+    },
+    {
+      "url": "https://meropriyatiya.allqbit.ru/media/b032ea00-f7fe-4fc4-8843-a18e6e4ca477.webp",
+      "file": "b032ea00-f7fe-4fc4-8843-a18e6e4ca477.webp",
+      "bytes": 136116,
+      "sha256": "94033a4e63f7b02cdd3882123470dd83acd0bd62ae8be54dce7e96c2eb8bac51",
+      "status": 200,
+      "mime": "image/webp",
+      "sameBytes": true
+    },
+    {
+      "url": "https://meropriyatiya.allqbit.ru/media/e6ce2e13-5594-4d20-b7bb-b73d5aa5ec6b.webp",
+      "file": "e6ce2e13-5594-4d20-b7bb-b73d5aa5ec6b.webp",
+      "bytes": 361146,
+      "sha256": "b35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762",
+      "status": 200,
+      "mime": "image/webp",
+      "sameBytes": true
+    }
+  ]
+}

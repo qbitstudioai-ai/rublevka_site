@@ -1,0 +1,125 @@
+{
+  "source": "https://meropriyatiya.allqbit.ru",
+  "archiveSha256": "754e1a61b74b0fb63b4a2cec696b980572c33abdb43c358f2b5d3aab579acc94",
+  "archiveContents": "Только два опубликованных мероприятия, опубликованная активность, каталог slug и три публичных оригинала.",
+  "events": [
+    {
+      "slug": "novogodnie-kariby-na-rublevke",
+      "title": "Новогодние Карибы на Рублёвке",
+      "date": "2026-12-26",
+      "endDate": null,
+      "startTime": "18:30",
+      "endTime": null,
+      "sourceUrl": "https://meropriyatiya.allqbit.ru/event/novogodnie-kariby-na-rublevke",
+      "sourceMeta": {
+        "title": "Регистрация участников — Новогодние Карибы на Рублёвке",
+        "description": "Жаркое путешествие на Карибы.",
+        "canonical": null,
+        "robots": null,
+        "og": [],
+        "jsonLd": 0
+      },
+      "fields": {
+        "short_description": {
+          "sha256": "6763a6b455aac8f4572ea1221f267bf6fc88372536f12a650586f1085c25a8ed",
+          "length": 29
+        },
+        "long_description": {
+          "sha256": "af3f7c75aa027902fd063edfd4975b4e09768b7ffe472a44de63e2c7fedec6eb",
+          "length": 1385
+        },
+        "extra_info": {
+          "sha256": "5ade859daf48cc6d881a07c8264ff9b4d136505aa2edee1479a98bfc3060dd96",
+          "length": 126
+        },
+        "location_text": {
+          "sha256": "d225f1dc035b71701167de643e62688d90b893c773a74d3330a9ab1d61b0be36",
+          "length": 24
+        }
+      },
+      "poster": "upload:b032ea00-f7fe-4fc4-8843-a18e6e4ca477.webp",
+      "heroFit": "contain",
+      "activities": [
+        {
+          "title": "Проживание",
+          "cardImage": "upload:ae531b83-b18f-4a6b-a67f-9e6789b844ec.webp",
+          "images": 0,
+          "contentSha256": "0b353f67ae6eebf1daf96d60079dd4087e6c818ab4829c196dbae5b863e4a313"
+        }
+      ]
+    },
+    {
+      "slug": "lagernaya-smena-dlya-vzroslykh",
+      "title": "Лагерная смена для взрослых",
+      "date": "2027-01-05",
+      "endDate": "2027-01-08",
+      "startTime": "14:00",
+      "endTime": "15:00",
+      "sourceUrl": "https://meropriyatiya.allqbit.ru/event/lagernaya-smena-dlya-vzroslykh",
+      "sourceMeta": {
+        "title": "Регистрация участников — Лагерная смена для взрослых",
+        "description": "Четыре дня, чтобы отложить взрослые роли, собраться в отряды, играть, творить, знакомиться и снова удивляться. Лагерная смена для взрослых с экскурсионным днём в Волгограде, рождественским вечером, большой «Зарницей», концертом и настоящими лагерными традициями.",
+        "canonical": null,
+        "robots": null,
+        "og": [],
+        "jsonLd": 0
+      },
+      "fields": {
+        "short_description": {
+          "sha256": "4174215d1f6eec60910850897f0e358aa02743bd8311b13e0c5c572996254a49",
+          "length": 262
+        },
+        "long_description": {
+          "sha256": "e2f6be242b12cf219ea82e4bfa7563d318ad23374d2c925f7ff208ca53aa9edc",
+          "length": 1628
+        },
+        "extra_info": {
+          "sha256": "4cb254deaf2fae61d05c368af83b1fd6b40eb59c3c822ed7e69f90f94e43358b",
+          "length": 54
+        },
+        "location_text": {
+          "sha256": "3f935fe4fa52d57ab99d40c6594f763f948e8c826a9173d2447858993e8b7112",
+          "length": 103
+        }
+      },
+      "poster": "upload:e6ce2e13-5594-4d20-b7bb-b73d5aa5ec6b.webp",
+      "heroFit": "contain",
+      "activities": []
+    }
+  ],
+  "files": [
+    {
+      "url": "https://meropriyatiya.allqbit.ru/media/ae531b83-b18f-4a6b-a67f-9e6789b844ec.webp",
+      "file": "ae531b83-b18f-4a6b-a67f-9e6789b844ec.webp",
+      "bytes": 300174,
+      "sha256": "c532d4a368ddc0bfbeb3972aa3830a1267b444ea69f8e5e225a2874b1354870c",
+      "status": 200,
+      "mime": "image/webp",
+      "sameBytes": true,
+      "width": 1608,
+      "height": 968
+    },
+    {
+      "url": "https://meropriyatiya.allqbit.ru/media/b032ea00-f7fe-4fc4-8843-a18e6e4ca477.webp",
+      "file": "b032ea00-f7fe-4fc4-8843-a18e6e4ca477.webp",
+      "bytes": 136116,
+      "sha256": "94033a4e63f7b02cdd3882123470dd83acd0bd62ae8be54dce7e96c2eb8bac51",
+      "status": 200,
+      "mime": "image/webp",
+      "sameBytes": true,
+      "width": 864,
+      "height": 1152
+    },
+    {
+      "url": "https://meropriyatiya.allqbit.ru/media/e6ce2e13-5594-4d20-b7bb-b73d5aa5ec6b.webp",
+      "file": "e6ce2e13-5594-4d20-b7bb-b73d5aa5ec6b.webp",
+      "bytes": 361146,
+      "sha256": "b35ce7082735beeddf7b168600b9b6085c420dd731fa7fd2be4f1d33cd543762",
+      "status": 200,
+      "mime": "image/webp",
+      "sameBytes": true,
+      "width": 1086,
+      "height": 1448
+    }
+  ]
+}
