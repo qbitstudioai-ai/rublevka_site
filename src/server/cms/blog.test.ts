@@ -13,7 +13,7 @@ import { provisionSiteStaff, findSiteUser, startSiteLogin, syncBlogOwner } from 
 import { readDocument } from "./store";
 import { siteDefaults } from "./defaults";
 import { cmsSiteDocuments } from "./schema";
-import { changeBlogNote, indexableBlogNotes, publicBlogNote, publicBlogPage, readBlogNote, recordBlogRead } from "./blog";
+import { changeBlogNote, indexableBlogNotes, publicBlogNote, publicBlogPage, publishedBlogContentDate, readBlogNote, recordBlogRead } from "./blog";
 
 let actor: string;
 before(async () => {
@@ -86,8 +86,12 @@ test("sitemap lastmod tracks changed publications, including a return to a previ
   const content = { ...emptyBlogContent, title: "Тест lastmod", indexable: true, blocks: [{ kind: "paragraph" as const, text: [{ text: "Первая редакция." }] }] };
   const note = await changeBlogNote({ command: "publish", content }, actor);
   const lastmod = async () => (await indexableBlogNotes()).find(({ slug }) => slug === note.slug)?.lastModified;
+  const publishedAt = new Date(note.publishedAt!);
+  // A transaction's history timestamp can precede the assigned publication date.
+  await pool.query("update cms_blog_history set created_at=$1 where note_id=$2", [new Date(publishedAt.getTime() - 10), note.id]);
   const initial = await lastmod();
-  assert.ok(initial instanceof Date);
+  assert.deepEqual(initial, publishedAt);
+  assert.deepEqual(await publishedBlogContentDate(note.id), publishedAt);
   const edited = { ...content, title: "Тест исправленной публикации" };
   const draft = await changeBlogNote({ ...note, command: "save", content: edited }, actor);
   await recordBlogRead(note.slug!, randomUUID());
@@ -96,6 +100,7 @@ test("sitemap lastmod tracks changed publications, including a return to a previ
   const second = await changeBlogNote({ ...draft, command: "publish", content: edited }, actor);
   const changed = await lastmod();
   assert.ok(changed && changed > initial);
+  assert.deepEqual(await publishedBlogContentDate(note.id), changed);
   const duplicate = await changeBlogNote({ ...second, command: "publish", content: edited }, actor);
   assert.deepEqual(await lastmod(), changed);
   const reverted = await changeBlogNote({ ...duplicate, command: "publish", content }, actor);
@@ -103,6 +108,7 @@ test("sitemap lastmod tracks changed publications, including a return to a previ
 
   await pool.query("delete from cms_blog_history where note_id=$1", [note.id]);
   assert.equal(await lastmod(), null);
+  assert.equal(await publishedBlogContentDate(note.id), null);
   await changeBlogNote({ ...reverted, command: "delete" }, actor);
   assert.equal(await lastmod(), undefined);
 });

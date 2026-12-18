@@ -194,9 +194,10 @@ export async function publicBlogNote(slug: string) {
 }
 
 export async function publishedBlogContentDate(id: string) {
+  // The history row's transaction timestamp may predate the first publication.
   const [row] = await db.select({
     modified: sql<Date | null>`(
-      select created_at from (
+      select greatest(created_at, ${cmsBlogNotes.publishedAt}) from (
         select revision, created_at, snapshot - array['seoTitle','seoDescription','indexable'] as content,
           lag(snapshot - array['seoTitle','seoDescription','indexable']) over (order by revision) as previous_content
         from ${cmsBlogHistory}
@@ -224,8 +225,9 @@ export async function blogNeighbours(note: NonNullable<Awaited<ReturnType<typeof
 
 export function indexableBlogNotes() {
   // Only saved publication snapshots establish a reliable change date.
+  // Keep the first known change at or after the public publication date.
   const lastModified = sql<Date | null>`(
-    select created_at
+    select greatest(created_at, ${cmsBlogNotes.publishedAt})
     from (
       select revision, created_at, snapshot,
         lag(snapshot) over (order by revision) as previous_snapshot,

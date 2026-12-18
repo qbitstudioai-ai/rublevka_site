@@ -26,7 +26,7 @@ test("the no-script edition publishes the supplied chapters, heading and HTML li
   const markup = renderToStaticMarkup(
     <BookReading chapters={[{ ...opening, title: "Заголовок из публикации" }, ...rest]} />,
   );
-  assert.match(markup, /^<noscript><main\b/);
+  assert.match(markup, /^<noscript><style>\.library\[data-entry\] \{ display: none; \}<\/style><main\b/);
   assert.match(markup, /<h1[^>]*>Заголовок из публикации<\/h1>/);
   assert.equal((markup.match(/<h1(?:\s|>)/g) ?? []).length, 1);
   assert.equal((markup.match(/<h2(?:\s|>)/g) ?? []).length, chapters.length - 1);

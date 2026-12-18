@@ -28,12 +28,15 @@ export const liveNote = cache(async (slug: string) => {
   const note = cmsEnabled() ? await publicBlogNote(slug) : null;
   if (!note) notFound();
   const assets = await blogMediaCatalog(blogPhotos(note.content).map(({ id }) => id));
-  return { note, assets };
+  const cover = note.content.cover;
+  const image = cover && assets[cover.id];
+  const coverImage = cover && image ? { ...image, alt: cover.alt || image.alt } : undefined;
+  return { note, assets, coverImage };
 });
 
 export async function blogArticleData(slug: string) {
-  const [{ note, assets }, { settings }] = await Promise.all([liveNote(slug), blogPageData()]);
-  return { note, assets, signature: settings.signature, ...await blogNeighbours(note) };
+  const [{ note, assets, coverImage }, { settings }] = await Promise.all([liveNote(slug), blogPageData()]);
+  return { note, assets, coverImage, signature: settings.signature, ...await blogNeighbours(note) };
 }
 
 export async function blogIndexMetadata(query?: string, mini = false): Promise<Metadata> {
@@ -55,10 +58,10 @@ export function isSampleNote({ blocks }: Pick<BlogContent, "blocks">) {
 export const blogContentDate = cache(publishedBlogContentDate);
 
 export async function blogNoteMetadata(slug: string, mini = false): Promise<Metadata> {
-  const { note, assets } = await liveNote(slug);
+  const { note, coverImage } = await liveNote(slug);
   const { content } = note;
   const { banner } = await blogPageData();
-  const image = (content.cover && assets[content.cover.id]) || banner;
+  const image = coverImage ?? { ...banner, alt: content.cover?.alt || banner.alt };
   const title = content.seoTitle || content.title;
   const description = content.seoDescription || blogExcerpt(content);
   const canonical = blogPath + "/" + note.slug;
@@ -67,13 +70,13 @@ export async function blogNoteMetadata(slug: string, mini = false): Promise<Meta
     const modified = !sample && content.indexable ? await blogContentDate(note.id) : null;
     return pageSearchMetadata(canonical, { title: content.seoTitle, description: content.seoDescription },
       { title: content.title, description: blogExcerpt(content) }, content.indexable,
-      sample ? banner : { ...image, alt: content.cover?.alt || image.alt },
+      sample ? banner : image,
       { publishedTime: sample ? undefined : note.publishedAt?.toISOString(), modifiedTime: modified?.toISOString() });
   }
   return {
     title, description, alternates: { canonical }, robots: { index: false, follow: false },
     openGraph: { type: "article", title, description, url: canonical,
       publishedTime: note.publishedAt?.toISOString(),
-      images: [{ url: image.src, width: image.width, height: image.height, alt: content.cover?.alt || image.alt }] },
+      images: [{ url: image.src, width: image.width, height: image.height, alt: image.alt }] },
   };
 }

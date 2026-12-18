@@ -84,13 +84,14 @@ export async function BlogIndex({ query, mini = false }: { query?: string; mini?
 }
 
 export async function BlogDetail({ slug, mini = false }: { slug: string; mini?: boolean }) {
-  const [{ note, assets, signature, older, newer }, cookieStore] = await Promise.all([
+  const [{ note, assets, coverImage, signature, older, newer }, cookieStore] = await Promise.all([
     blogArticleData(slug), cookies(),
   ]);
   const allowReadTracking = cookieStore.get(privacyPreferenceCookie)?.value === "accepted";
   const base = mini ? miniAppHref(blogPath) : blogPath;
   const structured = !mini && isIndexingEnabled && note.content.indexable && !isSampleNote(note.content);
   const modified = structured ? await blogContentDate(note.id) : null;
+  const images = structured ? schemaImages([coverImage]) : [];
   return (
     <BlogPage mini={mini}>
       {allowReadTracking && <TrackBlogRead slug={note.slug} />}
@@ -114,7 +115,7 @@ export async function BlogDetail({ slug, mini = false }: { slug: string; mini?: 
           datePublished: note.publishedAt?.toISOString(), dateModified: modified?.toISOString(),
           url: new URL(blogPath + "/" + slug, getSiteUrl()).href, publisher: complexRef(getSiteUrl()),
           isPartOf: { "@id": new URL(blogPath + "#blog", getSiteUrl()).href },
-          image: note.content.cover ? schemaImages([assets[note.content.cover.id]]) : undefined,
+          image: images.length ? images : undefined,
         },
       }]} />}
     </BlogPage>

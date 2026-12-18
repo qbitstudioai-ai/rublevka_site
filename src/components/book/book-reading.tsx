@@ -5,6 +5,8 @@ import { ManifestoText } from "./manifesto-text";
 export function BookReading({ chapters }: { chapters: readonly BookChapter[] }) {
   return (
     <noscript>
+      {/* Hide the interactive book before exposing the reading heading. */}
+      <style>{".library[data-entry] { display: none; }"}</style>
       <main className="book-reading" aria-label="Сказочная книга Рублевки">
         {chapters.map((chapter, index) => {
           const Title = index === 0 ? "h1" : "h2";

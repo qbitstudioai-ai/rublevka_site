@@ -63,9 +63,6 @@ button {
   background: var(--season-book-background, radial-gradient(ellipse, #73452c, var(--table) 85%)) center / cover no-repeat;
   overflow: clip;
 }
-@media (scripting: none) {
-  .library[data-entry] { display: none; }
-}
 .book-reading {
   --manifesto-gap: var(--reading-pad);
   --manifesto-gilding: var(--red);

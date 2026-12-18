@@ -8,8 +8,10 @@ import { migrate } from "drizzle-orm/node-postgres/migrator";
 import sharp from "sharp";
 import { getSeasonSelection } from "../../../events-original/lib/shared/season";
 import { emptyBlogContent } from "@/content/blog";
-import { blogIndexMetadata, blogNoteMetadata } from "./blog-public";
-import { changeBlogNote } from "./blog";
+import { blogIndexMetadata, blogNoteMetadata, liveNote } from "./blog-public";
+import { changeBlogNote, registerBlogImage } from "./blog";
+import { schemaImages } from "./published-schema";
+import { getSiteUrl } from "../site-url";
 import { db, pool } from "../events/db";
 import { cmsSiteStaff } from "./auth-schema";
 import { siteDefaults } from "./defaults";
@@ -861,6 +863,33 @@ test("blog Open Graph follows published banner changes on web and Mini App", asy
   await expectImages("/images/rublevka/gazebo-oaks.jpg");
   await publishDraft("blog", cleared.revision, admin);
   await expectImages(seasonal);
+});
+
+test("the published cover supplies the same image and ALT to Open Graph and structured data", async () => {
+  const name = "a".repeat(64) + ".webp";
+  const media = await registerBlogImage(name, {
+    id: "cover-test", src: "/cms-media/" + name, sourceUrl: "", alt: "",
+    description: "", width: 900, height: 600, focalPoint: "50% 50%",
+  });
+  const cover = { id: media.id, alt: "Подпись опубликованной обложки", caption: "" };
+  const note = await changeBlogNote({ command: "publish", content: {
+    ...emptyBlogContent, title: "Тест обложки", cover,
+    blocks: [{ kind: "paragraph", text: [{ text: "Содержание опубликованной записки." }] }],
+  } }, admin);
+  const previous = process.env.CMS_ENABLED;
+  process.env.CMS_ENABLED = "true";
+  try {
+    const { coverImage } = await liveNote(note.slug!);
+    const url = new URL("/cms-media/blog/" + name, getSiteUrl()).href;
+    assert.equal(coverImage?.alt, cover.alt);
+    assert.deepEqual(schemaImages([coverImage]), [url]);
+    const metadata = await blogNoteMetadata(note.slug!);
+    assert.deepEqual(metadata.openGraph?.images, [{ url, width: 900, height: 600, alt: cover.alt }]);
+  } finally {
+    if (previous === undefined) delete process.env.CMS_ENABLED;
+    else process.env.CMS_ENABLED = previous;
+    await changeBlogNote({ ...note, command: "unpublish" }, admin);
+  }
 });
 
 test("season settings preserve the public edition until an admin publishes and can restore it", async () => {
