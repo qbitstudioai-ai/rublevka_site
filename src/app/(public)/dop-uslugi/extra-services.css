@@ -1,0 +1,61 @@
+.guide-extra-services .guide-plate[aria-hidden="true"] {
+  background: var(--grove-ground);
+}
+.guide-extra-services .guide-plate[aria-hidden="true"]::after {
+  box-shadow: none;
+}
+.extra-services-category-heading {
+  display: grid;
+  justify-items: start;
+  gap: var(--rhythm);
+  margin-block-start: var(--gutter);
+}
+.extra-services-category-heading h1 {
+  color: var(--paper-light);
+  font: normal clamp(2.35rem, 5vw, 5.1rem)/1 var(--title);
+  overflow-wrap: anywhere;
+}
+.extra-services-empty {
+  margin-inline: 0;
+}
+.extra-service-grid {
+  align-items: start;
+}
+.extra-service .photo-grid--carousel a {
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+.extra-service .viewer-tools {
+  justify-content: center;
+}
+.extra-service .viewer-tools p {
+  flex: 0 0 auto;
+}
+.extra-service .extra-service-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: calc(var(--reading-pad) / 4) calc(var(--reading-pad) / 2);
+}
+.extra-service-price strong {
+  color: var(--wine);
+  font-size: 1.3em;
+}
+.extra-service-details summary {
+  cursor: pointer;
+  list-style: none;
+}
+.extra-service-details summary::-webkit-details-marker {
+  display: none;
+}
+.extra-service-details summary::after {
+  content: "+";
+}
+.extra-service-details[open] summary::after {
+  content: "−";
+}
+.extra-service-details p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

@@ -313,15 +313,15 @@
   text-transform: uppercase;
 }
 .guide-object .guide-action { margin-top: auto; }
-.guide-prozhivanie .guide-objects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.guide-prozhivanie .guide-object-copy { display: flex; flex-direction: column; align-items: flex-start; }
+:is(.guide-prozhivanie, .guide-extra-categories) .guide-objects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+:is(.guide-prozhivanie, .guide-extra-categories) .guide-object-copy { display: flex; flex-direction: column; align-items: flex-start; }
 @media (min-width: 1000px) {
-  .guide-prozhivanie .guide-object[data-photo="true"] {
+  :is(.guide-prozhivanie, .guide-extra-categories) .guide-object[data-photo="true"] {
     display: grid;
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     padding: 0.65rem;
   }
-  .guide-prozhivanie .guide-object figure {
+  :is(.guide-prozhivanie, .guide-extra-categories) .guide-object figure {
     height: 100%;
     aspect-ratio: auto;
     min-height: 15rem;
@@ -433,7 +433,7 @@
   .guide-details:not(.guide-details--after-divider)::before { margin-top: 1.25rem; }
   .guide-details > h2 { font-size: clamp(1.9rem, 8.2vw, 3.3rem); }
   .guide-objects,
-  .guide-prozhivanie .guide-objects,
+  :is(.guide-prozhivanie, .guide-extra-categories) .guide-objects,
   .guide-banketnye-zaly .guide-objects { grid-template-columns: 1fr; }
   .photo-grid { grid-template-columns: 1fr; }
   .photo-grid li,

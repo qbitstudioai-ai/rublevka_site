@@ -283,10 +283,13 @@ body:not(:has(#privacy-settings)) #privacy-settings-link { display: none; }
 }
 
 /* Container rem units follow text enlargement. */
-@container (width > 76rem) {
+@container (width > 82rem) {
   .guide-bar .public-nav-links { white-space: nowrap; }
+  .guide-bar :is(.public-nav-links > a, .public-nav-disclosure) {
+    font-size: clamp(0.95rem, 1.04vw, 1.12rem);
+  }
 }
-@container (width <= 76rem) {
+@container (width <= 82rem) {
   .guide-bar-inner { flex-wrap: wrap; }
   .public-nav-toggle {
     display: inline-flex;

@@ -1,10 +1,10 @@
-.guide-prozhivanie {
+:is(.guide-prozhivanie, .guide-extra-categories) {
   --lodging-earth: #ae721f;
   --lodging-card-radius: clamp(1.1rem, 1.9vw, 1.85rem);
 }
 
 .guide-hero--standard .guide-heading,
-.guide-prozhivanie .guide-object,
+:is(.guide-prozhivanie, .guide-extra-categories) .guide-object,
 .lodging-facts {
   background: var(--grove-paper);
   border: var(--grove-frame);
@@ -66,7 +66,7 @@
 
 .guide-divider { display: flow-root; }
 .guide-divider::before,
-.guide-prozhivanie .guide-object-copy::before {
+:is(.guide-prozhivanie, .guide-extra-categories) .guide-object-copy::before {
   display: block;
   content: "";
   background:
@@ -82,9 +82,9 @@
   height: clamp(2.35rem, 3.55vw, 4.3rem);
   margin: clamp(0.25rem, 0.7vw, 0.65rem) clamp(0.75rem, 4.5vw, 5rem) clamp(0.5rem, 0.75vw, 0.9rem);
 }
-.guide-prozhivanie .guide-objects { gap: clamp(0.85rem, 1.45vw, 1.65rem); }
-.guide-prozhivanie .guide-object { border-radius: var(--lodging-card-radius); }
-.guide-prozhivanie .guide-object-copy {
+:is(.guide-prozhivanie, .guide-extra-categories) .guide-objects { gap: clamp(0.85rem, 1.45vw, 1.65rem); }
+:is(.guide-prozhivanie, .guide-extra-categories) .guide-object { border-radius: var(--lodging-card-radius); }
+:is(.guide-prozhivanie, .guide-extra-categories) .guide-object-copy {
   display: grid;
   grid-template-rows: 1fr auto auto 1fr;
   align-items: center;
@@ -93,7 +93,7 @@
   padding: clamp(0.85rem, 1.5vw, 1.75rem);
   text-align: center;
 }
-.guide-prozhivanie .guide-object-copy::before {
+:is(.guide-prozhivanie, .guide-extra-categories) .guide-object-copy::before {
   --crest-width: clamp(1.75rem, 2.3vw, 2.75rem);
   --crest-gap: calc(var(--crest-width) + 0.75rem);
   --rule-height: 1px;
@@ -103,7 +103,7 @@
   margin-inline: 8%;
   filter: brightness(0.8) saturate(0.94);
 }
-.guide-prozhivanie .guide-object h3 {
+:is(.guide-prozhivanie, .guide-extra-categories) .guide-object h3 {
   grid-row: 1;
   align-self: end;
   margin: 0;
@@ -111,13 +111,13 @@
   line-height: 0.97;
   overflow-wrap: anywhere;
 }
-.guide-prozhivanie .guide-object .guide-action {
+:is(.guide-prozhivanie, .guide-extra-categories) .guide-object .guide-action {
   min-height: clamp(2.75rem, 4.15vw, 4.75rem);
   margin: 0;
   padding: 0.5rem;
   font-size: clamp(1rem, 1.72vw, 1.9rem);
 }
-.guide-prozhivanie .guide-object .lodging-card-summary {
+:is(.guide-prozhivanie, .guide-extra-categories) .guide-object .lodging-card-summary {
   grid-row: 3;
   margin: 0;
   color: var(--ink);
@@ -128,13 +128,13 @@
   display: grid;
   gap: var(--lodging-action-gap, 0.45rem);
 }
-.guide-prozhivanie .guide-object .lodging-more {
+:is(.guide-prozhivanie, .guide-extra-categories) .guide-object .lodging-more {
   color: var(--wine);
   background: transparent;
   border-color: var(--wine);
   box-shadow: none;
 }
-.guide-prozhivanie .guide-object .lodging-more:hover { background: var(--paper-light); }
+:is(.guide-prozhivanie, .guide-extra-categories) .guide-object .lodging-more:hover { background: var(--paper-light); }
 .lodging-facts {
   width: min(60rem, calc(100% - 2 * var(--grove-gutter)));
   margin: clamp(1.6rem, 3vw, 3rem) auto 0;
@@ -198,17 +198,17 @@
   .guide-hero--section .guide-heading { align-self: safe end; margin-block-start: 0; }
 }
 @media (min-width: 1000px) {
-  .guide-prozhivanie .guide-object[data-photo="true"] {
+  :is(.guide-prozhivanie, .guide-extra-categories) .guide-object[data-photo="true"] {
     grid-template-columns: minmax(0, 59fr) minmax(0, 41fr);
     padding: clamp(0.65rem, 0.96vw, 1rem);
   }
-  .guide-prozhivanie .guide-object figure {
+  :is(.guide-prozhivanie, .guide-extra-categories) .guide-object figure {
     height: auto;
     min-height: 0;
     aspect-ratio: 1.48;
     border-radius: calc(var(--lodging-card-radius) - 0.6rem);
   }
-  .guide-prozhivanie .guide-object-copy { padding-inline: clamp(0.5rem, 1.45vw, 1.6rem) 0.25rem; }
+  :is(.guide-prozhivanie, .guide-extra-categories) .guide-object-copy { padding-inline: clamp(0.5rem, 1.45vw, 1.6rem) 0.25rem; }
 }
 @media (max-width: 760px) {
   .guide-hero--standard {
@@ -242,7 +242,7 @@
   }
   .guide-hero--section .guide-heading > p { max-width: 100%; }
   .guide-divider::before { margin-block-start: 0.85rem; }
-  .guide-prozhivanie .guide-object figure {
+  :is(.guide-prozhivanie, .guide-extra-categories) .guide-object figure {
     width: auto;
     margin: 0.55rem 0.55rem 0;
     overflow: hidden;

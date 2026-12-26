@@ -65,7 +65,7 @@ export function GuidePageHeading({
   actions,
 }: {
   page: Pick<Page, "heading" | "caption">;
-  photo: MediaAsset;
+  photo?: MediaAsset;
   lodging: boolean;
   banner: ReturnType<typeof getGuideBanner>;
   intro: string;
@@ -86,14 +86,14 @@ export function GuidePageHeading({
         <p>{banner?.subtitle ?? intro}</p>
         {actions}
       </div>
-      <div className="guide-plate">
-        <MediaFrame
+      <div className="guide-plate" aria-hidden={photo ? undefined : true}>
+        {photo && <MediaFrame
           asset={photo}
           sizes={photoSizes ?? (banner || lodging ? "100vw" : "(max-width: 760px) 94vw, 100vw")}
           eager
           fetchPriority="high"
-        />
-        {!banner && <p className={lodging ? "visually-hidden" : undefined}>{page.caption}</p>}
+        />}
+        {photo && !banner && <p className={lodging ? "visually-hidden" : undefined}>{page.caption}</p>}
       </div>
     </div>
   );

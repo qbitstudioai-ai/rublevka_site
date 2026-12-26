@@ -39,7 +39,7 @@ test("migration over PARTNERS-01 preserves its eleven documents and all stored e
     await writeFile(join(directory, "meta/_journal.json"), JSON.stringify(journal));
     await Promise.all(journal.entries.map(({ tag }: { tag: string }) => copyFile(join("drizzle", tag + ".sql"), join(directory, tag + ".sql"))));
     await migrate(legacyDb, { migrationsFolder: directory });
-    const legacyDocuments = Object.entries(siteDefaults).filter(([key]) => key !== "blog");
+    const legacyDocuments = Object.entries(siteDefaults).filter(([key]) => key !== "blog" && key !== "dop-uslugi");
     await legacyPool.query(`insert into cms_site_documents (key, draft, published, previous, state, revision)
       select key, value, value, value, 'review', 3 from jsonb_each($1::jsonb)
       on conflict (key) do update set previous=excluded.previous, state=excluded.state, revision=excluded.revision`,
@@ -51,6 +51,7 @@ test("migration over PARTNERS-01 preserves its eleven documents and all stored e
     const existing = new Set(before.map(({ key }) => key));
     assert.deepEqual(after.filter(({ key }) => existing.has(key)), before);
     assert.equal(after.find(({ key }) => key === "blog")?.revision, 1);
+    assert.deepEqual(after.find(({ key }) => key === "dop-uslugi")?.published, siteDefaults["dop-uslugi"]);
   } finally {
     await legacyPool.end();
     await rm(directory, { recursive: true, force: true });

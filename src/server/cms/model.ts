@@ -1,6 +1,8 @@
 import { parsePublishedSeason, type PublishedSeasonSettings } from "../../../events-original/lib/shared/season";
 import { partnersSchema, visibleDirections, type PartnersDocument } from "./partners";
 import { searchOverridesSchema } from "./search-schema";
+import { extraServicesKey } from "@/content/extra-services";
+import { extraServicesSchema, type ExtraServicesDocument } from "./extra-services";
 import type { SearchOverrides } from "../../../events-original/lib/shared/search-metadata";
 import { z } from "zod";
 import type { GuideItem, GuidePage } from "@/content/guest-guide";
@@ -160,7 +162,7 @@ export type CmsContacts = {
   socials: { name: string; url: string }[];
 };
 export type CmsMedia = MediaAsset & { name: string };
-export type SiteKey = SectionId | "book" | "contacts" | "media" | "partnery" | "blog";
+export type SiteKey = keyof SiteData;
 export type CmsBlogSettings = {
   seo?: SearchOverrides;
   title: string; heading: string; subtitle: string; intro: string; signature: string;
@@ -170,6 +172,7 @@ export type SiteData = Record<SectionId, CmsGuide> & {
   book: CmsBook;
   partnery: PartnersDocument;
   blog: CmsBlogSettings;
+  [extraServicesKey]: ExtraServicesDocument;
   contacts: CmsContacts;
   media: { items: CmsMedia[] };
 };
@@ -197,6 +200,7 @@ export function hasSiteKey(key: string): key is SiteKey {
     key === "media" ||
     key === "partnery" ||
     key === "blog" ||
+    key === extraServicesKey ||
     Object.hasOwn(sections, key)
   );
 }
@@ -470,6 +474,37 @@ export function parseSiteData<K extends CmsDocumentKey>(
     if (!settings) throw new CmsError("Выберите допустимый режим оформления и сезон.");
     return settings as CmsDocumentData[K];
   }
+  if (key === extraServicesKey) {
+    const result = extraServicesSchema.safeParse(input);
+    if (!result.success) {
+      if (result.error.issues.some(({ path }) => path.at(-1) === "price")) {
+        throw new CmsError("Укажите цену цифрами, например 2500 или 2500,50.");
+      }
+      throw new CmsError("Проверьте длину полей и фотографии тематик и услуг.");
+    }
+    const { categories } = result.data;
+    if (!unique(categories.map(({ id }) => id)) ||
+      categories.some(({ services }) => !unique(services.map(({ id }) => id)))) {
+      throw new CmsError("Идентификаторы тематик и услуг должны быть уникальными.");
+    }
+    if (publishing) {
+      const visible = categories.filter(({ visible }) => visible);
+      if (!unique(visible.map(({ name }) => name.toLocaleLowerCase("ru")))) {
+        throw new CmsError("Названия опубликованных тематик должны различаться.");
+      }
+      for (const [index, category] of visible.entries()) {
+        if (!category.name) throw new CmsError(`Укажите название тематики №${index + 1}.`);
+        for (const [position, service] of category.services.entries()) {
+          if (!service.visible) continue;
+          if (!service.name || !service.description || !service.price || !service.priceNote) {
+            const name = service.name ? `«${service.name}»` : `№${position + 1}`;
+            throw new CmsError(`Заполните название, описание, цену и комментарий к цене услуги ${name} в тематике «${category.name}».`);
+          }
+        }
+      }
+    }
+    return result.data as CmsDocumentData[K];
+  }
   if (key === "blog") {
     const result = z.strictObject({
       seo: searchOverridesSchema,
@@ -615,6 +650,12 @@ export function parseSiteData<K extends CmsDocumentKey>(
 }
 
 export function photoReferences(key: SiteKey, data: SiteData[SiteKey]) {
+  if (key === extraServicesKey) {
+    const { photo, categories } = data as ExtraServicesDocument;
+    return [photo, ...categories.flatMap((category) => [
+      category.photo, ...category.services.flatMap(({ gallery }) => gallery),
+    ])].filter(Boolean);
+  }
   if (key === "book")
     return (data as CmsBook).chapters.flatMap((chapter) =>
       chapter.layout !== "manifesto" && chapter.photo ? [chapter.photo] : [],

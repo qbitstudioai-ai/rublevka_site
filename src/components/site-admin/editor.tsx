@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState, useTransition } from "react";
-import type { SectionId } from "@/content/sections";
+import { sections, type SectionId } from "@/content/sections";
+import { extraServicesKey } from "@/content/extra-services";
 import { updateSiteContent, type ContentCommand, type EditorSnapshot } from "@/app/admin/site/content-actions";
 import type { SiteData, SiteKey } from "@/server/cms/model";
 import { replaceMediaFile } from "@/server/cms/media-replacement";
 import { BookFields, ContactFields, GuideFields, SeoFields } from "./content-fields";
 import { BlogSettingsFields } from "./blog-settings";
 import { PartnersFields } from "./partners-fields";
+import { ExtraServicesFields } from "./extra-services-fields";
 import { Field, Photo, Status } from "./fields";
 import { MediaLibrary } from "./media-library";
 import { requestPhotoUpload } from "./photo-upload";
@@ -187,10 +189,10 @@ export function ContentEditor({
   const photos = {
     items: currentMedia.items,
     draftMedia: [...currentDraftMedia],
-    uploadPhoto: (documentKey === "blog" || documentKey === "partnery") ? (file: File) => uploadPhoto(file) : uploadPhoto,
+    uploadPhoto: (documentKey === "blog" || documentKey === "partnery" || documentKey === extraServicesKey)
+      ? (file: File) => uploadPhoto(file) : uploadPhoto,
   };
-  const section = documentKey === "book" || documentKey === "contacts" || documentKey === "media" || documentKey === "partnery" || documentKey === "blog"
-    ? null : documentKey;
+  const section = Object.hasOwn(sections, documentKey) ? documentKey as SectionId : null;
   const metadata = section ? value as SiteData[SectionId] : null;
   const currentStatus = saved.state;
   const savedPhotoIds = new Set((savedMedia.draft as SiteData["media"]).items.map((item) => item.id));
@@ -234,6 +236,10 @@ export function ContentEditor({
             <PartnersFields value={value as SiteData["partnery"]} change={(update) =>
               setValue((current) => update(current as SiteData["partnery"]))} {...photos} />
           )}
+          {!seoOnly && documentKey === extraServicesKey && (
+            <ExtraServicesFields value={value as SiteData[typeof extraServicesKey]} change={(update) =>
+              setValue((current) => update(current as SiteData[typeof extraServicesKey]))} {...photos} />
+          )}
           {!seoOnly && section && metadata && (
             <GuideFields section={section} value={metadata} change={(update) => setValue((current) =>
               typeof update === "function" ? update(current as SiteData[SectionId]) : update)}
@@ -275,7 +281,8 @@ export function ContentEditor({
       </div>
       <aside id="site-publish" className="sa-panel sa-publish sa-stack" aria-label="Публикация">
         <h2>Публикация</h2>
-        {(seoOnly || metadata || documentKey === "book" || documentKey === "partnery" || documentKey === "blog" || documentKey === "contacts") && (
+        {(seoOnly || metadata || documentKey === "book" || documentKey === "partnery" || documentKey === "blog" ||
+          documentKey === "contacts" || documentKey === extraServicesKey) && (
           <p className="sa-warning">
             Публикуется весь сохранённый черновик документа. Вместе с SEO-настройками на сайт попадут все сохранённые правки текста, фотографий и других карточек этого документа. Проверьте черновик целиком перед публикацией.
           </p>

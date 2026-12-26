@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { CmsError, hasSiteKey, type SiteData, type SiteKey } from "@/server/cms/model";
 import { requireSiteMutation, SiteAccessError } from "@/server/cms/auth";
 import { cmsEnabled } from "@/server/cms/public";
+import { extraServicesKey, extraServicesPath } from "@/content/extra-services";
 import {
   publishDraft,
   readDocument,
@@ -111,6 +112,7 @@ export async function updateSiteContent(
         revalidatePath("/miniapp/blog/[slug]", "page");
       }
       if (key === "partnery") revalidatePath("/miniapp/partnery");
+      if (key === extraServicesKey) revalidatePath(extraServicesPath + "/[category]", "page");
       if (key === "prozhivanie") {
         revalidatePath("/prozhivanie/[id]", "page");
         revalidatePath("/miniapp/prozhivanie");

@@ -4,6 +4,7 @@ import { getSiteUrl, isIndexingEnabled } from "@/server/site-url";
 import { guestRulesHref, hasGuestRules } from "@/content/guest-rules";
 import { indexableBlogNotes } from "@/server/cms/blog";
 import { blogPath } from "@/content/blog";
+import { extraServicesCategoryHref, extraServicesKey, extraServicesPath } from "@/content/extra-services";
 import { cmsEnabled, publicContent } from "@/server/cms/public";
 import { guideObjectHref, isObjectGuideSection, sectionIds } from "@/content/sections";
 import { accommodationHref } from "@/content/stay-request";
@@ -19,16 +20,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   const siteUrl = getSiteUrl();
-  const [events, book, contacts, partners, pages, [blog, notes]] = await Promise.all([
+  const [events, book, contacts, partners, extraServices, pages, [blog, notes]] = await Promise.all([
     eventsSitemapPaths(siteUrl),
     publicContent("book"),
     publicContent("contacts"),
     publicContent("partnery"),
+    publicContent(extraServicesKey),
     Promise.all(sectionIds.map((id) => publicContent(id))),
     cmsEnabled() ? Promise.all([publicContent("blog"), indexableBlogNotes()]) : [null, []] as const,
   ]);
   const href = (path: string) => new URL(path, siteUrl).href;
   const lodging = pages[sectionIds.indexOf("prozhivanie")];
+  const serviceCategories = extraServices.categories.filter(({ visible }) => visible);
   const entries = [
     ...(contacts.mapSeo?.indexable !== false ? [{ url: href("/karta") }] : []),
     ...events.map((path) => ({ url: href(path) })),
@@ -38,6 +41,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ...(lastModified ? { lastModified } : {}),
     })),
     ...((partners.seo?.indexable ?? partners.indexable) ? [{ url: href(partnersPath) }] : []),
+    ...(serviceCategories.length ? [{ url: href(extraServicesPath) }] : []),
+    ...serviceCategories.filter(({ services }) => services.some(({ visible }) => visible))
+      .map(({ id }) => ({ url: href(extraServicesCategoryHref(id)) })),
     ...(contacts.rulesSeo?.indexable !== false && hasGuestRules(contacts.guestInformation) ? [{ url: href(guestRulesHref) }] : []),
     ...((book.seo?.indexable ?? book.indexable)
       ? [

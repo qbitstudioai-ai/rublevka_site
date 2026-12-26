@@ -174,6 +174,34 @@ test("editing and review preserve the public page until an administrator publish
   assert.deepEqual(restored.draft, pending);
 });
 
+test("extra services start with an empty banner and require a price and note before publication", async () => {
+  const key = "dop-uslugi";
+  const initial = await readDocument(key);
+  assert.deepEqual(initial.published, { photo: "", categories: [] });
+  const service = {
+    id: "test-service", name: "Тестовая услуга", description: "Полное описание.",
+    price: "", priceNote: "", gallery: ["woodland-path", "oak-forest"], visible: true,
+  };
+  const document = {
+    photo: "",
+    categories: [{ id: "test-category", name: "Тестовая тематика", photo: "oak-forest", visible: true, services: [service] }],
+  };
+  let saved = await saveDraft(key, document, initial.revision, editor);
+  await assert.rejects(publishDraft(key, saved.revision, admin), /цену и комментарий/u);
+  assert.deepEqual(await readPublished(key), initial.published);
+
+  service.price = "2500,50";
+  saved = await saveDraft(key, document, saved.revision, editor);
+  await assert.rejects(publishDraft(key, saved.revision, admin), /цену и комментарий/u);
+  service.priceNote = "за одного человека";
+  saved = await saveDraft(key, document, saved.revision, editor);
+  const review = await submitDraft(key, saved.revision, editor);
+  const live = await publishDraft(key, review.revision, admin);
+  assert.deepEqual(await readPublished(key), document);
+  await restorePublished(key, live.revision, admin);
+  assert.deepEqual(await readPublished(key), initial.published);
+});
+
 test("the Partners document uses CMS review, publication and restoration in PostgreSQL", async () => {
   const initial = await readDocument("partnery");
   const document = structuredClone(initial.draft);

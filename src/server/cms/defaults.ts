@@ -2,6 +2,7 @@ import { blogDefaults } from "@/content/blog";
 import { guide, reception } from "@/content/guest-guide";
 import { chapters } from "@/content/home";
 import { mediaCatalog } from "@/content/media";
+import { extraServicesKey } from "@/content/extra-services";
 import { sectionIds, type SectionId } from "@/content/sections";
 import { parseSiteData, type CmsGuide, type SiteData } from "./model";
 
@@ -32,6 +33,7 @@ import partnersDefaults from "./partners-defaults.json";
 export const siteDefaults: SiteData = {
   partnery: partnersDefaults,
   blog: blogDefaults,
+  [extraServicesKey]: { photo: "", categories: [] },
   ...guides,
   prozhivanie: parseSiteData("prozhivanie", guides.prozhivanie),
   book: {

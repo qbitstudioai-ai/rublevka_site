@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { guideObjectHref, isObjectGuideSection, sectionIds, sections, type SectionId } from "@/content/sections";
 import { accommodationHref } from "@/content/stay-request";
+import { extraServicesKey, extraServicesTitle } from "@/content/extra-services";
 import { requireSiteUser } from "@/server/cms/auth";
 import { photoReferences, type CmsGuide, type SiteKey } from "@/server/cms/model";
 import { readDocument } from "@/server/cms/store";
@@ -10,6 +11,7 @@ import { ContentEditor } from "./editor";
 import { SiteShell } from "./shell";
 
 function getTitle(key: SiteKey) {
+  if (key === extraServicesKey) return extraServicesTitle;
   if (key === "blog") return "Настройки блога";
   if (key === "partnery") return "Партнёры";
   if (key === "book") return "Главная книга";

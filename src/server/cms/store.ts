@@ -1,4 +1,5 @@
 import { fitsMapSource, mapSizeError, seasonalMediaIds, type SeasonMedia } from "@/content/season-media";
+import { extraServicesKey, extraServicesSearchTitle } from "@/content/extra-services";
 import { eq, sql } from "drizzle-orm";
 import { db } from "../events/db";
 import { cmsSiteStaff } from "./auth-schema";
@@ -40,7 +41,7 @@ function requireDocument(
 }
 
 export async function seedSiteContent() {
-  const records = Object.entries(siteDefaults).map(([key, value]) => {
+  const records = Object.entries(siteDefaults).map<typeof cmsSiteDocuments.$inferInsert>(([key, value]) => {
     if (!hasSiteKey(key)) throw new CmsError("Неизвестный раздел CMS.");
     const content = parseSiteData(key, value);
     return { key, draft: content, published: content };
@@ -216,7 +217,8 @@ async function checkPublication(
       continue;
     const data = published[documentKey];
     if (!data) throw new CmsError("Опубликованный раздел CMS отсутствует.");
-    const title = searchMetadata(data.seo, data).title.toLocaleLowerCase("ru-RU");
+    const title = ("title" in data ? searchMetadata(data.seo, data).title : extraServicesSearchTitle)
+      .toLocaleLowerCase("ru-RU");
     if (titles.has(title))
       throw new CmsError("SEO-заголовок уже используется на другой странице.");
     titles.add(title);
@@ -238,7 +240,7 @@ function assertStableItems(
     assertPartnerDirections(before as SiteData["partnery"], after as SiteData["partnery"]);
     return;
   }
-  if (key === "book" || key === "media" || key === "contacts" || key === "blog") return;
+  if (key === "book" || key === "media" || key === "contacts" || key === "blog" || key === extraServicesKey) return;
   const existing = new Set(
     (before as SiteData[typeof key]).items.map((item) => item.id),
   );

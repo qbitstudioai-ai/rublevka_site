@@ -5,6 +5,7 @@ import { emptyPartnersText, visibleDirections } from "@/server/cms/partners";
 import { Photo } from "./fields";
 import { ManifestoText } from "../book/manifesto-text";
 import { accommodationFacts } from "../guide/accommodation-facts";
+import { extraServicePrice, extraServicesKey, extraServicesTitle } from "@/content/extra-services";
 
 export function ContentPreview({
   document, data, media, seoOnly,
@@ -19,6 +20,27 @@ export function ContentPreview({
     return asset && <Photo asset={asset} small />;
   };
   if (document === "media") return null;
+  if (document === extraServicesKey) {
+    const value = data as SiteData[typeof extraServicesKey];
+    return <section className="sa-panel sa-preview sa-stack">
+      <h2>{extraServicesTitle}</h2>
+      {photo(value.photo)}
+      {value.categories.filter(({ visible }) => visible).map((category) => (
+        <article className="sa-panel sa-stack" key={category.id}>
+          <h3>{category.name || "Новая тематика"}</h3>
+          {photo(category.photo)}
+          {category.services.filter(({ visible }) => visible).map((service) => (
+            <div className="sa-stack" key={service.id}>
+              <h4>{service.name || "Новая услуга"}</h4>
+              {photo(service.gallery[0])}
+              <p>{service.price && extraServicePrice(service.price)} {service.priceNote}</p>
+              <p>{service.description}</p>
+            </div>
+          ))}
+        </article>
+      ))}
+    </section>;
+  }
   if (document === "contacts") {
     const value = data as SiteData["contacts"];
     return (

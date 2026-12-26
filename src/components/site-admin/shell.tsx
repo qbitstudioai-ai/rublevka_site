@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { signOutSite } from "@/app/admin/site/session-actions";
 import { sectionIds, sections } from "@/content/sections";
+import { extraServicesKey, extraServicesTitle } from "@/content/extra-services";
 import { requireBlogUser, requireSiteUser } from "@/server/cms/auth";
 
 export const siteAdminNav = [
@@ -10,6 +11,7 @@ export const siteAdminNav = [
     id, name: sections[id], icon: "·",
   })),
   { id: "partnery", name: "Партнёры", icon: "·" },
+  { id: extraServicesKey, name: extraServicesTitle, icon: "·" },
   { id: "media", name: "Медиатека", icon: "▧" },
   { id: "book", name: "Главная книга", icon: "◫" },
   { id: "contacts", name: "Контакты", icon: "◎" },
