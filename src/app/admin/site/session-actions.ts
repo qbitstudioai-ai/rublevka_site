@@ -1,7 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { sameOrigin } from "@/server/admin/session";
+import { sameOrigin } from "@/server/request-origin";
 import {
   siteAuthConfigured,
   siteSessionCookie,

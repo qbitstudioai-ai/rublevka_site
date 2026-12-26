@@ -43,7 +43,11 @@
   },
   "overrides": {
     "exceljs": {
-      "uuid": "^11.1.1"
+      "uuid": "^11.1.1",
+      "unzipper": "0.12.5"
+    },
+    "sharp": {
+      "semver": "^7.8.6"
     }
   }
 }

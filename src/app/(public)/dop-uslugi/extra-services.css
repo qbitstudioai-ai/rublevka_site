@@ -1,8 +1,8 @@
-.guide-extra-services .guide-plate[aria-hidden="true"] {
-  background: var(--grove-ground);
+.guide-extra-services .guide-hero:has(> .guide-plate[aria-hidden="true"]) {
+  grid-template-rows: auto;
 }
-.guide-extra-services .guide-plate[aria-hidden="true"]::after {
-  box-shadow: none;
+.guide-extra-services .guide-plate[aria-hidden="true"] {
+  display: none;
 }
 .extra-services-category-heading {
   display: grid;

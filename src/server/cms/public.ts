@@ -1,3 +1,4 @@
+import { cache } from "react";
 import type { MediaAsset } from "@/content/media";
 import { siteDefaults } from "./defaults";
 import type { SiteData, SiteKey } from "./model";
@@ -36,4 +37,3 @@ export function contactLinks(contact: SiteData["contacts"]) {
     mapHref: `https://yandex.ru/maps/?pt=${contact.longitude},${contact.latitude}&z=16&l=map`,
   };
 }
-import { cache } from "react";

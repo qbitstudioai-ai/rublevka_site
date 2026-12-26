@@ -28,3 +28,7 @@ export const extraServicesSchema = z.strictObject({
 export type ExtraServicesDocument = z.infer<typeof extraServicesSchema>;
 export type ExtraServicesCategory = z.infer<typeof category>;
 export type ExtraService = z.infer<typeof service>;
+
+export function isPublishedExtraServicesCategory(category: ExtraServicesCategory) {
+  return category.visible && category.services.some(({ visible }) => visible);
+}

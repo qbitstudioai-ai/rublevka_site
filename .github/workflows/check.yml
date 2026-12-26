@@ -20,12 +20,10 @@ jobs:
             package-lock.json
             events-original/package-lock.json
       - run: npm ci
-      - run: npm run check
       - name: Install original app dependencies
         working-directory: events-original
-        run: |
-          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-          npm ci --ignore-scripts --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
+      - run: npm run check
       - name: Build original events application
         shell: bash
         run: |
@@ -37,3 +35,12 @@ jobs:
           export ADMIN_SESSION_SECRET="$(openssl rand -hex 32)"
           npm --prefix events-original run db:migrate
           npm --prefix events-original run build
+      - name: Check events integration
+        working-directory: events-original
+        run: npx --no-install playwright test --project=integration
+      - name: Install Chromium for events browser checks
+        working-directory: events-original
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Check events admin
+        working-directory: events-original
+        run: npx --no-install playwright test --project=desktop --project=mobile admin.spec.ts

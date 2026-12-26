@@ -5,14 +5,16 @@ import Image from "next/image";
 import styles from "./GuestAssistant.module.css";
 import { useAssistantChat } from "./useAssistantChat";
 
-type Conversation = { open?: boolean; size: number; draft: string };
+type Conversation = { open?: boolean; started?: boolean; size: number; draft: string };
 const initial: Conversation = { size: 1, draft: "" };
 const storageKey = "rublevka.guest-assistant.v2";
 
 function restore(): Conversation {
   try {
     const value = JSON.parse(sessionStorage.getItem(storageKey) ?? "null");
-    if (value && typeof value.open === "boolean" && [0, 1, 2].includes(value.size)) return { ...initial, open: value.open, size: value.size };
+    if (value && typeof value.open === "boolean" && [0, 1, 2].includes(value.size)) {
+      return { ...initial, open: value.open, started: value.started === true, size: value.size };
+    }
   } catch { /* Storage can be unavailable in private browsing. */ }
   return initial;
 }
@@ -21,7 +23,7 @@ export function GuestAssistant({ connected = true, defaultOpen = true }: { conne
   const [chat, setChat] = useState<Conversation | null>(null);
   const view = chat ?? initial;
   const open = chat !== null && (view.open ?? defaultOpen);
-  const transport = useAssistantChat(connected && open);
+  const transport = useAssistantChat(connected && open && view.started === true);
   const messages = transport.dialog?.messages;
   const lastMessageId = messages?.at(-1)?.id;
   const history = useRef<HTMLDivElement>(null);
@@ -90,7 +92,7 @@ export function GuestAssistant({ connected = true, defaultOpen = true }: { conne
     const next = { ...current.current, open: current.current.open ?? defaultOpen, ...patch };
     current.current = next;
     setChat(next);
-    try { sessionStorage.setItem(storageKey, JSON.stringify({ open: next.open, size: next.size })); }
+    try { sessionStorage.setItem(storageKey, JSON.stringify({ open: next.open, started: next.started, size: next.size })); }
     catch { /* Keep the active conversation usable in memory. */ }
   }
   async function submit(event: FormEvent) {
@@ -132,7 +134,11 @@ export function GuestAssistant({ connected = true, defaultOpen = true }: { conne
               </div>
             ))}
           </div>
-          <form onSubmit={submit} className={styles.form}>
+          {connected && !view.started ? (
+            <div className={styles.form}>
+              <button type="button" className={styles.reset} onClick={() => update({ started: true })}>Начать диалог</button>
+            </div>
+          ) : <form onSubmit={submit} className={styles.form}>
             <small role="status">
               {transport.error || (transport.session?.available
                 ? transport.dialog?.closed ? "Диалог завершён."
@@ -145,17 +151,17 @@ export function GuestAssistant({ connected = true, defaultOpen = true }: { conne
             <button type="submit" aria-label="Отправить сообщение" disabled={!view.draft.trim() || transport.dialog?.closed || transport.pending || transport.busy || !transport.session?.available}>↑</button>
             {transport.session?.available && <button type="button" className={styles.reset} disabled={transport.busy}
               onClick={() => { void transport.reset().then((reset) => { if (reset) update({ draft: "" }); }); }}>Новый диалог</button>}
-          </form>
+          </form>}
         </section>
       ) : (
         <div className={styles.collapsed}>
           {portraitButton}
-          <button type="button" className={styles.chatButton} aria-label="Открыть диалог с ассистентом" disabled={!chat} onClick={() => update({ open: true })}>Чат</button>
+          <button type="button" className={styles.chatButton} aria-label="Открыть диалог с ассистентом" disabled={!chat} onClick={() => update({ open: true, started: true })}>Чат</button>
         </div>
       )}
       <dialog ref={photo} className={styles.photoDialog} aria-label="Фотография ассистента">
         <button type="button" className={styles.closePhoto} aria-label="Закрыть фотографию" onClick={() => photo.current?.close()}>×</button>
-        {photoLoaded && <Image unoptimized src="/meropriyatiya/art/assistant-original.png" width={1254} height={1254} alt="Портрет ассистента «Рублевки»" />}
+        {photoLoaded && <Image unoptimized src="/meropriyatiya/art/assistant-portrait.webp" width={1254} height={1254} alt="Портрет ассистента «Рублевки»" />}
       </dialog>
     </aside>
   );

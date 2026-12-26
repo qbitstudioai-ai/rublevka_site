@@ -29,6 +29,7 @@ pnpm-debug.log*
 Thumbs.db
 
 # Temporary files
+/.superpowers/
 *.tmp
 *.temp
 ~*

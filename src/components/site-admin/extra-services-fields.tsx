@@ -58,6 +58,7 @@ export function ExtraServicesFields({
       </section>
       <section className="sa-panel sa-stack">
         <h2>Тематики услуг</h2>
+        <p className="sa-hint">Тематика появится на сайте, когда в ней будет хотя бы одна видимая услуга.</p>
         <div><button className="sa-button" type="button" onClick={() => {
           const id = crypto.randomUUID();
           editCategories((categories) => [...categories, { id, name: "", photo: "", visible: true, services: [] }]);

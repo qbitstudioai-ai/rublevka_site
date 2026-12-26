@@ -21,7 +21,7 @@ const nextConfig: NextConfig = {
     maximumDiskCacheSize: 64 * 1024 * 1024,
     minimumCacheTTL: 300,
   },
-  serverExternalPackages: ["pdfkit"],
+  serverExternalPackages: ["exceljs", "pdfkit"],
   async headers() {
     const headers = Object.entries(ticketPrivateHeaders).map(([key, value]) => ({ key, value }));
     return [

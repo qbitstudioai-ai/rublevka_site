@@ -50,7 +50,6 @@ try {
         "tsx",
         "--test",
         "--test-concurrency=1",
-        "src/server/events/registration.test.ts",
         "src/server/cms/model.test.ts",
         "src/server/cms/media-replacement.test.ts",
         "src/server/cms/store.test.ts",

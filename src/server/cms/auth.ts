@@ -2,7 +2,7 @@ import { cookies } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { getIronSession } from "iron-session";
 import { blogLoginPath } from "@/content/blog";
-import { sameOrigin } from "../admin/session";
+import { sameOrigin } from "../request-origin";
 import { siteRoleAllows, siteRoleAllowsBlog } from "./access";
 import { findSiteUser, siteSessionTTL, SiteAccessError } from "./staff";
 

@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import {
   extraServicePrice, extraServicesCategoryHref, extraServicesDescription, extraServicesPath, extraServicesTitle,
 } from "@/content/extra-services";
-import type { ExtraService, ExtraServicesCategory, ExtraServicesDocument } from "@/server/cms/extra-services";
+import { isPublishedExtraServicesCategory, type ExtraService, type ExtraServicesCategory, type ExtraServicesDocument } from "@/server/cms/extra-services";
 import { catalogAsset, contactLinks, type MediaCatalog } from "@/server/cms/public";
 import { MediaFrame } from "../ui/media-frame";
 import { PhotoGallery } from "./gallery";
@@ -27,7 +27,7 @@ export function ExtraServicesIndex({ page, catalog, contact }: {
   catalog: MediaCatalog;
   contact: Contact;
 }) {
-  const categories = page.categories.filter(({ visible }) => visible);
+  const categories = page.categories.filter(isPublishedExtraServicesCategory);
   return (
     <ExtraServicesShell contact={contact}>
       <GuidePageHeading page={{ heading: extraServicesTitle, caption: "" }} lodging banner={undefined}
@@ -92,11 +92,9 @@ export function ExtraServicesCategoryPage({ category, catalog, contact }: {
       <div className="guide-divider" aria-hidden="true" />
       <section className="guide-details guide-details--after-divider" aria-labelledby="detail-title">
         <h2 className="visually-hidden" id="detail-title">Услуги тематики</h2>
-        {services.length === 0 ? <p className="guide-editorial extra-services-empty">В этой тематике пока нет опубликованных услуг.</p> : (
-          <div className="guide-objects extra-service-grid">
-            {services.map((service) => <ExtraServiceCard key={service.id} service={service} catalog={catalog} />)}
-          </div>
-        )}
+        <div className="guide-objects extra-service-grid">
+          {services.map((service) => <ExtraServiceCard key={service.id} service={service} catalog={catalog} />)}
+        </div>
       </section>
     </ExtraServicesShell>
   );

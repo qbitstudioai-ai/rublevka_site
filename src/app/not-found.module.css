@@ -1,0 +1,27 @@
+.page {
+  display: grid;
+  min-block-size: 100svh;
+  place-items: center;
+  padding: var(--reading-pad);
+}
+
+.card {
+  width: min(100%, 36rem);
+  padding: calc(var(--reading-pad) * 2);
+  background: var(--paper);
+  box-shadow: var(--cast);
+}
+
+.card h1 {
+  margin: 0;
+  color: var(--wine);
+  font: normal clamp(2.2rem, 6vw, 4rem)/1 var(--title);
+}
+
+.card a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--tap);
+  color: var(--wine);
+  font-weight: bold;
+}

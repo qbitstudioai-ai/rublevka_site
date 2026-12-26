@@ -1,5 +1,5 @@
 {$STAGING_DOMAIN} {
-	header X-Robots-Tag "noindex, nofollow, noarchive"
+	header >X-Robots-Tag "noindex, nofollow, noarchive"
 	encode zstd gzip
 	request_body {
 		max_size 32MB

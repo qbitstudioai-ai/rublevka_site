@@ -5,7 +5,7 @@ import { cookies } from "next/headers";
 import { z } from "zod";
 import { blogPath } from "@/content/blog";
 import { miniAppHref } from "@/content/miniapp";
-import { sameOrigin } from "@/server/admin/session";
+import { sameOrigin } from "@/server/request-origin";
 import { recordBlogRead } from "@/server/cms/blog";
 import { cmsEnabled } from "@/server/cms/public";
 import { privacyPreferenceCookie } from "@/server/privacy-preference";
