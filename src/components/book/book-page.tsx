@@ -82,24 +82,26 @@ export function BookPage({
           </>
         )}
         <nav className="folio-nav" aria-label="Страницы книги">
-          {index > 0 && (
-            <button onClick={() => select(index - 1)}>
-              Назад
-            </button>
-          )}
-          <span aria-label={`Глава ${index + 1} из ${count}`}>
-            {roman(index + 1)} / {roman(count)}
-          </span>
-          {index + 1 < count && (
-            <button onClick={() => select(index + 1)}>
-              Вперед
-            </button>
-          )}
-          {manifesto && (
-            <button className="manifesto-return" onClick={() => select(0)}>
-              К началу <span aria-hidden="true">↶</span>
-            </button>
-          )}
+          <div className="folio-controls">
+            {index > 0 && (
+              <button onClick={() => select(index - 1)}>
+                Назад
+              </button>
+            )}
+            <span aria-label={`Глава ${index + 1} из ${count}`}>
+              {roman(index + 1)} / {roman(count)}
+            </span>
+            {index + 1 < count && (
+              <button onClick={() => select(index + 1)}>
+                Вперед
+              </button>
+            )}
+            {manifesto && (
+              <button className="manifesto-return" onClick={() => select(0)}>
+                К началу <span aria-hidden="true">↶</span>
+              </button>
+            )}
+          </div>
         </nav>
       </div>
       <div className="leaf recto-photo">
