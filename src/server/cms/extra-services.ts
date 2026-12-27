@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { assistantKnowledge } from "./assistant-knowledge";
 
 const id = z.string().regex(/^[a-z0-9][a-z0-9-]{0,79}$/u);
 const optionalPhoto = z.union([id, z.literal("")]);
@@ -7,6 +8,7 @@ const service = z.strictObject({
   id,
   name: z.string().trim().max(120),
   description: z.string().trim().max(8000),
+  assistantKnowledge,
   price,
   priceNote: z.string().trim().max(160),
   gallery: z.array(id).max(24).refine((photos) => new Set(photos).size === photos.length),
@@ -22,6 +24,7 @@ const category = z.strictObject({
 
 export const extraServicesSchema = z.strictObject({
   photo: optionalPhoto,
+  assistantKnowledge,
   categories: z.array(category).max(50),
 });
 

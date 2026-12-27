@@ -19,10 +19,7 @@ import {
 import { mediaCatalog, type MediaAsset } from "@/content/media";
 import { sections, type SectionId } from "@/content/sections";
 import { roomIds, roomLabels } from "@/content/stay-request";
-import { ASSISTANT_KNOWLEDGE_LIMIT, normalizeAssistantKnowledge } from "../../../events-original/lib/shared/assistant-knowledge";
-
-const assistantKnowledge = z.string().transform(normalizeAssistantKnowledge)
-  .pipe(z.string().max(ASSISTANT_KNOWLEDGE_LIMIT)).transform((value) => value.trim()).optional();
+import { assistantKnowledge } from "./assistant-knowledge";
 
 const lodgingFieldLabels = {
   capacity: "Вместимость",

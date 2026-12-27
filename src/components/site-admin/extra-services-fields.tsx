@@ -1,6 +1,6 @@
 import { useState, type ComponentProps } from "react";
 import type { ExtraService, ExtraServicesCategory, ExtraServicesDocument } from "@/server/cms/extra-services";
-import { GalleryFields } from "./content-fields";
+import { AssistantKnowledgeField, GalleryFields } from "./content-fields";
 import { Field, MoveButtons, moveAt } from "./fields";
 import { PhotosField } from "./photo-field";
 
@@ -20,6 +20,8 @@ function ServiceFields({
       <Field label="Название услуги" value={service.name} maxLength={120} onChange={(name) => set({ name })} />
       <Field label="Полное описание" value={service.description} maxLength={8000} multiline
         onChange={(description) => set({ description })} />
+      <AssistantKnowledgeField value={service.assistantKnowledge}
+        onChange={(assistantKnowledge) => set({ assistantKnowledge })} />
       <Field label="Стоимость, ₽" value={service.price} maxLength={12}
         hint="Например, 2500 или 2500,50. Поле обязательно для публикации."
         onChange={(price) => set({ price })} />
@@ -55,6 +57,8 @@ export function ExtraServicesFields({
         <h2>Баннер страницы</h2>
         <PhotosField label="Фотография баннера" value={value.photo} {...media} optional onUpload={uploadPhoto}
           onChange={(photo) => change((current) => ({ ...current, photo }))} />
+        <AssistantKnowledgeField value={value.assistantKnowledge}
+          onChange={(assistantKnowledge) => change((current) => ({ ...current, assistantKnowledge }))} />
       </section>
       <section className="sa-panel sa-stack">
         <h2>Тематики услуг</h2>

@@ -3,6 +3,8 @@ import { objectId, validMapObject } from "./booking";
 import { accommodations, events, serviceId, serviceSections, services, siteLink } from "./knowledge";
 import { publishedSite } from "../cms/public";
 import { sectionIds } from "@/content/sections";
+import { extraServicesCategoryHref, extraServicesKey, extraServicesPath } from "@/content/extra-services";
+import { isPublishedExtraServicesCategory } from "../cms/extra-services";
 import { ApiError } from "./security";
 import { localDay } from "@/content/stay-request";
 import { publicSettings } from "./settings";
@@ -83,6 +85,13 @@ export async function pageContext(input: z.infer<typeof guestMessage>["context"]
     if (input.mapObjectId && validMapObject(input.mapObjectId)) id = input.mapObjectId;
   }
   else if (route === "/meropriyatiya") type = "events";
+  else if (route === extraServicesPath || route.startsWith(extraServicesPath + "/")) {
+    if (route === extraServicesPath || (await publishedSite())[extraServicesKey].categories.some((category) =>
+      extraServicesCategoryHref(category.id) === route && isPublishedExtraServicesCategory(category))) {
+      type = "service";
+      id = extraServicesKey;
+    }
+  }
   else if (route.startsWith("/meropriyatiya/event/")) {
     try {
       const event = await events(route.split("/")[3]);

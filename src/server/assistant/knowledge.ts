@@ -1,15 +1,19 @@
+import { createHash } from "node:crypto";
 import { z } from "zod";
 import { accommodationHref } from "@/content/stay-request";
+import { extraServicePrice, extraServicesCategoryHref, extraServicesDescription, extraServicesKey, extraServicesPath, extraServicesTitle } from "@/content/extra-services";
 import { getSiteUrl } from "../site-url";
 import { cmsEnabled, publishedSite, contactLinks } from "../cms/public";
 import { isPublishedAccommodation, type SiteData } from "../cms/model";
+import { isPublishedExtraServicesCategory } from "../cms/extra-services";
 import { siteDefaults } from "../cms/defaults";
 import { readPublishedSite } from "../cms/store";
 import { ApiError } from "./security";
 import { objectId } from "./booking";
 
 export const serviceId = z.string().regex(/^[a-z0-9][a-z0-9-]{0,99}$/);
-export const serviceSections = ["banya", "besedki", "banketnye-zaly", "uslugi"] as const;
+const guideServiceSections = ["banya", "besedki", "banketnye-zaly", "uslugi"] as const;
+export const serviceSections = [...guideServiceSections, extraServicesKey] as const;
 
 export function siteLink(path: string) { return new URL(path, getSiteUrl()).href; }
 function picture(site: SiteData, id?: string) {
@@ -38,7 +42,7 @@ export function accommodations(site: SiteData) {
   });
 }
 export function services(site: SiteData) {
-  const catalog = serviceSections.flatMap((section) => {
+  const catalog = guideServiceSections.flatMap((section) => {
     const page = site[section];
     const url = siteLink("/" + section);
     const items = page.items.filter((item) => item.visible).map((item) => ({
@@ -53,7 +57,26 @@ export function services(site: SiteData) {
     id: "restaurant", section: "uslugi", title: "Ресторан", description: restaurant,
     details: null, photo: null, url: siteLink("/uslugi"),
   });
-  return catalog;
+  const extra = site[extraServicesKey];
+  return [
+    ...catalog,
+    {
+      id: extraServicesKey, section: extraServicesKey as typeof extraServicesKey, title: extraServicesTitle,
+      description: extraServicesDescription, details: null, photo: picture(site, extra.photo),
+      url: siteLink(extraServicesPath), assistantKnowledge: extra.assistantKnowledge || null,
+    },
+    ...extra.categories.filter(isPublishedExtraServicesCategory).flatMap((category) =>
+      category.services.filter((service) => service.visible).map((service) => ({
+        // Service IDs are unique within each category. Hash the pair to fit the existing API ID format.
+        id: extraServicesKey + "-" + createHash("sha256").update(category.id + "/" + service.id).digest("hex"),
+        section: extraServicesKey as typeof extraServicesKey, title: service.name, description: service.description,
+        details: `${extraServicePrice(service.price)} · ${service.priceNote}`, photo: picture(site, service.gallery[0] || category.photo),
+        url: siteLink(extraServicesCategoryHref(category.id)), categoryTitle: category.name,
+        priceRub: Number(service.price.replace(",", ".")), priceNote: service.priceNote,
+        assistantKnowledge: service.assistantKnowledge || null,
+      })),
+    ),
+  ];
 }
 
 export const pageQuery = {
@@ -132,6 +155,7 @@ export async function knowledge(resource: string, id: string | undefined, query:
     const item = items.find((item) => item.id === (resource === "services" ? serviceId : objectId).parse(id));
     if (!item) throw new ApiError(404, "not_found");
     if ("section" in item) {
+      if (item.section === extraServicesKey) return envelope(source, item);
       const guide = site[item.section];
       const note = item.id === "restaurant" ? info?.restaurantAssistantKnowledge
         : item.id === item.section ? guide.assistantKnowledge
@@ -148,8 +172,10 @@ export async function knowledge(resource: string, id: string | undefined, query:
       bedrooms: z.coerce.number().int().min(1).max(100).optional(),
     } : { section: z.enum(serviceSections).optional() }),
   }).parse(Object.fromEntries(query));
+  const search = filters.q?.toLocaleLowerCase("ru");
   const filtered = items.filter((item) =>
-    (!filters.q || item.title.toLocaleLowerCase("ru").includes(filters.q.toLocaleLowerCase("ru"))) &&
+    (!search || item.title.toLocaleLowerCase("ru").includes(search) ||
+      ("categoryTitle" in item && item.categoryTitle?.toLocaleLowerCase("ru").includes(search))) &&
     (!("category" in filters) || !filters.category || ("category" in item && item.category === filters.category)) &&
     (!("capacity" in filters) || !filters.capacity ||
       ("maximumCapacity" in item && (item.maximumCapacity ?? item.standardCapacity ?? 0) >= filters.capacity)) &&

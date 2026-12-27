@@ -64,7 +64,7 @@ function LodgingFields({ value, change }: { value?: Lodging; change: (value: Lod
   );
 }
 
-function AssistantKnowledgeField({ value, onChange }: { value?: string; onChange: (value: string) => void }) {
+export function AssistantKnowledgeField({ value, onChange }: { value?: string; onChange: (value: string) => void }) {
   return <Field label={ASSISTANT_KNOWLEDGE_LABEL} hint={ASSISTANT_KNOWLEDGE_HINT}
     multiline maxLength={ASSISTANT_KNOWLEDGE_LIMIT} value={value} onChange={onChange} />;
 }

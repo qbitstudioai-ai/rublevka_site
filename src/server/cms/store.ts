@@ -59,6 +59,14 @@ const publicDocument = sql<unknown>`
   CASE
     WHEN ${cmsSiteDocuments.key} = 'contacts' THEN
       ${cmsSiteDocuments.published} #- '{guestInformation,assistantKnowledge}' #- '{guestInformation,restaurantAssistantKnowledge}'
+    WHEN ${cmsSiteDocuments.key} = ${extraServicesKey} THEN
+      jsonb_set(${cmsSiteDocuments.published} - 'assistantKnowledge', '{categories}', COALESCE((
+        SELECT jsonb_agg(jsonb_set(category, '{services}', COALESCE((
+          SELECT jsonb_agg(service - 'assistantKnowledge' ORDER BY service_position)
+          FROM jsonb_array_elements(category->'services') WITH ORDINALITY AS services(service, service_position)
+        ), '[]'::jsonb)) ORDER BY category_position)
+        FROM jsonb_array_elements(${cmsSiteDocuments.published}->'categories') WITH ORDINALITY AS categories(category, category_position)
+      ), '[]'::jsonb))
     WHEN ${cmsSiteDocuments.key} <> 'media' AND jsonb_typeof(${cmsSiteDocuments.published}->'items') = 'array' THEN
       jsonb_set(${cmsSiteDocuments.published} - 'assistantKnowledge', '{items}',
         COALESCE((SELECT jsonb_agg(item - 'assistantKnowledge' ORDER BY position)

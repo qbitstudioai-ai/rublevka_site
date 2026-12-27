@@ -211,6 +211,89 @@ test("extra services start with an empty banner and require a price and note bef
   assert.deepEqual(await readPublished(key), initial.published);
 });
 
+test("the assistant reads only published extra-service notes through the existing catalog", async () => {
+  const { assistantRequest } = await import("../assistant/http");
+  const { pageContext } = await import("../assistant/chat-contract");
+  const { publicContent, publishedSite } = await import("./public");
+  const original = { CMS_ENABLED: process.env.CMS_ENABLED, ASSISTANT_KNOWLEDGE_KEY: process.env.ASSISTANT_KNOWLEDGE_KEY };
+  const key = "dop-uslugi";
+  const token = "local-extra-services-knowledge";
+  process.env.CMS_ENABLED = "true";
+  process.env.ASSISTANT_KNOWLEDGE_KEY = token;
+  const initial = await readDocument(key);
+  const sectionNote = "Справка по разделу.";
+  const itemNote = "Справка по услуге.\n\nВторой абзац.";
+  const service = {
+    id: "shared-id", name: "Прокат", description: "Опубликованное описание.",
+    price: "2500,50", priceNote: "за сутки", gallery: ["woodland-path"], visible: true,
+    assistantKnowledge: itemNote,
+  };
+  const category = { id: "active", name: "Проверочная тематика", photo: "", visible: true, services: [
+    service,
+    { ...service, id: "hidden-service", name: "Скрытая услуга", visible: false },
+  ] };
+  const document = { photo: "", assistantKnowledge: sectionNote, categories: [
+    category,
+    { ...category, id: "second", name: "Другая тематика", services: [{ ...service, assistantKnowledge: "" }] },
+    { ...category, id: "hidden-category", name: "Скрытая тематика", visible: false },
+  ] };
+  async function get(path: string, search = "", status = 200, authorization = token) {
+    const response = await assistantRequest(new Request("http://localhost/api/assistant/v1/" + path + search, {
+      headers: authorization ? { Authorization: "Bearer " + authorization } : {},
+    }), path.split("/"));
+    assert.equal(response.status, status);
+    return (await response.json()).data;
+  }
+  try {
+    await assert.rejects(saveDraft(key, { ...document, assistantKnowledge: "я".repeat(20001) }, initial.revision, editor), CmsError);
+    const draft = await saveDraft(key, document, initial.revision, editor);
+    assert.equal((await get("services/dop-uslugi")).assistantKnowledge, null);
+    const review = await submitDraft(key, draft.revision, editor);
+    assert.equal((await get("services", "?section=dop-uslugi")).total, 1);
+    const live = await publishDraft(key, review.revision, admin);
+    assert.equal((await get("services/dop-uslugi")).assistantKnowledge, sectionNote);
+    const catalog = await get("services", "?section=dop-uslugi");
+    assert.deepEqual(catalog.items.map((item: { title: string }) => item.title), ["Доп. услуги", "Прокат", "Прокат"]);
+    assert.doesNotMatch(JSON.stringify(catalog), /assistantKnowledge|Справка/u);
+    const [, first, second] = catalog.items;
+    assert.notEqual(first.id, second.id);
+    assert.match(first.id, /^[a-z0-9][a-z0-9-]{0,99}$/);
+    assert.deepEqual((await get("services", "?q=" + encodeURIComponent("Проверочная"))).items, [first]);
+    const detailRoute = "services/" + first.id;
+    const detail = await get(detailRoute);
+    assert.equal(detail.assistantKnowledge, itemNote);
+    assert.equal(detail.priceRub, 2500.50);
+    assert.equal(detail.priceNote, "за сутки");
+    assert.match(detail.details, /за сутки/u);
+    assert.match(detail.url, /\/dop-uslugi\/active$/u);
+    assert.equal((await get("services/" + second.id)).assistantKnowledge, null);
+    await get(detailRoute, "", 401, "");
+    await get(detailRoute, "", 401, "wrong-key");
+    assert.deepEqual(await pageContext({ path: "/dop-uslugi/active" }), {
+      route: "/dop-uslugi/active", type: "service", id: key, stay: null,
+    });
+    assert.equal((await pageContext({ path: "/dop-uslugi/hidden-category" })).type, "other");
+    assert.doesNotMatch(JSON.stringify(await publicContent(key)), /assistantKnowledge|Справка/u);
+    assert.doesNotMatch(JSON.stringify((await publishedSite())[key]), /assistantKnowledge|Справка/u);
+    const cleared = await saveDraft(key, { ...document, categories: [{ ...category, services: [
+      { ...service, assistantKnowledge: "" },
+    ] }] }, live.revision, editor);
+    assert.equal((await get(detailRoute)).assistantKnowledge, itemNote);
+    const updated = await publishDraft(key, cleared.revision, admin);
+    assert.equal((await get(detailRoute)).assistantKnowledge, null);
+    await restorePublished(key, updated.revision, admin);
+    assert.equal((await get(detailRoute)).assistantKnowledge, itemNote);
+  } finally {
+    const current = await readDocument(key);
+    const clean = await saveDraft(key, initial.published, current.revision, admin);
+    await publishDraft(key, clean.revision, admin);
+    for (const [name, value] of Object.entries(original)) {
+      if (value === undefined) delete process.env[name];
+      else process.env[name] = value;
+    }
+  }
+});
+
 test("the Partners document uses CMS review, publication and restoration in PostgreSQL", async () => {
   const initial = await readDocument("partnery");
   const document = structuredClone(initial.draft);

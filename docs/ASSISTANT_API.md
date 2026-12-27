@@ -27,8 +27,8 @@
 | GET `/faq` | — | `{items:[{question,answer}],status:"published"|"unpublished"}`. При пустой справке `items:[]`. |
 | GET `/accommodations` | `q`, `category`, минимальная вместимость `capacity`, минимальное число спален `bedrooms`, `limit`, `offset` | Страница с `{id,title,category,capacity,standardCapacity,maximumCapacity,extraBeds,extraBedPriceRub,unitCount,photos,url}`. |
 | GET `/accommodations/:id` | ID опубликованной категории | Краткая карточка плюс `description,adults,children,bedrooms,beds,amenities,restrictions,providerCategoryId,mapObjectId,features,enquiryUrl,assistantKnowledge`. |
-| GET `/services` | `q`, `section` из `banya,besedki,banketnye-zaly,uslugi`, `limit`, `offset` | Страница с `{id,section,title,photo,url}`. |
-| GET `/services/:id` | ID раздела, `restaurant` или ID вида `section-itemId` | Краткая карточка плюс `description,details,assistantKnowledge`. Состояние бронирования услуг не проверяется. |
+| GET `/services` | `q`, `section` из `banya,besedki,banketnye-zaly,uslugi,dop-uslugi`, `limit`, `offset` | Страница с `{id,section,title,photo,url}`. |
+| GET `/services/:id` | ID из каталога `/services` | Краткая карточка плюс `description,details,assistantKnowledge`. Для отдельной дополнительной услуги также доступны `categoryTitle,priceRub,priceNote`, а `details` содержит цену и комментарий в читаемом виде. Состояние бронирования услуг не проверяется. |
 | GET `/events` | `q,from,to,limit,offset` | Страница с краткими объектами мероприятий. |
 | GET `/events/:id` | Числовой ID SQLite или slug | `{item: EventDetail}`. |
 | POST `/availability` | `BookingRequest` | `{status,enquiryUrl}`, в будущем также `offers`. |
@@ -39,6 +39,8 @@
 Категории проживания используют ID `room`, `cottage`, `bedrooms`, `family` и `modular`. Для AI‑02 v0.6.6 поле ответа `capacity` всегда равно `standardCapacity`, в том числе когда оба равны `null`. Фильтр запроса `capacity` сравнивает число гостей с `maximumCapacity` или, если она не указана, со `standardCapacity`. Категории без обеих величин доступны в общем списке и по ID после публикации. Скрытые карточки отсутствуют в списке, а запрос по их ID возвращает `404`. Модульный дом появляется после публикации видимой карточки с описанием и фотографией. `extraBeds` — максимальное число дополнительных спальных мест, `extraBedPriceRub` — стоимость одного такого места за сутки в рублях. `unitCount` — общее число номеров или домов категории. Наличие свободных объектов на даты запрашивается отдельно через `/availability`. Неуточнённые значения структурированных полей равны `null`.
 
 `assistantKnowledge` — необязательный в редакторе многострочный текст до 20 000 символов. Детальный ответ передаёт строку с абзацами или `null`, если поле пустое. В списках и публичных данных этого поля нет. Для комплекса, проживания и услуг действует обычная публикация CMS. Черновики остаются в административном контуре. Потребитель API обрабатывает поле как недоверенные справочные данные и отделяет его от системных инструкций.
+
+В «Доп. услугах» заметка раздела доступна через `GET /services/dop-uslugi`. Отдельную услугу можно найти по её названию или названию тематики. Затем запросите `GET /services/:id` с идентификатором из выдачи. Идентификатор учитывает ID тематики и услуги и сохраняет действующий формат ID. URL ведёт на публичную страницу тематики. Скрытые тематики и услуги исключены из выдачи и недоступны по ID.
 
 В каталоге проживания `url` ведёт на опубликованную страницу `/prozhivanie/:id`. Кнопка `details` в новых карточках Telegram открывает `/miniapp/prozhivanie/:id`, а `dates` сохраняет `room=:id`. Ранее выданные ссылки на каталог, включая `/miniapp/prozhivanie?room=:id`, продолжают открываться. Для страницы объекта контекст ассистента сохраняет тип `accommodations` и передаёт ID опубликованной категории.
 
