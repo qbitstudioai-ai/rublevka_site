@@ -5,9 +5,11 @@ import { join } from "node:path";
 import { after, before, test } from "node:test";
 import { and, eq } from "drizzle-orm";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
+import { Children, isValidElement } from "react";
 import sharp from "sharp";
 import { getSeasonSelection } from "../../../events-original/lib/shared/season";
 import { emptyBlogContent } from "@/content/blog";
+import ExtraServicesPage from "@/app/(public)/dop-uslugi/page";
 import { blogIndexMetadata, blogNoteMetadata, liveNote } from "./blog-public";
 import { changeBlogNote, registerBlogImage } from "./blog";
 import { schemaImages } from "./published-schema";
@@ -974,7 +976,18 @@ test("seasonal references use published assets, preserve other media drafts and 
   });
   const season = await readDocument("season");
   const manual = await saveDraft("season", { mode: "manual", season: "summer" }, season.revision, admin);
-  await publishDraft("season", manual.revision, admin);
+  const summer = await publishDraft("season", manual.revision, admin);
+
+  const extraServices = await readDocument("dop-uslugi");
+  const extraDraft = await saveDraft("dop-uslugi", { ...extraServices.published, photo: "woodland-path" }, extraServices.revision, admin);
+  const extraPublished = await publishDraft("dop-uslugi", extraDraft.revision, admin);
+  t.after(() => restorePublished("dop-uslugi", extraPublished.revision, admin));
+
+  async function extraBannerId() {
+    const [index] = Children.toArray((await ExtraServicesPage()).props.children);
+    assert.ok(isValidElement<{ bannerPhoto?: { id: string } }>(index));
+    return index.props.bannerPhoto?.id;
+  }
 
   const initial = await readDocument("season-media");
   assert.deepEqual(initial.published, {});
@@ -988,7 +1001,11 @@ test("seasonal references use published assets, preserve other media drafts and 
   const upload = await prepareCmsImage(await sharp("public/art/territory/grove-1254.avif").png().toBuffer());
   await storeCmsImage(upload.filename, upload.bytes);
   const asset = { ...upload.asset, name: "Подложка", alt: "Дубовая роща", description: "Подложка комплекса" };
-  const draft = { besedki: { summer: "house-oaks", spring: "gazebo-oaks" }, map: { summer: asset.id } };
+  const draft = {
+    besedki: { summer: "house-oaks", spring: "gazebo-oaks" },
+    "dop-uslugi": { summer: "house-oaks", winter: "oak-forest" },
+    map: { summer: asset.id },
+  };
   const related = { revision: media.revision, input: { items: [...media.draft.items, asset] } };
   const [inactive, author] = await db.insert(cmsSiteStaff).values([
     { login: "media-season-inactive", role: "admin", active: false, passwordHash: "disabled-test-fixture" },
@@ -1008,12 +1025,20 @@ test("seasonal references use published assets, preserve other media drafts and 
   await assert.rejects(saveDraft("season-media", {}, initial.revision, admin), /другом окне/);
   await assert.rejects(publishDraft("season-media", saved.revision, admin, { revision: media.revision }), /другом окне/);
   assert.equal(await getSeasonMedia("besedki"), undefined);
+  assert.equal(await extraBannerId(), "woodland-path");
   assert.equal(await getSeasonMedia("map"), undefined);
 
   const published = await publishDraft("season-media", saved.revision, admin);
   assert.equal((await getSeasonMedia("besedki"))?.id, "house-oaks");
+  assert.equal(await extraBannerId(), "house-oaks");
   assert.equal((await getSeasonMedia("map"))?.id, asset.id);
   assert.equal(await getSeasonMedia("banya"), undefined);
+
+  const winterDraft = await saveDraft("season", { mode: "manual", season: "winter" }, summer.revision, admin);
+  const winter = await publishDraft("season", winterDraft.revision, admin);
+  assert.equal(await extraBannerId(), "oak-forest");
+  await restorePublished("season", winter.revision, admin);
+  assert.equal((await getSeasonMedia("dop-uslugi"))?.id, "house-oaks");
 
   const resultingMedia = await readDocument("media");
   assert.deepEqual(resultingMedia.published.items, [...media.published.items, asset]);
@@ -1021,6 +1046,7 @@ test("seasonal references use published assets, preserve other media drafts and 
   const replacement = await saveDraft("season-media", { besedki: { summer: "gazebo-oaks" } }, published.revision, admin);
   const replaced = await publishDraft("season-media", replacement.revision, admin);
   assert.equal((await getSeasonMedia("besedki"))?.id, "gazebo-oaks");
+  assert.equal(await extraBannerId(), "woodland-path");
   assert.equal(await getSeasonMedia("map"), undefined);
   await restorePublished("season-media", replaced.revision, admin);
   assert.deepEqual(await readPublished("season-media"), draft);

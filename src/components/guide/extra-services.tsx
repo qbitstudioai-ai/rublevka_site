@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import type { MediaAsset } from "@/content/media";
 import {
   extraServicePrice, extraServicesCategoryHref, extraServicesDescription, extraServicesPath, extraServicesTitle,
 } from "@/content/extra-services";
@@ -22,16 +23,17 @@ function ExtraServicesShell({ contact, children }: { contact: Contact; children:
   );
 }
 
-export function ExtraServicesIndex({ page, catalog, contact }: {
+export function ExtraServicesIndex({ page, catalog, contact, bannerPhoto }: {
   page: ExtraServicesDocument;
   catalog: MediaCatalog;
   contact: Contact;
+  bannerPhoto?: MediaAsset;
 }) {
   const categories = page.categories.filter(isPublishedExtraServicesCategory);
   return (
     <ExtraServicesShell contact={contact}>
       <GuidePageHeading page={{ heading: extraServicesTitle, caption: "" }} lodging banner={undefined}
-        intro={extraServicesDescription} photo={page.photo ? catalogAsset(catalog, page.photo) : undefined} />
+        intro={extraServicesDescription} photo={bannerPhoto} />
       <div className="guide-divider" aria-hidden="true" />
       <section className="guide-details guide-details--after-divider guide-extra-categories" aria-labelledby="detail-title">
         <h2 className="visually-hidden" id="detail-title">Тематики услуг</h2>

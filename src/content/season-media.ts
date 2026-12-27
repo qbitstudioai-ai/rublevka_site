@@ -1,8 +1,13 @@
 import type { MediaAsset } from "./media";
+import { extraServicesKey, extraServicesTitle } from "./extra-services";
 import { sections } from "./sections";
 import type { Season } from "../../events-original/lib/shared/season";
 
-export const seasonBannerSections = { ...sections, partnery: "Партнёры" };
+export const seasonBannerSections = {
+  ...sections,
+  partnery: "Партнёры",
+  [extraServicesKey]: extraServicesTitle,
+};
 export type SeasonBannerSection = keyof typeof seasonBannerSections;
 export type SeasonMediaTarget = SeasonBannerSection | "map";
 export type SeasonMedia = Partial<Record<SeasonMediaTarget, Partial<Record<Season, string>>>>;
