@@ -1,18 +1,29 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 type Props = {
   title: string;
   text: string;
   mini?: boolean;
+  heading?: string;
+  triggerClassName?: string;
+  triggerLabel?: string;
 };
 
 /**
- * Свиток с подробным описанием мероприятия. Полотно подстраивается под объём текста.
+ * Свиток с подробным описанием. Полотно подстраивается под объём текста.
  */
-export function EventDetailsScroll({ title, text, mini = false }: Props) {
+export function EventDetailsScroll({
+  title,
+  text,
+  mini = false,
+  heading = "Подробнее о мероприятии",
+  triggerClassName = "button-secondary",
+  triggerLabel = heading,
+}: Props) {
   const [open, setOpen] = useState(false);
+  const titleId = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
 
@@ -33,10 +44,10 @@ export function EventDetailsScroll({ title, text, mini = false }: Props) {
     <>
       {/* Имя для экранного диктора уточнено: «Подробнее» есть и у карточек услуг. */}
       <button
-        className={mini ? "scroll-closed" : "button-secondary"}
+        className={mini ? "scroll-closed" : triggerClassName}
         type="button"
         aria-haspopup="dialog"
-        aria-label="Подробнее о мероприятии"
+        aria-label={triggerLabel}
         onClick={() => setOpen(true)}
         data-testid="details-scroll"
       >
@@ -52,7 +63,7 @@ export function EventDetailsScroll({ title, text, mini = false }: Props) {
       <dialog
         ref={dialogRef}
         className="scroll-dialog"
-        aria-labelledby="scroll-title"
+        aria-labelledby={titleId}
         onClose={() => setOpen(false)}
         onClick={(event) => {
           if (event.target === dialogRef.current) setOpen(false);
@@ -66,8 +77,8 @@ export function EventDetailsScroll({ title, text, mini = false }: Props) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="scroll-roll is-top" src="/meropriyatiya/parchment/roll.webp" alt="" width={1300} height={170} loading="lazy" />
           <div className="scroll-sheet" ref={sheetRef}>
-            <p className="scroll-kicker">Подробнее о мероприятии</p>
-            <h2 className="scroll-title" id="scroll-title">
+            <p className="scroll-kicker">{heading}</p>
+            <h2 className="scroll-title" id={titleId}>
               «{title}»
             </h2>
             <div className="scroll-text">{text.trim().replace(/\r?\n(?:[ \t]*\r?\n){2,}/g, "\n\n")}</div>

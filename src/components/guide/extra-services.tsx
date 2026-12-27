@@ -6,6 +6,7 @@ import {
 } from "@/content/extra-services";
 import { isPublishedExtraServicesCategory, type ExtraService, type ExtraServicesCategory, type ExtraServicesDocument } from "@/server/cms/extra-services";
 import { catalogAsset, contactLinks, type MediaCatalog } from "@/server/cms/public";
+import { EventDetailsScroll } from "../../../events-original/components/EventDetailsScroll";
 import { MediaFrame } from "../ui/media-frame";
 import { PhotoGallery } from "./gallery";
 import { GuideFooter, GuideHeader, GuidePageHeading } from "./guide-page";
@@ -70,10 +71,9 @@ function ExtraServiceCard({ service, catalog }: { service: ExtraService; catalog
           <strong>{extraServicePrice(service.price)}</strong>
           <span>{service.priceNote}</span>
         </p>
-        <details className="extra-service-details">
-          <summary className="guide-action">Подробнее<span className="visually-hidden">: {service.name}</span></summary>
-          <p>{service.description}</p>
-        </details>
+        <EventDetailsScroll title={service.name} text={service.description}
+          heading="Подробнее об услуге" triggerClassName="guide-action"
+          triggerLabel={`Подробнее: ${service.name}`} />
       </div>
     </article>
   );

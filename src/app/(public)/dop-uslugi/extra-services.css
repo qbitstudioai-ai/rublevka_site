@@ -42,20 +42,9 @@
   color: var(--wine);
   font-size: 1.3em;
 }
-.extra-service-details summary {
-  cursor: pointer;
-  list-style: none;
-}
-.extra-service-details summary::-webkit-details-marker {
-  display: none;
-}
-.extra-service-details summary::after {
-  content: "+";
-}
-.extra-service-details[open] summary::after {
-  content: "−";
-}
-.extra-service-details p {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+.guide-extra-services .scroll-dialog {
+  --heading-font: var(--title);
+  --body-font: "Montserrat", "Segoe UI", Arial, sans-serif;
+  --registration-body-text: 1rem;
+  --radius-sm: 7px;
 }
