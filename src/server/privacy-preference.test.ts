@@ -139,6 +139,17 @@ test("campaign attribution admits only approved UTM codes and opaque Yandex clic
   assert.deepEqual(readMetrikaUtmValues("{invalid}"), {});
 });
 
+test("the initial Direct configuration accepts resolved placement and device values", () => {
+  const approved = readMetrikaUtmValues('{"utm_source":["ya"],"utm_campaign":["rublevka-direct"],"utm_content":["search","context"],"utm_term":["desktop","mobile","tablet"]}');
+  const prefix = "?utm_source=ya&utm_medium=cpc&utm_campaign=rublevka-direct";
+  for (const [placement, device] of [["search", "desktop"], ["context", "mobile"], ["context", "tablet"]]) {
+    const search = prefix + `&utm_content=${placement}&utm_term=${device}&yclid=1234567890123456789`;
+    assert.equal(metrikaAdvertisingSearch(search, approved), search);
+  }
+  assert.equal(metrikaAdvertisingSearch(prefix + "&utm_content={source_type}", approved), undefined);
+  assert.equal(metrikaAdvertisingSearch(prefix + "&utm_term=unapproved-keyword", approved), undefined);
+});
+
 test("analytics distinguishes direct visits and external origins while rejecting private referrers", () => {
   assert.equal(metrikaReferrer(""), "");
   assert.equal(metrikaReferrer("https://www.google.com/"), "https://www.google.com/");
@@ -165,7 +176,9 @@ test("analytics consent is explicit, saved to the existing cookie and revocable"
       Accept: "application/json", Cookie: privacyPreferenceCookie + "=" + cookie,
     } })).json();
     assert.equal((await read("accepted")).analyticsAccepted, false);
-    assert.match(await GET(new NextRequest(route)).text(), /Разрешить аналитику/);
+    const settings = await GET(new NextRequest(route)).text();
+    assert.match(settings, /Нажимая «Разрешить аналитику»/);
+    assert.match(settings, /aria-describedby="privacy-analytics-consent"/);
     const accepted = await POST(new NextRequest(route, {
       method: "POST", headers: { Accept: "application/json" },
       body: new URLSearchParams({ preference: "accepted-analytics" }),

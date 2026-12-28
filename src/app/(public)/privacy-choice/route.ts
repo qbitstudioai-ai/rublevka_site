@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { BRAND_ICONS } from "../../../../events-original/lib/brand";
 import { privacyLinks } from "../../../../events-original/lib/shared/privacy-links";
-import { analyticsPrivacyNotice, privacyNotice } from "../../../../events-original/lib/shared/privacy-preference";
+import { analyticsConsentText, analyticsPrivacyNotice, privacyNotice } from "../../../../events-original/lib/shared/privacy-preference";
 import { isMetrikaCookie, metrikaCounterForHost, metrikaOrigin } from "../../../../events-original/lib/shared/metrika";
 import {
   isPrivacyPreference,
@@ -95,6 +95,7 @@ export function GET(request: NextRequest) {
     nav { display: grid; justify-items: start; gap: calc(var(--space) / 2); margin-block: var(--space); }
     a { color: var(--accent); }
     form { display: flex; flex-wrap: wrap; gap: calc(var(--space) / 2); }
+    form p { flex-basis: 100%; margin: 0; }
     button {
       min-height: var(--tap);
       border: 1px solid var(--accent);
@@ -116,7 +117,8 @@ export function GET(request: NextRequest) {
       ${privacyLinks.map(({ href, label }) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${label} (в новой вкладке)</a>`).join("\n      ")}
     </nav>
     <form method="post">
-      <button name="preference" value="${analytics ? "accepted-analytics" : "accepted"}">${analytics ? "Разрешить аналитику" : "Принять"}</button>
+      ${analytics ? `<p id="privacy-analytics-consent">${analyticsConsentText}</p>` : ""}
+      <button name="preference" value="${analytics ? "accepted-analytics" : "accepted"}"${analytics ? ' aria-describedby="privacy-analytics-consent"' : ""}>${analytics ? "Разрешить аналитику" : "Принять"}</button>
       <button name="preference" value="declined">Только необходимые</button>
     </form>
   </main>

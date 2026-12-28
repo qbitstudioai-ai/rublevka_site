@@ -66,6 +66,20 @@ html:has(.privacy-banner:is([data-pending="true"], :target)) {
   gap: var(--privacy-gap);
   margin: 0;
 }
+.privacy-banner[data-analytics] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  overflow: hidden;
+}
+.privacy-banner[data-analytics] .privacy-banner-copy {
+  align-self: stretch;
+  min-block-size: 0;
+  overflow: auto;
+}
+.privacy-banner[data-analytics] .privacy-banner-details {
+  display: grid;
+  gap: var(--privacy-gap);
+}
 .privacy-banner button {
   min-block-size: var(--privacy-tap);
   padding: var(--privacy-gap);
@@ -78,7 +92,7 @@ html:has(.privacy-banner:is([data-pending="true"], :target)) {
   overflow-wrap: normal;
 }
 .privacy-banner button:hover { background: var(--privacy-wine-hover); }
-.privacy-banner :is(a, button):focus-visible {
+.privacy-banner :is(a, button, .privacy-banner-copy):focus-visible {
   outline: 2px solid var(--privacy-focus);
   outline-offset: 2px;
 }
@@ -100,6 +114,11 @@ body:has(.privacy-banner:target) [data-assistant] { display: none; }
   .privacy-banner { grid-template-columns: minmax(0, 1fr) min(37%, 20rem); }
   .privacy-banner:target { padding-inline-end: var(--privacy-tap); }
   .privacy-banner:target h2 { padding-inline-end: 0; }
+  .privacy-banner[data-analytics] .privacy-banner-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--privacy-padding);
+  }
+  .privacy-banner[data-analytics] form { justify-self: end; inline-size: min(100%, 20rem); }
 }
 
 @media (max-width: 36rem) {
