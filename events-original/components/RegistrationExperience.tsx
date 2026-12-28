@@ -9,6 +9,7 @@ import { ActivityCard } from "./ActivityCard";
 import { ActivityDetails } from "./ActivityDetails";
 import { EventDetailsScroll } from "./EventDetailsScroll";
 import { EventMedia } from "./EventMedia";
+import { reportMetrikaGoal } from "./Metrika";
 
 type Props = {
   event: EventView;
@@ -118,10 +119,12 @@ export function RegistrationExperience({
     setFormError(null);
     if (!focusFirstInvalid(next)) return;
 
+    const submittedPath = location.pathname;
     startTransition(async () => {
       try {
         const result = await registerAction(event.slug, { ...participant, activityIds: selectedIds });
         if (result.ok) {
+          if (!mini) void reportMetrikaGoal("event_registration_success", submittedPath);
           setReceipt(result.receipt);
           onReceiptChange?.(result.receipt);
           window.requestAnimationFrame(() => document.getElementById("success-state")?.focus());

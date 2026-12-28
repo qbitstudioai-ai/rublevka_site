@@ -20,7 +20,7 @@ type UtmKey = (typeof utmKeys)[number];
 export type MetrikaUtmValues = Partial<Record<UtmKey, readonly string[]>>;
 const defaultUtmValues: MetrikaUtmValues = {
   utm_source: ["yandex", "direct", "yandex_direct", "google", "google_ads", "vk", "vk_ads",
-    "telegram", "newsletter", "mail", "bing", "partner"],
+    "telegram", "newsletter", "mail", "bing", "partner", "yandex_maps", "2gis"],
   utm_medium: ["cpc", "ppc", "cpm", "cpa", "display", "banner", "paid_social", "social", "email",
     "referral", "organic", "retargeting"],
 };

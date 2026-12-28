@@ -139,6 +139,16 @@ test("campaign attribution admits only approved UTM codes and opaque Yandex clic
   assert.deepEqual(readMetrikaUtmValues("{invalid}"), {});
 });
 
+test("unpaid sources use public source and medium codes without environment overrides", () => {
+  for (const [source, medium] of [["yandex_maps", "referral"], ["2gis", "referral"], ["vk", "social"], ["telegram", "social"]]) {
+    const search = `?utm_source=${source}&utm_medium=${medium}`;
+    assert.equal(metrikaAdvertisingSearch(search), search);
+    assert.equal(isMetrikaPath("/", search), true);
+    assert.equal(isMetrikaPath("/meropriyatiya", search), true);
+    assert.equal(metrikaAdvertisingSearch(search + "&email=guest%40example.test"), undefined);
+  }
+});
+
 test("the initial Direct configuration accepts resolved placement and device values", () => {
   const approved = readMetrikaUtmValues('{"utm_source":["ya"],"utm_campaign":["rublevka-direct"],"utm_content":["search","context"],"utm_term":["desktop","mobile","tablet"]}');
   const prefix = "?utm_source=ya&utm_medium=cpc&utm_campaign=rublevka-direct";

@@ -8,7 +8,9 @@ import {
 } from "../lib/shared/metrika";
 import { privacyChoicePath, privacySettingsId, privacySettingsLinkId } from "../lib/shared/privacy-preference";
 
-type Command = [id: number, method: "init" | "hit" | "extLink" | "destruct", ...args: unknown[]];
+type Command = [id: number, method: "init" | "hit" | "extLink" | "destruct", ...args: unknown[]]
+  | [id: number, method: "reachGoal", goal: ConversionGoal];
+type ConversionGoal = "request_success" | "event_registration_success";
 type MetrikaAPI = ((...command: Command) => void) & { a?: Command[]; l?: number };
 type CounterWindow = Window & { ym?: MetrikaAPI; navigation?: EventTarget };
 type NavigationEvent = Event & { destination: { url: string; sameDocument: boolean } };
@@ -46,7 +48,7 @@ function documentEntry(approved: MetrikaUtmValues) {
   return entry;
 }
 
-type Counter = { script?: HTMLScriptElement; ready: boolean };
+type Counter = { id: number; approved: MetrikaUtmValues; script?: HTMLScriptElement; ready: boolean };
 let counter: Counter | undefined;
 let libraryLoaded = false;
 let failedPage: string | undefined;
@@ -59,6 +61,29 @@ function callCounter(...command: Command) {
     return true;
   } catch {
     return false;
+  }
+}
+
+async function analyticsConsentIsCurrent() {
+  const response = await fetch(privacyChoicePath, {
+    headers: { Accept: "application/json" }, cache: "no-store", referrerPolicy: "no-referrer",
+  });
+  return response.ok && (await response.json()).analyticsAccepted === true;
+}
+
+export async function reportMetrikaGoal(goal: ConversionGoal, submittedPath: string) {
+  const active = counter;
+  if (!active?.ready || location.pathname !== submittedPath) return;
+  const page = currentPage(active.approved);
+  if (!page || page !== entry?.lastPage) return;
+
+  try {
+    // The HttpOnly choice may have expired while the registration form was open.
+    if (await analyticsConsentIsCurrent() && counter === active && page === currentPage(active.approved)) {
+      callCounter(active.id, "reachGoal", goal);
+    }
+  } catch {
+    // A failed consent check must not send a goal or affect the registration.
   }
 }
 
@@ -129,7 +154,7 @@ function syncMetrika(id: number, accepted: boolean, approved: MetrikaUtmValues) 
     api.ym = queue;
   }
 
-  const active: Counter = { ready: false };
+  const active: Counter = { id, approved, ready: false };
   counter = active;
   function initialize() {
     if (counter !== active) return;
@@ -215,8 +240,7 @@ export function Metrika({ id, accepted, declined, approved }: {
     const onVisibilityChange = async () => {
       if (!accepted || document.visibilityState !== "visible") return;
       try {
-        const response = await fetch(privacyChoicePath, { headers: { Accept: "application/json" }, cache: "no-store" });
-        if (response.ok && (await response.json()).analyticsAccepted) return;
+        if (await analyticsConsentIsCurrent()) return;
       } catch {
         // The last confirmed choice is retained until the site can be reached.
         return;
