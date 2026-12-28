@@ -1,10 +1,10 @@
 export const metrikaOrigin = "https://rublevka34.com";
 export const metrikaCounterHeader = "x-rublevka-metrika-counter";
+export const metrikaUtmHeader = "x-rublevka-metrika-utm";
 
 type Environment = Record<string, string | undefined>;
 
-// Keep support for arbitrary public parameters opt-in. Ticket and payment
-// identifiers, form data in the query string, and unknown routes stay out.
+// Routes which may display visitor data stay out of analytics.
 const publicPaths = new Set([
   "/", "/karta", "/meropriyatiya", "/blog", "/partnery", "/dop-uslugi", "/pravila",
   "/prozhivanie", "/besedki", "/banketnye-zaly", "/banya", "/uslugi", "/galereya", "/kontakty",
@@ -15,8 +15,77 @@ const publicPaths = new Set([
 const publicDetail = /^\/(?:blog|meropriyatiya\/event)\/[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 const publicService = /^\/dop-uslugi\/[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/;
 
-export function isMetrikaPath(pathname: string, search: string) {
-  return !search && (publicPaths.has(pathname) || isMetrikaDetail(pathname));
+const utmKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "utm_id"] as const;
+type UtmKey = (typeof utmKeys)[number];
+export type MetrikaUtmValues = Partial<Record<UtmKey, readonly string[]>>;
+const defaultUtmValues: MetrikaUtmValues = {
+  utm_source: ["yandex", "direct", "yandex_direct", "google", "google_ads", "vk", "vk_ads",
+    "telegram", "newsletter", "mail", "bing", "partner"],
+  utm_medium: ["cpc", "ppc", "cpm", "cpa", "display", "banner", "paid_social", "social", "email",
+    "referral", "organic", "retargeting"],
+};
+const publicCode = /^[a-z\d][a-z\d_-]{0,63}$/i;
+
+function isUtmKey(key: string): key is UtmKey {
+  return utmKeys.some((name) => name === key);
+}
+
+export function readMetrikaUtmValues(value: string | null | undefined): MetrikaUtmValues {
+  if (!value || value.length > 4096) return {};
+  try {
+    const parsed: unknown = JSON.parse(value);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+    const values: MetrikaUtmValues = {};
+    for (const [key, list] of Object.entries(parsed)) {
+      if (!isUtmKey(key) || !Array.isArray(list) ||
+          !list.every((item) => typeof item === "string" && publicCode.test(item))) return {};
+      values[key] = [...new Set<string>(list)];
+    }
+    return values;
+  } catch {
+    return {};
+  }
+}
+
+export function metrikaAdvertisingSearch(search: string, approved: MetrikaUtmValues = {}) {
+  if (!search) return "";
+  if (search.length < 2 || search.length > 512 || search[0] !== "?") return;
+  const clean = new URLSearchParams();
+  for (const [key, value] of new URLSearchParams(search)) {
+    if (clean.has(key)) return;
+    if (key === "yclid") {
+      if (!/^[1-9]\d{15,19}$/.test(value) || (value.length === 20 && value > "18446744073709551615")) return;
+    } else if (!isUtmKey(key) || !publicCode.test(value) ||
+        (!defaultUtmValues[key]?.includes(value) && !approved[key]?.includes(value))) {
+      return;
+    }
+    clean.append(key, value);
+  }
+  // The tag can also read the actual address. Reject alternate encodings and
+  // malformed or empty pairs rather than relying on URLSearchParams to clean them.
+  if ("?" + clean.toString() === search) return search;
+}
+
+export function isMetrikaPath(pathname: string, search: string, approved?: MetrikaUtmValues) {
+  return (publicPaths.has(pathname) || isMetrikaDetail(pathname)) &&
+    metrikaAdvertisingSearch(search, approved) !== undefined;
+}
+
+export function metrikaReferrer(value: string, approved?: MetrikaUtmValues) {
+  if (!value) return "";
+  if (!URL.canParse(value)) return;
+  const referrer = new URL(value);
+  if (referrer.origin === metrikaOrigin) {
+    if (!referrer.hash && isMetrikaPath(referrer.pathname, referrer.search, approved)) {
+      return referrer.origin + referrer.pathname;
+    }
+    return;
+  }
+  // Referrer paths are unsafe even when omitted from the explicit hit: the tag
+  // can read document.referrer, so only an already origin-only value is accepted.
+  if ((referrer.protocol === "https:" || referrer.protocol === "http:") &&
+      value === referrer.origin + "/" && /\.[a-z][a-z\d-]+$/i.test(referrer.hostname) &&
+      !/\d{7}/.test(referrer.hostname)) return referrer.origin + "/";
 }
 
 export function isMetrikaDetail(pathname: string) {

@@ -1,20 +1,25 @@
 "use client";
 
-import { Suspense, useRef, useState, type FormEvent } from "react";
+import { Suspense, useRef, useState, useSyncExternalStore } from "react";
 import { useRouter } from "@/components/public-navigation-runtime";
 import { privacyLinks } from "../lib/shared/privacy-links";
 import {
   analyticsPrivacyNotice, isPrivacyPreference, privacyChoicePath, privacyNotice,
   privacySettingsId, privacySettingsLinkId, type PrivacyPreference,
 } from "../lib/shared/privacy-preference";
-import { metrikaOrigin } from "../lib/shared/metrika";
+import { metrikaOrigin, type MetrikaUtmValues } from "../lib/shared/metrika";
 import { Metrika, metrikaConsentChannel, stopMetrika } from "./Metrika";
 import "./privacy-banner.css";
 
-export function PrivacyBanner({ pending, returnTo, counterId, preference }: {
+const subscribeToHydration = () => () => {};
+const clientSnapshot = () => true;
+const serverSnapshot = () => false;
+
+export function PrivacyBanner({ pending, returnTo, counterId, utmValues, preference }: {
   pending: boolean;
   returnTo: string;
   counterId?: number;
+  utmValues: MetrikaUtmValues;
   preference?: PrivacyPreference;
 }) {
   const router = useRouter();
@@ -22,22 +27,23 @@ export function PrivacyBanner({ pending, returnTo, counterId, preference }: {
   const saving = useRef(false);
   const choice = submittedChoice ?? preference;
   const analyticsAccepted = choice === "accepted-analytics";
+  const hydrated = useSyncExternalStore(subscribeToHydration, clientSnapshot, serverSnapshot);
+  const inline = hydrated && !!counterId && location.origin === metrikaOrigin && window.top === window;
   const action = privacyChoicePath + "?next=" + encodeURIComponent(returnTo);
+  const acceptValue = counterId ? "accepted-analytics" : "accepted";
 
-  async function submitPreference(event: FormEvent<HTMLFormElement>) {
-    const form = event.currentTarget;
+  function formDestination() {
     const { pathname, search, hash } = location;
     const fragment = hash === "#" + privacySettingsId ? "" : hash;
-    form.action = privacyChoicePath + "?next=" + encodeURIComponent(pathname + search + fragment);
-    if (!counterId || location.origin !== metrikaOrigin || window.top !== window) return;
+    return privacyChoicePath + "?next=" + encodeURIComponent(pathname + search + fragment);
+  }
 
-    const button = (event.nativeEvent as SubmitEvent).submitter;
-    const data = new FormData(form, button ?? undefined);
-    const selected = data.get("preference");
-    if (!isPrivacyPreference(selected)) return;
-    event.preventDefault();
-    if (saving.current) return;
+  async function savePreference(form: HTMLFormElement | null, selected: string) {
+    if (!form || !counterId || !isPrivacyPreference(selected) || saving.current) return;
     saving.current = true;
+    form.action = formDestination();
+    const data = new FormData(form);
+    data.set("preference", selected);
     if (selected === "declined") {
       stopMetrika(counterId, true);
       setSubmittedChoice(selected);
@@ -65,7 +71,9 @@ export function PrivacyBanner({ pending, returnTo, counterId, preference }: {
     }
 
     setSubmittedChoice(selected);
-    if (hash === "#" + privacySettingsId) history.replaceState(null, "", pathname + search);
+    if (location.hash === "#" + privacySettingsId) {
+      history.replaceState(null, "", location.pathname + location.search);
+    }
     if (selected === "declined") {
       if (typeof BroadcastChannel === "function") {
         const channel = new BroadcastChannel(metrikaConsentChannel);
@@ -83,7 +91,7 @@ export function PrivacyBanner({ pending, returnTo, counterId, preference }: {
   return (
     <>
       {counterId && <Suspense fallback={null}>
-        <Metrika id={counterId} accepted={analyticsAccepted} declined={choice === "declined"} />
+        <Metrika id={counterId} approved={utmValues} accepted={analyticsAccepted} declined={choice === "declined"} />
       </Suspense>}
       <aside id={privacySettingsId} className="privacy-banner ym-hide-content ym-disable-clickmap ym-disable-tracklink"
         data-pending={!submittedChoice && (pending || (!!counterId && choice === "accepted"))}
@@ -95,11 +103,20 @@ export function PrivacyBanner({ pending, returnTo, counterId, preference }: {
             {privacyLinks.map(({ href, label }) => <li key={href}><a href={href}>{label}</a></li>)}
           </ul>
         </div>
-        <form method="post" action={action} onSubmit={submitPreference} className="ym-disable-submit">
-          <button name="preference" value={counterId ? "accepted-analytics" : "accepted"}>
+        <form method="post" action={action} className="ym-disable-submit"
+          onSubmit={(event) => {
+            if (inline) event.preventDefault();
+            else event.currentTarget.action = formDestination();
+          }}>
+          {/* The SDK also observes submit-button clicks independently of form replay. */}
+          <button type={inline ? "button" : "submit"} name="preference" value={acceptValue}
+            onClick={inline ? (event) => void savePreference(event.currentTarget.form, acceptValue) : undefined}>
             {counterId ? "Разрешить аналитику" : "Принять"}
           </button>
-          <button name="preference" value="declined">Только необходимые</button>
+          <button type={inline ? "button" : "submit"} name="preference" value="declined"
+            onClick={inline ? (event) => void savePreference(event.currentTarget.form, "declined") : undefined}>
+            Только необходимые
+          </button>
         </form>
         <a className="privacy-banner-close" href={"#" + privacySettingsLinkId} aria-label="Закрыть настройки">×</a>
       </aside>

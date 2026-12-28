@@ -8,7 +8,9 @@ import { PrivacyBanner } from "../../../events-original/components/PrivacyBanner
 import { isPrivacyPreference, privacyPreferenceCookie } from "@/server/privacy-preference";
 import { privacyReturnHeader } from "../../../events-original/lib/shared/privacy-preference";
 import { miniAppPath } from "@/content/miniapp";
-import { metrikaCounterHeader, readMetrikaCounterId } from "../../../events-original/lib/shared/metrika";
+import {
+  metrikaCounterHeader, metrikaUtmHeader, readMetrikaCounterId, readMetrikaUtmValues,
+} from "../../../events-original/lib/shared/metrika";
 
 const mobileBackgroundLcpRoutes = new Set([
   "/karta", "/galereya", "/prozhivanie", "/prozhivanie/cottage", "/banketnye-zaly",
@@ -33,7 +35,8 @@ export default async function PublicLayout({ children }: Readonly<{ children: Re
       <div {...seasonAttributes} className={seasonAttributes.className + " public-privacy-surface"}>
         {children}
         {!miniApp && <PrivacyBanner pending={!hasPreference} returnTo={returnTo}
-          counterId={counterId} preference={hasPreference ? preference : undefined} />}
+          counterId={counterId} utmValues={readMetrikaUtmValues(requestHeaders.get(metrikaUtmHeader))}
+          preference={hasPreference ? preference : undefined} />}
       </div>
       {hasPreference && <PublicAssistant />}
     </>

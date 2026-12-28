@@ -6,7 +6,7 @@ import { PrivacyBanner } from "@/components/PrivacyBanner";
 import { forwardedSeasonHeader, getSeasonSelection, parseForwardedSeason, readSeasonSettings } from "@/lib/shared/season";
 import { getSeasonAttributes } from "@/lib/shared/season-assets";
 import { isPrivacyPreference, privacyPreferenceCookie, privacyReturnHeader } from "@/lib/shared/privacy-preference";
-import { metrikaCounterHeader, readMetrikaCounterId } from "@/lib/shared/metrika";
+import { metrikaCounterHeader, metrikaUtmHeader, readMetrikaCounterId, readMetrikaUtmValues } from "@/lib/shared/metrika";
 
 export default async function PublicLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const connected = process.env.EVENTS_ASSISTANT_MOUNTED === "true";
@@ -25,6 +25,7 @@ export default async function PublicLayout({ children }: Readonly<{ children: Re
       <div {...getSeasonAttributes("events", season)}>
         {children}
         {connected && <PrivacyBanner pending={!hasPreference} counterId={counterId}
+          utmValues={readMetrikaUtmValues(requestHeaders?.get(metrikaUtmHeader))}
           preference={hasPreference ? preference : undefined}
           returnTo={requestHeaders?.get(privacyReturnHeader) ?? "/meropriyatiya"} />}
       </div>

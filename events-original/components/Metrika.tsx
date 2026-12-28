@@ -2,42 +2,54 @@
 
 import { useLayoutEffect } from "react";
 import { usePathname, useSearchParams } from "@/components/public-navigation-runtime";
-import { isMetrikaCookie, isMetrikaDetail, isMetrikaPath, metrikaOrigin } from "../lib/shared/metrika";
+import {
+  isMetrikaCookie, isMetrikaDetail, isMetrikaPath, metrikaAdvertisingSearch, metrikaOrigin,
+  metrikaReferrer, type MetrikaUtmValues,
+} from "../lib/shared/metrika";
 import { privacyChoicePath, privacySettingsId, privacySettingsLinkId } from "../lib/shared/privacy-preference";
 
 type Command = [id: number, method: "init" | "hit" | "extLink" | "destruct", ...args: unknown[]];
 type MetrikaAPI = ((...command: Command) => void) & { a?: Command[]; l?: number };
-type CounterWindow = Window & { ym?: MetrikaAPI };
+type CounterWindow = Window & { ym?: MetrikaAPI; navigation?: EventTarget };
+type NavigationEvent = Event & { destination: { url: string; sameDocument: boolean } };
 const scope = () => window as CounterWindow;
 
-const safeFragments = new Set(["", "#" + privacySettingsId, "#" + privacySettingsLinkId]);
+const safeFragments = new Set(["", "#registration", "#" + privacySettingsId, "#" + privacySettingsLinkId]);
 const trackedLinkOrigins = new Set(["https://t.me", "https://vk.com", "https://yandex.ru", "https://wa.me"]);
 
 export const metrikaConsentChannel = "rublevka-privacy-preference";
 
-function publicPage(url: URL) {
-  if (url.origin === metrikaOrigin && safeFragments.has(url.hash) && isMetrikaPath(url.pathname, url.search)) {
-    return url.origin + url.pathname;
+function publicPage(url: URL, approved: MetrikaUtmValues) {
+  if (url.origin === metrikaOrigin && safeFragments.has(url.hash) && isMetrikaPath(url.pathname, url.search, approved)) {
+    return url.origin + url.pathname + url.search;
   }
 }
 
-function currentPage() {
-  const page = publicPage(new URL(location.href));
+function currentPage(approved: MetrikaUtmValues) {
+  const page = publicPage(new URL(location.href), approved);
   if (!isMetrikaDetail(location.pathname)) return page;
   // A matching canonical is emitted by the published detail, not by an arbitrary slug or 404.
-  return document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href === page ? page : undefined;
+  return document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href === location.origin + location.pathname
+    ? page : undefined;
 }
 
-function safeReferrer() {
-  if (!document.referrer) return "";
-  const referrer = new URL(document.referrer);
-  if (referrer.origin === metrikaOrigin) return publicPage(referrer);
-  // The SDK can also read document.referrer directly. Accept only origin-only external referrers.
-  if (["http:", "https:"].includes(referrer.protocol) && referrer.href === referrer.origin + "/") return "";
+type DocumentEntry = { campaign: string; referrer: string; blocked: boolean; lastPage?: string };
+let entry: DocumentEntry | undefined;
+
+function documentEntry(approved: MetrikaUtmValues) {
+  if (entry) return entry;
+  const landing = new URL(performance.getEntriesByType("navigation")[0]?.name || location.href);
+  const allowed = publicPage(landing, approved);
+  const referrer = metrikaReferrer(document.referrer, approved);
+  // The SDK can read the original address through Navigation Timing after an SPA transition.
+  entry = { campaign: allowed ? landing.search : "", referrer: referrer ?? "", blocked: !allowed || referrer === undefined };
+  return entry;
 }
 
-type Counter = { script: HTMLScriptElement; ready: boolean; lastPage?: string };
+type Counter = { script?: HTMLScriptElement; ready: boolean };
 let counter: Counter | undefined;
+let libraryLoaded = false;
+let failedPage: string | undefined;
 
 function callCounter(...command: Command) {
   try {
@@ -59,7 +71,7 @@ export function stopMetrika(id: number, erase = false) {
     callCounter(id, "destruct");
     if (api.ym?.a) api.ym.a = api.ym.a.filter(([queuedId]) => queuedId !== id);
   }
-  if (previous) {
+  if (previous?.script) {
     previous.script.onload = null;
     previous.script.onerror = null;
     previous.script.remove();
@@ -85,23 +97,29 @@ export function stopMetrika(id: number, erase = false) {
   }
 }
 
-function reportPage(id: number, active: Counter, page: string, referer: string) {
-  if (active.lastPage === page) return;
-  if (callCounter(id, "hit", page, { referer: active.lastPage ?? referer })) active.lastPage = page;
+function reportPage(id: number, visit: DocumentEntry, page: string, approved: MetrikaUtmValues) {
+  if (visit.lastPage === page) return;
+  const destination = new URL(page);
+  if (!visit.lastPage && visit.campaign && metrikaAdvertisingSearch(visit.campaign, approved)) {
+    destination.search = visit.campaign;
+  }
+  const referer = visit.lastPage?.split("?", 1)[0] ?? visit.referrer;
+  if (callCounter(id, "hit", destination.href, { referer })) visit.lastPage = page;
 }
 
-function syncMetrika(id: number, accepted: boolean) {
-  if (location.origin !== metrikaOrigin || window.top !== window) return;
-  const page = accepted ? currentPage() : undefined;
-  const referer = safeReferrer();
-  if (!page || referer === undefined) {
+function syncMetrika(id: number, accepted: boolean, approved: MetrikaUtmValues) {
+  if (location.origin !== metrikaOrigin || window.top !== window || !scope().navigation) return;
+  const visit = documentEntry(approved);
+  const page = accepted && !visit.blocked ? currentPage(approved) : undefined;
+  if (!page) {
     if (counter) stopMetrika(id);
     return;
   }
   if (counter) {
-    if (counter.ready) reportPage(id, counter, page, referer);
+    if (counter.ready) reportPage(id, visit, page, approved);
     return;
   }
+  if (failedPage === page) return;
 
   const api = scope();
   Reflect.set(api, `disableYaCounter${id}`, false);
@@ -111,18 +129,11 @@ function syncMetrika(id: number, accepted: boolean) {
     api.ym = queue;
   }
 
-  const script = document.createElement("script");
-  const active = { script, ready: false };
+  const active: Counter = { ready: false };
   counter = active;
-  script.src = `https://mc.yandex.ru/metrika/tag.js?id=${id}`;
-  script.async = true;
-  script.referrerPolicy = "no-referrer";
-  script.onerror = () => {
-    if (counter === active) stopMetrika(id);
-  };
-  script.onload = () => {
+  function initialize() {
     if (counter !== active) return;
-    const pageAtLoad = currentPage();
+    const pageAtLoad = !visit.blocked && currentPage(approved);
     if (!pageAtLoad) {
       stopMetrika(id);
       return;
@@ -136,49 +147,63 @@ function syncMetrika(id: number, accepted: boolean) {
       trackLinks: false,
       sendTitle: false,
     });
-    if (active.ready) reportPage(id, active, pageAtLoad, referer);
+    if (active.ready) reportPage(id, visit, pageAtLoad, approved);
     else stopMetrika(id);
+  }
+  if (libraryLoaded) {
+    initialize();
+    return;
+  }
+  const script = document.createElement("script");
+  active.script = script;
+  script.src = `https://mc.yandex.ru/metrika/tag.js?id=${id}`;
+  script.async = true;
+  script.referrerPolicy = "no-referrer";
+  script.onerror = () => {
+    if (counter === active) {
+      // A server refresh after consent must not retry a blocked tag on the same address.
+      failedPage = page;
+      stopMetrika(id);
+    }
+  };
+  script.onload = () => {
+    if (counter !== active) return;
+    libraryLoaded = true;
+    initialize();
   };
   document.head.append(script);
 }
 
-export function Metrika({ id, accepted, declined }: { id: number; accepted: boolean; declined: boolean }) {
+export function Metrika({ id, accepted, declined, approved }: {
+  id: number; accepted: boolean; declined: boolean; approved: MetrikaUtmValues;
+}) {
   const pathname = usePathname();
   const search = useSearchParams();
 
   useLayoutEffect(() => {
-    if (declined || !accepted || !publicPage(new URL(location.href))) {
-      stopMetrika(id, declined);
-      return;
-    }
-    if (isMetrikaDetail(location.pathname) && !currentPage()) {
-      stopMetrika(id);
-      // App Router may stream canonical metadata after the layout has mounted.
-      const observer = new MutationObserver(() => {
-        if (!currentPage()) return;
-        observer.disconnect();
-        syncMetrika(id, true);
-      });
-      observer.observe(document.documentElement, { childList: true, subtree: true });
-      return () => observer.disconnect();
-    }
-    // Let React finish mounting the layout before adding a vendor script.
-    let active = true;
-    queueMicrotask(() => { if (active) syncMetrika(id, true); });
-    return () => { active = false; };
-  }, [id, accepted, declined, pathname, search]);
-
-  useLayoutEffect(() => {
     if (location.origin !== metrikaOrigin || window.top !== window) return;
+    const navigation = scope().navigation;
+    const visit = documentEntry(approved);
     const channel = typeof BroadcastChannel === "function" ? new BroadcastChannel(metrikaConsentChannel) : undefined;
-    const onHashChange = () => syncMetrika(id, accepted);
+    const onNavigate = (event: Event) => {
+      const { destination } = event as NavigationEvent;
+      const target = new URL(destination.url);
+      if (!publicPage(target, approved)) {
+        if (destination.sameDocument) visit.blocked = true;
+        stopMetrika(id);
+      } else if (target.pathname !== location.pathname && isMetrikaDetail(target.pathname)) {
+        // The destination slug can only be trusted once its canonical has rendered.
+        stopMetrika(id);
+      }
+    };
+    const onHashChange = () => syncMetrika(id, accepted, approved);
     const onRestore = (event: PageTransitionEvent) => {
       if (!event.persisted) return;
       stopMetrika(id);
       location.reload();
     };
     const onLink = (event: MouseEvent) => {
-      if (!counter?.ready || !currentPage() || !(event.target instanceof Element)) return;
+      if (!counter?.ready || !currentPage(approved) || !(event.target instanceof Element)) return;
       const anchor = event.target.closest("a[href]");
       if (!(anchor instanceof HTMLAnchorElement) || anchor.closest("form, .ym-disable-tracklink") ||
           !URL.canParse(anchor.href)) return;
@@ -206,16 +231,42 @@ export function Metrika({ id, accepted, declined }: { id: number; accepted: bool
     };
     window.addEventListener("hashchange", onHashChange);
     window.addEventListener("pageshow", onRestore);
+    navigation?.addEventListener("navigate", onNavigate);
     document.addEventListener("click", onLink);
     document.addEventListener("visibilitychange", onVisibilityChange);
     return () => {
       channel?.close();
       window.removeEventListener("hashchange", onHashChange);
       window.removeEventListener("pageshow", onRestore);
+      navigation?.removeEventListener("navigate", onNavigate);
       document.removeEventListener("click", onLink);
       document.removeEventListener("visibilitychange", onVisibilityChange);
     };
-  }, [accepted, id]);
+  }, [accepted, approved, id]);
+
+  useLayoutEffect(() => {
+    const publicAddress = publicPage(new URL(location.href), approved);
+    if (!publicAddress && entry) entry.blocked = true;
+    if (declined || !accepted || !publicAddress || entry?.blocked) {
+      stopMetrika(id, declined);
+      return;
+    }
+    if (isMetrikaDetail(location.pathname) && !currentPage(approved)) {
+      stopMetrika(id);
+      // App Router may stream canonical metadata after the layout has mounted.
+      const observer = new MutationObserver(() => {
+        if (!currentPage(approved)) return;
+        observer.disconnect();
+        syncMetrika(id, true, approved);
+      });
+      observer.observe(document.documentElement, { childList: true, subtree: true });
+      return () => observer.disconnect();
+    }
+    // Let React finish mounting the layout before adding a vendor script.
+    let active = true;
+    queueMicrotask(() => { if (active) syncMetrika(id, true, approved); });
+    return () => { active = false; };
+  }, [id, accepted, approved, declined, pathname, search]);
 
   useLayoutEffect(() => () => stopMetrika(id), [id]);
   return null;

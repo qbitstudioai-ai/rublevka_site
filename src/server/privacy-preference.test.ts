@@ -8,7 +8,8 @@ import {
   allowsOptionalCookies, privacyPreferenceCookie, privacyReturnHeader,
 } from "../../events-original/lib/shared/privacy-preference";
 import {
-  isMetrikaPath, metrikaCounterForHost, metrikaCounterHeader, metrikaOrigin,
+  isMetrikaPath, metrikaAdvertisingSearch, metrikaCounterForHost, metrikaCounterHeader,
+  metrikaOrigin, metrikaReferrer, metrikaUtmHeader, readMetrikaUtmValues,
 } from "../../events-original/lib/shared/metrika";
 
 const origin = "https://rublevka.example";
@@ -89,7 +90,7 @@ test("preference writes validate the choice and return destination", async () =>
   assert.equal((await submit("/", "accepted", { "Sec-Fetch-Site": "cross-site" })).status, 403);
 });
 
-test("Metrika is enabled only on the official host and uses public paths without query data", () => {
+test("Metrika is enabled only on the official host and excludes private paths and arbitrary query data", () => {
   const env = { SITE_URL: metrikaOrigin, METRIKA_ENABLED: "true", METRIKA_COUNTER_ID: "12345" };
   assert.equal(metrikaCounterForHost("rublevka34.com", env), 12345);
   for (const host of ["rublevka.allqbit.ru", "localhost:3000", "www.rublevka34.com", "rublevka34.com.example"]) {
@@ -107,8 +108,55 @@ test("Metrika is enabled only on the official host and uses public paths without
   }
 });
 
+test("campaign attribution admits only approved UTM codes and opaque Yandex click numbers", () => {
+  const approved = readMetrikaUtmValues(JSON.stringify({
+    utm_source: ["trade-publication"],
+    utm_campaign: ["winter-direct"],
+    utm_content: ["banner-a"],
+    utm_term: ["family-stay"],
+    utm_id: ["winter-01"],
+  }));
+  const campaign = "?utm_source=yandex&utm_medium=cpc&utm_campaign=winter-direct&utm_content=banner-a" +
+    "&utm_term=family-stay&utm_id=winter-01&yclid=1234567890123456789";
+  assert.equal(metrikaAdvertisingSearch(campaign, approved), campaign);
+  assert.equal(isMetrikaPath("/meropriyatiya", campaign, approved), true);
+  assert.equal(isMetrikaPath("/meropriyatiya/payment/fixture", campaign, approved), false);
+  assert.equal(metrikaAdvertisingSearch("?utm_source=trade-publication", approved), "?utm_source=trade-publication");
+  assert.equal(metrikaAdvertisingSearch("?yclid=12345678901234567890"), "?yclid=12345678901234567890");
+  for (const search of [
+    "?utm_source=yandex&reservation=private", "?utm_source=yandex&payment_token=private",
+    "?utm_source=yandex&email=guest%40example.test", "?utm_campaign=unreviewed-person",
+    "?utm_content=77777777777", "?utm_term=guest%40example.test", "?utm_id=order_123",
+    "?yclid=79990001122", "?yclid=18446744073709551616", "?yclid=opaque_payment_secret",
+    "?utm_source=yandex&utm_source=google",
+    "?utm_source=%79andex", "?utm_source=yandex&&utm_medium=cpc", "?utm_source=yandex&gclid=unsupported",
+    "?utm_source=yandex&", "?utm_referrer=private", "?utm_source=", "?",
+  ]) {
+    assert.equal(metrikaAdvertisingSearch(search, approved), undefined, search);
+  }
+  assert.deepEqual(readMetrikaUtmValues('{"utm_campaign":["guest@example.test"]}'), {});
+  assert.deepEqual(readMetrikaUtmValues('{"__proto__":["example"]}'), {});
+  assert.deepEqual(readMetrikaUtmValues("{invalid}"), {});
+});
+
+test("analytics distinguishes direct visits and external origins while rejecting private referrers", () => {
+  assert.equal(metrikaReferrer(""), "");
+  assert.equal(metrikaReferrer("https://www.google.com/"), "https://www.google.com/");
+  assert.equal(metrikaReferrer("https://yandex.ru/"), "https://yandex.ru/");
+  assert.equal(metrikaReferrer("https://publisher.example/"), "https://publisher.example/");
+  assert.equal(metrikaReferrer(metrikaOrigin + "/galereya?utm_source=vk"), metrikaOrigin + "/galereya");
+  for (const referrer of [
+    "https://www.google.com/search?q=guest", "https://example.test/?token=private",
+    "https://example.test/#private", "https://guest:private@example.test/", "http://127.0.0.1/",
+    metrikaOrigin + "/bronirovanie", metrikaOrigin + "/galereya?phone=private",
+  ]) assert.equal(metrikaReferrer(referrer), undefined, referrer);
+});
+
 test("analytics consent is explicit, saved to the existing cookie and revocable", async () => {
-  const config = { SITE_URL: metrikaOrigin, METRIKA_ENABLED: "true", METRIKA_COUNTER_ID: "12345" };
+  const config = {
+    SITE_URL: metrikaOrigin, METRIKA_ENABLED: "true", METRIKA_COUNTER_ID: "12345",
+    METRIKA_UTM_VALUES: '{"utm_campaign":["winter-direct"]}',
+  };
   const original = Object.fromEntries(Object.keys(config).map((key) => [key, process.env[key]]));
   Object.assign(process.env, config);
   try {
@@ -152,8 +200,13 @@ test("analytics consent is explicit, saved to the existing cookie and revocable"
     }))).status, 400);
     const forwarded = "x-middleware-request-" + metrikaCounterHeader;
     for (const [site, expected] of [[metrikaOrigin, "12345"], [staging, null]] as const) {
-      const request = new NextRequest(site + "/meropriyatiya", { headers: { [metrikaCounterHeader]: "999" } });
-      assert.equal((await proxy(request)).headers.get(forwarded), expected);
+      const request = new NextRequest(site + "/meropriyatiya", {
+        headers: { [metrikaCounterHeader]: "999", [metrikaUtmHeader]: '{"utm_campaign":["forged"]}' },
+      });
+      const response = await proxy(request);
+      assert.equal(response.headers.get(forwarded), expected);
+      assert.equal(response.headers.get("x-middleware-request-" + metrikaUtmHeader),
+        expected ? config.METRIKA_UTM_VALUES : null);
     }
   } finally {
     for (const [key, value] of Object.entries(original)) {
