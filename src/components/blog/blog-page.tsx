@@ -10,6 +10,7 @@ import { blogArticleData, blogContentDate, blogListData, blogPageData, isSampleN
 import { cmsEnabled, contactLinks, publicContent } from "@/server/cms/public";
 import { getSiteUrl, isIndexingEnabled } from "@/server/site-url";
 import { privacyPreferenceCookie } from "@/server/privacy-preference";
+import { allowsOptionalCookies } from "../../../events-original/lib/shared/privacy-preference";
 import { BlogArticle, NoteDate } from "./note";
 import { TrackBlogRead } from "./track-read";
 import { JsonLd } from "../../../events-original/components/JsonLd";
@@ -87,7 +88,7 @@ export async function BlogDetail({ slug, mini = false }: { slug: string; mini?: 
   const [{ note, assets, coverImage, signature, older, newer }, cookieStore] = await Promise.all([
     blogArticleData(slug), cookies(),
   ]);
-  const allowReadTracking = cookieStore.get(privacyPreferenceCookie)?.value === "accepted";
+  const allowReadTracking = allowsOptionalCookies(cookieStore.get(privacyPreferenceCookie)?.value);
   const base = mini ? miniAppHref(blogPath) : blogPath;
   const structured = !mini && isIndexingEnabled && note.content.indexable && !isSampleNote(note.content);
   const modified = structured ? await blogContentDate(note.id) : null;

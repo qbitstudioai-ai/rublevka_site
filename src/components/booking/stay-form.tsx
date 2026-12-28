@@ -98,9 +98,9 @@ export function StayForm({
     } catch {}
   }
   return (
-    <div className="stay-layout">
+    <div className="stay-layout ym-hide-content ym-disable-clickmap ym-disable-tracklink">
       <form
-        className="stay-form"
+        className="stay-form ym-disable-submit"
         noValidate
         onSubmit={(e) => {
           e.preventDefault();
@@ -135,7 +135,7 @@ export function StayForm({
                   ))}
                 </select>
               ) : (
-                <input
+                <input className="ym-disable-keys"
                   id={field}
                   type={
                     field === "arrival" || field === "departure"

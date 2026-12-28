@@ -1,7 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { BRAND_ICONS } from "../../../../events-original/lib/brand";
 import { privacyLinks } from "../../../../events-original/lib/shared/privacy-links";
-import { privacyNotice } from "../../../../events-original/lib/shared/privacy-preference";
+import { analyticsPrivacyNotice, privacyNotice } from "../../../../events-original/lib/shared/privacy-preference";
+import { isMetrikaCookie, metrikaCounterForHost, metrikaOrigin } from "../../../../events-original/lib/shared/metrika";
 import {
   isPrivacyPreference,
   privacyChoicePath,
@@ -38,7 +39,17 @@ function returnPath(request: NextRequest) {
   return target.pathname + target.search + target.hash;
 }
 
-export function GET() {
+function analyticsAvailable(request: NextRequest) {
+  return !!metrikaCounterForHost(request.headers.get("host") ?? request.nextUrl.host);
+}
+
+export function GET(request: NextRequest) {
+  const analytics = analyticsAvailable(request);
+  if (request.headers.get("accept") === "application/json") {
+    return NextResponse.json({
+      analyticsAccepted: analytics && request.cookies.get(privacyPreferenceCookie)?.value === "accepted-analytics",
+    }, { headers });
+  }
   return new NextResponse(`<!doctype html>
 <html lang="ru">
 <head>
@@ -100,12 +111,12 @@ export function GET() {
 <body>
   <main>
     <h1>Настройки конфиденциальности</h1>
-    <p>${privacyNotice}</p>
+    <p>${analytics ? analyticsPrivacyNotice : privacyNotice}</p>
     <nav aria-label="Документы">
       ${privacyLinks.map(({ href, label }) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${label} (в новой вкладке)</a>`).join("\n      ")}
     </nav>
     <form method="post">
-      <button name="preference" value="accepted">Принять</button>
+      <button name="preference" value="${analytics ? "accepted-analytics" : "accepted"}">${analytics ? "Разрешить аналитику" : "Принять"}</button>
       <button name="preference" value="declined">Только необходимые</button>
     </form>
   </main>
@@ -114,17 +125,26 @@ export function GET() {
 }
 
 export async function POST(request: NextRequest) {
-  if (request.headers.get("sec-fetch-site") === "cross-site") {
+  const fetchSite = request.headers.get("sec-fetch-site");
+  if (fetchSite === "cross-site") {
     return new NextResponse(null, { status: 403, headers });
   }
 
   const data = await request.formData().catch(() => null);
   const preference = data?.get("preference");
-  if (!isPrivacyPreference(preference)) {
+  if (!isPrivacyPreference(preference) || (preference === "accepted-analytics" && !analyticsAvailable(request))) {
     return new NextResponse(null, { status: 400, headers });
   }
+  const origin = request.headers.get("origin");
+  if (preference === "accepted-analytics" && (fetchSite === "same-site" ||
+      (origin && origin !== metrikaOrigin && !(origin === "null" && fetchSite === "same-origin")))) {
+    return new NextResponse(null, { status: 403, headers });
+  }
 
-  const response = new NextResponse(null, {
+  const response = request.headers.get("accept") === "application/json" ? new NextResponse(null, {
+    status: 204,
+    headers,
+  }) : new NextResponse(null, {
     status: 303,
     headers: { ...headers, Location: returnPath(request) },
   });
@@ -135,5 +155,13 @@ export async function POST(request: NextRequest) {
     path: "/",
     maxAge: privacyPreferenceLifetime,
   });
+  if (preference === "declined" && analyticsAvailable(request)) {
+    for (const { name } of request.cookies.getAll()) {
+      if (!isMetrikaCookie(name)) continue;
+      const expired = name + "=; Max-Age=0; Path=/; Secure; SameSite=Lax";
+      response.headers.append("Set-Cookie", expired);
+      response.headers.append("Set-Cookie", expired + "; Domain=rublevka34.com");
+    }
+  }
   return response;
 }

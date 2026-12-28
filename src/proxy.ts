@@ -9,6 +9,7 @@ import { miniAppPath } from "./content/miniapp";
 import { forwardedSeasonHeader } from "../events-original/lib/shared/season";
 import { privacyReturnHeader } from "../events-original/lib/shared/privacy-preference";
 import { blockedRobotsHeader } from "../events-original/lib/shared/site-indexing";
+import { isMetrikaPath, metrikaCounterForHost, metrikaCounterHeader } from "../events-original/lib/shared/metrika";
 
 export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
@@ -19,6 +20,7 @@ export async function proxy(request: NextRequest) {
   if (/^\/meropriyatiya\/ticket\/[a-f0-9]{48}\/pdf$/.test(pathname)) return NextResponse.next();
 
   const requestHeaders = new Headers(request.headers);
+  requestHeaders.delete(metrikaCounterHeader);
   requestHeaders.set(privacyReturnHeader, pathname + search);
 
   if (pathname === miniAppPath || pathname.startsWith(miniAppPath + "/")) {
@@ -57,8 +59,12 @@ export async function proxy(request: NextRequest) {
     requestHeaders.set(forwardedSeasonHeader, `${mode}:${season}`);
   }
 
+  const counterId = metrikaCounterForHost(request.headers.get("host") ?? request.nextUrl.host);
+  const documentInFrame = ["iframe", "frame"].includes(request.headers.get("sec-fetch-dest") ?? "");
+  if (counterId && !documentInFrame) requestHeaders.set(metrikaCounterHeader, String(counterId));
   const response = NextResponse.next({ request: { headers: requestHeaders } });
   response.headers.set("Cache-Control", "private, no-store");
+  if (counterId && isMetrikaPath(pathname, search)) response.headers.set("Referrer-Policy", "no-referrer");
   if (!hasPreference && isLegalPage) {
     response.headers.set("Referrer-Policy", "no-referrer");
     response.headers.set("X-DNS-Prefetch-Control", "off");

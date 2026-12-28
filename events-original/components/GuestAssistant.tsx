@@ -101,7 +101,7 @@ export function GuestAssistant({ connected = true, defaultOpen = true }: { conne
     if (message && await transport.send(message) && current.current.draft.trim() === message) update({ draft: "" });
   }
   return (
-    <aside ref={widget} className={styles.widget} data-assistant="" data-open={open} data-size={view.size} aria-label="Ассистент Рублевки">
+    <aside ref={widget} className={styles.widget + " ym-hide-content ym-disable-clickmap ym-disable-tracklink"} data-assistant="" data-open={open} data-size={view.size} aria-label="Ассистент Рублевки">
       {open ? (
         <section className={styles.panel}>
           <header className={styles.header}>
@@ -138,7 +138,7 @@ export function GuestAssistant({ connected = true, defaultOpen = true }: { conne
             <div className={styles.form}>
               <button type="button" className={styles.reset} onClick={() => update({ started: true })}>Начать диалог</button>
             </div>
-          ) : <form onSubmit={submit} className={styles.form}>
+          ) : <form onSubmit={submit} className={styles.form + " ym-disable-submit"}>
             <small role="status">
               {transport.error || (transport.session?.available
                 ? transport.dialog?.closed ? "Диалог завершён."
@@ -147,7 +147,7 @@ export function GuestAssistant({ connected = true, defaultOpen = true }: { conne
                 : transport.session?.unavailable || (connected ? "Подключаем чат…" : "Ассистент пока недоступен."))}
               {transport.session && !transport.session.available && <> <a href={transport.session.contact.url}>Связаться с администратором</a></>}
             </small>
-            <input aria-label="Ваше сообщение" placeholder="Ваше сообщение…" maxLength={2000} value={view.draft} disabled={!transport.session?.available || transport.dialog?.closed} onChange={(event) => update({ draft: event.target.value })} />
+            <input className="ym-disable-keys" aria-label="Ваше сообщение" placeholder="Ваше сообщение…" maxLength={2000} value={view.draft} disabled={!transport.session?.available || transport.dialog?.closed} onChange={(event) => update({ draft: event.target.value })} />
             <button type="submit" aria-label="Отправить сообщение" disabled={!view.draft.trim() || transport.dialog?.closed || transport.pending || transport.busy || !transport.session?.available}>↑</button>
             {transport.session?.available && <button type="button" className={styles.reset} disabled={transport.busy}
               onClick={() => { void transport.reset().then((reset) => { if (reset) update({ draft: "" }); }); }}>Новый диалог</button>}

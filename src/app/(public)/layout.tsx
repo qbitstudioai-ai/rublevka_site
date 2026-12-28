@@ -8,6 +8,7 @@ import { PrivacyBanner } from "../../../events-original/components/PrivacyBanner
 import { isPrivacyPreference, privacyPreferenceCookie } from "@/server/privacy-preference";
 import { privacyReturnHeader } from "../../../events-original/lib/shared/privacy-preference";
 import { miniAppPath } from "@/content/miniapp";
+import { metrikaCounterHeader, readMetrikaCounterId } from "../../../events-original/lib/shared/metrika";
 
 const mobileBackgroundLcpRoutes = new Set([
   "/karta", "/galereya", "/prozhivanie", "/prozhivanie/cottage", "/banketnye-zaly",
@@ -15,7 +16,9 @@ const mobileBackgroundLcpRoutes = new Set([
 
 export default async function PublicLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const [cookieStore, requestHeaders, season] = await Promise.all([cookies(), headers(), getCurrentSeason()]);
-  const hasPreference = isPrivacyPreference(cookieStore.get(privacyPreferenceCookie)?.value);
+  const preference = cookieStore.get(privacyPreferenceCookie)?.value;
+  const hasPreference = isPrivacyPreference(preference);
+  const counterId = readMetrikaCounterId(requestHeaders.get(metrikaCounterHeader));
   const returnTo = requestHeaders.get(privacyReturnHeader) ?? "/";
   const pathname = returnTo.split("?", 1)[0];
   const miniApp = pathname === miniAppPath || pathname.startsWith(miniAppPath + "/");
@@ -29,7 +32,8 @@ export default async function PublicLayout({ children }: Readonly<{ children: Re
       )}
       <div {...seasonAttributes} className={seasonAttributes.className + " public-privacy-surface"}>
         {children}
-        {!miniApp && <PrivacyBanner pending={!hasPreference} returnTo={returnTo} />}
+        {!miniApp && <PrivacyBanner pending={!hasPreference} returnTo={returnTo}
+          counterId={counterId} preference={hasPreference ? preference : undefined} />}
       </div>
       {hasPreference && <PublicAssistant />}
     </>

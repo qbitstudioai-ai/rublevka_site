@@ -57,7 +57,7 @@ function Field({ id, label, hint, error, ...inputProps }: FieldProps) {
   return (
     <div className={`field${error ? " has-error" : ""}`}>
       <label htmlFor={id}>{label}</label>
-      <input id={id} aria-invalid={error ? true : undefined} aria-describedby={describedBy} {...inputProps} />
+      <input id={id} aria-invalid={error ? true : undefined} aria-describedby={describedBy} {...inputProps} className="ym-disable-keys" />
       {hint && <p className="field-hint" id={`${id}-hint`}>{hint}</p>}
       {error && <p className="field-error" id={`${id}-error`}>{error}</p>}
     </div>
@@ -152,7 +152,7 @@ export function RegistrationExperience({
   const HeadingGroup = mini ? "h1" : "div";
   const Heading = mini ? "span" : "h1";
   return (
-    <div className="registration-page">
+    <div className="registration-page ym-hide-content ym-disable-clickmap ym-disable-tracklink">
       <header
         className={`hero${hasPhoto ? "" : " no-photo"}${hasPhoto && event.heroFit === "contain" ? " has-poster" : ""}`}
         aria-labelledby="event-title"
@@ -205,7 +205,7 @@ export function RegistrationExperience({
         </section>
       ) : (
         <>
-          <form noValidate onSubmit={handleSubmit} aria-label="Анкета регистрации участника">
+          <form className="ym-disable-submit" noValidate onSubmit={handleSubmit} aria-label="Анкета регистрации участника">
             <fieldset className="form-fieldset" disabled={!!receipt} hidden={mini && !!receipt}>
               <section className="form-step guest-step section-shell" id="registration" aria-labelledby="guest-title" tabIndex={mini ? undefined : -1}>
                 <div className="guest-intro">
