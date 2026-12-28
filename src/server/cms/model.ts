@@ -174,7 +174,27 @@ export type SiteData = Record<SectionId, CmsGuide> & {
   media: { items: CmsMedia[] };
 };
 
-export type CmsDocumentData = SiteData & { season: PublishedSeasonSettings; "season-media": SeasonMedia };
+export const guestContactSchema = z.strictObject({
+  webEnabled: z.boolean(),
+  telegramEnabled: z.boolean(),
+  maxEnabled: z.boolean(),
+  maxUrl: z.string().trim().max(512).refine((value) => {
+    if (!value) return true;
+    try {
+      const url = new URL(value);
+      return url.origin === "https://max.ru" && !url.username && !url.password && url.pathname !== "/";
+    } catch {
+      return false;
+    }
+  }),
+}).refine(({ maxEnabled, maxUrl }) => !maxEnabled || Boolean(maxUrl));
+export type GuestContactSettings = z.infer<typeof guestContactSchema>;
+
+export type CmsDocumentData = SiteData & {
+  season: PublishedSeasonSettings;
+  "season-media": SeasonMedia;
+  "guest-contact": GuestContactSettings;
+};
 export type CmsDocumentKey = keyof CmsDocumentData;
 
 export class CmsError extends Error {}
@@ -461,6 +481,11 @@ export function parseSiteData<K extends CmsDocumentKey>(
   input: unknown,
   { allowLegacyBook = true, allowLegacyLodging = true, validateLodgingCounts = false, publishing = false } = {},
 ): CmsDocumentData[K] {
+  if (key === "guest-contact") {
+    const result = guestContactSchema.safeParse(input);
+    if (!result.success) throw new CmsError("Укажите ссылку на администратора в MAX.");
+    return result.data as CmsDocumentData[K];
+  }
   if (key === "season-media") {
     const result = seasonMediaSchema.safeParse(input);
     if (!result.success) throw new CmsError("Проверьте разделы, сезоны и изображения.");

@@ -13,7 +13,8 @@
 | Карта | `src/app/(public)/karta/`, `src/app/(tools)/karta/`, `src/components/territory-map/`, `src/content/territory*` |
 | Бронирование | `src/app/(public)/bronirovanie/`, `src/components/booking/`, `src/content/stay-request.ts` |
 | Афиша и регистрация | `events-original/app/`, `events-original/components/`, `events-original/lib/`, `events-original/tests/`; интеграция: `next.config.ts`, `src/server/events/` |
-| ИИ-помощник | `src/app/api/assistant/`, `src/server/assistant/`, `src/components/guide/public-assistant.tsx`, `src/app/admin/site/assistant/`; контракт: `docs/ASSISTANT_API.md` |
+| ИИ-помощник | `src/app/api/assistant/`, `src/server/assistant/`, `src/app/admin/site/assistant/`; контракт: `docs/ASSISTANT_API.md` |
+| Каналы связи на сайте | `src/components/guide/public-assistant.tsx`, `src/app/admin/site/guest-contact/`, `src/server/cms/guest-contact.ts` |
 | Telegram Mini App | `src/app/(public)/miniapp/`, `src/app/api/miniapp/`, `src/components/miniapp/`, `src/server/assistant/miniapp*`, `src/server/events/miniapp.ts` |
 | SEO | `src/app/robots.ts`, `src/app/sitemap.ts`, метаданные нужного маршрута, `src/server/cms/*metadata*`, `src/server/site-url.ts`, `src/server/events/indexing.ts`; `docs/SEO-AUDIT.md` |
 | Конфиденциальность | `src/server/privacy-preference.ts`, `src/app/(public)/privacy-choice/`, `src/content/legal-documents.tsx`, публичные layout и компоненты согласия |

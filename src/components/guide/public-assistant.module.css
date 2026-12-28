@@ -1,0 +1,105 @@
+.launcher {
+  --contact-gap: .5rem;
+  --contact-inset: .75rem;
+  --contact-radius: .75rem;
+  --contact-width: 17rem;
+  --contact-icon: 1.125rem;
+  --contact-caption: .8125rem;
+  position: relative;
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--contact-inset) - env(safe-area-inset-right));
+  margin: 0 max(var(--contact-inset), env(safe-area-inset-right)) max(var(--contact-inset), env(safe-area-inset-bottom)) auto;
+  font: 1rem/1.3 var(--type);
+}
+
+.standalone {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.standalone > * { pointer-events: auto; }
+
+:global(html):has(.standalone) {
+  --assistant-dock-height: calc(var(--tap) + max(.75rem, env(safe-area-inset-bottom)));
+  --assistant-occupied-height: var(--assistant-dock-height);
+  scroll-padding-bottom: var(--assistant-dock-height);
+}
+
+:global(body):has(.standalone) { padding-bottom: var(--assistant-dock-height); }
+
+.trigger, .option {
+  display: flex;
+  align-items: center;
+  gap: var(--contact-gap);
+  min-height: var(--tap);
+  padding: var(--contact-gap) var(--contact-inset);
+  border: 0;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.trigger {
+  border: 1px solid var(--gold);
+  border-radius: var(--tap);
+  background: var(--wine);
+  color: var(--seal-ink);
+  box-shadow: var(--cast);
+}
+
+.trigger:hover, .trigger[aria-expanded="true"] { background: var(--ink); }
+.launcher svg { flex: 0 0 var(--contact-icon); width: var(--contact-icon); height: var(--contact-icon); }
+
+.caret {
+  width: var(--contact-gap);
+  height: var(--contact-gap);
+  margin-inline: var(--contact-gap);
+  border: solid var(--gold);
+  border-width: 1px 1px 0 0;
+  transform: rotate(-45deg);
+}
+
+[aria-expanded="true"] > .caret { transform: rotate(135deg); }
+
+.panel {
+  position: absolute;
+  inset: auto 0 calc(100% + var(--contact-gap)) auto;
+  width: min(var(--contact-width), calc(100vw - 2 * var(--contact-inset) - env(safe-area-inset-right)));
+  max-height: min(60dvh, 18rem);
+  overflow: auto;
+  margin: 0;
+  padding: var(--contact-gap);
+  border: 1px solid var(--gold);
+  border-radius: var(--contact-radius);
+  background: var(--seal-ink);
+  box-shadow: var(--cast);
+  list-style: none;
+}
+
+.option {
+  width: 100%;
+  border-radius: var(--contact-gap);
+  color: var(--ink);
+  background: transparent;
+}
+
+.option:hover { background: var(--paper); }
+.option small { display: block; font-size: var(--contact-caption); }
+
+.icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  padding: var(--contact-gap);
+  border-radius: 50%;
+  color: var(--wine);
+  background: var(--paper);
+}
+
+.launcher :is(.trigger, .option):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}

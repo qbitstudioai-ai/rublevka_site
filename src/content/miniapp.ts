@@ -3,6 +3,7 @@ import { roomLabels } from "./stay-request";
 import { SLUG_PATTERN } from "../../events-original/lib/slug";
 
 export const miniAppPath = "/miniapp";
+export const rublevkaTelegramBotUrl = "https://t.me/Rublevka_Assistent_bot";
 export const miniAppEventsPath = miniAppPath + "/meropriyatiya";
 export const miniAppSections = [...sectionIds, "karta", "bronirovanie",
   "meropriyatiya", "partnery", "blog", "pravila", "privacy-policy", "soglashenie-ob-obrabotke-personalnyh-dannyh"] as const;

@@ -153,7 +153,7 @@ async function checkPublication(
   key: CmsDocumentKey,
   content: CmsDocumentData[CmsDocumentKey],
 ) {
-  if (key === "season") return;
+  if (key === "season" || key === "guest-contact") return;
   const all = await tx
     .select({
       key: cmsSiteDocuments.key,
@@ -243,7 +243,7 @@ function assertStableItems(
   before: CmsDocumentData[CmsDocumentKey],
   after: CmsDocumentData[CmsDocumentKey],
 ) {
-  if (key === "season" || key === "season-media") return;
+  if (key === "season" || key === "season-media" || key === "guest-contact") return;
   if (key === "partnery") {
     assertPartnerDirections(before as SiteData["partnery"], after as SiteData["partnery"]);
     return;
@@ -582,7 +582,7 @@ export function saveDraft(
   actorId: string,
   relatedMedia?: RelatedMediaChange,
 ) {
-  if (relatedMedia && key !== "media" && key !== "season") {
+  if (relatedMedia && key !== "media" && key !== "season" && key !== "guest-contact") {
     return changeRelated(
       key,
       revision,
@@ -621,7 +621,7 @@ export async function publishDraft(
   actorId: string,
   relatedMedia?: RelatedMediaChange,
 ) {
-  if (key === "season") return change(key, revision, actorId, "publish");
+  if (key === "season" || key === "guest-contact") return change(key, revision, actorId, "publish");
   const mediaChange = relatedMedia ?? await linkedMediaChange(key);
   if (mediaChange && key !== "media") {
     return changeRelated(

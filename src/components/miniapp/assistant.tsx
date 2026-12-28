@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { miniAppCardHref } from "@/content/miniapp";
+import { miniAppCardHref, rublevkaTelegramBotUrl } from "@/content/miniapp";
 import type { miniAppTelegramHistory } from "@/server/assistant/telegram-store";
 import type { MiniAppDeliveryStatus } from "@/server/assistant/miniapp-receipts";
 import { ChatError, chatRequest, type MiniAppSession } from "./assistant-client";
@@ -11,7 +11,6 @@ import { useMiniAppLaunch } from "./telegram-shell";
 type Dialog = Awaited<ReturnType<typeof miniAppTelegramHistory>>;
 type Send = { id: string; status: MiniAppDeliveryStatus; contact?: "ready" | "invalid" };
 type Message = { id: string; dialogId: string | null; text: string; context: { path: string } };
-const bot = "https://t.me/Rublevka_Assistent_bot";
 
 const deliveryText: Record<MiniAppDeliveryStatus, string> = {
   queued: "Сохранено. Ожидает отправки.",
@@ -150,7 +149,7 @@ function Conversation({ proof, session, contextPath }: { proof: string; session:
           {(feedback || readError) && <p role="status">{feedback || readError}</p>}
         </>
       )}
-      <a className="mini-bot-link" href={bot}>Открыть чат в Telegram</a>
+      <a className="mini-bot-link" href={rublevkaTelegramBotUrl}>Открыть чат в Telegram</a>
     </>
   );
 }
@@ -163,7 +162,7 @@ export function MiniAppAssistant() {
       {session && proof ? <Conversation key={proof} proof={proof} session={session} contextPath={contextPath} /> : (
         <>
           <p role="status">{status}</p>
-          <a className="mini-bot-link" href={bot}>Открыть чат в Telegram</a>
+          <a className="mini-bot-link" href={rublevkaTelegramBotUrl}>Открыть чат в Telegram</a>
         </>
       )}
     </main>

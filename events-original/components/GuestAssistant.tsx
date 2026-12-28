@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import Image from "next/image";
 import styles from "./GuestAssistant.module.css";
 import { useAssistantChat } from "./useAssistantChat";
@@ -19,10 +19,15 @@ function restore(): Conversation {
   return initial;
 }
 
-export function GuestAssistant({ connected = true, defaultOpen = true }: { connected?: boolean; defaultOpen?: boolean }) {
+export function GuestAssistant({ connected = true, defaultOpen = true, renderLauncher }: {
+  connected?: boolean;
+  defaultOpen?: boolean;
+  renderLauncher?: (openChat: () => void, restoreFocus: boolean) => ReactNode;
+}) {
+  const customLauncher = Boolean(renderLauncher);
   const [chat, setChat] = useState<Conversation | null>(null);
   const view = chat ?? initial;
-  const open = chat !== null && (view.open ?? defaultOpen);
+  const open = renderLauncher ? view.open === true : chat !== null && (view.open ?? defaultOpen);
   const transport = useAssistantChat(connected && open && view.started === true);
   const messages = transport.dialog?.messages;
   const lastMessageId = messages?.at(-1)?.id;
@@ -30,6 +35,7 @@ export function GuestAssistant({ connected = true, defaultOpen = true }: { conne
   const current = useRef(initial);
   const photo = useRef<HTMLDialogElement>(null);
   const widget = useRef<HTMLElement>(null);
+  const minimize = useRef<HTMLButtonElement>(null);
   const [photoLoaded, setPhotoLoaded] = useState(false);
   function openPhoto() {
     setPhotoLoaded(true);
@@ -40,9 +46,13 @@ export function GuestAssistant({ connected = true, defaultOpen = true }: { conne
       aria-label="Открыть фотографию ассистента" aria-haspopup="dialog" disabled={!chat} onClick={openPhoto} />
   );
   useEffect(() => {
-    current.current = restore();
+    const restored = restore();
+    current.current = customLauncher ? { ...restored, open: undefined } : restored;
     setChat(current.current);
-  }, []);
+  }, [customLauncher]);
+  useEffect(() => {
+    if (customLauncher && open) minimize.current?.focus();
+  }, [customLauncher, open]);
   useEffect(() => {
     const viewport = window.visualViewport;
     function resize() {
@@ -75,7 +85,10 @@ export function GuestAssistant({ connected = true, defaultOpen = true }: { conne
       const target = event.target;
       if (!(target instanceof HTMLElement) || element!.contains(target) || target.closest("dialog")) return;
       const rect = target.getBoundingClientRect();
-      if (rect.bottom > element!.getBoundingClientRect().top) target.scrollIntoView({ block: "center" });
+      const bounds = (customLauncher ? element!.firstElementChild ?? element! : element!).getBoundingClientRect();
+      if (rect.bottom > bounds.top && (!customLauncher || (rect.left < bounds.right && rect.right > bounds.left))) {
+        target.scrollIntoView({ block: "center" });
+      }
     }
     document.addEventListener("focusin", revealFocus);
     return () => {
@@ -83,7 +96,7 @@ export function GuestAssistant({ connected = true, defaultOpen = true }: { conne
       root.style.removeProperty("--assistant-occupied-height");
       document.removeEventListener("focusin", revealFocus);
     };
-  }, []);
+  }, [customLauncher]);
   useEffect(() => {
     if (history.current && lastMessageId) history.current.scrollTop = history.current.scrollHeight;
   }, [lastMessageId, open]);
@@ -95,13 +108,20 @@ export function GuestAssistant({ connected = true, defaultOpen = true }: { conne
     try { sessionStorage.setItem(storageKey, JSON.stringify({ open: next.open, started: next.started, size: next.size })); }
     catch { /* Keep the active conversation usable in memory. */ }
   }
+  function openChat() {
+    update({ open: true, started: true });
+  }
   async function submit(event: FormEvent) {
     event.preventDefault();
     const message = current.current.draft.trim();
     if (message && await transport.send(message) && current.current.draft.trim() === message) update({ draft: "" });
   }
   return (
-    <aside ref={widget} className={styles.widget + " ym-hide-content ym-disable-clickmap ym-disable-tracklink"} data-assistant="" data-open={open} data-size={view.size} aria-label="Ассистент Рублевки">
+    <aside ref={widget} className={styles.widget + " ym-hide-content ym-disable-clickmap ym-disable-tracklink"} data-assistant="" data-open={open} data-size={view.size}
+      aria-label={customLauncher && !open ? "Связь с гостями" : "Ассистент Рублевки"}
+      onKeyDown={customLauncher && open ? (event) => {
+        if (event.key === "Escape" && !photo.current?.open) update({ open: false });
+      } : undefined}>
       {open ? (
         <section className={styles.panel}>
           <header className={styles.header}>
@@ -110,7 +130,7 @@ export function GuestAssistant({ connected = true, defaultOpen = true }: { conne
             <div className={styles.controls}>
               <button type="button" aria-label="Уменьшить окно" disabled={view.size === 0} onClick={() => update({ size: view.size - 1 })}>−</button>
               <button type="button" aria-label="Увеличить окно" disabled={view.size === 2} onClick={() => update({ size: view.size + 1 })}>+</button>
-              <button type="button" aria-label="Свернуть диалог" onClick={() => update({ open: false })}>⌄</button>
+              <button ref={minimize} type="button" aria-label="Свернуть диалог" onClick={() => update({ open: false })}>⌄</button>
             </div>
           </header>
           <div className={styles.history} ref={history} role="log" aria-label="История диалога">
@@ -153,10 +173,10 @@ export function GuestAssistant({ connected = true, defaultOpen = true }: { conne
               onClick={() => { void transport.reset().then((reset) => { if (reset) update({ draft: "" }); }); }}>Новый диалог</button>}
           </form>}
         </section>
-      ) : (
+      ) : renderLauncher ? renderLauncher(openChat, view.open === false) : (
         <div className={styles.collapsed}>
           {portraitButton}
-          <button type="button" className={styles.chatButton} aria-label="Открыть диалог с ассистентом" disabled={!chat} onClick={() => update({ open: true, started: true })}>Чат</button>
+          <button type="button" className={styles.chatButton} aria-label="Открыть диалог с ассистентом" disabled={!chat} onClick={openChat}>Чат</button>
         </div>
       )}
       <dialog ref={photo} className={styles.photoDialog} aria-label="Фотография ассистента">

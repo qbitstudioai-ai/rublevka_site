@@ -2,6 +2,7 @@ import "../../../events-original/app/season.css";
 import "./[section]/storybook.css";
 import { cookies, headers } from "next/headers";
 import { getCurrentSeason } from "@/server/cms/season";
+import { readPublicGuestContactSettings } from "@/server/cms/guest-contact";
 import { getSeasonAttributes, getSeasonSectionBackground } from "../../../events-original/lib/shared/season-assets";
 import { PublicAssistant } from "@/components/guide/public-assistant";
 import { PrivacyBanner } from "../../../events-original/components/PrivacyBanner";
@@ -25,6 +26,7 @@ export default async function PublicLayout({ children }: Readonly<{ children: Re
   const pathname = returnTo.split("?", 1)[0];
   const miniApp = pathname === miniAppPath || pathname.startsWith(miniAppPath + "/");
   const seasonAttributes = getSeasonAttributes("site", season);
+  const contacts = hasPreference && !miniApp ? await readPublicGuestContactSettings() : null;
 
   return (
     <>
@@ -38,7 +40,8 @@ export default async function PublicLayout({ children }: Readonly<{ children: Re
           counterId={counterId} utmValues={readMetrikaUtmValues(requestHeaders.get(metrikaUtmHeader))}
           preference={hasPreference ? preference : undefined} />}
       </div>
-      {hasPreference && <PublicAssistant />}
+      {contacts && <PublicAssistant webEnabled={contacts.webEnabled} telegramEnabled={contacts.telegramEnabled}
+        maxUrl={contacts.maxEnabled ? contacts.maxUrl : undefined} />}
     </>
   );
 }
