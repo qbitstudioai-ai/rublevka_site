@@ -91,6 +91,7 @@
   "objects": [
     {
       "number": 1,
+      "display_number": "11",
       "id": "object-01",
       "name": "Ресепшн",
       "category": "reception",
@@ -129,7 +130,9 @@
     },
     {
       "number": 2,
+      "display_number": "01",
       "id": "object-02",
+      "directory_name": "Двухместный модульный дом",
       "name": "Двухместный модульный дом №1",
       "category": "lodging",
       "footprint": [
@@ -161,7 +164,9 @@
     },
     {
       "number": 3,
+      "display_number": "02",
       "id": "object-03",
+      "directory_name": "Двухместный модульный дом",
       "name": "Двухместный модульный дом №2",
       "category": "lodging",
       "footprint": [
@@ -193,7 +198,9 @@
     },
     {
       "number": 4,
+      "display_number": "03",
       "id": "object-04",
+      "directory_name": "Двухместный модульный дом",
       "name": "Двухместный модульный дом №3",
       "category": "lodging",
       "footprint": [
@@ -225,7 +232,9 @@
     },
     {
       "number": 5,
+      "display_number": "04",
       "id": "object-05",
+      "directory_name": "Двухместный модульный дом",
       "name": "Двухместный модульный дом №4",
       "category": "lodging",
       "footprint": [
@@ -257,7 +266,9 @@
     },
     {
       "number": 6,
+      "display_number": "1",
       "id": "object-06",
+      "directory_name": "Десятиместный дом «баня»",
       "name": "Десятиместный дом №1 «баня»",
       "category": "lodging",
       "footprint": [
@@ -299,7 +310,9 @@
     },
     {
       "number": 8,
+      "display_number": "3",
       "id": "object-08",
+      "directory_name": "Четырёхместный дом",
       "name": "Четырёхместный дом №3",
       "category": "lodging",
       "footprint": [
@@ -340,7 +353,9 @@
     },
     {
       "number": 9,
+      "display_number": "4",
       "id": "object-09",
+      "directory_name": "Четырёхместный дом",
       "name": "Четырёхместный дом №4",
       "category": "lodging",
       "footprint": [
@@ -381,7 +396,9 @@
     },
     {
       "number": 10,
+      "display_number": "6",
       "id": "object-10",
+      "directory_name": "Четырёхместный дом",
       "name": "Четырёхместный дом №6",
       "category": "lodging",
       "footprint": [
@@ -422,7 +439,9 @@
     },
     {
       "number": 11,
+      "display_number": "5",
       "id": "object-11",
+      "directory_name": "Четырёхместный дом",
       "name": "Четырёхместный дом №5",
       "category": "lodging",
       "footprint": [
@@ -463,6 +482,7 @@
     },
     {
       "number": 12,
+      "display_number": "12",
       "id": "object-12",
       "name": "Теннисный стол",
       "category": "activity",
@@ -493,6 +513,7 @@
     },
     {
       "number": 13,
+      "display_number": "13",
       "id": "object-13",
       "name": "Детская площадка",
       "category": "activity",
@@ -523,6 +544,7 @@
     },
     {
       "number": 14,
+      "display_number": "14",
       "id": "object-14",
       "name": "Мельница",
       "category": "landmark",
@@ -553,6 +575,7 @@
     },
     {
       "number": 15,
+      "display_number": "15",
       "id": "object-15",
       "name": "Костровая зона со скамейками",
       "category": "activity",
@@ -583,6 +606,7 @@
     },
     {
       "number": 16,
+      "display_number": "16",
       "id": "object-16",
       "name": "«Зелёная» беседка",
       "category": "gazebo",
@@ -622,7 +646,9 @@
     },
     {
       "number": 17,
+      "display_number": "10",
       "id": "object-17",
+      "directory_name": "двухэтажная гостиница, четыре двухместных номера",
       "name": "Дом №10: двухэтажная гостиница, четыре двухместных номера",
       "category": "lodging",
       "footprint": [
@@ -665,6 +691,7 @@
     },
     {
       "number": 18,
+      "display_number": "17",
       "id": "object-18",
       "name": "«Бежевая» беседка",
       "category": "gazebo",
@@ -704,7 +731,9 @@
     },
     {
       "number": 19,
+      "display_number": "9",
       "id": "object-19",
+      "directory_name": "двухэтажная гостиница, четыре двухместных номера",
       "name": "Дом №9: двухэтажная гостиница, четыре двухместных номера",
       "category": "lodging",
       "footprint": [
@@ -747,6 +776,7 @@
     },
     {
       "number": 20,
+      "display_number": "18",
       "id": "object-20",
       "name": "«Круглая» беседка",
       "category": "gazebo",
@@ -786,6 +816,7 @@
     },
     {
       "number": 21,
+      "display_number": "19",
       "id": "object-21",
       "name": "Малый банкетный зал",
       "category": "banquet",
@@ -826,6 +857,7 @@
     },
     {
       "number": 22,
+      "display_number": "20",
       "id": "object-22",
       "name": "Большой банкетный зал",
       "category": "banquet",
@@ -914,6 +946,7 @@
     },
     {
       "number": 23,
+      "display_number": "21",
       "id": "object-23",
       "name": "Площадка для торжеств",
       "category": "activity",
@@ -944,6 +977,7 @@
     },
     {
       "number": 24,
+      "display_number": "22",
       "id": "object-24",
       "name": "Малый бассейн",
       "category": "pool",
@@ -974,6 +1008,7 @@
     },
     {
       "number": 25,
+      "display_number": "23",
       "id": "object-25",
       "name": "Большой бассейн",
       "category": "pool",
@@ -1004,7 +1039,9 @@
     },
     {
       "number": 26,
+      "display_number": "2",
       "id": "object-26",
+      "directory_name": "VIP-дом",
       "name": "VIP-дом №2",
       "category": "lodging",
       "footprint": [
@@ -1044,6 +1081,7 @@
     },
     {
       "number": 27,
+      "display_number": "24",
       "id": "object-27",
       "name": "Двухэтажный шестиместный дом №8",
       "category": "lodging",
@@ -1085,6 +1123,7 @@
     },
     {
       "number": 28,
+      "display_number": "25",
       "id": "object-28",
       "name": "Двухэтажный шестиместный дом №7",
       "category": "lodging",
@@ -1126,6 +1165,7 @@
     },
     {
       "number": 29,
+      "display_number": "26",
       "id": "object-29",
       "name": "«Оранжевая» беседка",
       "category": "gazebo",
@@ -1156,6 +1196,7 @@
     },
     {
       "number": 30,
+      "display_number": "27",
       "id": "object-30",
       "name": "Кирпичный хозяйственный дом — не для проживания",
       "category": "utility",
@@ -1188,6 +1229,7 @@
     },
     {
       "number": 31,
+      "display_number": "28",
       "id": "object-31",
       "name": "Уличный туалет",
       "category": "utility",

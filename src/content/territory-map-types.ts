@@ -24,7 +24,9 @@ export type MapDestination = keyof typeof destinations;
 export type TerritoryObject = {
   id: string;
   number: number;
+  displayNumber: string;
   name: string;
+  directoryName: string;
   cardTitle?: string;
   category: string;
   type: string;
