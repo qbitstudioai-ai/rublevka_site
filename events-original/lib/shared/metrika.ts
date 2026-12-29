@@ -1,6 +1,14 @@
+import { bookingLink } from "./public-navigation";
+
 export const metrikaOrigin = "https://rublevka34.com";
 export const metrikaCounterHeader = "x-rublevka-metrika-counter";
 export const metrikaUtmHeader = "x-rublevka-metrika-utm";
+
+export function metrikaCommercialGoal(target: URL) {
+  if (target.protocol === "tel:" && target.pathname) return "phone_click";
+  if (target.origin === metrikaOrigin && !target.username && !target.password &&
+      [bookingLink.href, bookingLink.href + "/"].includes(target.pathname)) return "booking_click";
+}
 
 type Environment = Record<string, string | undefined>;
 

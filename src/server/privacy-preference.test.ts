@@ -8,7 +8,7 @@ import {
   allowsOptionalCookies, privacyPreferenceCookie, privacyReturnHeader,
 } from "../../events-original/lib/shared/privacy-preference";
 import {
-  isMetrikaPath, metrikaAdvertisingSearch, metrikaCounterForHost, metrikaCounterHeader,
+  isMetrikaPath, metrikaAdvertisingSearch, metrikaCommercialGoal, metrikaCounterForHost, metrikaCounterHeader,
   metrikaOrigin, metrikaReferrer, metrikaUtmHeader, readMetrikaUtmValues,
 } from "../../events-original/lib/shared/metrika";
 
@@ -137,6 +137,23 @@ test("campaign attribution admits only approved UTM codes and opaque Yandex clic
   assert.deepEqual(readMetrikaUtmValues('{"utm_campaign":["guest@example.test"]}'), {});
   assert.deepEqual(readMetrikaUtmValues('{"__proto__":["example"]}'), {});
   assert.deepEqual(readMetrikaUtmValues("{invalid}"), {});
+});
+
+test("commercial goals classify a link without returning destination data", () => {
+  const cases = [
+    ["tel:+79991234567", "phone_click"],
+    ["/bronirovanie", "booking_click"],
+    ["/bronirovanie/?room=cottage&arrival=2098-01-15&guests=3#stay", "booking_click"],
+    ["tel:", undefined],
+    ["mailto:guest@example.test", undefined],
+    ["https://example.test/bronirovanie", undefined],
+    ["https://rublevka.allqbit.ru/bronirovanie", undefined],
+    ["https://guest@rublevka34.com/bronirovanie", undefined],
+    ["/miniapp/bronirovanie", undefined],
+    ["/bronirovanie/payment", undefined],
+  ] as const;
+  for (const [href, goal] of cases) assert.equal(metrikaCommercialGoal(new URL(href, metrikaOrigin)), goal);
+  assert.equal(isMetrikaPath("/bronirovanie", ""), false);
 });
 
 test("unpaid sources use public source and medium codes without environment overrides", () => {

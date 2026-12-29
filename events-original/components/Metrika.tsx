@@ -3,14 +3,14 @@
 import { useLayoutEffect } from "react";
 import { usePathname, useSearchParams } from "@/components/public-navigation-runtime";
 import {
-  isMetrikaCookie, isMetrikaDetail, isMetrikaPath, metrikaAdvertisingSearch, metrikaOrigin,
+  isMetrikaCookie, isMetrikaDetail, isMetrikaPath, metrikaAdvertisingSearch, metrikaCommercialGoal, metrikaOrigin,
   metrikaReferrer, type MetrikaUtmValues,
 } from "../lib/shared/metrika";
 import { privacyChoicePath, privacySettingsId, privacySettingsLinkId } from "../lib/shared/privacy-preference";
 
 type Command = [id: number, method: "init" | "hit" | "extLink" | "destruct", ...args: unknown[]]
   | [id: number, method: "reachGoal", goal: ConversionGoal];
-type ConversionGoal = "request_success" | "event_registration_success";
+type ConversionGoal = "request_success" | "event_registration_success" | NonNullable<ReturnType<typeof metrikaCommercialGoal>>;
 type MetrikaAPI = ((...command: Command) => void) & { a?: Command[]; l?: number };
 type CounterWindow = Window & { ym?: MetrikaAPI; navigation?: EventTarget };
 type NavigationEvent = Event & { destination: { url: string; sameDocument: boolean } };
@@ -51,6 +51,7 @@ function documentEntry(approved: MetrikaUtmValues) {
 type Counter = { id: number; approved: MetrikaUtmValues; script?: HTMLScriptElement; ready: boolean };
 let counter: Counter | undefined;
 let libraryLoaded = false;
+let bootstrapAPI: MetrikaAPI | undefined;
 let failedPage: string | undefined;
 
 function callCounter(...command: Command) {
@@ -151,6 +152,7 @@ function syncMetrika(id: number, accepted: boolean, approved: MetrikaUtmValues) 
   if (!api.ym) {
     const queue: MetrikaAPI = (...command) => (queue.a ??= []).push(command);
     queue.l = Date.now();
+    bootstrapAPI = queue;
     api.ym = queue;
   }
 
@@ -210,6 +212,7 @@ export function Metrika({ id, accepted, declined, approved }: {
     const navigation = scope().navigation;
     const visit = documentEntry(approved);
     const channel = typeof BroadcastChannel === "function" ? new BroadcastChannel(metrikaConsentChannel) : undefined;
+    let commercialConsentConfirmed = accepted;
     const onNavigate = (event: Event) => {
       const { destination } = event as NavigationEvent;
       const target = new URL(destination.url);
@@ -237,10 +240,29 @@ export function Metrika({ id, accepted, declined, approved }: {
         callCounter(id, "extLink", target.origin + "/");
       }
     };
+    const onCommercialLink = (event: MouseEvent) => {
+      if (!commercialConsentConfirmed || document.visibilityState !== "visible" || !counter?.ready ||
+          visit.blocked || event.defaultPrevented || !event.isTrusted ||
+          event.button !== 0 || event.altKey || !(event.target instanceof Element)) return;
+      const ym = scope().ym;
+      // The SDK can keep the bootstrap function and attach its dispatcher to the queue.
+      if (!ym || (ym === bootstrapAPI && (!ym.a || ym.a.push === Array.prototype.push))) return;
+      const page = currentPage(approved);
+      if (!page || visit.lastPage !== page) return;
+      const anchor = event.target.closest("a[href]");
+      if (!(anchor instanceof HTMLAnchorElement) || anchor.hasAttribute("download") ||
+          anchor.closest("form, .ym-disable-tracklink, .ym-hide-content") || !URL.canParse(anchor.href)) return;
+      const goal = metrikaCommercialGoal(new URL(anchor.href));
+      if (goal) callCounter(id, "reachGoal", goal);
+    };
     const onVisibilityChange = async () => {
       if (!accepted || document.visibilityState !== "visible") return;
+      commercialConsentConfirmed = false;
       try {
-        if (await analyticsConsentIsCurrent()) return;
+        if (await analyticsConsentIsCurrent()) {
+          commercialConsentConfirmed = true;
+          return;
+        }
       } catch {
         // The last confirmed choice is retained until the site can be reached.
         return;
@@ -256,6 +278,8 @@ export function Metrika({ id, accepted, declined, approved }: {
     window.addEventListener("hashchange", onHashChange);
     window.addEventListener("pageshow", onRestore);
     navigation?.addEventListener("navigate", onNavigate);
+    // Capture before Next links change the address and stop the counter on excluded routes.
+    document.addEventListener("click", onCommercialLink, true);
     document.addEventListener("click", onLink);
     document.addEventListener("visibilitychange", onVisibilityChange);
     return () => {
@@ -263,6 +287,7 @@ export function Metrika({ id, accepted, declined, approved }: {
       window.removeEventListener("hashchange", onHashChange);
       window.removeEventListener("pageshow", onRestore);
       navigation?.removeEventListener("navigate", onNavigate);
+      document.removeEventListener("click", onCommercialLink, true);
       document.removeEventListener("click", onLink);
       document.removeEventListener("visibilitychange", onVisibilityChange);
     };
