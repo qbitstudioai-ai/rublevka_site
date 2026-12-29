@@ -15,7 +15,7 @@ test("карта сохраняет порядок исходного плана
   ]);
   assert.deepEqual(territoryObjects.map(({ displayNumber }) => displayNumber), [
     "11", "01", "02", "03", "04", "1", "3", "4", "6", "5", "12", "13", "14", "15", "16",
-    "10", "17", "9", "18", "19", "20", "21", "22", "23", "2", "24", "25", "26", "27", "28",
+    "10", "17", "9", "18", "19", "20", "21", "22", "23", "2", "7", "8", "26", "27", "28",
   ]);
   assert.equal(new Set(territoryObjects.map(({ id }) => id)).size, 30);
   assert.equal(territoryObjects.flatMap(({ entrances }) => entrances).length, 16);
