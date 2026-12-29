@@ -216,7 +216,7 @@ export function TerritoryMap({
             ) : null}
             <div className="territory-card-body">
               <p className="territory-card-meta">
-                <span className="territory-card-number">№{selected.number}</span> {selected.type}
+                <span className="territory-card-number">№{selected.displayNumber}</span> {selected.type}
               </p>
               <h2 id="territory-card-title">{selected.cardTitle ?? selected.name}</h2>
               <p className="territory-card-copy">{selected.description}</p>
@@ -243,7 +243,7 @@ export function TerritoryMap({
                 aria-pressed={selected?.id === object.id}
                 onClick={(event) => select(object, event.currentTarget)}
               >
-                <span className="territory-list-number">№{object.number}</span>{object.name}
+                <span className="territory-list-number">№{object.displayNumber}</span>{object.directoryName}
               </button>
             </li>
           ))}

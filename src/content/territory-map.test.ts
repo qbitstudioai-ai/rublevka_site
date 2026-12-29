@@ -8,10 +8,14 @@ import { MapArt } from "../components/territory-map/map-art";
 import { territoryBoundary, territoryObjects, matchesFilter } from "./territory-map";
 import { fullView, transformView } from "./territory-view";
 
-test("карта сохраняет номера и порядок объектов владельца", () => {
+test("карта сохраняет порядок исходного плана и показывает новые номера объектов", () => {
   assert.deepEqual(territoryObjects.map(({ number }) => number), [
     1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
     21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31,
+  ]);
+  assert.deepEqual(territoryObjects.map(({ displayNumber }) => displayNumber), [
+    "11", "01", "02", "03", "04", "1", "3", "4", "6", "5", "12", "13", "14", "15", "16",
+    "10", "17", "9", "18", "19", "20", "21", "22", "23", "2", "24", "25", "26", "27", "28",
   ]);
   assert.equal(new Set(territoryObjects.map(({ id }) => id)).size, 30);
   assert.equal(territoryObjects.flatMap(({ entrances }) => entrances).length, 16);

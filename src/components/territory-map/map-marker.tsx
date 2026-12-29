@@ -46,7 +46,7 @@ export function MapMarker({
       tabIndex={visible ? 0 : -1}
       aria-hidden={!visible || undefined}
       aria-pressed={selected}
-      aria-label={`№${object.number} — ${object.name}`}
+      aria-label={`№${object.displayNumber} — ${object.directoryName}`}
       onClick={onClick}
       onKeyDown={onKeyDown}
       onFocus={(event) => {
@@ -66,7 +66,7 @@ export function MapMarker({
         ))}
         <g className="map-pin-label" transform={`translate(${dx} ${dy})`}>
           <circle className="map-pin" cx={x} cy={y} r="14" />
-          <text className="map-number" x={x} y={y + 0.75}>{object.number}</text>
+          <text className="map-number" x={x} y={y + 0.75}>{object.displayNumber}</text>
         </g>
       </g>
     </g>
